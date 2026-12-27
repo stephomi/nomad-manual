@@ -14,6 +14,8 @@ Youtube now has a LOT of beginner video tutorials, here are some great links:
 * [Nomad Sculpt Crash Course by Dave Reed](https://www.youtube.com/watch?v=69m86ICy2Q4)
 * [Nomad Sculpt Beginner tutorial by Small Robot Studio](https://www.youtube.com/watch?v=J644wXoTiww)
 * [NOMAD FOR BEGINNERS series by SouthernGFX](https://www.youtube.com/watch?v=bEh0WxRoOmg)
+* [Nomad Sculpt 3D Lettering Course by Nebenzu](https://www.youtube.com/playlist?list=PLCfNFqVeOd4H1nZ3siMScEb7OdJS5lycY)
+* [Nomad Sculpt Techniques Course by Nebenzu](https://www.youtube.com/playlist?list=PLCfNFqVeOd4G8qlp5kvTAOKnPADt5OVnA)
 
 It's worth checking the main channel for those creators, they frequently post new tutorials.
 :::

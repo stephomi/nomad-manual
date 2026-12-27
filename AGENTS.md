@@ -36,6 +36,9 @@ npm run build     # output in ../dist/manual
 npm run pdf
 ```
 
+`../../tools/make-web.sh manual` builds and publishes to the live site: run it only when the user asks.
+Add `-n` for a dry run.
+
 `IS_MPA` (offline build) and `ONLY_EN` (skip translations, faster dev) are flags at the top of
 `config.mts`. Leave them `false` in commits.
 
