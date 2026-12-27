@@ -9,15 +9,7 @@ It is inspired by desktop sculpting apps like Zbrush and Blender, with a focus o
 If this is your first time doing 3d sculpting, then it's good to know some basics.
 
 ::: tip Prefer video?
-Youtube now has a LOT of beginner video tutorials, here are some great links:
-
-* [Nomad Sculpt Crash Course by Dave Reed](https://www.youtube.com/watch?v=69m86ICy2Q4)
-* [Nomad Sculpt Beginner tutorial by Small Robot Studio](https://www.youtube.com/watch?v=J644wXoTiww)
-* [NOMAD FOR BEGINNERS series by SouthernGFX](https://www.youtube.com/watch?v=bEh0WxRoOmg)
-* [Nomad Sculpt 3D Lettering Course by Nebenzu](https://www.youtube.com/playlist?list=PLCfNFqVeOd4H1nZ3siMScEb7OdJS5lycY)
-* [Nomad Sculpt Techniques Course by Nebenzu](https://www.youtube.com/playlist?list=PLCfNFqVeOd4G8qlp5kvTAOKnPADt5OVnA)
-
-It's worth checking the main channel for those creators, they frequently post new tutorials.
+Youtube has a LOT of beginner video tutorials, see the list in [Community resources](index.md#community-resources).
 :::
 
 ## Your first sculpt {#your-first-sculpt}
@@ -149,9 +141,6 @@ Do you want to learn more about controlling detail on your sculpt? Head to the [
 Do you want to work with more objects? Combine simple objects and primitives into a bigger scene? Head to the [Scene](scene.md) section.
 
 Do you want to want to learn *everything* about Nomad? Good choice! This manual covers all of Nomad, includes lots of tips and tricks, and has a great search function at the top. Use the navigation on the left to learn more.
-
-If you prefer video, Holger Schönischka has made a huge collection of tips and tricks for Nomad on Youtube: https://www.youtube.com/@ProcreateFX/videos
-
 
 ## Getting help {#getting-help}
 
