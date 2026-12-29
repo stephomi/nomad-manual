@@ -56,28 +56,28 @@ Táhnete jako při běžném malování.
 ![](/videos/stroke_dot.mp4) 
 
 ### ![](/icons/stroke_roll.webp) Otáčet {#roll}
-Alfa štětce se otáčí podle směru tahu. Hodí se například na stehy na látce. 
+Alfa štětce se odvíjí podél tahu jako vzorovaný malířský váleček: opakuje se konec za koncem a sleduje směr tahu. Hodí se například na stehy na látce. 
 ![](/videos/stroke_roll.mp4) 
 
-### ![](/icons/radius.webp) Zámek + poloměr {#lock-radius}
+### ![](/icons/radius.webp) Ukotvený poloměr {#lock-radius}
 Otiskne tah štětce s pevnou **_výškou_**. Tažením nastavíte velikost a otočení.
 ![](/videos/stroke_lock_radius.mp4) 
 
-### ![](/icons/normal.webp) Zámek + intenzita {#lock-intensity}
+### ![](/icons/normal.webp) Ukotvená intenzita {#lock-intensity}
 Otiskne tah štětce s pevným **_poloměrem_**. Tažením nastavíte výšku a otočení.
 ![](/videos/stroke_lock_intensity.mp4) 
 
 ::: tip
-Režimy `Zámek + poloměr` a `Zámek + intenzita` ignorují nastavení [Tlaku](#pressure), protože velikost a sílu už určuje samotné tažení.
+Režimy `Ukotvený poloměr` a `Ukotvená intenzita` ignorují nastavení [Tlaku](#pressure), protože velikost a sílu už určuje samotné tažení.
 :::
 
 ![](/images/stroke_strokemodemove.webp)
 
-Nástroje `Přesunout` a `Táhnout` mají vlastní 3 volby:
+Nástroje `Přesunout` a `Táhnout` mají vlastní 3 volby. U všech intenzita určuje, jak daleko povrch sleduje ukazatel: při 100 % zůstává pod ním, při 50 % (výchozí hodnota pro `Přesunout`) urazí poloviční vzdálenost.
 
 ### ![](/icons/snake.webp) Tah {#drag}
 
-Během tahu průběžně aktualizuje, co je uvnitř poloměru štětce. Rychlý tah povrch nechá za sebou, pomalý tah materiál drží a vytahuje delší tvary. Je to výchozí režim nástroje `Táhnout`. Se zapnutou volbou `Dynamická topologie` tak můžete vytvářet hadovité výtažky. 
+Během tahu průběžně aktualizuje, co je uvnitř poloměru štětce. Rychlý tah povrch nechá za sebou, pomalý tah materiál drží a vytahuje delší tvary. Je to výchozí režim nástroje `Táhnout`. Se zapnutou volbou `Dynamická topologie` tak můžete vytvářet hadovité výtažky (s nástrojem `Přesunout` k tomu zvyšte intenzitu na 100 %). 
 ![](/videos/stroke_drag.mp4) 
 
 
@@ -86,11 +86,21 @@ Na začátku tahu vybere, co je uvnitř poloměru štětce, a tento výběr si d
 ![](/videos/stroke_grab.mp4) 
 
 
-### ![](/icons/radius.webp) Zámek + poloměr (tah) {#lock-radius-drag}
-Nastavený poloměr se ignoruje a mění se dynamicky podle toho, jak daleko od počátečního bodu tah odtáhnete. Malá vzdálenost = malý poloměr, větší vzdálenost = větší poloměr. Posuvníkem intenzity řídíte tvar útlumu. Hodí se pro hrubé modelování organických, gumových tvarů.
+### ![](/icons/radius.webp) Ukotvený poloměr (tah) {#lock-radius-drag}
+Nastavený poloměr se ignoruje a mění se dynamicky podle toho, jak daleko od počátečního bodu tah odtáhnete. Malá vzdálenost = malý poloměr, větší vzdálenost = větší poloměr. Hodí se pro hrubé modelování organických, gumových tvarů.
 ![](/videos/stroke_lockradius_drag.mp4) 
 
 Některé další nástroje zde nabízejí své vlastní typy tahu, například `Uvolnit`, `Hladit` a `Rozmazat` u vyhlazovacích nástrojů nebo tvary jako `Laso` a `Křivka` u nástrojů založených na výběru. Popisuje je stránka každého [nástroje](tools.md).
+
+### ![](/icons/cog.webp) Boční panel {#side-bar}
+
+Tlačítko ozubeného kola v nadpisu `Tah` nastavuje, jak levý boční panel zobrazuje tahy aktuálního nástroje, u nástrojů, které jich mají víc:
+
+* `Skryté` - Žádné tlačítko tahu. Tah vyberete v této nabídce.
+* `Jedno tlačítko` - Jediné tlačítko otevře seznam tahů.
+* `Všechny tahy` - Jedno tlačítko pro každý tah. Poloměr a intenzita se přesunou do okna každého tahu.
+
+Každý nástroj si pamatuje vlastní volbu. `Použít na všechny nástroje` použije rozvržení aktuálního nástroje všude a okno vypisuje i ostatní nástroje, takže je nastavíte bez přepínání.
 
 
 ### Upravit intenzitu mezery {#adjust-spacing-intensity}
@@ -199,7 +209,7 @@ Zapnutím `Stupnice Y` můžete alfu roztáhnout svisle. První posuvník se pak
 
 Textura alfy se otáčí podle směru tahu. Můžete přidat posun rotace, a když je zapnutá ikona zámku, zůstane textura vůči obrazovce zamčená v této rotaci.
 
-Tlačítko s perem vedle ní otáčí alfou, když stylus otáčíte v prstech (barrel roll), u tahů `Zámek + poloměr` a `Zámek + intenzita`, pokud rotace není zamčená. Funguje jen se stylusy, které to podporují.
+Tlačítko s perem vedle ní otáčí alfou, když stylus otáčíte v prstech (barrel roll), u tahů `Ukotvený poloměr` a `Ukotvená intenzita`, pokud rotace není zamčená. Funguje jen se stylusy, které to podporují.
 
 ### Dláždění {#tiling}
 ![](/images/stroke_tiling.webp) 
@@ -250,14 +260,22 @@ Když je tato volba vybraná, můžete si nakreslit vlastní křivky útlumu. Ed
 ### ![](/icons/curve_bevel.webp) Zkosení {#bevel}
 Body jsou spojené rovnými čarami se zaoblenými rohy, jejichž velikost závisí na ostrosti každého bodu. Hodí se pro štětce s plochým vrcholem a čistým zkosením na okraji.
 
+### ![](/icons/curve_bezier.webp) Bézier {#bezier}
+Každý bod má úchyty, jejichž tažením tvarujete křivku na obou jeho stranách, jako nástrojem pero ve vektorových kreslicích aplikacích. Je s tím o něco víc práce než s ostatními typy, ale máte nad křivkou plnou kontrolu.
+
 Editor křivky má 3 tlačítka:
 
 | Položka        | Ikona                       | Popis                                        |
 | :------------: | :-------------------------: | :------------------------------------------: |
-| Maximalizovat  | ![](/icons/maximize.webp)  | Zvětší editor křivky                         |
+| Zvětšit        | ![](/icons/maximize.webp)  | Zvětší editor křivky                         |
 | Resetovat      | ![](/icons/reset.webp)     | Vrátí křivku do výchozího stavu              |
 | Symetrie       | ![](/icons/symmetric.webp) | Zobrazí křivku jako symetrickou „špičku štětce“ |
 
+### Posun {#shift}
+Posune útlum ke středu nebo k okraji štětce, aniž by se dotkl bodů křivky. Je to rychlý způsob, jak špičku štětce zúžit nebo rozšířit.
+
+### ![](/icons/falloff_dome.webp) Kopule {#dome}
+Tlačítko vedle posuvníku `Posun` zaoblí špičku útlumu do kopule místo hrotu.
 
 ### Vliv {#influence}
 
@@ -284,7 +302,7 @@ Hodí se, když chcete malovat na část tenké geometrie a nezasáhnout přitom
 Funguje i při sochání, ale mohou se objevit artefakty.
 
 ### ![](/icons/eye_open.webp) Jen viditelné vrcholy {#visible-vertex-only}
-Ignoruje vrcholy skryté z pohledu kamery za jinými povrchy. Tato volba se zobrazuje u tvarových tahů (laso, obdélník...) nástrojů pro maskování a malování a nástrojů `SkupinaPovrch` a `Skrýt`.
+Ignoruje vrcholy skryté z pohledu kamery za jinými povrchy. Tato volba se zobrazuje u tvarových tahů (laso, obdélník...) nástrojů pro maskování a malování a nástrojů `Skupina ploch` a `Skrýt`.
 
 ### ![](/icons/dynamic.webp) Povolit dynamickou topologii {#allow-dynamic-topology}
 Tato volba je dostupná, jen pokud je vaše síť v režimu [Dynamická topologie](topology.md#dynamic-topology). Dynamickou topologii tak můžete vypnout nebo zapnout pro každý nástroj zvlášť.
@@ -300,7 +318,7 @@ Tyto volby zabrání nástrojům ovlivňovat části sítě za různých podmín
 
 * `Skrýt` - pokud jsou části sítě skryté nástrojem skrýt, určuje, zda mají být chráněné. Při `Auto` jsou skryté plochy chráněné, pokud není viditelný jejich drátový model (viz nastavení [Drátový model](settings.md#wireframe)).
 * `Maska` - pokud jsou části sítě zamaskované, určuje, zda mají být chráněné. Při `Auto` jsou zamaskované části chráněné, dokud je maska viditelná v nabídce [Stínování](shading).
-* `SkupinaPovrch` - určuje, zda lze nástroj použít jen uvnitř první skupiny ploch, které se dotknete. Při `Auto` se řídí tím, zda jsou skupiny ploch viditelné v nabídce [Stínování](shading).
+* `Skupina ploch` - určuje, zda lze nástroj použít jen uvnitř první skupiny ploch, které se dotknete. Při `Auto` se řídí tím, zda jsou skupiny ploch viditelné v nabídce [Stínování](shading).
 
 Tlačítko `(Vše)` určuje, zda jsou tyto ochrany globální, sdílené všemi nástroji, nebo nastavené pro každý nástroj zvlášť.
 
@@ -317,17 +335,17 @@ Při 0 % se bere v úvahu jen nejbližší vrchol nebo trojúhelník. Hodnoty `P
 ### Filtr normál podle oblasti {#keep-sharp-edges}
 Vyloučí body, jejichž normály se příliš odchylují od normály povrchu.
 
-Mění to výpočet roviny oblasti (Vzorkování oblasti), takže se to hodí hlavně u nástrojů typu hlína nebo zploštění, případně když chcete obarvit převážně rovný povrch, aniž by barva přetekla.
+Mění to výpočet roviny oblasti (Vzorkování oblasti), takže se to hodí hlavně u nástrojů typu hlína nebo zploštění.
 
 Úhly `Min` a `Max` řídí přechod mezi vyloučenými a plně ovlivněnými body, jak ukazuje malý barevný kotouč vedle nich.
 
+### Filtr normál v doznívání {#falloff-normal-filter}
+Podobně jako [Filtr normál podle oblasti](#keep-sharp-edges) vylučuje body, jejichž normály se příliš odchylují od normály povrchu, ale působí na útlum štětce místo výpočtu roviny. Tento filtr použijte při malování: barva zůstane na jedné straně ostré hrany, místo aby přes ni přetekla, a pomáhá i při malování rýh nebo hrbolků. `Min` a `Max` fungují stejně.
+
 ![](/videos/filter_keep_sharp_edges.mp4)
 
-### Filtr normál v doznívání {#falloff-normal-filter}
-Podobně jako [Filtr normál podle oblasti](#keep-sharp-edges) vylučuje body, jejichž normály se příliš odchylují od normály povrchu, ale působí na útlum štětce místo výpočtu roviny. Hodí se pro malování rýh nebo hrbolků.
 
-
-### Maskování hloubky {#depth-masking}
+### Filtr hloubky {#depth-masking}
 ![](/images/stroke_depthmask.webp)
 
 Vyloučí body, které jsou nad nebo pod určitou vzdáleností od vypočtené roviny (Vzorkování oblasti).
@@ -337,12 +355,12 @@ Můžete tak malovat jen na hrbolaté oblasti, nebo jen do prohlubní.
 Graf znázorňuje průřez povrchem: vodorovná čára je povrch, kruh znázorňuje poloměr útlumu malby nad a pod povrchem. `Převýšení výšky` je procento nad nebo pod povrchem, od kterého začíná výpočet maskování. Se zapnutým `Spád hloubky` můžete posuvníky `Horní oblast` a `Dolní oblast` měnit velikost útlumu nad a pod bodem posunu.
 
 #### Příklad: malování do prohlubní {#example-paint-in-cavities}
-Chcete-li malovat jen do prohlubní, nastavte převýšení výšky na -100 % a posuvník horní oblasti upravte tak, aby byl od vodorovné čáry vzdálený. První klepnutí tak nastaví „nulovou“ hloubku a ovlivněny budou jen oblasti pod ní.
+Chcete-li malovat jen do prohlubní, nechte převýšení výšky na 0 %, zapněte `Spád hloubky` a snižte `Horní oblast` asi na 10 %, aby se malovalo jen to, co leží pod povrchem. [Vzorkování oblasti](#area-sampling) nastavte na 100 %: rovina pak leží na vrcholu povrchu, místo aby klesala do každé rýhy.
 
 ![](/videos/stroke_depth_cavity.mp4)
 
 #### Příklad: malování na hrbolky {#example-paint-on-bumps}
-Chcete-li malovat jen na vyvýšená místa, nastavte převýšení výšky na +90 %, aby spodek kruhu jen o kousek protínal vodorovnou čáru. Když klepnete na vrchol „vyvýšené“ oblasti, nastaví se hloubka tak, že se namaluje vše v této hloubce, kousek pod ní a vše výš. Hluboké prohlubně se přeskočí.
+Chcete-li malovat jen na vyvýšená místa, nastavte převýšení výšky asi na +50 %, s vypnutým `Spád hloubky` a se [Vzorkováním oblasti](#area-sampling) na 100 %. Rovina sleduje celkový povrch, takže se namaluje vše v její výšce nebo nad ní a hluboké prohlubně se přeskočí.
 ![](/videos/stroke_depth_bump.mp4)
 
 
@@ -359,7 +377,7 @@ Ve výchozím stavu je `Použít globální nastavení` zapnuté, takže všechn
 
 Tato křivka určuje, jak tlak ovlivňuje poloměr štětce. Výchozí vztah je lineární, takže pokud má váš stylus plynulou odezvu, měla by i změna poloměru působit plynule. Mnoho stylusů má ale nelineární odezvu, kterou touto křivkou můžete vyrovnat. Pokud například máte pocit, že poloměr při silném tlaku nedosáhne maxima, použijte přednastavení křivky jako „out-pow3“, které se ohýbá nahoru, aby poloměr rostl dříve.
 
-Toto okno se podobá zobrazení křivky útlumu: klepnutím do okna křivky použijete přednastavení, nebo si vlastní křivky nakreslíte v režimech `Catmull-Rom`, `B-splajn` a `Zkosení`.
+Toto okno se podobá zobrazení křivky útlumu: klepnutím do okna křivky použijete přednastavení, nebo si vlastní křivky nakreslíte v režimech `Catmull-Rom`, `B-splajn`, `Zkosení` a `Bézier`.
 
 Pokud chcete stálý poloměr, tuto sekci vypněte.
 

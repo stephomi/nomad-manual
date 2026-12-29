@@ -33,31 +33,54 @@ Katmanları blendshape/morph target olarak kullanıyorsanız, [sahne menüsünde
 
 Başlık seçili nesnenin adını gösterir. Katmanlar primitiflerde kullanılamaz, bu yüzden önce primitifi tamamlayın.
 
-Yeni bir katman oluşturmak için `Katman ekle` düğmesine basın. `Katmanları Birleştir`, tüm katmanları taban ağ örgüsüne birleştirir; simgesinin yanındaki sayı kaç katman olduğunu gösterir.
-
-Her katmanın bir adı, gücünü/faktörünü kontrol eden bir kaydırıcısı ve seçenek düğmeleri vardır. Bir katmana dokunarak onu etkin katman yapın: şekillendirme ve boyama o katmana gider. Yeniden taban ağ örgüsü üzerinde çalışmak için `Taban` satırına dokunun.
-
-### ![](/icons/sort_right.webp) Listeyi genişlet {#ui-expand-list}
-
-Varsayılan olarak katman listesi her katmanın yalnızca görünürlüğünü, karışım modunu ve gücünü gösterir; etkin katman ise tüm kontrolleriyle genişletilmiş olarak görünür. Başlığın solundaki ok, her katmanın tüm kontrollerini genişletir.
-
-![](/images/layers_expand.webp)
+Her katman tek bir satırdır: adı, gücünü/faktörünü kontrol eden bir kaydırıcı ve birkaç düğme. Bir katmana dokunarak onu etkin katman yapın: şekillendirme ve boyama o katmana gider. Yeniden taban ağ örgüsü üzerinde çalışmak için `Taban` satırına dokunun.
 
 ### Seçenekler {#options}
 
+Menünün üstündeki simgeler etkin katman üzerinde çalışır. Uzun bir listeyi kaydırırken yerlerinde kalırlar:
+
+| Eylem       | Simge                            | Açıklama                                         |
+| :----------: | :-----------------------------: | :-------------------------------------------------  |
+| Ekle          | ![](/icons/plus.webp)          | Yeni bir katman oluşturur. Etkin katman bir [gruptaysa](#groups), yeni katman da aynı gruba eklenir |
+| Sil       | ![](/icons/trash.webp)         | Katmanı siler                                    |
+| Klonla    | ![](/icons/clone.webp)         | Katmanı çoğaltır                                 |
+| Yeniden Adlandır    | ![](/icons/pencil.webp)        | Katmanın adını düzenler                                 |
+| Grup        | ![](/icons/folder.webp)        | Katmanı yeni bir [gruba](#groups) koyar             |
+| Grubu çöz      | ![](/icons/folder_remove.webp) | Etkin katmanın grubunu kaldırır. Katmanları korunur |
+| Aşağı birleştir   | ![](/icons/merge_down.webp)    | Katmanı alttaki katmanla (veya taban ağ örgüsüyle) birleştirir |
+| Katmanları Birleştir | ![](/icons/merge.webp)         | Tüm katmanları taban ağ örgüsüne birleştirir                |
+
+Her katman satırının kendi düğmeleri vardır:
+
 | Eylem       | Simge                         | Açıklama                                         |
 | :----------: | :--------------------------: | :-------------------------------------------------  |
-| Görülebilir      | ![](/icons/eye_open.webp)   | Katmanı gösterir/gizler                                 |
 | Karışım   | ![](/icons/opacity.webp)    | Photoshop tarzı karışım modu. 4 simge, Renk, Pürüzlük, Metaliklik ve Opaklık için modları gösterir.                                 |
-| Yeniden Adlandır    | ![](/icons/pencil.webp)     | Katmanın adını düzenler                                 |
-| Sil       | ![](/icons/trash.webp)      | Katmanı siler                                    |
-| Çoğalt    | ![](/icons/clone.webp)      | Katmanı çoğaltır                                 |
-| Aşağı birleştir   | ![](/icons/merge_down.webp) | Katmanı alttaki katmanla (veya taban ağ örgüsüyle) birleştirir |
+| Görülebilir      | ![](/icons/eye_open.webp)   | Katmanı gösterir/gizler                                 |
 | Daha fazla         | ![](/icons/more.webp)       | [Daha fazla...](#more) seçenek                            |
 
-Bir katman genişletilmemişse, `Yeniden Adlandır`, `Sil`, `Çoğalt` ve `Aşağı birleştir` onun [Daha fazla...](#more) menüsünde bulunur.
-
 Bir katmanı katman yığınının başka bir yerine taşımak için adına basılı tutun, ardından sürükleyin.
+
+### ![](/icons/sort_right.webp) Arama ve katlama {#ui-expand-list}
+
+Başlıkta uzun listeler için 2 düğme vardır: büyüteç katmanları ada göre süzer, ok ise tüm [grupları](#groups) aynı anda katlar ya da açar.
+
+### ![](/icons/folder.webp) Gruplar {#groups}
+
+Katmanları birlikte gizlemek ya da soldurmak için bir gruba koyun. Grup oluşturmak için bir katman seçip `Grup` düğmesine dokunun, ardından diğer katmanları basılı tutup içine sürükleyin.
+
+Grup satırı bir katman satırı gibi çalışır: bir adı, içindeki her şeyi göstermek ya da gizlemek için bir gözü ve bir kaydırıcısı vardır. Kaydırıcı, katmanlarının gücünü çarpar; yani %50'deki bir grubun içinde %100'de olan bir katman yarı güçte görünür. Grubu katlamak için yanındaki oka dokunun.
+
+Grup satırındaki çöp kutusu düğmesi grubu ve tüm katmanlarını siler. Katmanları korumak için bunun yerine `Grubu çöz` seçeneğini kullanın.
+
+### ![](/icons/link.webp) Paylaşımlı {#exclusive}
+
+Grup satırındaki bağlantı düğmesi, grupta en az 2 katman olduğunda belirir. Açıkken gruptaki katmanlar %100'ü paylaşır: birini artırmak diğerlerini azaltır, böylece toplamları hiçbir zaman %100'ü aşmaz. Bağlı kaydırıcıları bir çizgi birleştirir.
+
+::: tip
+`Paylaşımlı`, pozlar ya da yüz ifadeleri arasında geçiş yapmak için tasarlanmıştır. 2 katmana bir gülümseme ve bir kaş çatma şekillendirip gruplayın; böylece ikisini hiç üst üste eklemeden birinden diğerine geçebilirsiniz.
+
+[Kafa primitifi](scene.md#head) sizin için böyle katmanlar oluşturabilir: kaydedilen her poz için bir tane.
+:::
 
 ### Taban {#base}
 
@@ -69,7 +92,7 @@ Bir katmanı katman yığınının başka bir yerine taşımak için adına bas�
 
 ### ![](/icons/more.webp) Daha fazla... {#more}
 
-'Daha fazla...' düğmesi, geçerli katman için iki sekmede ek seçenekler gösterir: ayarlar (dişli simgesi) ve çıkarma (küp simgesi).
+'Daha fazla...' düğmesi, katman için iki sekmede ek seçenekler gösterir: ayarlar (dişli simgesi) ve çıkarma (küp simgesi). Ayarlar sekmesinde `Yeniden Adlandır`, `Sil`, `Klonla` ve `Aşağı birleştir` düğmeleri de bulunur; böylece bunları önce katmanı seçmeden kullanabilirsiniz.
 
 ![](/images/layers_more.webp) 
 
@@ -84,7 +107,7 @@ Kaydırma, bir tümsek katmanını bir çukur katmanına ya da bir gülümsemeyi
 ![](/videos/layer_happysad.mp4)
 
 
-Simetrik bir katman klonlanabilir, ardından KatmanSil ile sol/sağ şekillere ayrılabilir:
+Simetrik bir katman klonlanabilir, ardından [`KatmanSil`](tools.md#delete-layer) aracıyla sol/sağ şekillere ayrılabilir:
 ![](/videos/layer_leftright.mp4)
 
 Negatif kaydırma faktörlü katmanlar, yeni pozitif şekiller elde etmek için boş katmanlara pişirilebilir.
@@ -141,6 +164,8 @@ Bu değerin yanındaki artı/eksi, ekstrüzyonun yönünü belirler:
 
 Bu bölüm, kapatma eylemi `Kabuk` olduğunda görünür.
 
+Duvarların şeklini seçin: `Düz`, eğimli bir kenar için `Pah` ya da duvarları bir eğriyle çizmek için `Profil`. Maske çıkarmadaki [Yanlar](tools.md#edge-loop-side) gibi çalışırlar.
+
 `Duvar bölümleri`, kabuğun yanları boyunca bölüm sayısını belirler. `Otomatik` anahtarı açıkken Nomad, kare poligonlar oluşturmak için gereken kenar döngüsü sayısını hesaplar.
 
 #### Düzleştirme seviyesi {#smoothness}
@@ -157,7 +182,7 @@ Menünün altındaki `Gelişmiş` düğmesi, nesnenin katmanları olduğunda gö
 
 #### Üst katmanların detaylarını koru {#keep-top-layers-details}
 
-Alt katmanlarda büyük değişiklikler yapıldığında üst katmanlardaki küçük ayrıntıların görünür kalmasını sağlar. Siz şekillendirirken üst katmanlardan gelen deformasyon yok sayılır, ama ayrıntıları görünür kalır. Yalnızca bu üst katmanlar görece küçük ayrıntılar içeriyorsa iyi çalışır.
+Alt katmanlarda büyük değişiklikler yapıldığında üst katmanlardaki küçük ayrıntıların görünür kalmasını sağlar. Siz şekillendirirken üst katmanlardan gelen deformasyon yok sayılır, ama ayrıntıları görünür kalır. Yalnızca bu üst katmanlar görece küçük ayrıntılar içeriyorsa iyi çalışır. Açmak önce onay ister.
 
 Varsayılan olarak, bir katmanda küçük kırışıklıklar şekillendirip ardından taban katmanda büyük değişiklikler yaparsanız kırışıklıklar kaybolur. Bu seçeneği etkinleştirmek, bu küçük ayrıntıların alttaki büyük değişikliklerin üzerinde her zaman yüzmesini sağlar. Aşağıdaki videoda, kırışıklık ayrıntısının varsayılan olarak nasıl silindiğini, ama 'Üst katmanların detaylarını koru' etkinken nasıl görünür kaldığını izleyin:
 

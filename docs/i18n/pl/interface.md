@@ -217,31 +217,29 @@ Zatrzymaj kursor na końcu pociągnięcia, aby zamienić je w prostą linię lub
 ### ![](/icons/stylus.webp) Użyj dodatkowych próbek wejściowych {#use-extra-input-samples}
 Używa dodatkowych próbek wejściowych zgłaszanych przez urządzenie. Wyłącz tę opcję, jeśli pociągnięcia są poszarpane albo nacisk działa niepoprawnie. Ta opcja nie jest widoczna na iOS.
 
-### ![](/icons/tool_mask.webp) Maska {#mask}
+### Na tle {#smooth}
+Wybierz narzędzia, których to dotyczy: `Gładkie`, `Maska`, `Ukryj` i `Grupa powierzchni`. Przytrzymaj skrót lub przycisk narzędzia i przeciągnij od tła, aby narysować lasso. `Gładkie` rysuje je narzędziem [Wybierz](tools.md#select).
 
-![](/images/interface_gesture_mask.webp)
+Gdy opcja jest wyłączona, przeciąganie rozpoczyna [ruch poza obiektem](#allow-air-stroke), jeśli jest dozwolony, a w przeciwnym razie porusza kamerą. Każde [powiązanie klawiszy](#context-menu) może zastąpić to ustawienie własnym.
 
-`Skróty jednym stuknięciem` - Włącza poniższe skróty jednym stuknięciem bez przytrzymywania przycisku maski. Dostępne są wtedy gesty:
+### Skróty jednym stuknięciem {#mask}
+Używaj skrótów narzędzi `Maska` i `Ukryj` jednym stuknięciem, bez przytrzymywania ich przycisku.
+
+W narzędziu Maska:
 * stuknięcie tła odwraca maskę
 * stuknięcie zamaskowanego obszaru rozmywa maskę
 * stuknięcie niezamaskowanego obszaru wyostrza maskę
 
-#### Naciśnięcie i przytrzymanie {#toggle-mask-selmask}
-![](/images/interface_gesture_togglemask.webp)
+#### ![](/icons/tool_hide.webp) Ukryj {#hide}
+W narzędziu Ukryj:
+* stuknięcie tła odwraca ukryte ściany
+* stuknięcie siatki ukrywa stukniętą część
 
-Przytrzymanie w narzędziu Maska przełącza między pędzlem maski a lassem (SelMask):
-* `Naciśnięcie i przytrzymanie - Rzeźbienie` - Przytrzymaj i przeciągaj dalej: pociągnięcie jest rysowane w drugim trybie, a poprzedni wraca po jego zakończeniu.
-* `Naciśnięcie i przytrzymanie - Przełącz` - Przytrzymaj i puść bez ruszania, aby przełączyć między tymi trybami.
+### Przytrzymaj + przeciągnij {#toggle-mask-selmask}
+Wybierz narzędzia, których to dotyczy: `Gładkie`, `Maska` i `Ukryj`. Przytrzymaj i przeciągaj dalej: `Maska` i `Ukryj` przełączają między pędzlem a lassem, a `Gładkie` przełącza na narzędzie [Wybierz](tools.md#select). Poprzedni tryb wraca po zakończeniu pociągnięcia.
 
-### ![](/icons/tool_smooth.webp) Gładkie {#smooth}
-`Naciśnięcie i przytrzymanie - Lasso` - Przytrzymanie w narzędziu Gładkie przełącza na narzędzie Wybierz na czas pociągnięcia zaznaczającego.
-
-### ![](/icons/tool_hide.webp) Ukryj {#hide}
-![](/images/interface_gesture_hide.webp)
-
-`Skróty jednym stuknięciem` włącza w narzędziu Ukryj te skróty:
-* Stuknięcie grupy powierzchni ukrywa ją
-* Stuknięcie pustego miejsca odwraca ukryte wielokąty
+### Przytrzymaj + puść {#long-press-release}
+Wybierz narzędzia, których to dotyczy: `Maska` i `Ukryj`. Przytrzymaj i puść bez ruszania, aby przełączyć między pędzlem a lassem i zostać przy wybranym trybie.
 
 ### ![](/icons/finger3.webp) Trzy palce {#three-fingers}
 ![](/images/interface_gesture_threefingers.webp)
@@ -269,6 +267,8 @@ Na Macu `Dwa palce` określa, co robią dwa palce na gładziku. Szczypanie zawsz
 * `Wyłączone` - Przewijanie dwoma palcami przybliża, jak kółko myszy. Palce nie są odczytywane osobno.
 * `Przesuwanie` - Dwa palce przesuwają widok, a podniesienie jednego z nich obraca. Tak samo jak na tablecie.
 * `Obrót orbitalny` - Dwa palce obracają widok, a podniesienie jednego z nich przesuwa.
+
+`Edytor krzywej` określa, co robi przewijanie dwoma palcami w edytorach krzywych i kształtów: `Powiększenie`, jak kółko myszy, albo `Przesuwanie`.
 
 ### Dostępność {#accessibility}
 
@@ -342,7 +342,7 @@ Na dole menu powiązań jest menu z kołem zębatym z opcjami zaawansowanymi:
 * `Obrót liniowy` - Przechyla widok przeciąganiem w poziomie, w pionie lub po przekątnej, zamiast ruchem wokół punktu obrotu.
 * `SpaceMouse` - Włącza obsługę 3Dconnexion SpaceMouse. W niektórych systemach pojawiają się dodatkowe opcje: czym porusza (`Obiekt`, `Kamera`, `Pierwsza osoba`, `Dron`), `Automatycznie aktualizuj punkt obrotu`, czyli przenoszenie punktu obrotu na powierzchnię pod kursorem, gdy zaczyna się ruch, oraz prędkości `Przesuwanie`, `Powiększanie` i `Obrót`.
 * `Strefy martwe (dryf)` - Dla kontrolerów `Gamepad`, `Joystick` i `Przycisk`. Zwiększ te wartości, jeśli kamera porusza się, gdy nie dotykasz kontrolera.
-* `Promień narzędzia` - Jak przeciąganie powiązaniem promienia zmienia rozmiar pędzla (`Okrąg`, `Wyśrodkowany` lub `dx`), a następnie ile powiązania promienia dodają (w pikselach) lub mnożą przy każdym naciśnięciu.
+* `Promień narzędzia` - Jak przeciąganie powiązaniem promienia zmienia rozmiar pędzla (`Okrąg`, `Środek` lub `dx`), a następnie ile powiązania promienia dodają (w pikselach) lub mnożą przy każdym naciśnięciu.
 * `Intensywność narzędzia` - Ile powiązania intensywności dodają lub mnożą przy każdym naciśnięciu.
 * `Kamera - Szybkość` - Prędkości `Przesuwanie` i `Obrót` powiązań, które przesuwają i obracają widok.
 * `Resetuj powiązania` - przywraca domyślne wszystkie powiązania.
@@ -380,13 +380,7 @@ Gdy jest włączona, możesz ustawić, ile klatek na sekundę renderuje Nomad.
 Pozostałe opcje interfejsu, które kiedyś były tutaj, znajdują się teraz w karcie [Interfejs](#interface).
 
 ### ![](/icons/turntable.webp) Obrotnica {#gif-turntable}
-Nomad potrafi wyeksportować animowany GIF z obracającym się modelem. Z powodu ograniczeń formatu GIF jakość jest niska. Nagrywanie ekranu zwykle sprawdza się lepiej.
-
-* `Czas trwania` - ile sekund trwa obrót
-* `Maks. próbkowanie klatek` - Wiele efektów wysokiej jakości w renderowaniu Nomada powstaje przez łączenie kilku klatek. Ten suwak ustala, ile klatek połączyć, a jego pole wyboru włącza lub wyłącza tę funkcję.
-* `Centrum obrotu` - wokół czego obraca się kamera: `Zachowaj aktualne` zachowuje bieżący punkt obrotu, `(0, 0, 0)` używa środka świata, a `Scena` środka sceny.
-* `Przezroczyste tło` - Używa przezroczystości w GIF-ach. GIF obsługuje tylko 1-bitową przezroczystość, więc krawędzie mogą być mocno poszarpane.
-* `Eksportuj (GIF)` - rozpoczyna eksport GIF-a.
+Eksport obrotnicy ma teraz własną zakładkę w menu Pliki, zobacz [Obrotnica](files.md#turntable).
 
 ### ![](/icons/postprocess.webp) Postprocessing {#post-process}
 * `Filtrowanie` - Opcja debugowania
@@ -406,7 +400,17 @@ Nomad potrafi wyeksportować animowany GIF z obracającym się modelem. Z powodu
 * `Dzienniki` - Otwiera okno dziennika
 * `Rejestruj zdarzenia` - Zapisuje zdarzenia wskaźnika (palec, rysik, mysz) w oknie dziennika, by pomóc zbadać problemy z obsługą wejścia.
 * `FPS` - dodaje licznik klatek na sekundę do statystyk widoku.
+* `Pamięć` - otwiera panel [Pamięć](#memory).
 * `Okno oceny aplikacji` - Opcja debugowania, na iOS i Androidzie.
+
+### ![](/icons/ram.webp) Pamięć {#memory}
+Panel, który pokazuje, co zajmuje pamięć urządzenia: scena, historia, tekstury, render... Warto tu zajrzeć, gdy Nomad ostrzega, że kończy się pamięć. Możesz go też otworzyć, stukając [statystyki](settings.md#stats-memory-tap) pamięci w widoku.
+
+* `Oś czasu` - Jak zmieniało się użycie pamięci w czasie. Stuknij wykres, aby zobaczyć wcześniejszy moment.
+* `Zestawienie` - Mapa pamięci, na której większe bloki zajmują więcej. Najedź na blok, aby zobaczyć szczegóły.
+* `Wstrzymaj` - Zatrzymuje aktualizacje, aby można było przyjrzeć się dokładniej.
+* `Pokaż szczegóły w statystykach` - Pokazuje kategorie także w [statystykach](settings.md#stats-memory) widoku.
+* `Pokaż FPS` - Pokazuje liczbę klatek na sekundę.
 
 ### ![](/icons/image.webp) Niestandardowe ikony {#custom-icons}
 Zastępuje ikony Nomada twoimi własnymi plikami png.

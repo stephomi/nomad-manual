@@ -148,9 +148,9 @@ Maak lagere multiresolutieniveaus aan bij de voxel-remesh. Stel je met het dambo
 
 Het gaat bovendien sneller en gebruikt minder geheugen bij hoge resoluties. Maar met een lage resolutie en veel niveaus verlies je details.
 
-::: tip Tip: Multiresolutie opbouwen en stabiel gladstrijken
+::: tip Tip: Multiresolutie opbouwen en uniform gladstrijken
 
-Deze optie kan soms 'lussen' in de geometrie veroorzaken die lastig glad te strijken zijn en kleine puistjes geven. Gebeurt dat, zet dan 'Stabiel gladstrijken' aan in de opties van het Gladstrijken-gereedschap. 
+Deze optie kan soms 'lussen' in de geometrie veroorzaken die lastig glad te strijken zijn en kleine puistjes geven. Gebeurt dat, zet dan `Uniform gladstrijken` aan in de opties van het gereedschap [Gladstrijken](tools.md#smooth).
 
 :::
 
@@ -663,6 +663,6 @@ Gebruik geen DynTopo op het vlak: dat beschadigt de UV's en de stempel wordt ver
 :::
 
 ## ![](/icons/dot.webp) Primitieven {#primitive}
-Parameters van het geselecteerde primitief. De meeste zijn ook bereikbaar via de knop `…` van de werkbalk van het primitief in de viewport.
+Parameters van het geselecteerde primitief. De knop `…` van de werkbalk van het primitief in de viewport opent een kortere versie, met de opties die de werkbalk en de grepen niet hebben.
 
 ![](/images/topology_primitive_screenshot.webp)

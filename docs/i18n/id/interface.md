@@ -124,7 +124,7 @@ Tab jalan pintas menentukan tombol cepat mana yang muncul di sekitar viewport, d
 ### Bilah samping {#side-bar}
 Tombol alat cepat di bagian bawah bilah samping kiri: `Haluskan`, `Topeng`, `Sembunyi`, `Grup Face`, dan `Gizmo`. Seret untuk mengubah urutannya.
 
-### Tambahkan pintasan (bawah)... {#add-shortcuts-bottom}
+### Bilah bawah {#add-shortcuts-bottom}
 ![](/images/interface_shortcuts.webp)
 
 Ketuk sebuah pintasan untuk menambahkannya ke bilah bawah, atau untuk menghapusnya. Pintasan berikut aktif secara bawaan:
@@ -156,7 +156,7 @@ Menampilkan atau menyembunyikan seluruh bilah bawah.
 
 Setel ulang akan mengembalikan bilah bawah ke pengaturan bawaannya.
 
-### Tambahkan pintasan (jendela)... {#add-shortcuts-window}
+### Jendela mengambang {#add-shortcuts-window}
 ![](/images/interface_add_shortcuts_window.webp)
 
 Mengklik tombol + akan menambahkan toolbar mengambang. Toolbar ini tidak akan terlihat sampai Anda mengklik tombol pengikatan dan menambahkan beberapa pintasan ke dalamnya; setelah itu Anda bisa menampilkannya.
@@ -217,31 +217,29 @@ Tahan penunjuk tetap diam di akhir goresan untuk menjadikannya garis lurus atau 
 ### ![](/icons/stylus.webp) Gunakan sampel masukan tambahan {#use-extra-input-samples}
 Memakai sampel input tambahan yang dilaporkan perangkat. Nonaktifkan jika goresan Anda bergerigi atau tekanan berperilaku tidak semestinya. Opsi ini tidak ditampilkan di iOS.
 
-### ![](/icons/tool_mask.webp) Topeng {#mask}
+### Di latar belakang {#smooth}
+Pilih alat yang memakainya: `Haluskan`, `Topeng`, `Sembunyi` dan `Grup Face`. Tahan pintasan atau tombol alatnya, lalu seret dari latar belakang untuk menggambar laso. `Haluskan` menggambarnya dengan alat [Pilih](tools.md#select).
 
-![](/images/interface_gesture_mask.webp)
+Jika dimatikan, seretan memulai [goresan di ruang kosong](#allow-air-stroke) jika diizinkan; jika tidak, seretan menggerakkan kamera. Setiap [pengikatan tombol](#context-menu) bisa mengganti pengaturan ini.
 
-`Jalan pintas satu ketuk` - Mengaktifkan pintasan satu ketuk berikut tanpa harus menahan tombol mask. Gestur yang tersedia:
+### Jalan pintas satu ketuk {#mask}
+Memakai pintasan `Topeng` dan `Sembunyi` dengan satu ketukan, tanpa harus menahan tombolnya.
+
+Dengan alat Topeng:
 * ketuk latar belakang untuk membalik mask
 * ketuk area yang di-mask untuk mengaburkan mask
 * ketuk area yang tidak di-mask untuk mempertajam mask
 
-#### Tekan lama {#toggle-mask-selmask}
-![](/images/interface_gesture_togglemask.webp)
+#### ![](/icons/tool_hide.webp) Sembunyi {#hide}
+Dengan alat Sembunyi:
+* ketuk latar belakang untuk membalik face yang tersembunyi
+* ketuk mesh untuk menyembunyikan bagian yang diketuk
 
-Menekan lama dengan alat Topeng akan berganti antara kuas mask dan laso (SelMask):
-* `Tekan lama - Memahat` - Tekan lama, lalu terus seret: goresan digambar dengan mode yang lain, dan mode sebelumnya kembali di akhir goresan.
-* `Tekan lama - Alihkan` - Tekan lama lalu lepas tanpa bergerak untuk berganti di antara keduanya.
+### Tekan lama + seret {#toggle-mask-selmask}
+Pilih alat yang memakainya: `Haluskan`, `Topeng` dan `Sembunyi`. Tekan lama, lalu terus seret: `Topeng` dan `Sembunyi` berganti antara kuas dan laso, sedangkan `Haluskan` beralih ke alat [Pilih](tools.md#select). Mode sebelumnya kembali di akhir goresan.
 
-### ![](/icons/tool_smooth.webp) Haluskan {#smooth}
-`Tekan lama - Tali` - Menekan lama dengan alat Haluskan akan beralih ke alat Pilih selama goresan pemilihan berlangsung.
-
-### ![](/icons/tool_hide.webp) Sembunyi {#hide}
-![](/images/interface_gesture_hide.webp)
-
-`Jalan pintas satu ketuk` akan mengaktifkan pintasan berikut pada alat sembunyi:
-* Ketuk sebuah grup face untuk menyembunyikannya
-* Ketuk ruang kosong untuk membalik poligon yang tersembunyi
+### Tekan lama + lepas {#long-press-release}
+Pilih alat yang memakainya: `Topeng` dan `Sembunyi`. Tekan lama lalu lepas tanpa bergerak untuk berganti antara kuas dan laso, dan tetap di mode itu.
 
 ### ![](/icons/finger3.webp) Tiga jari {#three-fingers}
 ![](/images/interface_gesture_threefingers.webp)
@@ -269,6 +267,8 @@ Di Mac, `Dua jari` menentukan apa yang dilakukan dua jari di trackpad. Mencubit 
 * `Nonaktif` - Menggulir dengan dua jari akan memperbesar/memperkecil, seperti roda mouse. Jari tidak dibaca satu per satu.
 * `Geser` - Dua jari menggeser tampilan, dan mengangkat salah satunya akan mengorbit. Sama seperti di tablet.
 * `Orbit` - Dua jari mengorbit tampilan, dan mengangkat salah satunya akan menggeser.
+
+`Editor kurva` menentukan apa yang dilakukan guliran dua jari di editor kurva dan editor bentuk: `Zoom` seperti roda mouse, atau `Geser`.
 
 ### Aksesibilitas {#accessibility}
 
@@ -380,13 +380,7 @@ Jika diaktifkan, Anda bisa mengatur berapa frame per detik yang akan dirender No
 Opsi antarmuka lain yang dulu ada di sini sekarang berada di tab [Antarmuka](#interface).
 
 ### ![](/icons/turntable.webp) Piringan Putar {#gif-turntable}
-Nomad bisa mengekspor turntable berupa gif animasi. Perlu diingat bahwa karena keterbatasan format gif, kualitasnya rendah. Merekam layar biasanya cara yang lebih baik.
-
-* `Durasi` - berapa detik lamanya turntable
-* `Sampel frame maksimum` - Banyak efek render berkualitas tinggi di Nomad berasal dari penggabungan beberapa frame. Penggeser ini mengatur berapa banyak frame yang digabungkan, dan kotak centangnya menyalakan atau mematikannya.
-* `Pusat rotasi` - titik yang menjadi pusat putaran kamera: `Pertahankan saat ini` mempertahankan poros saat ini, `(0, 0, 0)` memakai pusat dunia, `Adegan` memakai pusat adegan.
-* `Latar belakang transparan` - Memakai opsi transparan untuk gif. Perlu diingat bahwa gif hanya mendukung transparansi 1 bit, sehingga tepinya bisa tampak sangat bergerigi.
-* `Ekspor (GIF)` - memulai proses ekspor gif.
+Ekspor turntable sudah pindah ke tabnya sendiri di menu File, lihat [Piringan Putar](files.md#turntable).
 
 ### ![](/icons/postprocess.webp) Pemrosesan pasca {#post-process}
 * `Penyaringan` - Opsi debug
@@ -406,7 +400,17 @@ Nomad bisa mengekspor turntable berupa gif animasi. Perlu diingat bahwa karena k
 * `Log` - Memunculkan tampilan log
 * `Catat event` - Menulis event penunjuk Anda (jari, stylus, mouse) ke tampilan log, untuk menyelidiki masalah input.
 * `FPS` - menambahkan penghitung frame per detik ke statistik viewport.
+* `Memori` - membuka panel [Memori](#memory).
 * `Popup ulasan aplikasi` - Opsi debug, di iOS dan Android.
+
+### ![](/icons/ram.webp) Memori {#memory}
+Panel yang menunjukkan apa yang memakai memori perangkat Anda: adegan, riwayat, tekstur, render... Ini tempat yang tepat untuk diperiksa saat Nomad memperingatkan bahwa memori hampir habis. Anda juga bisa membukanya dengan mengetuk [statistik](settings.md#stats-memory-tap) memori di viewport.
+
+* `Linimasa` - Perubahan memori dari waktu ke waktu. Ketuk grafiknya untuk melihat momen sebelumnya.
+* `Rincian` - Peta memori, dengan blok yang lebih besar memakai lebih banyak memori. Arahkan kursor ke sebuah blok untuk melihat detailnya.
+* `Jeda` - Menghentikan pembaruan, agar bisa dilihat lebih saksama.
+* `Tampilkan detail di statistik` - Menampilkan kategorinya juga di [statistik](settings.md#stats-memory) viewport.
+* `Tampilkan FPS` - Menampilkan jumlah frame per detik.
 
 ### ![](/icons/image.webp) Ikon khusus {#custom-icons}
 Mengganti ikon Nomad dengan file png Anda sendiri.

@@ -144,9 +144,11 @@ Jawaban singkat: Ya. Jawaban panjang: Tidak secara langsung, tetapi ada beberapa
 * Setelah bake, mengekspor obj juga akan mengekspor teksturnya, yang bisa dibawa ke aplikasi seperti Procreate untuk dicat langsung di teksturnya.
 
 ### Bisakah saya merekam video turntable? {#video}
-Belum direncanakan untuk saat ini; iOS punya [fitur perekaman video](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) yang sangat mudah dipakai.
+Ya, tab `Piringan Putar` di [menu File](files.md#turntable) mengekspor video MP4 atau GIF animasi dari adegan Anda.
 
-Di iOS, caranya dengan menggeser ke bawah dari kiri atas, lalu mengetuk tombol rekam. Anda akan mendapat hitung mundur 3 detik; geser menu menjauh untuk menampilkan Nomad, lalu gunakan fitur turntable. Setelah selesai, geser ke bawah lagi dari kanan atas, lalu ketuk tombol rekam lagi. Sunting videonya dari galeri foto untuk membuang rekaman berlebih di awal dan akhir video.
+Untuk merekam hal lain, misalnya sesi memahat Anda, gunakan perekam layar perangkat Anda. iOS punya [fitur perekaman video](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) yang sangat mudah dipakai.
+
+Di iOS, caranya dengan menggeser ke bawah dari kanan atas, lalu mengetuk tombol rekam. Anda akan mendapat hitung mundur 3 detik; geser menu menjauh untuk menampilkan Nomad. Setelah selesai, geser ke bawah lagi dari kanan atas, lalu ketuk tombol rekam lagi. Sunting videonya dari galeri foto untuk membuang rekaman berlebih di awal dan akhir video.
 
 ### Bisakah Anda menambahkan [fitur-favorit] sebagai tombol di tingkat atas? {#interface}
 Ya, bilah alat bawah sekarang bisa disesuaikan dari menu [Antarmuka](interface.md#shortcuts), dan bilah alat mengambang sekarang bisa dibuat.
@@ -164,7 +166,7 @@ Belum, tetapi sudah direncanakan. Untuk saat ini Anda bisa menautkan bentuk-bent
 Anda bisa memakai hingga 4 cahaya di perangkat seluler, dan hingga 6 di desktop. Ini adalah keterbatasan mesin render real-time di dalam Nomad. Anda bisa menirunya dengan objek emisif dan pencahayaan global di pascaproses, seperti yang ditunjukkan di [tutorial ini](https://www.youtube.com/watch?v=QhrUGH7CuUA)
 
 ### Bisakah kita mengimpor alat Zbrush? {#zbrush-import}
-Tidak, Zbrush memakai format proprietary. Anda seharusnya bisa mengekstrak peta alpha-nya dan memakainya di Nomad. 
+Ya, Nomad mengimpor alat (.ztl) dan proyek (.zpr) ZBrush. Nomad juga bisa mengimpor alpha dan VDM dari kuas (.zbp), serta material (.zmt) sebagai matcap. Lihat [Impor](files.md#import).
 
 ### Kenapa warnanya tidak sesuai dengan yang saya cat? Kenapa saya tidak bisa mendapatkan warna putih di render? {#paint-pbr}
 Bayangkan memotret selembar kertas, dibandingkan memotret lampu meja, dibandingkan memotret matahari. Kamera dan layar lama akan membuat semuanya sama-sama 'putih'. Sistem yang lebih modern bisa menunjukkan perbedaan antara putih yang dipantulkan kertas, cahaya yang dipancarkan lampu, dan terangnya matahari yang luar biasa.

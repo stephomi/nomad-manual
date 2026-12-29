@@ -24,14 +24,18 @@ Butang di bahagian atas mengehadkan kawasan yang terkesan oleh operasi:
 
 ## Pelicinan {#smoothing}
 
-* `Kekalkan isipadu` - Melicinkan tanpa mengecutkan permukaan. Butang gear menyimpan nilai `Mengecilkan` dan `Kembang` yang digunakan untuknya.
+Butang di bahagian atas mengubah cara peluncur di bawahnya berfungsi:
+
 * `Kekalkan sempadan` - Verteks pada sempadan mesh (tepi sesuatu lubang) tidak bergerak.
-* `Melicinkan stabil` - Cuba menjadikan pelicinan tidak bergantung pada topologi. Ia paling berkesan apabila kepadatan poligon sangat berbeza-beza.
+* `Sempadan tajam` - Sempadan antara [kumpulan muka](tools.md#facegroup) hanya menggelongsor di sepanjang dirinya, jadi setiap kumpulan mengekalkan garis luarnya.
+* `Seragam` - Menskalakan pelicinan mengikut saiz setempat poligon, jadi kawasan kasar tidak menjadi licin lebih cepat daripada kawasan padat. Gunakannya apabila kepadatan poligon sangat berbeza-beza.
+* `Kekalkan penjuru` - Dengan `Sempadan tajam` dihidupkan, sempadan kekal tetap di tempat ia membelok lebih daripada sudut ini, jadi penjuru kekal tajam manakala sisinya menjadi licin. Gunakan kotak semaknya untuk menghidupkannya.
+
+Kemudian seret satu peluncur:
+
 * `Lancar` - Melicinkan permukaan. Seret ke kiri untuk `Tajamkan` permukaan sebaliknya.
-* ![](/icons/group.webp) `Lancar` - Melicinkan sempadan antara [kumpulan muka](tools.md#facegroup), meluruskan garis luar kumpulan yang bergerigi. Seret ke kiri untuk menajamkannya.
+* `Kekalkan isipadu` - Melicinkan tanpa mengecutkan permukaan. Seret ke kiri untuk `Tajamkan` permukaan sebaliknya.
 * `Santai` - Menyeragamkan poligon sambil mengekalkan bentuk.
-* ![](/icons/group.webp) `Santai` - Mengendurkan poligon di sepanjang sempadan kumpulan muka.
-* `Kekalkan penjuru` - Dengan `Lancar` dan `Santai` kumpulan muka, sempadan kekal tetap di tempat ia membelok lebih daripada sudut ini, jadi penjuru kekal tajam manakala sisinya menjadi licin. Gunakan kotak semaknya untuk menghidupkannya.
 
 ## Gilap {#polish}
 
@@ -39,7 +43,9 @@ Meratakan permukaan menjadi faset yang kemas, seperti alat [Gilap](tools.md#poli
 
 ## Kembang {#inflate}
 
-Menolak permukaan ke luar mengikut normalnya, atau ke dalam apabila anda menyeret ke kiri. `Normal (Santai)` mengendurkan poligon pada masa yang sama supaya ia tidak meregang; gunakan kotak semaknya untuk mematikannya.
+* `Kembang` - Menolak permukaan ke luar mengikut normalnya, atau ke dalam apabila anda menyeret ke kiri.
+* `Belon` - Mengembangkan dengan cara yang lebih bulat dan lembut, seolah-olah anda meniup udara ke dalam objek. Seret ke kiri untuk mengecutkannya: bahagian nipis seperti lengan mengecut lebih perlahan daripada isipadu besar, jadi ia bertahan lebih lama. Ia memerlukan `Normal (Santai)` dihidupkan.
+* `Normal (Santai)` - Melicinkan arah pergerakan permukaan, jadi butiran kecil tidak meletus ke semua arah. Naikkannya untuk hasil yang lebih sekata, atau gunakan kotak semaknya untuk mematikannya.
 
 ## Pelarasan warna {#color-adjustments}
 

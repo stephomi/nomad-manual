@@ -67,8 +67,8 @@ Cette option nécessite le mode d'ombrage [Éclairé (PBR)](shading.md#pbr).
 
 L'illumination globale simule le rebond de la lumière d'une surface à l'autre : par exemple, un mur rouge projette du rouge sur un objet blanc proche. Associée à l'occlusion ambiante et aux réflexions, elle peut énormément renforcer le réalisme d'un rendu. Comme les réflexions, elle nécessite le mode d'ombrage [Éclairé (PBR)](shading.md#pbr).
 
-`Force` - L'intensité de l'illumination globale. 
-
+* `Force` - L'intensité de l'illumination globale.
+* `Rebond sur la face arrière` - Laisse la lumière rebondir sur l'arrière des objets au premier plan. Désactivez cette option si des couleurs du côté éclairé d'un objet débordent dans son ombre.
 
 
 | SSGI désactivé             | SSGI activé               |
@@ -215,7 +215,8 @@ Un effet de netteté semblable à celui de Photoshop ou des applications de reto
 Simule le pixel art des jeux rétro. Cet effet remplace la [Résolution de rendu](#resolution-multiplier).
 
 * `Curseur` - la taille des pixels
-* `Autoriser l'accumulation` - si vous obtenez beaucoup de pixels noirs, essayez d'activer cette option. Sans elle, l'effet Pixel Art désactive l'[accumulation d'images](#max-frame-sampling).
+* `Niveaux de couleur` - réduit l'image à quelques paliers de couleurs unies, comme les palettes limitées des vieilles consoles. La valeur est le nombre de paliers pour chacun des canaux rouge, vert et bleu. Cochez sa case pour l'activer.
+* `Tramage` (_niveaux de couleur uniquement_) - mélange les pixels voisins selon un motif, pour cacher les bandes entre 2 paliers de couleur. À 0 %, les paliers restent unis.
 
 | Pixel Art désactivé         | Pixel Art activé           |
 | :-------------------------: | :------------------------: |

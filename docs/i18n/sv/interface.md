@@ -216,31 +216,29 @@ Håll pekaren stilla i slutet av ett penseldrag för att räta ut det till en ra
 ### ![](/icons/stylus.webp) Använd extra indatasamplingar {#use-extra-input-samples}
 Använder de extra inmatningspunkter som enheten rapporterar. Stäng av det om dina penseldrag blir hackiga eller om trycket beter sig konstigt. Alternativet visas inte på iOS.
 
-### ![](/icons/tool_mask.webp) Mask {#mask}
+### På bakgrunden {#smooth}
+Välj vilka verktyg det gäller: `Jämna ut`, `Mask`, `Dölj` och `Ytgrupp`. Håll in verktygets kortkommando eller knapp och dra från bakgrunden för att rita ett lasso. `Jämna ut` ritar det med verktyget [Välj](tools.md#select).
 
-![](/images/interface_gesture_mask.webp)
+När det är av börjar draget ett [penseldrag utanför objektet](#allow-air-stroke) om det är tillåtet, annars flyttar det kameran. Varje [bindning](#context-menu) kan åsidosätta den här inställningen.
 
-`Enkeltapp kortkommandon` - Aktiverar de här kortkommandona med ett enda tryck, utan att du behöver hålla in maskknappen. Följande gester blir tillgängliga:
+### Kortkommandon med ett tryck {#mask}
+Använd kortkommandona för `Mask` och `Dölj` med ett enda tryck, utan att behöva hålla in deras knapp.
+
+Med verktyget Mask:
 * tryck på bakgrunden för att invertera masken
 * tryck på ett maskerat område för att göra masken suddigare
 * tryck på ett omaskerat område för att göra masken skarpare
 
-#### Håll intryckt {#toggle-mask-selmask}
-![](/images/interface_gesture_togglemask.webp)
+#### ![](/icons/tool_hide.webp) Dölj {#hide}
+Med verktyget Dölj:
+* tryck på bakgrunden för att invertera de dolda ytorna
+* tryck på meshen för att dölja den del du trycker på
 
-Ett långt tryck med verktyget Mask växlar mellan maskpenseln och lassot (SelMask):
-* `Håll intryckt - Skulptera` - Håll intryckt och fortsätt sedan dra: penseldraget ritas med det andra läget, och det föregående kommer tillbaka när penseldraget är klart.
-* `Håll intryckt - Växla` - Håll intryckt och släpp utan att röra dig för att växla mellan de två.
+### Håll intryckt + dra {#toggle-mask-selmask}
+Välj vilka verktyg det gäller: `Jämna ut`, `Mask` och `Dölj`. Håll intryckt och fortsätt sedan dra: `Mask` och `Dölj` växlar mellan penseln och lassot, `Jämna ut` växlar till verktyget [Välj](tools.md#select). Det föregående kommer tillbaka när penseldraget är klart.
 
-### ![](/icons/tool_smooth.webp) Jämna ut {#smooth}
-`Håll intryckt - Lasso` - Ett långt tryck med verktyget Jämna ut växlar till verktyget Välj så länge markeringsdraget pågår.
-
-### ![](/icons/tool_hide.webp) Dölj {#hide}
-![](/images/interface_gesture_hide.webp)
-
-`Enkeltapp kortkommandon` aktiverar de här kortkommandona med verktyget Dölj:
-* Tryck på en ytgrupp för att dölja den
-* Tryck på en tom yta för att invertera de dolda polygonerna
+### Håll intryckt + släpp {#long-press-release}
+Välj vilka verktyg det gäller: `Mask` och `Dölj`. Håll intryckt och släpp utan att röra dig för att växla mellan penseln och lassot, och stanna kvar där.
 
 ### ![](/icons/finger3.webp) Tre fingrar {#three-fingers}
 ![](/images/interface_gesture_threefingers.webp)
@@ -268,6 +266,8 @@ På en Mac väljer `Två fingrar` vad två fingrar på styrplattan gör. Att nyp
 * `Av` - Att skrolla med två fingrar zoomar, som mushjulet. Fingrarna läses inte av var för sig.
 * `Panorera` - Två fingrar panorerar vyn, och om du lyfter det ena roterar du runt. Samma som på en surfplatta.
 * `Rotera` - Två fingrar roterar runt vyn, och om du lyfter det ena panorerar du.
+
+`Kurvredigerare` väljer vad skrollning med två fingrar gör i kurv- och formredigerarna: `Zooma` som mushjulet, eller `Panorera`.
 
 ### Tillgänglighet {#accessibility}
 
@@ -321,7 +321,7 @@ Under dem har vissa bindningar extra alternativ:
 * `Förflyttning (vid släpp)` / `Zoomning (vid släpp)` - För kamerans bindningar för zoom och panorering: byt till den andra när du släpper tangenten.
 * Dragriktning - För `Rotera belysning`, `Verktygsradie` och `Verktygsintensitet` väljer du ett vågrätt eller lodrätt drag.
 * `Synka` - För funktioner som lägger till, klonar eller instansierar objekt väljer du om resultatet ska synkas. Som standard används synkvärdet som är inställt i menyn Scen.
-* `På bakgrund` - För snabbgenvägarna Jämna ut och Mask: dra på bakgrunden medan du håller ner tangenten för att rita ett lasso, ett markeringslasso för Jämna ut och ett masklasso för Mask.
+* `På bakgrunden` - För snabbgenvägarna Jämna ut och Mask: dra på bakgrunden medan du håller ner tangenten för att rita ett lasso, ett markeringslasso för Jämna ut och ett masklasso för Mask.
 * `Tvinga kamera` - För kamerabindningarna: flytta kameran även om samma kortkommando också används av en annan bindning, oftast ett verktygskortkommando eller Lägg till/Subtrahera.
 * `Linjär rullning` - För bindningen som rullar vyn: rulla med ett vågrätt, lodrätt eller diagonalt drag i stället för att röra dig runt pivoten.
 
@@ -379,13 +379,7 @@ När det är på kan du själv ställa in hur många bilder per sekund Nomad ska
 De andra gränssnittsalternativen som låg här tidigare finns nu i fliken [Gränssnitt](#interface).
 
 ### ![](/icons/turntable.webp) Vridbord {#gif-turntable}
-Nomad kan exportera ett vridbord som animerad gif. Observera att kvaliteten blir låg på grund av gif-formatets begränsningar. Skärminspelning är oftast ett bättre sätt.
-
-* `Varaktighet` - hur många sekunder vridbordet ska vara
-* `Maximal bildprovering` - Många av Nomads renderingseffekter av hög kvalitet kommer från att flera bildrutor kombineras. Det här reglaget anger hur många bildrutor som ska kombineras, och kryssrutan slår på eller av det.
-* `Rotationscenter` - vad kameran roterar runt: `Behåll nuvarande` behåller den aktuella pivoten, `(0, 0, 0)` använder världens mittpunkt, `Scen` scenens mittpunkt.
-* `Transparent bakgrund` - Använder genomskinlighet för gif-filen. Observera att gif bara stödjer 1 bits genomskinlighet, så kanterna kan bli kraftigt hackiga.
-* `Exportera (GIF)` - startar exporten av gif-filen.
+Vridbordsexporten har flyttat till en egen flik i menyn Filer, se [Vridbord](files.md#turntable).
 
 ### ![](/icons/postprocess.webp) Efterbehandling {#post-process}
 * `Filtrering` - Felsökningsalternativ
@@ -405,7 +399,17 @@ Nomad kan exportera ett vridbord som animerad gif. Observera att kvaliteten blir
 * `Loggar` - Öppnar en loggvy
 * `Log events` - Skriver dina pekarhändelser (finger, stylus, mus) till loggvyn, för att felsöka problem med inmatningen.
 * `FPS` - lägger till en räknare för bilder per sekund i vyns statistik.
+* `Minne` - öppnar panelen [Minne](#memory).
 * `Appbetygsruta` - Felsökningsalternativ, på iOS och Android.
+
+### ![](/icons/ram.webp) Minne {#memory}
+En panel som visar vad som använder enhetens minne: scenen, historiken, texturerna, renderingen... Det är ett bra ställe att titta på när Nomad varnar för att minnet börjar ta slut. Du kan också öppna den genom att trycka på minnet i [statistiken](settings.md#stats-memory-tap) i vyn.
+
+* `Tidslinje` - Hur minnet har förändrats över tid. Tryck på diagrammet för att titta på ett tidigare ögonblick.
+* `Uppdelning` - En karta över minnet, där större block använder mer. Håll pekaren över ett block för att se detaljerna.
+* `Paus` - Stoppar uppdateringarna, så att du kan titta närmare.
+* `Visa detaljer i statistiken` - Visar kategorierna även i vyns [statistik](settings.md#stats-memory).
+* `Visa FPS` - Visar antalet bilder per sekund.
 
 ### ![](/icons/image.webp) Anpassade ikoner {#custom-icons}
 Ersätt Nomads ikoner med dina egna png-filer.

@@ -69,7 +69,7 @@ Du kan använda knappen `Glansmåla` för att måla om modellen med en grovhet o
 
 Det finns 2 olika grovheter inblandade: den ena styr hur suddig reflektionen på ytan är, och den andra styr insidan (brytningen).  
 Men eftersom det bara finns en målad grovhetskanal i Nomad delar både insidans och utsidans grovhet samma värde.  
-För att få olika värden (till exempel en klubba med skarp yta men suddig insida) använder du reglagen `Yta` och `Inre` under `Åsidosätt grovhetsvärde` för att åsidosätta den målade grovheten.
+För att få olika värden (till exempel en klubba med skarp yta men suddig insida) använder du reglagen `Yta` och `Inre` för att åsidosätta den målade grovheten. De ligger under rubriken `Glans | Grovhet`: låga värden är blanka, höga värden grova.
 
 ![](/videos/refraction.mp4)
 
@@ -87,7 +87,7 @@ Gör objektet halvgenomskinligt genom att slumpmässigt hoppa över vissa pixlar
 
 Gör objektet osynligt så att det bara tar emot skuggor från ljusen. Användbart för att kombinera renderingar från nomad med andra bilder, oftast på ett plan. Färgrutan ställer in skuggans färg.
 
-Det måste finnas ett ljus som kastar skuggor i scenen, annars gör skuggfångaren ingenting. Knapparna `Metallitet → 0%` och `Metallitet → 100%` målar om objektet: helt metalliskt kan skuggfångaren även spegla scenen när efterbehandlingen [Reflektion (SSR)](postprocess.md#reflection-ssr) är aktiverad.
+Den kräver skuggningsläget PBR, och det måste finnas ett ljus som kastar skuggor i scenen, annars gör skuggfångaren ingenting. Knapparna `Metallitet → 0%` och `Metallitet → 100%` målar om objektet: helt metalliskt kan skuggfångaren även spegla scenen när efterbehandlingen [Reflektion (SSR)](postprocess.md#reflection-ssr) är aktiverad.
 
 ::: tip
 
@@ -166,7 +166,7 @@ Reglaget på varje rad ställer in hur starkt dess textur tillämpas, från inte
 
 `Förskjutning` ställer in hur långt förskjutningskartan trycker ut ytan. Dess knapp `Tillämpa` flyttar vertexarna med förskjutningen och tar sedan bort kartan. Resultatet hamnar i det aktiva lagret.
 
-Palettknappen bredvid rubriken öppnar materialförinställningarna i menyn [målning](painting.md): tryck på en för att kopiera dess texturer till objektet. På datorn synkroniseras importerade bilder med originalfilen när du växlar tillbaka till Nomad, och en synkroniseringsknapp bredvid rubriken laddar om dem.
+Palettknappen bredvid rubriken öppnar materialförinställningarna i menyn [målning](painting.md#material-presets): tryck på en för att använda den på de valda objekten. En förinställning som du sparar härifrån innehåller objektets hela material (materialtyp, inställningar och texturer), så att du kan återanvända det på ett annat objekt. Den emissiva texturen ingår inte. På datorn synkroniseras importerade bilder med originalfilen när du växlar tillbaka till Nomad, och en synkroniseringsknapp bredvid rubriken laddar om dem.
 
 Om du klickar på en texturplats öppnas en väljare. När en textur har kopplats till en materialplats öppnar ett nytt klick en texturpanel:
 
@@ -174,7 +174,7 @@ Om du klickar på en texturplats öppnas en väljare. När en textur har kopplat
 
 ![](/images/material_texture_panel.webp)
 
-Panelen visar bildens storlek och en förhandsvisning av texturen.
+Panelen visar bildens storlek och en förhandsvisning av texturen. De tre knapparna ovanför förhandsvisningen väljer vad den visar: själva bilden, bilden med [Transformera](#transform) tillämpat, eller en 3d-form med materialet. Dra i 3d-formen för att rotera den.
 
 ### ![](/icons/open.webp) Öppna {#open}
 Välj en annan textur. På datorn visar `Utforska` bildfilen i din filhanterare.
@@ -265,5 +265,5 @@ Texturens rotation
 #### Skala {#scale}
 Texturens skala: större tal gör texturen mindre på objektet. Använd alternativen Tile - X och Tile - Y för att styra vad som händer.
 
-### Jamförd skala {#uniform-scale}
+### Enhetlig skala {#uniform-scale}
 När den är avstängd visar Nomad separata kontroller för Skala-X och Skala-Y.

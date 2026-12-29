@@ -56,28 +56,28 @@ Faites glisser comme pour un trait de peinture classique.
 ![](/videos/stroke_dot.mp4) 
 
 ### ![](/icons/stroke_roll.webp) Rouleau {#roll}
-L'alpha du pinceau pivote pour suivre la direction du trait, pratique pour faire des coutures sur du tissu. 
+L'alpha du pinceau se déroule le long du trait, comme un rouleau à peinture à motifs : il se répète bout à bout et suit la direction du trait. Pratique pour faire des coutures sur du tissu. 
 ![](/videos/stroke_roll.mp4) 
 
-### ![](/icons/radius.webp) Saisie + rayon {#lock-radius}
+### ![](/icons/radius.webp) Rayon ancré {#lock-radius}
 Applique une empreinte de pinceau à **_hauteur_** fixe. Le glisser règle l'échelle et la rotation.
 ![](/videos/stroke_lock_radius.mp4) 
 
-### ![](/icons/normal.webp) Saisie + intensité {#lock-intensity}
+### ![](/icons/normal.webp) Intensité ancrée {#lock-intensity}
 Applique une empreinte de pinceau à **_rayon_** fixe. Le glisser règle la hauteur et la rotation.
 ![](/videos/stroke_lock_intensity.mp4) 
 
 ::: tip
-Les modes `Saisie + rayon` et `Saisie + intensité` ignorent les réglages de [Pression](#pressure), puisque le glisser définit déjà la taille et la force.
+Les modes `Rayon ancré` et `Intensité ancrée` ignorent les réglages de [Pression](#pressure), puisque le glisser définit déjà la taille et la force.
 :::
 
 ![](/images/stroke_strokemodemove.webp)
 
-Les outils `Déplacer` et `Glisser` ont leurs 3 options à eux :
+Les outils `Déplacer` et `Glisser` ont leurs 3 options à eux. Avec chacune d'elles, l'intensité détermine jusqu'où la surface suit votre pointeur : à 100 %, elle reste dessous ; à 50 % (la valeur par défaut de `Déplacer`), elle parcourt la moitié de la distance.
 
 ### ![](/icons/snake.webp) Glisser {#drag}
 
-Met à jour en continu ce qui se trouve dans le rayon du pinceau pendant le trait. Un trait rapide laisse la surface derrière lui, alors qu'un trait lent garde la matière accrochée et crée des formes plus longues. C'est le mode par défaut de l'outil `Glisser`. Avec la `Topologie dynamique`, il permet de faire des extrusions en forme de serpent. 
+Met à jour en continu ce qui se trouve dans le rayon du pinceau pendant le trait. Un trait rapide laisse la surface derrière lui, alors qu'un trait lent garde la matière accrochée et crée des formes plus longues. C'est le mode par défaut de l'outil `Glisser`. Avec la `Topologie dynamique`, il permet de faire des extrusions en forme de serpent (avec l'outil `Déplacer`, montez pour cela l'intensité à 100 %). 
 ![](/videos/stroke_drag.mp4) 
 
 
@@ -86,11 +86,21 @@ Sélectionne ce qui se trouve dans le rayon du pinceau au début du trait, et ga
 ![](/videos/stroke_grab.mp4) 
 
 
-### ![](/icons/radius.webp) Saisie + rayon (glisser) {#lock-radius-drag}
-Le rayon choisi est ignoré : il est défini à la volée selon la distance entre le point de départ et l'endroit où vous avez fait glisser le trait. Petite distance = petit rayon, grande distance = grand rayon. Le curseur d'intensité contrôle la forme de l'atténuation. Pratique pour ébaucher des formes organiques et caoutchouteuses.
+### ![](/icons/radius.webp) Rayon ancré (glisser) {#lock-radius-drag}
+Le rayon choisi est ignoré : il est défini à la volée selon la distance entre le point de départ et l'endroit où vous avez fait glisser le trait. Petite distance = petit rayon, grande distance = grand rayon. Pratique pour ébaucher des formes organiques et caoutchouteuses.
 ![](/videos/stroke_lockradius_drag.mp4) 
 
 D'autres outils affichent ici leurs propres types de trait, par exemple `Relâcher`, `Lisser` et `Estomper` pour les outils de lissage, ou des formes comme `Lasso` et `Courbe` pour les outils basés sur une sélection. Ils sont décrits avec chaque [outil](tools.md).
+
+### ![](/icons/cog.webp) Barre latérale {#side-bar}
+
+Le bouton en forme de roue dentée du titre `Trait` règle la façon dont la barre latérale gauche affiche les traits de l'outil actuel, pour les outils qui en ont plusieurs :
+
+* `Masqué` - Aucun bouton de trait. Choisissez le trait depuis ce menu.
+* `Un bouton` - Un seul bouton ouvre la liste des traits.
+* `Tous les traits` - Un bouton par trait. Le rayon et l'intensité passent dans la fenêtre de chaque trait.
+
+Chaque outil garde son propre choix. `Appliquer à tous les outils` utilise partout la disposition de l'outil actuel, et la fenêtre liste aussi les autres outils, pour que vous puissiez les régler sans changer d'outil.
 
 
 ### Compenser l'espacement {#adjust-spacing-intensity}
@@ -198,12 +208,12 @@ Activer `Échelle Y` vous permet d'étirer l'alpha verticalement. Le premier cur
 
 La texture alpha pivote pour suivre la direction du trait. Vous pouvez ajouter un décalage de rotation, et si l'icône de cadenas est activée, la texture reste verrouillée sur cette rotation par rapport à l'écran.
 
-Le bouton en forme de stylet à côté fait pivoter l'alpha quand vous faites tourner votre stylet sur lui-même (barrel roll), avec les traits `Saisie + rayon` et `Saisie + intensité`, tant que la rotation n'est pas verrouillée. Cela ne fonctionne qu'avec les stylets qui le gèrent.
+Le bouton en forme de stylet à côté fait pivoter l'alpha quand vous faites tourner votre stylet sur lui-même (barrel roll), avec les traits `Rayon ancré` et `Intensité ancrée`, tant que la rotation n'est pas verrouillée. Cela ne fonctionne qu'avec les stylets qui le gèrent.
 
 ### Pavage {#tiling}
 ![](/images/stroke_tiling.webp) 
 
-Le nombre de fois que la texture se répète dans le profil du pinceau. Les modes `Recouvrement - X` et `Recouvrement - Y` permettent de se limiter à une seule texture dans le trait (`Aucun`), de répéter la texture (`Répéter`), ou de la répéter en miroir, une texture sur deux étant retournée, pour créer des motifs ou aider à obtenir des textures sans raccord (`Miroir`). Ils sont disponibles avec le trait `Rouleau`, la projection `Pavage`, ou un `Pavage` supérieur à 1.
+Le nombre de fois que la texture se répète dans le profil du pinceau. Les modes `Pavage - X` et `Pavage - Y` permettent de se limiter à une seule texture dans le trait (`Aucun`), de répéter la texture (`Répéter`), ou de la répéter en miroir, une texture sur deux étant retournée, pour créer des motifs ou aider à obtenir des textures sans raccord (`Miroir`). Ils sont disponibles avec le trait `Rouleau`, la projection `Pavage`, ou un `Pavage` supérieur à 1.
 
 `Sans marge` ne compte que pour les alphas et textures de pinceau non carrés. Une fois activé, chaque image se répète de son côté, sans espacement. Désactivez-le pour garder l'alpha et les autres images synchronisés quand leurs proportions diffèrent.
 
@@ -249,6 +259,9 @@ Une fois sélectionné, vous pouvez dessiner vos propres courbes d'atténuation.
 ### ![](/icons/curve_bevel.webp) Biseau {#bevel}
 Les points sont reliés par des segments droits, avec des coins arrondis dont la taille dépend de la netteté de chaque point. Pratique pour des pinceaux à sommet plat avec un biseau propre sur le bord.
 
+### ![](/icons/curve_bezier.webp) Bézier {#bezier}
+Chaque point a des poignées que vous faites glisser pour façonner la courbe de part et d'autre, comme l'outil plume d'une application de dessin vectoriel. Cela demande un peu plus de travail que les autres types, mais vous donne un contrôle total.
+
 L'éditeur de courbe a 3 boutons :
 
 | Élément       | Icône                       | Description                                         |
@@ -257,6 +270,11 @@ L'éditeur de courbe a 3 boutons :
 | Réinitialiser | ![](/icons/reset.webp)     | Remet la courbe dans son état par défaut            |
 | Symétrie      | ![](/icons/symmetric.webp) | Affiche la courbe comme une « pointe de pinceau » symétrique |
 
+### Décalage {#shift}
+Pousse l'atténuation vers le centre ou le bord du pinceau, sans toucher aux points de la courbe. C'est un moyen rapide de rendre une pointe de pinceau plus étroite ou plus large.
+
+### ![](/icons/falloff_dome.webp) Dôme {#dome}
+Le bouton à côté du curseur `Décalage` arrondit le sommet de l'atténuation en dôme, au lieu d'une pointe.
 
 ### Influence {#influence}
 
@@ -314,14 +332,14 @@ Vous pouvez contrôler le calcul de ce plan moyen en réglant la zone d'échanti
 ### Filtre de normale de zone {#keep-sharp-edges}
 Exclut les points dont la normale s'écarte trop de la normale de la surface.
 
-Cela change le calcul du plan de la zone (échantillonnage de zone) : c'est donc surtout utile pour les outils de type argile ou aplatir, ou pour colorer une surface à peu près plane sans déborder.
+Cela change le calcul du plan de la zone (échantillonnage de zone) : c'est donc surtout utile pour les outils de type argile ou aplatir.
 
 Les angles `Min` et `Max` contrôlent la transition entre les points exclus et ceux pleinement affectés, comme le montre le petit disque coloré à côté.
 
-![](/videos/filter_keep_sharp_edges.mp4)
-
 ### Filtre de normale d'atténuation {#falloff-normal-filter}
-Comme le [Filtre de normale de zone](#keep-sharp-edges), il exclut les points dont la normale s'écarte trop de la normale de la surface, mais il agit sur l'atténuation du pinceau plutôt que sur le calcul du plan. Il est utile pour peindre des creux ou des bosses.
+Comme le [Filtre de normale de zone](#keep-sharp-edges), il exclut les points dont la normale s'écarte trop de la normale de la surface, mais il agit sur l'atténuation du pinceau plutôt que sur le calcul du plan. C'est celui à utiliser pour peindre : la couleur reste d'un seul côté d'une arête vive au lieu de déborder, et il aide à peindre des creux ou des bosses. `Min` et `Max` fonctionnent de la même façon.
+
+![](/videos/filter_keep_sharp_edges.mp4)
 
 
 ### Filtre de profondeur {#depth-masking}
@@ -334,12 +352,12 @@ Cela permet de peindre seulement sur les zones en relief, ou seulement dans les 
 Le graphique représente une coupe de la surface : la ligne horizontale correspond à la surface, et le cercle représente le rayon d'atténuation de la peinture au-dessus et en dessous de la surface. `Décalage en hauteur` est un pourcentage au-dessus ou en dessous de la surface à partir duquel commence le calcul du masquage. Avec `Atténuation de la profondeur` activé, `Zone supérieure` et `Zone inférieure` permettent d'ajuster l'atténuation au-dessus et en dessous du point de décalage.
 
 #### Exemple : peindre dans les creux {#example-paint-in-cavities}
-Pour ne peindre que les creux, réglez le décalage en hauteur à -100 %, et ajustez le curseur de la zone supérieure pour l'éloigner de la ligne horizontale. Le premier contact définit alors la profondeur « zéro », et seules les zones situées sous cette profondeur sont affectées.
+Pour ne peindre que les creux, laissez le décalage en hauteur à 0 %, activez `Atténuation de la profondeur` et baissez `Zone supérieure` à environ 10 %, pour que seul ce qui se trouve sous la surface soit peint. Réglez l'[Échantillonnage de zone](#area-sampling) à 100 % : le plan repose alors sur le haut de la surface, au lieu de descendre dans chaque sillon.
 
 ![](/videos/stroke_depth_cavity.mp4)
 
 #### Exemple : peindre sur les reliefs {#example-paint-on-bumps}
-Pour ne peindre que les zones hautes, réglez le décalage en hauteur à +90 %, de sorte que le bas du cercle croise légèrement la ligne horizontale. Quand vous touchez le haut d'une zone « haute », cela définit la profondeur : tout ce qui est à cette profondeur, un peu en dessous, ou plus haut, sera peint. Les creux profonds sont ignorés.
+Pour ne peindre que les zones hautes, réglez le décalage en hauteur à environ +50 %, avec `Atténuation de la profondeur` désactivé et l'[Échantillonnage de zone](#area-sampling) à 100 %. Le plan suit la surface dans son ensemble : tout ce qui est à sa hauteur ou au-dessus est donc peint, et les creux profonds sont ignorés.
 ![](/videos/stroke_depth_bump.mp4)
 
 
@@ -356,7 +374,7 @@ Par défaut, `Réglages globaux` est activé : tous les pinceaux partagent les m
 
 Cette courbe contrôle comment la pression agit sur le rayon du pinceau. Par défaut, la relation est linéaire : si votre stylet a une réponse régulière, la variation du rayon doit l'être aussi. Cela dit, beaucoup de stylets ont une réponse non linéaire, que vous pouvez compenser avec cette courbe. Par exemple, si le rayon ne semble pas atteindre son maximum à forte pression, prenez un préréglage comme 'out-pow3', dont la courbure monte, pour augmenter le rayon plus tôt.
 
-Cette fenêtre ressemble à l'affichage de la courbe d'atténuation : vous pouvez choisir un préréglage en touchant la courbe, ou dessiner vos propres courbes avec les modes `Catmull-Rom`, `B-spline` et `Biseau`.
+Cette fenêtre ressemble à l'affichage de la courbe d'atténuation : vous pouvez choisir un préréglage en touchant la courbe, ou dessiner vos propres courbes avec les modes `Catmull-Rom`, `B-spline`, `Biseau` et `Bézier`.
 
 Si vous voulez un rayon constant, désactivez cette section.
 

@@ -69,7 +69,7 @@ Você pode usar o botão `Pintar brilho` para repintar o modelo com aspereza e m
 
 Há 2 asperezas diferentes em jogo: uma controla o quanto o reflexo na superfície fica desfocado, e a outra controla o interior (a refração).  
 Mas como o Nomad tem um único canal de pintura de aspereza, o interior e o exterior compartilham o mesmo valor.  
-Para ter valores diferentes (por exemplo um pirulito com superfície nítida mas interior desfocado), use os controles `Superfície` e `Interior` em `Substituir aspereza` para substituir a aspereza pintada.
+Para ter valores diferentes (por exemplo um pirulito com superfície nítida mas interior desfocado), use os controles `Superfície` e `Interior` para substituir a aspereza pintada. Eles ficam sob um título `Brilhosidade | Aspereza`: valores baixos são brilhantes, valores altos são ásperos.
 
 ![](/videos/refraction.mp4)
 
@@ -87,7 +87,7 @@ Deixa o objeto semitransparente descartando alguns pixels de forma aleatória.
 
 Deixa o objeto invisível, recebendo apenas as sombras das luzes. Útil para combinar renderizações do Nomad com outras imagens, normalmente em um plano. A amostra de cor define a cor da sombra.
 
-É preciso haver uma luz que projete sombras na cena, senão o capturador de sombras não faz nada. Os botões `Metalidade → 0%` e `Metalidade → 100%` repintam o objeto: totalmente metálico, o capturador de sombras também pode refletir a cena quando o pós-processamento [Reflexão (SSR)](postprocess.md#reflection-ssr) está ativado.
+Ele exige o modo de sombreamento PBR, e é preciso haver uma luz que projete sombras na cena, senão o capturador de sombras não faz nada. Os botões `Metalidade → 0%` e `Metalidade → 100%` repintam o objeto: totalmente metálico, o capturador de sombras também pode refletir a cena quando o pós-processamento [Reflexão (SSR)](postprocess.md#reflection-ssr) está ativado.
 
 ::: tip
 
@@ -166,7 +166,7 @@ O controle de cada linha define com que força a textura é aplicada, de nada at
 
 `Deslocamento` define o quanto o mapa de deslocamento empurra a superfície. O botão `Aplicar` move os vértices pelo deslocamento e depois remove o mapa. O resultado vai para a camada ativa.
 
-O botão de paleta ao lado do título abre os pré-ajustes de material do menu [Pintura](painting.md): toque em um para copiar as texturas dele para o objeto. No computador, as imagens importadas são sincronizadas com o arquivo original quando você volta para o Nomad, e um botão de sincronização ao lado do título as recarrega.
+O botão de paleta ao lado do título abre os pré-ajustes de material do menu [Pintura](painting.md#material-presets): toque em um para aplicá-lo aos objetos selecionados. Um pré-ajuste salvo por aqui guarda o material inteiro do objeto (tipo de material, ajustes e texturas), então você pode reutilizá-lo em outro objeto. A textura emissiva não é incluída. No computador, as imagens importadas são sincronizadas com o arquivo original quando você volta para o Nomad, e um botão de sincronização ao lado do título as recarrega.
 
 Clicar em um espaço de textura abre um seletor. Depois que uma textura foi atribuída a um espaço do material, clicar de novo abre um painel de textura:
 
@@ -174,7 +174,7 @@ Clicar em um espaço de textura abre um seletor. Depois que uma textura foi atri
 
 ![](/images/material_texture_panel.webp)
 
-O painel mostra o tamanho da imagem e uma pré-visualização da textura.
+O painel mostra o tamanho da imagem e uma pré-visualização da textura. Os três botões acima da pré-visualização escolhem o que ela mostra: a própria imagem, a imagem com a opção [Transformar](#transform) aplicada, ou uma forma 3d com o material. Arraste a forma 3d para girá-la.
 
 ### ![](/icons/open.webp) Abrir {#open}
 Escolhe outra textura. No computador, `Explorar` mostra o arquivo de imagem no seu navegador de arquivos.
@@ -245,11 +245,11 @@ Quando marcado, a mesma dureza é usada em todas as projeções. Quando desmarca
 #### Filtragem {#filtering}
 O método de filtragem da textura: `Auto` é o padrão, e os métodos são `Mais próximo`, `Linear` e `Mipmap`. Mais próximo não faz filtragem, então as texturas podem ficar serrilhadas vistas de perto. Linear e Mipmap filtram melhor, então de perto as texturas ficam desfocadas em vez de serrilhadas.
 
-#### Matrização - X {#tiling-x}
+#### Repetição - X {#tiling-x}
 Se o parâmetro Escala for maior que 1, deixando a textura menor que as UVs do objeto, define como a textura se repete ao longo do eixo X. `Nenhum` não faz repetições. `Repetir` faz cópias da textura. `Espelhar` faz cópias da textura, invertendo uma a cada duas, o que pode ajudar a esconder os artefatos da repetição.
 
-#### Matrização - Y {#tiling-y}
-Igual a Matrização - X, mas para o eixo Y.
+#### Repetição - Y {#tiling-y}
+Igual a Repetição - X, mas para o eixo Y.
 
 ### Transformar {#transform}
 ![](/images/material_transform.webp)
@@ -263,7 +263,7 @@ O deslocamento X e Y da textura
 A rotação da textura
 
 #### Escala {#scale}
-A escala da textura: números maiores deixam a textura menor no objeto. Use as opções Matrização - X e Matrização - Y para controlar o que acontece.
+A escala da textura: números maiores deixam a textura menor no objeto. Use as opções Repetição - X e Repetição - Y para controlar o que acontece.
 
 ### Escala uniforme {#uniform-scale}
 Quando desativada, o Nomad mostra controles separados para Escala X e Escala Y.

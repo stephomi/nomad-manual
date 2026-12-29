@@ -9,13 +9,7 @@ De app is geïnspireerd op sculptprogramma's voor desktop zoals ZBrush en Blende
 Is dit de eerste keer dat je in 3d sculpt, dan is het goed om wat basiskennis te hebben.
 
 ::: tip Liever video?
-Op YouTube staan inmiddels HEEL veel videotutorials voor beginners. Hier een paar goede links:
-
-* [Nomad Sculpt Crash Course door Dave Reed](https://www.youtube.com/watch?v=69m86ICy2Q4)
-* [Nomad Sculpt Beginner tutorial door Small Robot Studio](https://www.youtube.com/watch?v=J644wXoTiww)
-* [De serie NOMAD FOR BEGINNERS door SouthernGFX](https://www.youtube.com/watch?v=bEh0WxRoOmg)
-
-Het loont om ook de hoofdkanalen van deze makers te bekijken: ze plaatsen regelmatig nieuwe tutorials.
+Op YouTube staan HEEL veel videotutorials voor beginners, zie de lijst in [Bronnen uit de community](index.md#community-resources).
 :::
 
 ## Je eerste sculpt {#your-first-sculpt}
@@ -77,7 +71,7 @@ Met die instellingen bedien je de camera volledig met de pen:
 
 ## Kleur toevoegen {#add-color}
 
-In Nomad kun je het oppervlak van je sculpt beschilderen. Zoek in het gereedschapsmenu rechts het gereedschap `Verf` en klik erop. In de linker werkbalk verschijnt een gekleurde bol. Klik erop om een kleurkiezer te openen. Kies een kleur en schilder op je model.
+In Nomad kun je het oppervlak van je sculpt beschilderen. Zoek in het gereedschapsmenu rechts het gereedschap `Verf` en klik erop. Onderaan de linker werkbalk verschijnt een voorbeeld van de huidige kleur en het huidige materiaal. Tik erop om het menu Schilderen te openen, scrol omlaag naar de kleurkiezer, kies een kleur en schilder op je model.
 
 ![](/videos/gettingstarted_10.mp4)
 
@@ -147,9 +141,6 @@ Wil je meer leren over het beheersen van detail in je sculpt? Ga naar de sectie 
 Wil je met meer objecten werken? Eenvoudige objecten en primitieven combineren tot een grotere scène? Ga naar de sectie [Scène](scene.md).
 
 Wil je *alles* over Nomad weten? Goede keuze! Deze handleiding behandelt heel Nomad, bevat veel tips en trucs, en heeft bovenaan een prima zoekfunctie. Gebruik de navigatie links om verder te lezen.
-
-Kijk je liever video's? Holger Schönischka heeft op YouTube een enorme verzameling tips en trucs voor Nomad gemaakt: https://www.youtube.com/@ProcreateFX/videos
-
 
 ## Hulp krijgen {#getting-help}
 

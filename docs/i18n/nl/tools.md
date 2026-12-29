@@ -23,7 +23,7 @@ De gereedschappen van Nomad hebben een kleurcode in de gereedschapskist (zet `Ge
 * <span class=stamp>**Stempelgereedschappen**</span> (Stempel, VDM)
 * <span class=selection>**Selectiegereedschappen**</span>, waarbij je eerst een 2d-masker tekent waarna een bewerking volgt (Trimmen, Splitsen, Projecteren)
 * <span class=creation>**Aanmaakgereedschappen**</span> (Buis, Draaibank, Invoegen)
-* <span class=transform>**Transformatiegereedschappen**</span> (Transformeren, Gizmo, Rangschikken, Rooster)
+* <span class=transform>**Transformatiegereedschappen**</span> (Transformeren, Gizmo, Rangschikken, Rooster, Buigen, Conformeren)
 * <span class=misc>**Overige gereedschappen**</span> (Vlakkengroep, Verbergen)
 * <span class=view>**Weergavegereedschappen**</span> (Bekijken, Meten, Selecteren)
 
@@ -66,9 +66,13 @@ Tik op de vormknop in de linkerwerkbalk (die toont de huidige vorm, standaard `L
 * `Kromme` - (alleen Projecteren) - Een uit de vrije hand getekende kromme voor de projectie
 * `Pad` - (alleen Projecteren) - Een kromme die je met punten vastlegt. Zie [Vormen bewerken](#shape-editing) hieronder voor meer informatie.
 * `Lijn` - Sleep een lijn om een vlakke snede te bepalen. Standaard wordt de bewerking meteen op de mesh uitgevoerd; wil je dat niet, wijzig dan de optie `Bewerk` (houd het lijnicoon lang ingedrukt of veeg erover)
-* `Band` - Een strook tussen twee evenwijdige hulplijnen, met een overloop erdwars. `Verlengen` houdt de volle waarde aan voorbij de verste hulplijn in plaats van te stoppen bij de band, `Omdraaien` wisselt de hulplijn waar de overloop begint.
+* `Band` - Een strook tussen twee evenwijdige hulplijnen, met een overloop erdwars. `Omdraaien` wisselt de hulplijn waar de overloop begint, en `Verlengen` bepaalt wat er voorbij de hulplijnen gebeurt:
+    * `Verlengen: Uit` - Stopt bij de band.
+    * `Verlengen: Eén kant` - De verste kant krijgt de volle waarde.
+    * `Verlengen: Beide` - Ook de dichtstbijzijnde kant loopt door, met de waarde aan het begin van de overloop.
 * `Rechthoek` -  Sleep een diagonale lijn: die bepaalt de hoeken van een rechthoek. Houd lang ingedrukt of veeg om de optie `Bewerk` te tonen, `Vierkant` om een vierkant af te dwingen, en `Gecentreerd` om de eerste klik het midden van de rechthoek te laten zijn.
 * `Ellips` - Sleep een diagonale lijn: die bepaalt de grootte van een ellips. Houd lang ingedrukt of veeg om de optie `Bewerk` te tonen, `Cirkel` om een cirkel af te dwingen, en `Gecentreerd` om de eerste klik het midden van de ellips te laten zijn.
+* `Vorm` - Sleep om een vorm uit je vormenbibliotheek te plaatsen. De werkbalk bovenaan de viewport toont de huidige vorm; tik erop om een andere te kiezen. Het is dezelfde bibliotheek als die van het primitief [Vorm](scene.md#shape), dus je kunt je eigen SVG-bestanden importeren.
 * `Draaien` - Keert het vormmasker om, of de richting van het gereedschap Projecteren.
 
 De meeste gereedschappen hebben een optie `Bewerk` die bepaalt wat er gebeurt als je klaar bent met het tekenen van de vorm:
@@ -84,6 +88,17 @@ Polygonen en krommen bewerk je op vergelijkbare wijze:
 * Klik en sleep op een stuk kromme of lijn om nieuwe punten te maken.
 * Om een punt te verwijderen, sleep je het tegen zijn buurpunt aan tot het rood wordt.
 * Het prullenbakicoon in de hoek van het polygoon- of padicoon verwijdert de vorm.
+
+Zolang een vorm wacht op bevestiging, heeft een werkbalk bovenaan de viewport meer opties. Welke dat zijn, hangt af van de vorm:
+
+* Vormenbibliotheek - Vervangt de vorm door een vorm uit je bibliotheek.
+* `Bewerk` - Opent de vorm in de [vormeditor](scene.md#shape-editor).
+* Curvetype - Hoe de kromme door haar punten loopt, zie [curvetypes](stroke.md#bezier).
+* `Scherm` - Prikt de vorm vast op het scherm, zodat je de camera erachter kunt bewegen.
+* `Verplaats` / `Draaien` / `Schaal` - Wat het slepen van de vorm met 1 of 2 vingers mag veranderen. Zet bijvoorbeeld `Schaal` uit om een vorm te draaien zonder de grootte te veranderen.
+* `Offset` - Maakt de vorm langs haar omtrek gelijkmatig groter of kleiner.
+* `Band` - Maakt van de omtrek een strook van deze breedte. Bij 0 wordt de hele vorm gevuld.
+* `Verbinding` - De hoeken van de offset: een negatieve waarde schuint ze af, 0 houdt ze scherp, een positieve waarde rondt ze af.
 
 ### Menu Instellingen {#settings-menu}
 
@@ -101,6 +116,7 @@ Veel gereedschappen hebben extra instellingen in het menu `Gereedschap`, in het 
 | ![](/icons/tool_inflate.webp) <br> [Opblazen](#inflate) | ![](/icons/tool_nudge.webp)   <br> [Nudge](#nudge)     | ![](/icons/tool_stamp.webp)      <br> [Stempel](#stamp)          | [VDM](#vdm)                                                  | ![](/icons/tool_clearLayer.webp) <br> [LaagVerwijderen](#delete-layer) | ![](/icons/tool_tube.webp)    <br> [Buis](#tube)       |
 | ![](/icons/tool_lathe.webp)   <br> [Draaibank](#lathe) | ![](/icons/tool_insert.webp)  <br> [Invoegen](#insert) | ![](/icons/tool_transform.webp)  <br> [Transformeren](#transform) | ![](/icons/tool_gizmo.webp)     <br> [Gizmo](#gizmo)         | ![](/icons/tool_faceGroup.webp) <br> [Vlakkengroep](#facegroup) | ![](/icons/tool_hide.webp)    <br> [Verbergen](#hide)       |
 | ![](/icons/tool_measure.webp) <br> [Meten](#measure)   | [Rangschikken](#arrange)                                 | ![](/icons/tool_remesh.webp)     <br> [Quad Remesher](#quad-remesher) | ![](/icons/tool_select.webp)    <br> [Selecteren](#select)   | ![](/icons/tool_lattice.webp)   <br> [Rooster](#lattice)     | ![](/icons/tool_view.webp)    <br> [Bekijken](#view)       |
+| ![](/icons/tool_bend.webp)    <br> [Buigen](#bend)     | ![](/icons/tool_conform.webp) <br> [Conformeren](#conform) |                                                                   |                                                         |                                                         |                                                                     |
 
 ------
 
@@ -113,6 +129,10 @@ Het gereedschap Klei is handig om je sculpt op te bouwen. `Aftrekken` haalt juis
 De standaardkwast. `Aftrekken` haalt materiaal weg.
 
 ![](/videos/tool_brush.mp4)
+
+#### Instellingen van Kwast {#brush-settings}
+
+* `Binnen straal blijven` - Vertices gaan nooit verder dan de straal van de kwast, zodat een hoge intensiteit geen pieken kan achterlaten. Zet het uit voor een sterker effect.
 
 ### ![](/icons/tool_move.webp) Verplaats {#move}
 Het gebied onder de kwast blijft aan de kwast plakken, waardoor je het elastisch kunt vervormen. De selectie blijft tijdens het verplaatsen behouden: beweeg je de kwast weg en daarna terug naar waar je begon, dan zie je geen vervorming.
@@ -174,10 +194,10 @@ De submodus is `Ontspannen`: die strijkt alleen het draadmodel glad maar probeer
 * `Ontspannen` - Strijkt de randen van vlakkengroepen glad. Gebruik een intensiteit boven 100% om randen snel glad te strijken. `Auto` strijkt alleen glad als de weergave van vlakkengroepen aan staat, `Nee` zet het uit, `Ja` zet het aan. 
 
 ##### Vertex {#vertex}
-* `Volume behouden` - Strijkt glad zonder het oppervlak te laten krimpen, zodat je vormen niet leeglopen als je vaak gladstrijkt. In de tandwielknop ernaast staan de hoeveelheden `Krimpen` en `Opblazen` die hiervoor worden gebruikt.
+* `Volume behouden` - Strijkt glad zonder het oppervlak te laten krimpen, zodat je vormen niet leeglopen als je vaak gladstrijkt.
 * `Randen behouden` - Bij meshes met open randen, zoals een vlak, kunnen de hoeken worden weggestreken. Met deze optie blijven de vertices op de rand van de mesh op hun plek.
-* `Stabiel gladstrijken` - Probeert het gladstrijken onafhankelijk van de topologie te maken. Dit werkt het best bij een wisselende topologiedichtheid en een hoge intensiteit.
 * `Ontspannen` - Hetzelfde als de alternatieve modus Ontspannen in de linkerwerkbalk.
+* `Uniform gladstrijken` - Past het gladstrijken aan de lokale grootte van de polygonen aan, zodat grove gebieden niet sneller glad worden dan dichte. Dit werkt het best bij een wisselende topologiedichtheid en een hoge intensiteit.
 
 ##### Schilderen {#painting}
 * `Schermgladstrijken` - Gebruik deze optie voor gladstrijken dat niet van de topologie afhangt, zelfs bij hoge polygoonaantallen. `Auto`, `Nee` of `Ja`.
@@ -199,6 +219,8 @@ Net als selecties in 2d-tekenprogramma's kun je maskers schilderen met een kwast
 Anders dan in 2d-tekenprogramma's kun je maskers ook maken via vlakkengroepen, en kun je met maskers nieuwe geometrie maken door te extruderen of te extraheren. 
 
 ![](/videos/tool_mask1.mp4)
+
+Maskeer je met een vorm die bewerkbaar blijft, dan toont de optie `Voorbeeld` in de pop-up van de vorm het masker op de mesh terwijl je de vorm aanpast. Bevestig de vorm om het masker te behouden.
 
  Bovenaan de viewport verschijnt een werkbalk met extra knoppen. 
 
@@ -277,6 +299,7 @@ Als dit aan staat, wordt de geëxtraheerde vorm gladgestreken; dat werkt beter b
 * `Recht` - Gewone wanden aan de zijkanten van de geëxtraheerde vorm.
 * `Afschuining` - (alleen Extraheer met `Schil`) Een schuine rand aan de voorkant. `Afschuining` stelt de breedte in, in % van `Hoogte` of in wereldeenheden (de knop ernaast wisselt), `Afschuiningverdelingen` verdeelt hem (standaard `Auto`), en met een curve geef je het profiel vorm.
 * `Profiel` - Geeft de wanden vorm met een profielcurve, met een `Breedte` in % van `Hoogte` of in wereldeenheden.
+* `Hoeken` - (`Afschuining` en `Profiel`) De kleine knop naast de breedte houdt de hoeken van de omtrek scherp langs de rand, in plaats van ze af te ronden.
 * `Masker` - De hoogte volgt het masker: vervaagde delen van het masker krijgen een lagere hoogte, wat zachte vormen met wisselende hoogte mogelijk maakt.
 * `Wandverdelingen` - Het aantal edge loops op de zijkanten. Met `Auto` kiest Nomad het aantal verdelingen dat vierkante polygonen oplevert die passen bij de polygonen van het gemaskeerde gebied.
 
@@ -295,6 +318,13 @@ Brengt kleur en materiaaleigenschappen aan. Meer over materialen lees je in het 
 De submodus is `Wissen`: die haalt verf weg.
 
 Naast kwaststreken kan Verf ook vormen vullen (`Lasso`, `Rechthoek`, `Band`...), zie [Selectieknoppen](#selection-controls).
+
+#### Verfoverloop {#paint-gradient}
+Bij vormen kan de verf over de vorm heen veranderen. De streek-pop-up heeft:
+
+* `Overloop` - Een curve die bepaalt hoe de verf over de vorm heen vervaagt. Bij `Band` kun je de curve rond het midden spiegelen: bewerk de ene helft en de andere volgt.
+* `Eindmateriaal` - Loopt over in een tweede materiaal, in plaats van te vervagen. De knop naast de titel kopieert je huidige verfmateriaal erin.
+* `Verlengen` - Gaat door voorbij de omtrek: het oppervlak rond de vorm krijgt het eindmateriaal.
 
 #### Instellingen van Verf {#paint-settings}
 * `Laagfiltering` - Werkt als de alfavergrendeling van een laag in Photoshop of Procreate. Schilder je op een laag en staat dit aan, dan kun je alleen aanpassen waar al verf zit; onbeschilderde gebieden zijn beschermd. Alleen beschikbaar als er een laag is geselecteerd.
@@ -336,7 +366,7 @@ Vlak is eigenlijk hetzelfde gereedschap als `Plat maken`, maar met `Vastzetting 
 ![](/videos/tool_planar.mp4)
 
 ### ![](/icons/tool_polish.webp) Polijsten {#polish}
-Nog een lid van de familie Plat maken, ingesteld om oppervlakken op te poetsen tot strakke vlakken. Het is hetzelfde gereedschap als `Plat maken`, met andere standaardwaarden voor [Streek](stroke.md): `Spoor`, `Gebieds-normaalfilter` en `Dieptemasking` staan aan.
+Nog een lid van de familie Plat maken, ingesteld om oppervlakken op te poetsen tot strakke vlakken. Het is hetzelfde gereedschap als `Plat maken`, met andere standaardwaarden voor [Streek](stroke.md): `Spoor`, `Gebieds-normaalfilter` en `Dieptefilter` staan aan.
 
 De submodus is `Vullen`, net als bij Plat maken.
 
@@ -404,7 +434,7 @@ Met `Vul`:
 ### ![](/icons/tool_split.webp) Splitsen {#split}
 Lijkt op het gereedschap [Trimmen](#trim), maar waar Trimmen de selectie weggooit, bewaart Splitsen de selectie als nieuw object.
 
-De submodus is `Delen`: elk stuk wordt een eigen object, zodat overlappende vormen (bijvoorbeeld met symmetrie) in losse delen worden gesneden in plaats van tot één geheel te worden samengevoegd.
+De submodus is `Delen`: elk stuk wordt een eigen object, zodat overlappende vormen (bijvoorbeeld met symmetrie) in losse delen worden gesneden in plaats van tot één geheel te worden samengevoegd. Deze modus is alleen beschikbaar als symmetrie aanstaat.
 
 #### Instellingen van Splitsen {#split-settings}
 
@@ -470,7 +500,7 @@ De submodus is `Vouw`: die duwt een plooi van materiaal voor de streek uit, met 
 
 Klik en sleep om een gebied van je sculpt omhoog te brengen in de vorm van de geselecteerde alpha.
 
-Dit is gewoon het [gereedschap Kwast](#brush) met het streektype `Vergrendelen + straal`. 
+Dit is gewoon het [gereedschap Kwast](#brush) met het [streektype](stroke.md#stroke) `Verankerde straal`. 
 
 `Aftrekken` drukt de stempel het oppervlak in in plaats van hem eruit te trekken.
 
@@ -479,8 +509,8 @@ Stempel werkt meestal het best op geometrie met een hoge resolutie. Zoek online 
 
 De twee streekmodi zijn voor verschillende dingen handig. 
 
-* `Vergrendelen + straal` heeft een vaste *hoogte*; slepen past de breedte en rotatie van de stempel aan. Goed voor huidtexturen die overal even diep/hoog moeten zijn, maar met verschillende rotaties en schalen om herhalende patronen te verbergen.
-* `Vergrendelen + intensiteit` heeft een vaste *breedte*; slepen past de rotatie en hoogte van de stempel aan. Goed voor klinknagels, die allemaal even groot moeten zijn, maar met verschillende rotaties en hoogtes. 
+* `Verankerde straal` heeft een vaste *hoogte*; slepen past de breedte en rotatie van de stempel aan. Goed voor huidtexturen die overal even diep/hoog moeten zijn, maar met verschillende rotaties en schalen om herhalende patronen te verbergen.
+* `Verankerde intensiteit` heeft een vaste *breedte*; slepen past de rotatie en hoogte van de stempel aan. Goed voor klinknagels, die allemaal even groot moeten zijn, maar met verschillende rotaties en hoogtes. 
 
 :::
 
@@ -488,7 +518,7 @@ De twee streekmodi zijn voor verschillende dingen handig.
 
 ### ![](/icons/tool_vdm.webp) VDM {#vdm}
 
-Stempelt een vector displacement map (VDM). Een alpha kan het oppervlak alleen omhoog of omlaag duwen, maar een VDM bevat een volledige 3d-vorm en kan dus ook overhangende vormen stempelen, zoals oren, hoorns of omkrullende bladeren. Het werkt zoals [Stempel](#stamp), met dezelfde streekmodi `Vergrendelen + straal` en `Vergrendelen + intensiteit`.
+Stempelt een vector displacement map (VDM). Een alpha kan het oppervlak alleen omhoog of omlaag duwen, maar een VDM bevat een volledige 3d-vorm en kan dus ook overhangende vormen stempelen, zoals oren, hoorns of omkrullende bladeren. Het werkt zoals [Stempel](#stamp), met dezelfde streekmodi `Verankerde straal` en `Verankerde intensiteit`.
 
 `Aftrekken` (`Inverteren`) keert de diepte van de stempel om, zodat hij als een mal in het oppervlak wordt gedrukt.
 
@@ -503,6 +533,9 @@ Met de knop `Creëer` in de linkerwerkbalk maak je je eigen stempels:
 Gebruik geen DynTopo als je op een VDM-vlak boetseert: dat beschadigt de UV's van het vlak en vervormt de stempel. Blijf met je sculpt ook uit de buurt van de rand van het vlak, anders krijgt de stempel een harde rand.
 :::
 
+#### Instellingen van VDM {#vdm-settings}
+
+* `Menging` - Hoe vloeiend overlappende stempels samensmelten op de actieve [laag](layers.md#layers). 0% houdt een scherpe naad, hogere waarden maken de overgang zachter.
 
 ### ![](/icons/tool_clearLayer.webp) Laag verwijderen {#delete-layer}
 Met dit gereedschap zet je lagen plaatselijk terug. Je hebt een actieve laag nodig, anders gebeurt er niets. Het wist de geboetseerde gegevens van de laag, en ook de verf als schilderen aan staat.
@@ -528,6 +561,7 @@ De linkerwerkbalk heeft de volgende opties:
 
 * `Synchronisatie` - Is de huidige buis een instantie en verschillen de onderliggende nodes van de buis tussen de instanties, dan worden ze hiermee opnieuw gesynchroniseerd.
 * `Snap` - Als dit aan staat, klikken de modi kromme en pad tijdens het tekenen vast op andere objecten. Staat het uit, dan klikt alleen het eerste punt vast en wordt de rest van de buis op die diepte getekend.
+* `Conformeren` - Hoe nauw de buis het oppervlak volgt als hij vastklikt. Lagere waarden negeren kleine oneffenheden.
 * `Offset` - Stelt de diepte van het vastklikken in: bij 0% klikt het midden van de doorsnede van de buis vast op het oppervlak, positieve waarden tillen de buis van het oppervlak, negatieve waarden laten hem zakken. 100% is gelijk aan de straal van de buis.
 * `Bekijken` - Geen tekenmodus, zodat je de camera vrij kunt bewegen.
 * `Kromme` - Schets een buis uit de vrije hand. Er hoort een klein uitklapmenu bij:
@@ -548,16 +582,28 @@ Als er een buis is geselecteerd, verschijnt bovenaan de viewport een werkbalk me
 * `Voltooien` - Bakt de buis om in gewone polygonen, zodat je erop kunt boetseren.
 * `Bewerk` - Toont de punten van de kromme, zodat je ze kunt verplaatsen.
 * `Spiegel` - Voegt een spiegelrepeater toe als ouder van deze kromme.
-* `Snap` - Klikt de punten van de kromme vast op oppervlakken in de buurt.
+* `Snap` - Klikt de kromme vast op oppervlakken in de buurt. De pop-up bepaalt wat de kromme tussen haar punten doet:
+    * `Punten` - Alleen de controlepunten klikken vast op het oppervlak.
+    * `Normaal` - De hele kromme blijft op het oppervlak, erop gedrukt langs de normaal van het oppervlak.
+    * `Weergave` - De hele kromme blijft op het oppervlak, erop gedrukt in de richting waaruit je keek toen je haar tekende.
+    * `Doorsnede` - De kromme wordt een ring rond de vorm, gesneden door haar twee punten.
+* `Conformeren` - Met `Snap`: hoe nauw de kromme het oppervlak volgt. Lagere waarden negeren kleine oneffenheden.
 * `Gesloten` - Verbindt het begin en het einde van de kromme tot een lus.
-* `B-spline` - Wisselt tussen Catmull-Rom- en B-spline-interpolatie.
+* `Curvetype` - Hoe de kromme door haar punten loopt: `Catmull-Rom`, `B-spline`, `Afschuining` of `Bézier`, zie [curvetypes](stroke.md#bezier).
 * `Deksel` - Wisselt tussen een deksel aan beide uiteinden van de buis, alleen aan het begin of het einde, of geen deksels.
 * `Gat` - Geeft de buis een wanddikte, zodat het een pijp wordt. Wisselt tussen een gat aan beide uiteinden, alleen aan het einde, of geen gaten. 
 * `Straal` - Wisselt tussen een gelijke straal, een straal aan het begin en het einde, of een straal per punt van de kromme. Je bewerkt ze met oranje handgrepen op de kromme.
-* `Winding` - Wisselt tussen geen winding, een gelijke winding, een winding aan het begin en het einde, of een winding per punt van de kromme. Je bewerkt ze met roze handgrepen op de kromme.
+* `Draai` - Wisselt tussen geen draaiing, een gelijke draaiing, een draaiing aan het begin en het einde, of een draaiing per punt van de kromme. Je bewerkt ze met roze handgrepen op de kromme.
 * `Profiel` - Wisselt tussen geen profiel (dus een rond profiel), een gelijk profiel, een profiel aan het begin en het einde, of een profiel per punt.
 * `Profiel bewerken` - Toont een profieleditor. Die werkt zoals [Vormen bewerken](#shape-editing), kan profielpresets opslaan en laden, en heeft een schakelaar om het profiel in de 3d-ruimte te bewerken.
-* `Spiraal` - Toont een menu om de buis een spiraalvormige winding te geven. Dit menu heeft de opties `Windingshoek`, `Offset`, `Schaal` en `Hoek offset`.
+* `Spiraal` - Wikkelt de buis rond zijn kromme, als een veer, een touw of een vlecht. De pop-up bevat:
+    * `Winding` - Hoeveel slagen hij langs de kromme maakt.
+    * `Rotatie` - Draait de hele spiraal rond de kromme.
+    * `Spreiding` - De afstand tussen de spiraal en de kromme.
+    * `Strengen` - Het aantal strengen. `Aansluiten` past hun dikte aan zodat ze tegen elkaar aan liggen.
+    * `Touw`, `Lint`, `Vlecht`, `Mantel` - Hoe de strengen liggen: in elkaar gedraaid, naast elkaar, of tot een platte of ronde vlecht geweven.
+    * `Kern` - (`Touw` en `Mantel`) Vult het midden met een rechte buis.
+    * `Diepte` en `Hardheid` - (`Vlecht` en `Mantel`) Hoe ver en hoe scherp de strengen over en onder elkaar door gaan.
 * `X-verdelingen` - Het aantal verdelingen rond de buis; met 4 verdelingen krijg je bijvoorbeeld een vierkante buis. 
 * `Constante dichtheid` - Als dit aan staat, blijven de polygonen vierkant. Staat het uit, dan kun je `Y-verdelingen` instellen over de lengte van de buis.
 * `...` - Het instellingenmenu van Buis.
@@ -572,8 +618,8 @@ Onder de werkbalk staat een schakelaar voor het verwijderen van punten van de kr
 
 #### Instellingen van Buis {#tube-settings}
 * `Primitief` - Knoppen om UV's aan of uit te zetten, of om de buis te voltooien.
-* `Naderhand onderverdelen` - Een snelkoppeling om het multiresolutieniveau in te stellen voordat je voltooit.
-* `Lineaire subdivisie` - Een snelkoppeling om het niveau van lineaire subdivisie in te stellen voordat je voltooit. 
+* `Vouwen vermijden` - Drukt de binnenkant van krappe bochten samen, zodat de buis niet over zichzelf heen vouwt.
+* `Naderhand onderverdelen` - Een snelkoppeling om het multiresolutieniveau in te stellen voordat je voltooit. Elk niveau heeft dan een kleine knop die bepaalt hoe het wordt onderverdeeld, zie [Naderhand onderverdelen](scene.md#post-subdivision).
 * `Verdeling X` - Hetzelfde als X-verdelingen in de werkbalk.
 * `Verdeling Y` - Hetzelfde als Y-verdelingen in de werkbalk.
 * `Kromme (Repeater)` - Zet de buis om in een [Kromme-repeater](scene.md#curve).
@@ -623,15 +669,14 @@ Als er een draaibankvorm is geselecteerd, verschijnt bovenaan de viewport een we
 * `Gesloten` - Verbindt het begin en het einde van de kromme tot een lus.
 * `Deksel` - Als Gesloten uit staat: wisselt tussen een deksel aan beide uiteinden, alleen aan het begin of het einde, of geen deksels.
 * `Gat` - Geeft de draaibankvorm een wanddikte, zodat het een pijp wordt. Wisselt tussen een gat aan beide uiteinden, alleen aan het einde, of geen gaten. 
-* `B-spline` - Wisselt tussen Catmull-Rom- en B-spline-interpolatie.
+* `Curvetype` - Hoe de kromme door haar punten loopt: `Catmull-Rom`, `B-spline`, `Afschuining` of `Bézier`, zie [curvetypes](stroke.md#bezier).
 * `X-verdelingen` - Het aantal verdelingen rond de draaibankvorm; met 4 verdelingen krijg je bijvoorbeeld een vierkant profiel. 
 * `Constante dichtheid` - Als dit aan staat, blijven de polygonen vierkant. Staat het uit, dan kun je `Y-verdelingen` instellen over de lengte van de vorm.
 * `...` - Het instellingenmenu van Draaibank.
 
 #### Instellingen van Draaibank {#lathe-settings}
-* `Primitief` - Knoppen om UV's aan of uit te zetten, of om de vorm te voltooien.
-* `Naderhand onderverdelen` - Een snelkoppeling om het multiresolutieniveau in te stellen voordat je voltooit.
-* `Lineaire subdivisie` - Een snelkoppeling om het niveau van lineaire subdivisie in te stellen voordat je voltooit. 
+* `Primitief` - Knoppen om UV's aan of uit te zetten, of om de draaibankvorm te voltooien.
+* `Naderhand onderverdelen` - Een snelkoppeling om het multiresolutieniveau in te stellen voordat je voltooit. Elk niveau heeft dan een kleine knop die bepaalt hoe het wordt onderverdeeld, zie [Naderhand onderverdelen](scene.md#post-subdivision).
 * `Verdeling X` - Hetzelfde als X-verdelingen in de werkbalk.
 * `Verdeling Y` - Hetzelfde als Y-verdelingen in de werkbalk.
 * `Kromme (Repeater)` - Zet het profiel van de kromme om in een [Kromme-repeater](scene.md#curve).
@@ -639,7 +684,29 @@ Als er een draaibankvorm is geselecteerd, verschijnt bovenaan de viewport een we
 ### ![](/icons/tool_insert.webp) Invoegen {#insert}
 Plaatst een object op het oppervlak van een ander object. In gebruik lijkt het op Stempel, maar dan voor volledige 3d-vormen.
 
-Kies je een primitief in de linkerwerkbalk, dan plaatst klikken en slepen op een willekeurig oppervlak een primitief op de plek waar je klikt; het slepen bepaalt de grootte. Ben je klaar met slepen, dan schakelt Invoegen over naar de modus [Transformeren](#transform).
+Kies in de werkbalk bovenaan de viewport wat je wilt invoegen, en klik en sleep dan op een willekeurig oppervlak: het object komt op de plek waar je klikt, en het slepen bepaalt de grootte. Tijdens het slepen geeft Invoegen het over aan [Transformeren](#transform), zodat de knoppen daarvan in de linkerwerkbalk staan.
+
+#### Presets van Invoegen {#insert-presets}
+
+De eerste knop van de werkbalk toont wat je gaat invoegen. Tik erop om de presets te openen, met zowel de [primitieven](scene.md#primitives) als je eigen meshes:
+
+* `Opslaan als preset` - Slaat het geselecteerde object op, zodat je het in elk project kunt invoegen.
+* Importeren - Voegt meshbestanden vanaf je apparaat toe. ZBrush-penselen (`.zbp`) werken ook.
+* `Hernoem` / `Verwijderen` - Beheer je eigen presets.
+* `Invoegen als instanties` - Alle ingevoegde exemplaren van dezelfde opgeslagen mesh delen hun geometrie: boetseer je er een, dan veranderen ze allemaal.
+
+::: tip
+Kom je van ZBrush? Een opgeslagen mesh werkt zoals een Insert Mesh-penseel (IMM).
+:::
+
+#### Werkbalk van Invoegen {#insert-toolbar}
+
+* `Klonen` / `Instantie` - Voegt een kopie of een instantie van het geselecteerde object in, in plaats van een preset.
+* `Oppervlak` / `Vertex` - Klikt vast op het oppervlak, of op de dichtstbijzijnde vertex.
+* `Synchronisatie` - Is het doelobject een instantie, dan wordt het nieuwe object ook aan alle andere instanties toegevoegd.
+* `Blijven invoegen` - Blijf na elk ingevoegd object in Invoegen, klaar om het volgende te plaatsen.
+
+#### Klonen en instantie {#insert-clone}
 
 In de modus Instantie maakt slepen een nieuwe instantie die je over het oppervlak schuift. De grootte wordt overgenomen van de eerste vorm, zodat je veel even grote instanties van een object over andere oppervlakken kunt verspreiden.
 
@@ -647,7 +714,7 @@ Je hoeft niet alleen primitieven in te voegen! Selecteer *elke willekeurige* vor
 
 Heeft een object een eigen draaipunt, dan wordt dat als ankerpunt gebruikt. Zie de video hieronder.
 
-De linkerwerkbalk heeft ook `Bekijken`, om de camera te bewegen zonder iets in te voegen, en `Synchronisatie`: is het doelobject een instantie, dan wordt het nieuwe object ook aan alle andere instanties toegevoegd.
+De presets hebben ook `Bekijken`, om de camera te bewegen zonder iets in te voegen.
 
 ![](/videos/tool_insert.mp4)
 
@@ -697,7 +764,7 @@ De handgreep in de viewport heeft de volgende functies:
 
 * `Verplaats` - Sleep aan de lijn met pijl om langs X/Y/Z te verplaatsen. Sleep aan de perzikkleurige stip in het midden van de gizmo om vrij in de schermruimte te verplaatsen. Klik op de rode, groene of blauwe vierkantjes om in de X/Y/Z-vlakken te verplaatsen.
 * `Draaien` - Sleep aan de rode/groene/blauwe cirkels om rond X/Y/Z te draaien. Sleep aan de bol binnen de cirkels om vrij te draaien.
-* `Schaal`- Sleep aan de buitenste rode/groene/blauwe stippen om langs X/Y/Z te schalen. Sleep aan de buitenste rode/groene/blauwe kegels om in de X/Y/Z-vlakken te schalen. Sleep aan de buitenste perzikkleurige cirkel om gelijkmatig te schalen.
+* `Schaal`- Sleep aan de buitenste rode/groene/blauwe kubussen om langs X/Y/Z te schalen. Sleep aan de afgeplatte rode/groene/blauwe bollen om twee assen tegelijk te schalen. Sleep aan de oranje hoek om gelijkmatig te schalen. In de [instellingen](#gizmo-settings) kun je deze hoek verplaatsen, of vervangen door een ring rond de gizmo.
 
 ![](/images/tool_gizmo.webp)
 
@@ -758,11 +825,16 @@ Alleen actief als `Draaipunt` aan staat; bepaalt wat er gebeurt als je één kee
 
 ![](/images/tool_gizmo_settings.webp)
 
+* `Met shading` - Tekent de pijlen, ringen en schaalgrepen met zachte belichting, zoals de navigatorkubus.
 * `Compact` - Wisselt de indeling van de gizmo, met de extra handgrepen buiten of binnen de rotatiebol.
 * `Gizmo-grootte` - De grootte van de gizmo.
 * `Dikte` - De dikte van de lijnen van de gizmo.
 * `Dekking` - De dekking van de gizmo.
-* `Verberg bij interactie` - Of de gizmo tijdelijk verdwijnt terwijl je eraan sleept.
+* `Dekking tijdens slepen` - De dekking van de andere handgrepen terwijl je aan een ervan sleept. Bij 0% verdwijnen ze, zodat je je model ziet.
+* `Schalen over twee assen` - Toont de handgrepen die twee assen tegelijk schalen. Zijn ze verborgen, dan zit de hoek voor uniform schalen dichter bij de gizmo.
+* `Uniforme schaal` - Hoe de handgreep voor uniform schalen eruitziet:
+    * `Hoek` - Kleine hoekgrepen die op een vaste plek rond de gizmo blijven. Met `Positie` kies je welke van de 4 hoeken worden getoond.
+    * `Ring` - Een grote ring rond de gizmo.
 
 -----
 
@@ -827,7 +899,7 @@ Met vlakkengroepen deel je je object op in vlakken met verschillende kleuren. Je
 * `Groep` - De knop toont de huidige vlakkengroep. Tik erop om de beschikbare vlakkengroepen als stalen te zien en er een te kiezen. Tik op een staal om hem te hernoemen, van kleur te veranderen of te verwijderen. `Verwijder ongebruikte` verwijdert de ongebruikte stalen, `Herstellen` verwijdert ze allemaal. Met het plusicoon maak je nieuwe stalen.
 * `Punt` - Schilder op het object om vlakkengroepen te bepalen. Staat '+ Vlakkengroep' aan, dan maakt elke nieuwe streek automatisch een nieuwe vlakkengroep, handig om snel gebieden af te bakenen. Een tik vult het gekozen gebied. De schuifregelaar stelt de straal van de punt in.
 * `Ontspannen` - Strijkt de randen van vlakkengroepen glad. Heel handig voor strakke randen bij quad-remeshen, of om panelen te bepalen bij hard-surface-modelleren. De schuifregelaars bepalen de straal en de intensiteit van het ontspannen.
-* Vormen - Maak vlakkengroepen met vormen in plaats van met een kwast, via `Vergrendelen + straal`, `Lasso`, `Polygoon`, `Lijn`, `Rechthoek` en `Ellips`. Zie [Selectieknoppen](#selection-controls) voor meer informatie.
+* Vormen - Maak vlakkengroepen met vormen in plaats van met een kwast, via `Verankerde straal`, `Lasso`, `Polygoon`, `Lijn`, `Rechthoek`, `Ellips` en `Vorm`. Zie [Selectieknoppen](#selection-controls) voor meer informatie.
 * `Kiezen` - De submodus. Als deze aan staat, wordt de staal gekozen waar de streek begint, en wordt die staal de rest van de streek gebruikt. Heel handig om vlakkengroepen op te schonen: is een vlakkengroep te ver doorgelopen, zet dan `Kiezen` aan, begin een streek op een plek waar de staal klopt en sleep tot aan de rand om de juiste staal opnieuw toe te wijzen.
 
 #### Bovenste werkbalk van Vlakkengroep {#facegroup-top-toolbar}
@@ -845,7 +917,10 @@ Een werkbalk bovenaan de viewport heeft extra knoppen:
 
 #### Instellingen van Vlakkengroep {#facegroup-settings}
 
-Het menu `Gereedschap` haalt vlakkengroepen eruit als nieuwe objecten, met dezelfde opties als `Extraheer` in de [Instellingen van Masker](#mask-settings). Met de knop `Vlakkengroep` bovenaan kies je welke groepen worden geëxtraheerd, en er is een extra schuifregelaar `Spleet`: die verschuift elke rand naar binnen over het oppervlak; een negatieve waarde verschuift hem naar buiten, zodat de delen overlappen. Gebruik voor aangrenzende panelen de helft van de gewenste spleet.
+Het menu `Gereedschap` haalt vlakkengroepen eruit als nieuwe objecten, met dezelfde opties als `Extraheer` in de [Instellingen van Masker](#mask-settings). Met de knop `Vlakkengroep` bovenaan kies je welke groepen worden geëxtraheerd, en er zijn 2 extra opties:
+
+* `Scheiden` - Maakt een apart object voor elke geselecteerde vlakkengroep. Staat dit uit, dan blijven de geselecteerde vlakkengroepen samengevoegd in één object.
+* `Spleet` - Verschuift elke rand naar binnen over het oppervlak; een negatieve waarde verschuift hem naar buiten, zodat de delen overlappen. Gebruik voor aangrenzende panelen de helft van de gewenste spleet.
 
 ### ![](/icons/tool_hide.webp) Verbergen {#hide}
 Verberg of isoleer delen van het object. 
@@ -982,6 +1057,7 @@ Een werkbalk bovenaan de viewport heeft:
 * `Voltooien` - Past de vervorming toe op het object en verwijdert de kooi.
 * `Herstellen` - Verwijdert de kooi en de vervorming.
 * `Dekking` - De weergavedekking van de kooi.
+* `Bedekt` - De weergavedekking van de delen van de kooi die achter het object liggen.
 * `Spiegel zijkant` - Wisselt bij symmetrie welke spiegelkant van de kooi wordt getoond en kan worden aangeklikt, met een eigen `Dekking` voor de verborgen kant.
 * `Rasterpunten` - Welke punten van de kooi je kunt verplaatsen: het hele raster, het oppervlak plus het middelpunt, of alleen het oppervlak.
 * `Rigiditeit` - Hoe stijf de vervorming is, van vloeiend (0%) tot stijf en lineair (100%).
@@ -991,6 +1067,70 @@ Een werkbalk bovenaan de viewport heeft:
 
 #### Instellingen van Rooster {#lattice-settings}
 * `Rolsnelheid` - Dezelfde rolopties als bij het gereedschap [Verplaats](#move-settings), gebruikt bij het verslepen van punten van de kooi.
+
+### ![](/icons/tool_bend.webp) Buigen {#bend}
+Buig een object langs een kromme. Het object strekt zich uit tussen de 2 uiteinden van de kromme en volgt haar als je de punten verplaatst. Ideaal voor staarten, tentakels en hoorns, of om een recht ornament te krommen. Het werkt ook op primitieven, en de buiging blijft live totdat je haar voltooit.
+
+Een buiging gaat meestal zo:
+
+* Selecteer een object en kies het gereedschap Buigen. Langs het object verschijnt een kromme.
+* Zet de kromme, met `Activeren` uit, op de plek waar ze bij het object past. Het object beweegt nog niet.
+* Zet `Activeren` aan en verplaats dan de punten van de kromme om het object te buigen.
+* Tik op `Voltooien` als het resultaat je bevalt.
+
+#### Werkbalk van Buigen {#bend-toolbar}
+
+* `Activeren` - Buigt het object met de kromme mee. Staat dit uit, dan beweegt de kromme zonder het object te buigen, zodat je haar eerst op haar plek kunt zetten.
+* `Snap` - Klikt de kromme vast op andere objecten, met dezelfde opties `Snap` en `Conformeren` als bij de [Buis](#tube-top-toolbar).
+* `Curvetype` - Hoe de kromme door haar punten loopt, zie [curvetypes](stroke.md#bezier).
+
+Zolang `Activeren` uit staat:
+
+* `Herstellen` - Zet de kromme terug op haar standaardplek.
+* `Auto-passen` - Legt de kromme door het midden van het object.
+* `Op oppervlak` - Legt de kromme langs het object, zodat ze het oppervlak volgt.
+* `Midden` - De punten die je sleept, komen in het midden van het object onder de aanwijzer terecht, in plaats van op het oppervlak.
+
+Zolang `Activeren` aan staat:
+
+* `Voltooien` - Past de buiging toe op het object en verwijdert de kromme.
+* `Herstellen` - Verwijdert de buiging.
+* ![](/icons/eye_open.webp) - Toont of verbergt de buiging, om met het origineel te vergelijken.
+* `Curve spiegelen` - Verwisselt de 2 uiteinden van de kromme. De vorm verandert er niet door.
+* `Radius` - Schaalt het object langs de kromme: één waarde voor de hele kromme, één voor elk uiteinde, of één per punt.
+* `Draai` - Verdraait het object langs de kromme, met dezelfde keuzes.
+* `Vloeiendheid` - Hoe vloeiend de vorm de kromme volgt. Lagere waarden volgen elke doorsnede nauwgezet, voor scherpere versmallingen en insnoeringen; hogere waarden lopen zachter in elkaar over.
+
+De laatste 2 knoppen verschijnen niet bij primitieven:
+
+* `Masker` - De gemaskeerde delen buigen niet mee.
+* `Verbergen` - De verborgen delen buigen niet mee.
+
+### ![](/icons/tool_conform.webp) Conformeren {#conform}
+Sleep een object tegen andere aan en het vormt zich eromheen, in plaats van erdoorheen te gaan. Gebruik het om kleding, riemen, een harnas of een verband passend te maken op een personage. Het werkt ook op vlakken en andere open oppervlakken. Is er een [laag](layers.md#layers) geselecteerd, dan komt het resultaat in die laag.
+
+In de linkerwerkbalk kies je hoe je het object beweegt:
+
+* `Transformeren` - Sleep het object direct, zoals met het gereedschap [Transformeren](#transform). De handgreep eromheen heeft een ronde stip om te draaien en een vierkante om te schalen.
+* `Elastisch` - Trek aan een deel van het object met een elastische afname, zoals het gereedschap [Elastisch](#elastic).
+* `Gizmo` - Verplaats, draai en schaal het object met de gizmo.
+* `Falloff` - Ook de gizmo, maar het effect neemt af met de afstand.
+
+#### Werkbalk van Conformeren {#conform-toolbar}
+
+* `Voltooien` - Rondt af en behoudt de huidige vorm.
+* `Snap` - (alleen `Transformeren`) Het object volgt het oppervlak onder je vinger en draait ermee mee.
+* `Omwikkelen` - Trekt de mesh op de oppervlakken in de buurt. Tik nog eens om hem er dichter tegenaan te trekken.
+* `Aantrekken` - Trekt de nabije delen van de mesh naar andere oppervlakken toe terwijl je sleept. Bij 0% botst de mesh alleen, zonder te blijven plakken.
+* `Rigiditeit` - Hoeveel weerstand het object biedt tegen de vervorming. Verhoog het voor harde delen zoals een harnas, verlaag het voor stof.
+* `Detail` - Hoe fijn het object kan vervormen. Hogere waarden volgen kleinere vormen, maar zijn trager.
+* `Zelfbotsing` - Voorkomt dat het object door zichzelf heen gaat.
+* `Masker` - De gemaskeerde delen vervormen niet.
+* `Verbergen` - De verborgen delen worden genegeerd.
+
+::: tip
+De instellingen gelden voor de volgende keer dat je sleept. Sluit het object niet strak genoeg aan, verhoog dan `Aantrekken` en `Detail`, verlaag `Rigiditeit`, en sleep opnieuw of tik op `Omwikkelen`.
+:::
 
 ### ![](/icons/tool_view.webp) Bekijken {#view}
 Dit "gereedschap" doet niets bijzonders: het is gewoon een manier om het model te bekijken zonder je scène te wijzigen.

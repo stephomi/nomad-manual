@@ -239,7 +239,7 @@ De verfkleur wordt met de matcap vermenigvuldigd: heb je een zwarte of grijze ma
 
 Kunstenaars gebruiken deze modus graag om te sculpten, omdat ze zich dan volledig op de vorm en de geometrie kunnen richten.
 
-Tik op de bol om een afbeeldingenbrowser te openen. Je kunt ook je eigen matcap toevoegen: eigenlijk elke foto, render of zelfs schildering van een bol die strak tot een vierkant is bijgesneden, is bruikbaar. Online vind je veel matcapbibliotheken; een handige bron is de [nidorx matcap library](https://github.com/nidorx/matcaps).
+Tik op de bol om een afbeeldingenbrowser te openen. Je kunt ook je eigen matcap toevoegen: eigenlijk elke foto, render of zelfs schildering van een bol die strak tot een vierkant is bijgesneden, is bruikbaar. ZBrush-materialen (.zmt) werken ook. Online vind je veel matcapbibliotheken; een handige bron is de [nidorx matcap library](https://github.com/nidorx/matcaps).
 
 ### Gebruik globale MatCap {#matcap-global}
 

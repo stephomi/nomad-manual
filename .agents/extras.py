@@ -54,10 +54,6 @@ def layers():
     prepare("boringhead")
     ov.send([{"do": "action", "name": "menu_layers"}, {"do": "wait", "frames": 5}])
     shot("layers_menu", "--panel", "Layers")
-    expand = ov.widget(ov.send([{"do": "find", "type": "button", "in": "Layers"}])[0], lambda w: w.get("icon") == "sort_right.png")
-    ov.send([{"do": "click", "id": expand["id"]}, {"do": "wait", "frames": 5}])
-    shot("layers_expand", "--panel", "Layers")
-    ov.send([{"do": "click", "id": expand["id"]}, {"do": "wait", "frames": 5}])
     # the More popup of the active layer, both tabs side by side
     more = ov.widget(ov.send([{"do": "find", "type": "button", "in": "Layers"}])[0], lambda w: w.get("icon") == "more.png")
     ov.send([{"do": "click", "id": more["id"]}, {"do": "wait", "frames": 5}])

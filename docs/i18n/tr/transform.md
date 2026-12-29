@@ -54,7 +54,7 @@ Etkinleştirildiğinde ölçek, üç eksende de aynı olan tek bir değerdir. X,
 Seçimin sınırlayıcı kutusunun dünya birimi cinsinden boyutu ve merkezi. Birden fazla nesne seçiliyse, kutu hepsini kapsar.
 
 * `Büyüklük` - Genişlik, yükseklik ve derinlik. Bağlantı düğmesi açıkken bir boyutu değiştirmek diğer ikisini de aynı oranda ölçeklendirir ve oranlar korunur.
-* `Ortalanmış` - Sınırlayıcı kutunun merkezi. Hedef düğmesi, seçimi merkezi dünya orijinine gelecek şekilde taşır.
+* `Merkez` - Sınırlayıcı kutunun merkezi. Hedef düğmesi, seçimi merkezi dünya orijinine gelecek şekilde taşır.
 
 ::: tip
 `Büyüklük`, bir nesneye gerçek dünyadaki boyutunu vermenin en hızlı yoludur; örneğin bir 3d baskı öncesinde: istediğiniz yüksekliği girin, bağlantı da oranları korusun.

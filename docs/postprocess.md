@@ -67,15 +67,15 @@ This option requires the [Lit (PBR)](shading.md#pbr) shading mode.
 
 Global illumination simulates how light bounces between surfaces, eg a red wall will cast red onto a nearby white object. This can hugely enhance the realism of a render when used with ambient occlusion and reflections. Like reflections, it requires the [Lit (PBR)](shading.md#pbr) shading mode.
 
-`Strength` - The intensity of the global illumination. 
-
+* `Strength` - The intensity of the global illumination.
+* `Backface bounce` - Let light bounce off the back of the objects in the foreground. Turn it off if colors from the lit side of an object bleed through its shadow.
 
 
 | SSGI off                   | SSGI on                   |
 | :------------------------: | :-----------------------: |
 | ![](/images/ssgi_off.webp) | ![](/images/ssgi_on.webp) |
 
-_A spotlight is behind the sphere, aimed at the ceiling. With SSGI off, only the ceiling is lit. WIth SSGI on, light bounces from the ceiling to the walls to the sphere._
+_A spotlight is behind the sphere, aimed at the ceiling. With SSGI off, only the ceiling is lit. With SSGI on, light bounces from the ceiling to the walls to the sphere._
 
 ## ![](/icons/postprocess_ssao.webp) Ambient Occlusion (SSAO) {#ambient-occlusion-ssao}
 Ambient occlusion will darken areas where the light has less chance of reaching (corners, etc).
@@ -215,7 +215,8 @@ A sharpen effect similar to that in Photoshop or photo processing apps.
 Simulate retro game pixel art. This effect overrides the [Render resolution](#resolution-multiplier).
 
 * `Slider` - size of the pixels
-* `Allow frame sampling` - if you get lots of black pixels, try turning this on. Without it, the pixel art effect turns off [frame sampling](#max-frame-sampling).
+* `Color levels` - reduce the image to a few flat color steps, like the limited palettes of old consoles. The value is the number of steps for each of the red, green and blue channels. Use its checkbox to turn it on.
+* `Dithering` (_color levels only_) - mix neighboring pixels in a pattern to hide the bands between 2 color steps. At 0% the steps stay flat.
 
 | Pixel off                   | Pixel on                   |
 | :-------------------------: | :------------------------: |

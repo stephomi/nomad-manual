@@ -217,31 +217,29 @@ Deja el puntero quieto al final de un trazo para convertirlo en una línea recta
 ### ![](/icons/stylus.webp) Utilice muestras de entrada adicionales {#use-extra-input-samples}
 Usa las muestras de entrada adicionales que proporciona el dispositivo. Desactívalo si tus trazos salen dentados o la presión no se comporta bien. Esta opción no aparece en iOS.
 
-### ![](/icons/tool_mask.webp) Máscara {#mask}
+### En el fondo {#smooth}
+Elige las herramientas a las que se aplica: `Suavizar`, `Máscara`, `Ocultar` y `Grupo de caras`. Mantén pulsado el atajo o el botón de la herramienta y arrastra desde el fondo para dibujar un lazo. `Suavizar` lo dibuja con la herramienta [Seleccionar](tools.md#select).
 
-![](/images/interface_gesture_mask.webp)
+Si está desactivado, el arrastre empieza un [trazo aéreo](#allow-air-stroke) si está permitido; si no, mueve la cámara. Cada [atajo de teclado](#context-menu) puede cambiar este ajuste.
 
-`Atajos de un toque` - Activa los siguientes atajos de un toque sin tener que mantener pulsado el botón de máscara. Permite estos gestos:
+### Atajos de un toque {#mask}
+Usa los atajos de `Máscara` y `Ocultar` con un solo toque, sin tener que mantener pulsado su botón.
+
+Con la herramienta Máscara:
 * toca el fondo para invertir la máscara
 * toca una zona enmascarada para difuminar la máscara
 * toca una zona sin máscara para hacer más nítida la máscara
 
-#### Pulsación larga {#toggle-mask-selmask}
-![](/images/interface_gesture_togglemask.webp)
+#### ![](/icons/tool_hide.webp) Ocultar {#hide}
+Con la herramienta Ocultar:
+* toca el fondo para invertir las caras ocultas
+* toca la malla para ocultar la parte tocada
 
-Una pulsación larga con la herramienta Máscara cambia entre el pincel de máscara y el lazo (Sel. máscara):
-* `Pulsación larga - Esculpir` - Mantén pulsado y sigue arrastrando: el trazo se dibuja con el otro modo, y el anterior vuelve al terminar el trazo.
-* `Pulsación larga - Alternar` - Mantén pulsado y suelta sin moverte para cambiar entre los dos.
+### Pulsación larga + arrastrar {#toggle-mask-selmask}
+Elige las herramientas a las que se aplica: `Suavizar`, `Máscara` y `Ocultar`. Mantén pulsado y sigue arrastrando: `Máscara` y `Ocultar` cambian entre el pincel y el lazo, y `Suavizar` cambia a la herramienta [Seleccionar](tools.md#select). La anterior vuelve al terminar el trazo.
 
-### ![](/icons/tool_smooth.webp) Suavizar {#smooth}
-`Pulsación larga - Lazo` - Una pulsación larga con la herramienta Suavizar cambia a la herramienta Seleccionar mientras dura el trazo de selección.
-
-### ![](/icons/tool_hide.webp) Ocultar {#hide}
-![](/images/interface_gesture_hide.webp)
-
-`Atajos de un toque` activa estos atajos con la herramienta Ocultar:
-* Toca un grupo de caras para ocultarlo
-* Toca un espacio vacío para invertir los polígonos ocultos
+### Pulsación larga + soltar {#long-press-release}
+Elige las herramientas a las que se aplica: `Máscara` y `Ocultar`. Mantén pulsado y suelta sin moverte para cambiar entre el pincel y el lazo, y quedarte ahí.
 
 ### ![](/icons/finger3.webp) Tres dedos {#three-fingers}
 ![](/images/interface_gesture_threefingers.webp)
@@ -269,6 +267,8 @@ En un Mac, `Dos dedos` elige qué hacen dos dedos sobre el panel táctil. Pelliz
 * `Desactivado` - Desplazarse con dos dedos hace zoom, como la rueda del ratón. Los dedos no se leen por separado.
 * `Desplazar` - Dos dedos desplazan la vista, y al levantar uno de ellos se orbita. Igual que en una tableta.
 * `Orbitar` - Dos dedos orbitan la vista, y al levantar uno de ellos se desplaza.
+
+`Editor de curvas` elige qué hace el desplazamiento con dos dedos en los editores de curvas y de formas: `Zoom`, como la rueda del ratón, o `Desplazar`.
 
 ### Accesibilidad {#accessibility}
 
@@ -380,13 +380,7 @@ Si está activado, puedes fijar los fotogramas por segundo que renderiza Nomad.
 Las demás opciones de interfaz que antes estaban aquí ahora se encuentran en la pestaña [Interfaz](#interface).
 
 ### ![](/icons/turntable.webp) Plataforma giratoria {#gif-turntable}
-Nomad puede exportar un gif animado de la escena girando. Ten en cuenta que, por las limitaciones del formato gif, la calidad es baja. Grabar la pantalla suele ser un método mejor.
-
-* `Duración` - cuántos segundos dura la animación
-* `Máx. muestreo de fotogramas` - Muchos de los efectos de renderizado de alta calidad de Nomad se obtienen combinando varios fotogramas. Este regulador fija cuántos fotogramas se combinan, y su casilla lo activa o desactiva.
-* `Centro de rotación` - alrededor de qué gira la cámara: `Mantener actual` conserva el pivote actual, `(0, 0, 0)` usa el centro del mundo, `Escena` el centro de la escena.
-* `Fondo transparente` - Usa la opción de transparencia para los gifs. Ten en cuenta que los gifs solo admiten transparencia de 1 bit, así que los bordes pueden verse muy dentados.
-* `Exportar (GIF)` - inicia la exportación del gif.
+La exportación de la plataforma giratoria ahora tiene su propia pestaña en el menú Archivos; consulta [Plataforma giratoria](files.md#turntable).
 
 ### ![](/icons/postprocess.webp) Posprocesado {#post-process}
 * `Filtrado` - Opción de depuración
@@ -406,7 +400,17 @@ Nomad puede exportar un gif animado de la escena girando. Ten en cuenta que, por
 * `Registros` - Abre una ventana de registros
 * `Registrar eventos` - Escribe tus eventos de puntero (dedo, lápiz, ratón) en la ventana de registros, para investigar problemas de entrada.
 * `FPS` - añade un contador de fotogramas por segundo a las estadísticas de la vista.
+* `Memoria` - abre el panel [Memoria](#memory).
 * `Ventana de valoración de la app` - Opción de depuración, en iOS y Android.
+
+### ![](/icons/ram.webp) Memoria {#memory}
+Un panel que muestra qué usa la memoria de tu dispositivo: la escena, el historial, las texturas, el render... Es un buen sitio donde mirar cuando Nomad te avisa de que queda poca memoria. También puedes abrirlo tocando las [estadísticas](settings.md#stats-memory-tap) de memoria en el visor.
+
+* `Línea de tiempo` - Cómo ha cambiado la memoria con el tiempo. Toca el gráfico para ver un momento anterior.
+* `Desglose` - Un mapa de la memoria, en el que los bloques más grandes usan más. Pasa el cursor sobre un bloque para ver sus detalles.
+* `Pausa` - Detiene las actualizaciones, para mirar con más calma.
+* `Mostrar detalles en las estadísticas` - Muestra también las categorías en las [estadísticas](settings.md#stats-memory) del visor.
+* `Mostrar FPS` - Muestra los fotogramas por segundo.
 
 ### ![](/icons/image.webp) Iconos personalizados {#custom-icons}
 Sustituye los iconos de Nomad por tus propios archivos png.

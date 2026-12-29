@@ -24,14 +24,18 @@ I pulsanti in alto limitano le zone in cui si applicano le operazioni:
 
 ## Levigatura {#smoothing}
 
-* `Mantieni volume` - Leviga senza far restringere la superficie. Il pulsante a ingranaggio contiene i valori `Restringi` e `Gonfia` usati per farlo.
+I pulsanti in alto cambiano il comportamento dei cursori sottostanti:
+
 * `Mantieni bordi` - I vertici sul bordo della mesh (il contorno di un buco) restano fermi.
-* `Levigatura stabile` - Cerca di rendere la levigatura indipendente dalla topologia. Funziona meglio quando la densità dei poligoni varia molto.
+* `Bordo netto` - I confini tra i [gruppi di facce](tools.md#facegroup) scorrono solo lungo sé stessi, così ogni gruppo mantiene il suo contorno.
+* `Uniforme` - Adatta la levigatura alla dimensione locale dei poligoni, così le zone grossolane non si levigano più in fretta di quelle dense. Usalo quando la densità dei poligoni varia molto.
+* `Mantieni angoli` - Con `Bordo netto` attivo, i confini restano fissi dove girano più di questo angolo, così gli angoli restano netti mentre i lati si levigano. Usa la sua casella di spunta per attivarlo.
+
+Poi trascina un cursore:
+
 * `Leviga` - Leviga la superficie. Trascina verso sinistra per `Aumenta nitidezza` invece.
-* ![](/icons/group.webp) `Leviga` - Leviga i confini tra i [gruppi di facce](tools.md#facegroup), raddrizzando i contorni frastagliati dei gruppi. Trascina verso sinistra per renderli più netti.
+* `Mantieni volume` - Leviga senza far restringere la superficie. Trascina verso sinistra per `Aumenta nitidezza` invece.
 * `Rilassa` - Uniforma i poligoni, mantenendo la forma.
-* ![](/icons/group.webp) `Rilassa` - Rilassa i poligoni lungo i confini dei gruppi di facce.
-* `Mantieni angoli` - Con `Leviga` e `Rilassa` dei gruppi di facce, i confini restano fissi dove girano più di questo angolo, così gli angoli restano netti mentre i lati si levigano. Usa la sua casella di spunta per attivarlo.
 
 ## Polish {#polish}
 
@@ -39,7 +43,9 @@ Appiattisce la superficie in sfaccettature pulite, come lo strumento [Polish](to
 
 ## Gonfia {#inflate}
 
-Spinge la superficie verso l'esterno lungo le sue normali, o verso l'interno quando trascini a sinistra. `Normale` (`Rilassa`) rilassa i poligoni nello stesso momento, così non si stirano; usa la sua casella di spunta per disattivarlo.
+* `Gonfia` - Spinge la superficie verso l'esterno lungo le sue normali, o verso l'interno quando trascini a sinistra.
+* `Palloncino` - Gonfia in modo più tondo e morbido, come se soffiassi aria nell'oggetto. Trascina verso sinistra per restringerlo: le parti sottili come le braccia si restringono più lentamente dei grandi volumi, quindi resistono più a lungo. Richiede che `Normale (Rilassa)` sia attivo.
+* `Normale (Rilassa)` - Ammorbidisce la direzione in cui si muove la superficie, così i piccoli dettagli non esplodono in ogni direzione. Alza il valore per un risultato più uniforme, o usa la sua casella di spunta per disattivarlo.
 
 ## Regolazioni del colore {#color-adjustments}
 

@@ -41,49 +41,14 @@
 
 ## משאבים מהקהילה {#community-resources}
 
-<style>
-.video-grid {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-.video-grid iframe {
-  width: 100%;
-  aspect-ratio: 16/9;
-  border: 0;
-}
-</style>
+ב-YouTube יש המון מדריכי וידאו ל-Nomad, הנה כמה קישורים מצוינים:
 
-<div class="video-grid">
+* [Dave Reed](https://www.youtube.com/@drugfreedave) - [קורס מזורז למתחילים](https://www.youtube.com/watch?v=69m86ICy2Q4), [דמות בסגנון Kawaii](https://www.youtube.com/watch?v=Jm18bkWsAW0)
+* [Small Robot Studio](https://www.youtube.com/@SmallRobotStudio) - [Nomad למתחילים](https://www.youtube.com/watch?v=J644wXoTiww), [סימטריה ושיקוף](https://www.youtube.com/watch?v=vw3qpp81rF0)
+* [Glen Southern (SouthernGFX)](https://www.youtube.com/@SouthernGFX) - [הסדרה Nomad למתחילים](https://www.youtube.com/watch?v=bEh0WxRoOmg), [תשובות לשאלות שלכם](https://www.youtube.com/watch?v=0Mj_yietOKI)
+* [Nebenzu](https://www.youtube.com/@nebenzu) - [קורס אותיות תלת־ממדיות](https://www.youtube.com/playlist?list=PLCfNFqVeOd4H1nZ3siMScEb7OdJS5lycY), [קורס טכניקות](https://www.youtube.com/playlist?list=PLCfNFqVeOd4G8qlp5kvTAOKnPADt5OVnA)
+* [DM Art classes](https://www.youtube.com/@dmartclasses8831) - [מדריך למתחילים, חלק 2: פרימיטיבות, טופולוגיה, הצללה](https://www.youtube.com/watch?v=5VO0ZqyopGo)
+* [Holger Schönischka (ProcreateFX)](https://www.youtube.com/@ProcreateFX/videos) - [הוספת טקסטורות](https://www.youtube.com/watch?v=BPw16T6Ayck), ואוסף ענק של טיפים וטריקים
+* [Laurent Briere](https://www.youtube.com/@LaurentBRIERE) - [מברשות אלפא ועקומת הדעיכה](https://www.youtube.com/watch?v=LMom2pNzJXU)
 
-<div>
-<h3>Dave Reed</h3>
-<iframe src="https://www.youtube.com/embed/Jm18bkWsAW0?si=Hnt3tdsRf_doFdZq" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Glen Southern</h3>
-<iframe src="https://www.youtube.com/embed/0Mj_yietOKI?si=-XhtDM-oZcMRAfnJ" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>ProcreateFX</h3>
-<iframe src="https://www.youtube.com/embed/BPw16T6Ayck?si=q2WlYGp63OpukkuU" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Laurent Briere</h3>
-<iframe src="https://www.youtube.com/embed/LMom2pNzJXU?si=-ucaRBlF97D6cO24" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Small Robot Studio</h3>
-<iframe src="https://www.youtube.com/embed/vw3qpp81rF0?si=xs0Thy6kEGvHVi3q" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>DM Art classes</h3>
-<iframe src="https://www.youtube.com/embed/5VO0ZqyopGo?si=rtOLMvjwjCfPsdb4" allowfullscreen></iframe>
-</div>
-
-</div>
+שווה להציץ בערוצים של היוצרים האלה, הם מעלים מדריכים חדשים לעתים קרובות.

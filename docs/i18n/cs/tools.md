@@ -23,7 +23,7 @@ Nástroje Nomadu jsou v panelu nástrojů barevně rozlišené (pro prosté popi
 * <span class=stamp>**Razítka**</span> (Razítko, VDM)
 * <span class=selection>**Nástroje založené na výběru**</span>, kde se nejdřív nakreslí 2d maska a pak proběhne operace (Oříznout, Rozdělit, Projekt)
 * <span class=creation>**Nástroje pro tvorbu**</span> (Trubka, Soustruh, Vložit)
-* <span class=transform>**Transformační nástroje**</span> (Přeměnit, Gizmo, Uspořádat, Mřížka)
+* <span class=transform>**Transformační nástroje**</span> (Přeměnit, Gizmo, Uspořádat, Mřížka, Ohyb, Přilnutí)
 * <span class=misc>**Různé nástroje**</span> (Skupina ploch, Skrýt)
 * <span class=view>**Nástroje pro zobrazení**</span> (Pohled, Měřit, Vybrat)
 
@@ -66,9 +66,13 @@ Klepněte na tlačítko tvaru v levém panelu nástrojů (ukazuje aktuální tva
 * `Křivka` - (jen Projekt) - Křivka kreslená od ruky pro projekci
 * `Cesta` - (jen Projekt) - Křivka definovaná body. Více v části [Úprava tvaru](#shape-editing) níže.
 * `Čára` - Tažením nakreslíte čáru, která určí rovinný řez. Ve výchozím stavu se operace na síti provede hned, pokud to nechcete, změňte volbu `Upravit` (dlouhý stisk nebo přejetí po ikoně čáry)
-* `Pás` - Pruh mezi dvěma rovnoběžnými vodítky s přechodem napříč. `Rozšířit` zachová plnou hodnotu i za vzdálenějším vodítkem, místo aby skončila na okraji pásu, `Obrátit` prohodí vodítko, od kterého přechod začíná.
+* `Pás` - Pruh mezi dvěma rovnoběžnými vodítky s přechodem napříč. `Obrátit` prohodí vodítko, od kterého přechod začíná, a `Rozšířit` určuje, co se stane za vodítky:
+    * `Rozšířit: vyp.` - Skončí na okraji pásu.
+    * `Rozšířit: jedna` - Vzdálenější strana dostane plnou hodnotu.
+    * `Rozšířit: obě` - Pokračuje i bližší strana, s hodnotou ze začátku přechodu.
 * `Obdélník` -  Tažením nakreslíte úhlopříčku, která určí rohy obdélníku. Dlouhým stiskem nebo přejetím zobrazíte volbu `Upravit`, `Čtverec` pro vynucení čtvercového tvaru a `Centrovaný`, kdy první klepnutí určí střed obdélníku.
 * `Elipsa` - Tažením nakreslíte úhlopříčku, která určí velikost elipsy. Dlouhým stiskem nebo přejetím zobrazíte volbu `Upravit`, `Kruh` pro vynucení kruhového tvaru a `Centrovaný`, kdy první klepnutí určí střed elipsy.
+* `Tvar` - Tažením umístíte tvar z knihovny tvarů. Panel nástrojů v horní části výřezu ukazuje aktuální tvar, klepnutím na něj vyberete jiný. Je to stejná knihovna jako u primitiva [Tvar](scene.md#shape), takže můžete importovat vlastní soubory SVG.
 * `Převrátit` - Převrátí masku tvaru nebo směr nástroje Projekt.
 
 Většina nástrojů má volbu `Upravit`, která určuje, co se stane, když tvar dokreslíte:
@@ -84,6 +88,17 @@ Většina nástrojů má volbu `Upravit`, která určuje, co se stane, když tva
 * Klepnutím a tažením na úseku křivky nebo čáry vytvoříte nové body.
 * Bod smažete tak, že ho přetáhnete na sousední bod, až zčervená.
 * Ikona koše v rohu ikony polygonu nebo cesty tvar smaže.
+
+Dokud tvar čeká na potvrzení, nabízí panel nástrojů v horní části výřezu další možnosti. Závisejí na tvaru:
+
+* Knihovna tvarů - Nahradí tvar jiným z vaší knihovny.
+* `Upravit` - Otevře tvar v [editoru tvaru](scene.md#shape-editor).
+* Typ křivky - Jak křivka prochází svými body, viz [typy křivek](stroke.md#bezier).
+* `Obrazovka` - Připne tvar k obrazovce, takže za ním můžete pohybovat kamerou.
+* `Přesunout` / `Otočit` / `Škála` - Co smí změnit tažení tvaru 1 nebo 2 prsty. Vypněte například `Škála`, když chcete tvar otočit, aniž byste změnili jeho velikost.
+* `Odsazení` - Rovnoměrně rozšíří nebo zmenší tvar podél jeho obrysu.
+* `Pás` - Udělá z obrysu pruh této šířky. Při 0 se vyplní celý tvar.
+* `Spoj` - Rohy odsazeného tvaru: záporná hodnota je zkosí, 0 je nechá ostré, kladná hodnota je zaoblí.
 
 ### Menu nastavení {#settings-menu}
 
@@ -101,6 +116,7 @@ Mnoho nástrojů má další nastavení v menu `Nástroj` v pravém horním menu
 | ![](/icons/tool_inflate.webp) <br> [Zvětšit](#inflate) | ![](/icons/tool_nudge.webp)   <br> [Posunout](#nudge)     | ![](/icons/tool_stamp.webp)      <br> [Razítko](#stamp)            | [VDM](#vdm)                                                  | ![](/icons/tool_clearLayer.webp) <br> [Smazat vrstvu](#delete-layer) | ![](/icons/tool_tube.webp)    <br> [Trubka](#tube)       |
 | ![](/icons/tool_lathe.webp)   <br> [Soustruh](#lathe)     | ![](/icons/tool_insert.webp)  <br> [Vložit](#insert)   | ![](/icons/tool_transform.webp)  <br> [Přeměnit](#transform)    | ![](/icons/tool_gizmo.webp)     <br> [Gizmo](#gizmo)         | ![](/icons/tool_faceGroup.webp) <br> [Skupina ploch](#facegroup) | ![](/icons/tool_hide.webp)    <br> [Skrýt](#hide)       |
 | ![](/icons/tool_measure.webp) <br> [Měřit](#measure) | [Uspořádat](#arrange)                                      | ![](/icons/tool_remesh.webp)     <br> [Quad Remesher](#quad-remesher) | ![](/icons/tool_select.webp)    <br> [Vybrat](#select)       | ![](/icons/tool_lattice.webp)   <br> [Mřížka](#lattice)     | ![](/icons/tool_view.webp)    <br> [Pohled](#view)       |
+| ![](/icons/tool_bend.webp)    <br> [Ohyb](#bend)       | ![](/icons/tool_conform.webp) <br> [Přilnutí](#conform) |                                                                   |                                                         |                                                         |                                                                     |
 
 ------
 
@@ -114,10 +130,14 @@ Standardní štětec. `Méně` hmotu ubírá.
 
 ![](/videos/tool_brush.mp4)
 
+#### Nastavení štětce {#brush-settings}
+
+* `Zůstat v poloměru` - Vrcholy se nikdy neposunou za poloměr štětce, takže po sobě vysoká intenzita nenechá hroty. Pro silnější účinek volbu vypněte.
+
 ### ![](/icons/tool_move.webp) Přesunout {#move}
 Oblast pod štětcem se ke štětci přichytí, což umožňuje pružnou deformaci. Výběr se během přesunu nemění, takže když štětec odtáhnete a pak ho vrátíte tam, kde jste začali, žádnou deformaci neuvidíte.
 
-Vedlejší režim je `Normální` a posouvá oblast pod štětcem ve směru normály povrchu.
+Vedlejší režim je `Normála` a posouvá oblast pod štětcem ve směru normály povrchu.
 
 Tento štětec se hodí jak na velké deformace, tak na pečlivé drobné úpravy.
 
@@ -125,7 +145,7 @@ Tento štětec se hodí jak na velké deformace, tak na pečlivé drobné úprav
 
 * `Poloměr (Pozadí)` - Jak daleko od okraje modelu můžete být, abyste ještě modelovali; hodí se při práci na siluetě objektu. Odškrtněte ho, pokud chcete uchopovat jen tehdy, když začnete na modelu.
 * `Pouze vrchol stejné strany` - Ignoruje vrcholy, které směřují opačně, než je směr deformace.
-* `Směr` - Používá ho vedlejší režim `Normální` a určuje, zda tah povrch vytlačí, nebo vtáhne:
+* `Směr` - Používá ho vedlejší režim `Normála` a určuje, zda tah povrch vytlačí, nebo vtáhne:
     * `Automaticky` - Vybere za vás jednu ze dvou metod níže podle úhlu normály povrchu.
     * `Normální 3D` - Porovná polohu ukazatele na obrazovce s normálou povrchu, jak ji vidí kamera.
     * `XY` - O vytlačení či vtažení rozhoduje poloha ukazatele na obrazovce (nahoru/dolů, vlevo/vpravo).
@@ -138,7 +158,7 @@ Tento štětec se hodí jak na velké deformace, tak na pečlivé drobné úprav
 ### ![](/icons/tool_drag.webp) Táhnout {#drag}
 Oblast pod štětcem se ke štětci přichytí, což umožňuje pružnou deformaci. Na rozdíl od nástroje Přesunout se výběr během tahu průběžně aktualizuje, takže můžete vytahovat delší, hadovité tvary, zvlášť se zapnutou dynamickou topologií.
 
-Vedlejší režim je `Normální` a posouvá oblast pod štětcem ve směru normály povrchu.
+Vedlejší režim je `Normála` a posouvá oblast pod štětcem ve směru normály povrchu.
 
 Tento štětec se hodí na volnější, gestické změny tvaru.
 
@@ -151,7 +171,7 @@ Táhnout má stejná nastavení jako [Přesunout](#move-settings): `Poloměr (Po
 ### ![](/icons/tool_elastic.webp) Elastický {#elastic}
 Uchopí a táhne povrch jako [Přesunout](#move), ale s pružnou deformací: místo aby tah skončil na okraji štětce, plynule slábne se vzdáleností napříč objektem, trochu jako když natahujete gumu. Poloměr štětce určuje, jak široký tah bude.
 
-Vedlejší režim je `Normální` a posouvá oblast pod štětcem ve směru normály povrchu.
+Vedlejší režim je `Normála` a posouvá oblast pod štětcem ve směru normály povrchu.
 
 Tento štětec se hodí na velké, měkké změny proporcí, které zůstanou hladké.
 
@@ -174,10 +194,10 @@ Vedlejší režim je `Uvolnit`, který vyhlazuje jen drátěný model a snaží 
 * `Uvolnit` - Vyhladí hranice skupin ploch. Pro rychlé vyhlazení hranic použijte intenzitu nad 100 %. `Auto` vyhlazuje jen tehdy, když je zapnutý náhled skupin ploch, `Ne` vyhlazování vypne, `Ano` ho zapne. 
 
 ##### Vrchol {#vertex}
-* `Zachovat objem` - Vyhlazuje, aniž by se povrch smršťoval, takže opakované vyhlazování vaše tvary nevyfoukne. Tlačítko s ozubeným kolem vedle obsahuje hodnoty `Zmenšit` a `Zvětšit`, které se k tomu používají.
+* `Zachovat objem` - Vyhlazuje, aniž by se povrch smršťoval, takže opakované vyhlazování vaše tvary nevyfoukne.
 * `Zachovat hranice` - U sítí s otevřenými okraji, například roviny, se mohou rohy vyhladit. Tato volba udrží vrcholy na okraji sítě na místě.
-* `Stabilní vyhlazení` - Snaží se, aby vyhlazení nezáviselo na topologii. Nejlépe funguje při proměnlivé hustotě topologie a s vysokou intenzitou vyhlazení.
 * `Uvolnit` - Totéž co alternativní režim Uvolnit v levém panelu nástrojů.
+* `Rovnoměrné vyhlazení` - Přizpůsobí vyhlazení místní velikosti polygonů, takže se hrubé oblasti nevyhlazují rychleji než husté. Nejlépe funguje při proměnlivé hustotě topologie a s vysokou intenzitou vyhlazení.
 
 ##### Malování {#painting}
 * `Vyhlazování obrazovky` - Tuto volbu použijte pro vyhlazení nezávislé na topologii, a to i při vysokém počtu polygonů. `Auto`, `Ne` nebo `Ano`.
@@ -199,6 +219,8 @@ Podobně jako výběry ve 2d malířských programech můžete masky malovat št
 Na rozdíl od 2d malířských programů je můžete vytvářet i ze skupin ploch a z masek můžete vytvářet novou geometrii operacemi typu vytažení či extrakce. 
 
 ![](/videos/tool_mask1.mp4)
+
+Když maskujete tvarem, který zůstává upravitelný, volba `Náhled` v okně tvaru zobrazí masku na síti už během úprav tvaru. Potvrzením tvaru masku zachováte.
 
  V horní části výřezu se objeví panel nástrojů s dalšími ovládacími prvky. 
 
@@ -277,6 +299,7 @@ Když je zapnutá, vyhladí extrahovaný tvar; lépe funguje při vyšším poč
 * `Rovné` - Obyčejné stěny po stranách extrahovaného tvaru.
 * `Zkosení` - (jen Extrakt s volbou `Kryt`) Šikmý lem na přední hraně. `Zkosení` nastavuje jeho šířku v % výšky `Výška` nebo v jednotkách světa (přepíná se tlačítkem vedle), `Dělení zkosení` ho rozdělí (ve výchozím stavu `Auto`) a křivkou můžete tvarovat jeho profil.
 * `Profil` - Tvaruje stěny profilovou křivkou, s parametrem `Šířka` v % výšky `Výška` nebo v jednotkách světa.
+* `Rohy` - (`Zkosení` a `Profil`) Malé tlačítko vedle šířky zachová podél lemu ostré rohy obrysu, místo aby je zaoblilo.
 * `Maska` - Výška se řídí maskou: rozmazané části masky dostanou nižší výšku, takže vzniknou měkké tvary s proměnlivou výškou.
 * `Dělení stěny` - Počet smyček hran po stranách. S volbou `Auto` zvolí Nomad takový počet dělení, aby vznikly čtvercové polygony odpovídající polygonům maskované oblasti.
 
@@ -295,6 +318,13 @@ Nanáší barvu a vlastnosti materiálu. Více o materiálu se dozvíte v část
 Vedlejší režim je `Vymazat` a barvu odstraňuje.
 
 Kromě tahů štětcem umí Malovat také vyplňovat tvary (`Laso`, `Obdélník`, `Pás`...), viz [Ovládání výběru](#selection-controls).
+
+#### Přechod malby {#paint-gradient}
+U tvarů se malba může napříč tvarem měnit. Okno tahů obsahuje:
+
+* `Přechod` - Křivka, která určuje, jak malba napříč tvarem slábne. U `Pás` můžete křivku zrcadlit kolem středu: upravíte jednu polovinu a druhá ji následuje.
+* `Koncový materiál` - Prolne do druhého materiálu, místo aby malba slábla do ztracena. Tlačítko vedle nadpisu do něj zkopíruje váš aktuální materiál malby.
+* `Rozšířit` - Pokračuje i za obrys: povrch kolem tvaru dostane koncový materiál.
 
 #### Nastavení malování {#paint-settings}
 * `Filtrovat vrstvu` - Funguje jako zámek průhlednosti vrstvy ve Photoshopu nebo Procreate. Když malujete na vrstvu a tato volba je zapnutá, můžete měnit jen místa, kde už barva je; nenamalované oblasti jsou chráněné. Je dostupná jen tehdy, když je vybraná vrstva.
@@ -336,7 +366,7 @@ Planar je ve skutečnosti stejný nástroj jako `Zploštit`, jen se zapnutou vol
 ![](/videos/tool_planar.mp4)
 
 ### ![](/icons/tool_polish.webp) Leštění {#polish}
-Další člen rodiny Zploštit, nastavený tak, aby vyleštil povrchy do čistých rovin. Je to stejný nástroj jako `Zploštit`, jen s jinými výchozími hodnotami v menu [Tah](stroke.md): zapnuté jsou `Stopa za tahem`, `Filtr normál podle oblasti` a `Maskování hloubky`.
+Další člen rodiny Zploštit, nastavený tak, aby vyleštil povrchy do čistých rovin. Je to stejný nástroj jako `Zploštit`, jen s jinými výchozími hodnotami v menu [Tah](stroke.md): zapnuté jsou `Stopa za tahem`, `Filtr normál podle oblasti` a `Filtr hloubky`.
 
 Vedlejší režim je `Vyplnit`, stejně jako u Zploštit.
 
@@ -404,7 +434,7 @@ S volbou `Vyplnit`:
 ### ![](/icons/tool_split.webp) Rozdělit {#split}
 Podobný nástroji [Oříznout](#trim), jen s tím rozdílem, že zatímco Oříznout výběr zahodí, Rozdělit ho zachová jako nový objekt.
 
-Vedlejší režim je `Dělit`: každý kus se zachová jako samostatný objekt, takže překrývající se tvary (například se symetrií) se rozříznou na samostatné části, místo aby se spojily do jedné.
+Vedlejší režim je `Dělit`: každý kus se zachová jako samostatný objekt, takže překrývající se tvary (například se symetrií) se rozříznou na samostatné části, místo aby se spojily do jedné. Je dostupný, jen když je zapnutá symetrie.
 
 #### Nastavení rozdělení {#split-settings}
 
@@ -470,7 +500,7 @@ Vedlejší režim je `Záhyb` a tlačí před sebou záhyb hmoty podél tahu: p�
 
 Klepnutím a tažením zvednete oblast sochy do tvaru vybrané alfy.
 
-Je to jednoduše [nástroj Štětec](#brush) s typem tahu nastaveným na `Zámek + poloměr`. 
+Je to jednoduše [nástroj Štětec](#brush) s [typem tahu](stroke.md#stroke) nastaveným na `Ukotvený poloměr`. 
 
 `Méně` razítko do povrchu vtlačí, místo aby ho z povrchu vytáhlo.
 
@@ -479,8 +509,8 @@ Razítko obvykle funguje nejlépe s geometrií ve vysokém rozlišení. Když na
 
 Oba režimy tahu se hodí na něco jiného. 
 
-* `Zámek + poloměr` má pevnou *výšku*, tažením měníte šířku a natočení razítka. Hodí se na texturu kůže, kde potřebujete stejnou hloubku/výšku, ale různé natočení a velikost, aby se skryly opakující se vzory.
-* `Zámek + intenzita` má pevnou *šířku*, tažením měníte natočení a výšku razítka. Hodí se na nýty, které musí mít všechny stejnou velikost, ale různé natočení a výšku. 
+* `Ukotvený poloměr` má pevnou *výšku*, tažením měníte šířku a natočení razítka. Hodí se na texturu kůže, kde potřebujete stejnou hloubku/výšku, ale různé natočení a velikost, aby se skryly opakující se vzory.
+* `Ukotvená intenzita` má pevnou *šířku*, tažením měníte natočení a výšku razítka. Hodí se na nýty, které musí mít všechny stejnou velikost, ale různé natočení a výšku. 
 
 :::
 
@@ -488,7 +518,7 @@ Oba režimy tahu se hodí na něco jiného.
 
 ### ![](/icons/tool_vdm.webp) VDM {#vdm}
 
-Otiskne mapu vektorového posunutí (VDM). Na rozdíl od alfy, která umí povrch jen zvednout nebo stlačit, ukládá VDM celý 3d tvar, takže dokáže otisknout i převisy, jako jsou uši, rohy nebo stočené listy. Funguje jako [Razítko](#stamp), se stejnými režimy tahu `Zámek + poloměr` a `Zámek + intenzita`.
+Otiskne mapu vektorového posunutí (VDM). Na rozdíl od alfy, která umí povrch jen zvednout nebo stlačit, ukládá VDM celý 3d tvar, takže dokáže otisknout i převisy, jako jsou uši, rohy nebo stočené listy. Funguje jako [Razítko](#stamp), se stejnými režimy tahu `Ukotvený poloměr` a `Ukotvená intenzita`.
 
 `Méně` (`Obrátit`) obrátí hloubku razítka, takže ho vtlačí do povrchu jako formu.
 
@@ -503,6 +533,9 @@ Tlačítkem `Vytvořit` v levém panelu nástrojů si můžete vyrobit vlastní 
 Při modelování na rovině VDM se vyhněte DynTopo, poškozuje UV roviny a zkresluje razítko. Držte se se sochou také dál od okraje roviny, jinak bude mít razítko ostrou hranu.
 :::
 
+#### Nastavení VDM {#vdm-settings}
+
+* `Prolnutí` - Jak plynule se překrývající se razítka spojí na aktivní [vrstvě](layers.md#layers). 0 % zachová ostrý přechod, vyšší hodnoty ho změkčí.
 
 ### ![](/icons/tool_clearLayer.webp) Smazat vrstvu {#delete-layer}
 Tento nástroj umí lokálně resetovat vrstvy; potřebujete aktivní vrstvu, jinak se nic nestane. Maže vymodelovaná data vrstvy a při zapnutém malování i její barvu.
@@ -528,6 +561,7 @@ Levý panel nástrojů nabízí tyto volby:
 
 * `Synchronizovat` - Pokud je aktuální trubka instancovaná a některé podřízené uzly trubky se mezi instancemi liší, tímto je znovu sesynchronizujete.
 * `Zachycení` - Když je zapnuto, režimy křivka a cesta se při kreslení přichytávají k jiným objektům. Když je vypnuto, přichytí se jen první bod a zbytek trubky se nakreslí v této hloubce.
+* `Přilnutí` - Jak těsně trubka při přichycení sleduje povrch. Nižší hodnoty ignorují malé nerovnosti.
 * `Posunutí` - Nastavuje hloubku přichycení; při 0 % se k povrchu přichytí střed průřezu trubky, kladné hodnoty ji od povrchu zvednou, záporné ji sníží. 100 % odpovídá poloměru trubky.
 * `Zobrazit` - Bez kreslení, takže můžete volně pohybovat kamerou.
 * `Křivka` - Volné kreslení trubky od ruky. Má malé rozbalovací menu:
@@ -548,16 +582,28 @@ Když je vybraná trubka, objeví se v horní části výřezu panel nástrojů 
 * `Dokončit` - Převede trubku na běžné polygony, aby se dala modelovat.
 * `Upravit` - Zobrazí body křivky, abyste s nimi mohli pracovat
 * `Zrcadlo` - Přidá zrcadlový opakovač jako rodiče této křivky
-* `Zachycení` - Přichytí body křivky k blízkým povrchům
+* `Zachycení` - Přichytí křivku k blízkým povrchům. Okno určuje, co křivka dělá mezi svými body:
+    * `Body` - K povrchu se přichytí jen řídicí body.
+    * `Normála` - Celá křivka zůstává na povrchu a promítá se na něj podél normály povrchu.
+    * `Zobrazení` - Celá křivka zůstává na povrchu a promítá se na něj ve směru, ze kterého jste se dívali, když jste ji kreslili.
+    * `Průřez` - Z křivky se stane prstenec kolem tvaru, proříznutý přes její dva body.
+* `Přilnutí` - Se zapnutou volbou `Zachycení` určuje, jak těsně křivka sleduje povrch. Nižší hodnoty ignorují malé nerovnosti.
 * `Uzavřeno` - Spojí začátek a konec křivky do smyčky
-* `B-splajn` - Přepíná mezi interpolací Catmull-Rom a B-splajn.
+* `Typ křivky` - Jak křivka prochází svými body: `Catmull-Rom`, `B-splajn`, `Zkosení` nebo `Bézier`, viz [typy křivek](stroke.md#bezier).
 * `Víčko` - Přepíná mezi víčky na obou koncích trubky, jen na začátku nebo na konci, nebo bez víček.
 * `Díra` - Dodá trubce tloušťku a udělá z ní rouru. Přepíná mezi dírou na obou koncích, jen na konci, nebo bez děr. 
 * `Poloměr` - Přepíná mezi jednotným poloměrem, poloměrem na začátku a na konci, nebo poloměrem pro každý bod křivky. Upravují se oranžovými úchyty na křivce.
-* `Vinutí` - Přepíná mezi žádným vinutím, jednotným vinutím, vinutím na začátku a na konci, nebo vinutím pro každý bod křivky. Upravují se růžovými úchyty na křivce.
+* `Zkrut` - Přepíná mezi žádným zkrutem, jednotným zkrutem, zkrutem na začátku a na konci, nebo zkrutem pro každý bod křivky. Upravují se růžovými úchyty na křivce.
 * `Profil` - Přepíná mezi žádným profilem (tedy kruhovým), jednotným profilem, profilem na začátku a na konci, nebo profilem pro každý bod.
 * `Úprava profilu` - Zobrazí editor profilu. Funguje podobně jako nástroje [Úpravy tvaru](#shape-editing), umí ukládat a načítat předvolby profilů a má přepínač, kterým můžete profil upravovat ve 3d prostoru.
-* `Spirála` - Zobrazí menu pro přidání spirálového vinutí trubky. Menu obsahuje volby `Úhel vinutí`, `Posunutí`, `Míra` a `Posun úhlu`.
+* `Spirála` - Ovine trubku kolem její křivky jako pružinu, lano nebo cop. Okno obsahuje:
+    * `Vinutí` - Kolik otáček udělá podél křivky.
+    * `Natočení` - Otočí celou spirálu kolem křivky.
+    * `Rozestup` - Vzdálenost mezi spirálou a křivkou.
+    * `Prameny` - Počet pramenů. `Stěsnat` upraví jejich velikost tak, aby na sebe těsně doléhaly.
+    * `Lano`, `Stuha`, `Cop`, `Návlek` - Jak jsou prameny uspořádané: stočené dohromady, vedle sebe, nebo spletené do plochého či kulatého copu.
+    * `Jádro` - (`Lano` a `Návlek`) Vyplní střed rovnou trubkou.
+    * `Hloubka` a `Tvrdost` - (`Cop` a `Návlek`) Jak daleko a jak ostře prameny přecházejí přes sebe a pod sebou.
 * `Dělení X` - Počet dělení po obvodu trubky, například 4 dělení vytvoří čtvercovou trubku. 
 * `Konstantní hustota` - Když je zapnuto, polygony zůstanou čtvercové. Když je vypnuto, můžete nastavit `Dělení Y` po délce trubky.
 * `...` - Menu nastavení trubky.
@@ -572,14 +618,14 @@ Pod panelem nástrojů je přepínač mazání bodů křivky. Když přetáhnete
 
 #### Nastavení trubky {#tube-settings}
 * `Primitivum` - Tlačítka pro zapnutí/vypnutí UV nebo pro dokončení trubky.
-* `Post-pododdíl` - Zkratka pro nastavení úrovně multirezoluce před dokončením.
-* `Lineární poddělení` - Zkratka pro nastavení úrovně lineárního poddělení před dokončením. 
+* `Bez přehybů` - Stlačí vnitřní stranu těsných ohybů, aby se trubka nepřekládala sama přes sebe.
+* `Následné dělení` - Zkratka pro nastavení úrovně multirezoluce před dokončením. Každá úroveň má pak malé tlačítko, které určuje, jak se dělí, viz [Následné dělení](scene.md#post-subdivision).
 * `Dělení X` - Totéž co Dělení X v panelu nástrojů.
 * `Dělení Y` - Totéž co Dělení Y v panelu nástrojů.
 * `Křivka (Opakovač)` - Převede trubku na [křivkový opakovač](scene.md#curve)
 
 ::: tip
-Dělení 4 a Post-pododdíl 3 vytvoří hladké trubky se zaoblenými konci, vhodné na červy, hady a části těla.
+Dělení 4 a Následné dělení 3 vytvoří hladké trubky se zaoblenými konci, vhodné na červy, hady a části těla.
 :::
 
 
@@ -623,15 +669,14 @@ Když je vybraný soustruh, objeví se v horní části výřezu panel nástroj�
 * `Uzavřeno` - Spojí začátek a konec křivky do smyčky
 * `Víčko` - Když je Uzavřeno vypnuté, přepíná mezi víčky na obou koncích, jen na začátku nebo na konci, nebo bez víček.
 * `Díra` - Dodá soustruhu tloušťku a udělá z něj rouru. Přepíná mezi dírou na obou koncích, jen na konci, nebo bez děr. 
-* `B-splajn` - Přepíná mezi interpolací Catmull-Rom a B-splajn.
+* `Typ křivky` - Jak křivka prochází svými body: `Catmull-Rom`, `B-splajn`, `Zkosení` nebo `Bézier`, viz [typy křivek](stroke.md#bezier).
 * `Dělení X` - Počet dělení po obvodu soustruhu, například 4 dělení vytvoří soustruh se čtvercovým profilem. 
 * `Konstantní hustota` - Když je zapnuto, polygony zůstanou čtvercové. Když je vypnuto, můžete nastavit `Dělení Y` po délce trubky.
 * `...` - Menu nastavení soustruhu.
 
 #### Nastavení soustruhu {#lathe-settings}
-* `Primitivum` - Tlačítka pro zapnutí/vypnutí UV nebo pro dokončení trubky.
-* `Post-pododdíl` - Zkratka pro nastavení úrovně multirezoluce před dokončením.
-* `Lineární poddělení` - Zkratka pro nastavení úrovně lineárního poddělení před dokončením. 
+* `Primitivum` - Tlačítka pro zapnutí/vypnutí UV nebo pro dokončení soustruhu.
+* `Následné dělení` - Zkratka pro nastavení úrovně multirezoluce před dokončením. Každá úroveň má pak malé tlačítko, které určuje, jak se dělí, viz [Následné dělení](scene.md#post-subdivision).
 * `Dělení X` - Totéž co Dělení X v panelu nástrojů.
 * `Dělení Y` - Totéž co Dělení Y v panelu nástrojů.
 * `Křivka (Opakovač)` - Převede profil křivky na [křivkový opakovač](scene.md#curve)
@@ -639,7 +684,29 @@ Když je vybraný soustruh, objeví se v horní části výřezu panel nástroj�
 ### ![](/icons/tool_insert.webp) Vložit {#insert}
 Umístí objekt na povrch jiného objektu. Používá se podobně jako Razítko, ale pro plné 3d tvary.
 
-Když v levém panelu nástrojů vyberete primitivum, klepnutím a tažením na libovolném povrchu umístíte primitivum na místo klepnutí a tažením určíte jeho velikost. Jakmile tažení dokončíte, Vložit se přepne do režimu [Přeměnit](#transform).
+V panelu nástrojů v horní části výřezu vyberte, co chcete vložit, a pak klepněte a táhněte na libovolném povrchu: objekt se umístí tam, kam klepnete, a tažením určíte jeho velikost. Během tažení Vložit předá řízení nástroji [Přeměnit](#transform), takže se v levém panelu nástrojů zobrazí jeho tlačítka.
+
+#### Přednastavení pro vkládání {#insert-presets}
+
+První tlačítko panelu nástrojů ukazuje, co se chystáte vložit. Klepnutím na něj otevřete přednastavení, která obsahují [primitiva](scene.md#primitives) i vaše vlastní sítě:
+
+* `Uložit jako přednastavení` - Uloží vybraný objekt, abyste ho mohli vložit do libovolného projektu.
+* Importovat - Přidá soubory se sítěmi z vašeho zařízení. Fungují i štětce `.zbp` ze ZBrush.
+* `Přejmenovat` / `Smazat` - Správa vašich vlastních přednastavení.
+* `Vkládat jako instance` - Vložené kopie stejné uložené sítě sdílejí geometrii: tvarováním jedné změníte všechny.
+
+::: tip
+Pokud přicházíte ze ZBrush, uložená síť funguje jako štětec Insert Mesh (IMM).
+:::
+
+#### Panel nástrojů pro vkládání {#insert-toolbar}
+
+* `Klonovat` / `Instance` - Místo přednastavení vloží kopii nebo instanci vybraného objektu.
+* `Povrch` / `Vrchol` - Přichytí na povrch, nebo na nejbližší vrchol.
+* `Synchronizovat` - Když je cílový objekt instancovaný, nový objekt se přidá i na všechny ostatní instance.
+* `Vkládat dál` - Po každém vložení zůstanete v nástroji Vložit a můžete umístit další objekt.
+
+#### Klonování a instance {#insert-clone}
 
 V režimu Instance vytvoří tažení novou instanci a posouvá ji po povrchu. Velikost se převezme z prvního tvaru, takže můžete po jiných površích rozmístit mnoho stejně velkých instancí objektu.
 
@@ -647,7 +714,7 @@ Nemusíte vkládat jen primitiva! Vyberte v seznamu objektů *jakýkoli* tvar, a
 
 Pokud má objekt vlastní pivot, použije se jako kotevní bod. Viz video níže.
 
-Levý panel nástrojů má také `Zobrazit`, kterým pohnete kamerou, aniž byste cokoli vložili, a `Synchronizovat`: když je cílový objekt instancovaný, nový objekt se přidá i na všechny ostatní instance.
+Mezi přednastaveními je také `Zobrazit`, kterým pohnete kamerou, aniž byste cokoli vložili.
 
 ![](/videos/tool_insert.mp4)
 
@@ -697,7 +764,7 @@ Tento nástroj umožňuje přesouvat, otáčet a měnit velikost objektů a upra
 
 * `Přesunout` - Tažením za čáru se šipkou posouváte v ose X/Y/Z. Tažením za broskvovou tečku uprostřed gizma posouváte volně v prostoru obrazovky. Tažením za červený, zelený či modrý čtverec posouváte v rovinách X/Y/Z.
 * `Otočit` - Tažením za červený/zelený/modrý kruh otáčíte kolem os X/Y/Z. Tažením za kouli uvnitř kruhů otáčíte volně.
-* `Škála`- Tažením za vnější červené/zelené/modré tečky měníte velikost v osách X/Y/Z. Tažením za vnější červené/zelené/modré kužely měníte velikost v rovinách X/Y/Z. Tažením za vnější broskvový kruh měníte velikost rovnoměrně.
+* `Škála`- Tažením za vnější červené/zelené/modré krychle měníte velikost v osách X/Y/Z. Tažením za červené/zelené/modré zploštělé kuličky měníte velikost ve dvou osách naráz. Tažením za oranžový roh měníte velikost rovnoměrně. V [nastavení](#gizmo-settings) můžete tento roh přesunout, nebo ho nahradit kruhem kolem gizma.
 
 ![](/images/tool_gizmo.webp)
 
@@ -758,11 +825,16 @@ Aktivní jen se zapnutým `Pivot`, určuje, co se stane, když jednou klepnete n
 
 ![](/images/tool_gizmo_settings.webp)
 
+* `Stínované` - Vykreslí šipky, kruhy a úchyty měřítka s měkkým osvětlením, jako kostku navigátoru
 * `Kompaktní` - Přepíná rozvržení gizma: další úchyty jsou vně, nebo uvnitř koule otáčení
 * `Velikost gizma` - Velikost gizma
 * `Tloušťka` - Tloušťka čar gizma
 * `Krytí` - Krytí gizma
-* `Skrýt při interakci` - Přepíná, zda se gizmo při tažení dočasně skryje
+* `Krytí při tažení` - Krytí ostatních úchytů, když jeden z nich táhnete. Při 0 % zmizí, takže vidíte svůj model
+* `Měřítko ve dvou osách` - Zobrazí úchyty, které mění velikost ve dvou osách naráz. Když jsou skryté, je roh rovnoměrného měřítka blíž ke gizmu
+* `Jednotné měřítko` - Jak vypadá úchyt rovnoměrného měřítka:
+    * `Roh` - Malé rohové úchyty, které zůstávají na pevném místě kolem gizma. `Pozice` určuje, které ze 4 rohů se zobrazí.
+    * `Kruh` - Velký kruh kolem gizma.
 
 -----
 
@@ -827,7 +899,7 @@ Skupiny ploch vám umožňují rozdělit objekt na různě obarvené plochy. V N
 * `Skupina` - Tlačítko ukazuje aktuální skupinu ploch. Klepnutím na něj zobrazíte dostupné skupiny ploch jako vzorky a jednu vyberete. Klepnutím na vzorek ho můžete přejmenovat, změnit jeho barvu nebo ho smazat. `Odebrat nepoužité` smaže nepoužité vzorky, `Resetovat` odstraní všechny. Ikonou plus vytvoříte nové vzorky.
 * `Bod` - Malováním po objektu určujete skupiny ploch. Když je zapnuté „+ Skupina ploch", každý nový tah automaticky vytvoří novou skupinu ploch, což se hodí pro rychlé vymezení oblastí. Klepnutí vyplní vybranou oblast. Posuvník nastavuje poloměr bodu.
 * `Uvolnit` - Vyhlazuje hranice skupin ploch. Velmi užitečné pro vytvoření čistých hran pro quad remeshing nebo pro vymezení panelů při hard surface modelování. Posuvníky ovládají poloměr a intenzitu uvolnění.
-* Tvary - Vytváří skupiny ploch tvary místo štětce, pomocí `Zámek + poloměr`, `Laso`, `Polygon`, `Čára`, `Obdélník` a `Elipsa`. Více v části [Ovládání výběru](#selection-controls).
+* Tvary - Vytváří skupiny ploch tvary místo štětce, pomocí `Ukotvený poloměr`, `Laso`, `Polygon`, `Čára`, `Obdélník`, `Elipsa` a `Tvar`. Více v části [Ovládání výběru](#selection-controls).
 * `Vybrat` - Vedlejší režim. Když je zapnutý, vybere vzorek v místě, kde tah začíná, a použije ho po zbytek tahu. Velmi užitečné pro úklid oblastí skupin ploch; pokud se skupina ploch rozšířila příliš daleko, zapněte `Vybrat`, začněte tah tam, kde je vzorek skupiny ploch správně, a táhněte až k hranici, abyste přiřadili správný vzorek.
 
 #### Horní panel nástrojů skupiny ploch {#facegroup-top-toolbar}
@@ -845,7 +917,10 @@ Panel nástrojů v horní části výřezu obsahuje další ovládací prvky:
 
 #### Nastavení skupiny ploch {#facegroup-settings}
 
-Menu `Nástroj` extrahuje skupiny ploch do nových objektů, se stejnými volbami jako `Extrakt` v [Nastavení masky](#mask-settings). Tlačítko `Skupina ploch` nahoře vybírá, které skupiny se extrahují, a navíc je tu posuvník `Mezera`: posune každou hranici po povrchu dovnitř, záporná hodnota ji posune ven, aby se překrývaly. U sousedních panelů použijte polovinu požadované mezery.
+Menu `Nástroj` extrahuje skupiny ploch do nových objektů, se stejnými volbami jako `Extrakt` v [Nastavení masky](#mask-settings). Tlačítko `Skupina ploch` nahoře vybírá, které skupiny se extrahují, a navíc jsou tu 2 volby:
+
+* `Oddělit` - Vytvoří pro každou vybranou skupinu ploch samostatný objekt. Když je vypnuto, vybrané skupiny ploch zůstanou sloučené v jednom objektu.
+* `Mezera` - Posune každou hranici po povrchu dovnitř, záporná hodnota ji posune ven, aby se překrývaly. U sousedních panelů použijte polovinu požadované mezery.
 
 ### ![](/icons/tool_hide.webp) Skrýt {#hide}
 Skrývá nebo izoluje části objektu. 
@@ -982,6 +1057,7 @@ Panel nástrojů v horní části výřezu obsahuje:
 * `Dokončit` - Použije deformaci na objekt a odstraní klec.
 * `Resetovat` - Odstraní klec i její deformaci.
 * `Krytí` - Krytí zobrazení klece.
+* `Zakryté` - Krytí zobrazení těch částí klece, které jsou za objektem.
 * `Zrcadlová strana` - Se symetrií přepíná, která zrcadlová strana klece se zobrazí a dá se vybírat, s vlastním `Krytí` pro skrytou stranu.
 * `Body mřížky` - Které body klece lze posouvat: celou mřížku, povrch a středový bod, nebo jen povrch.
 * `Tuhost` - Jak tuhá je deformace, od hladké (0 %) po tuhou a lineární (100 %).
@@ -991,6 +1067,70 @@ Panel nástrojů v horní části výřezu obsahuje:
 
 #### Nastavení mřížky {#lattice-settings}
 * `Rychlost otáčení` - Stejné volby otáčení jako u nástroje [Přesunout](#move-settings), použité při tažení bodů klece.
+
+### ![](/icons/tool_bend.webp) Ohyb {#bend}
+Ohne objekt podél křivky. Objekt se natáhne mezi 2 konci křivky a sleduje ji, když posouváte její body. Skvělé na ocasy, chapadla, rohy nebo na zakřivení rovného ornamentu. Funguje i na primitivech a ohyb zůstává živý, dokud ho nepotvrdíte.
+
+Typický postup vypadá takto:
+
+* Vyberte objekt a zvolte nástroj Ohyb. Podél objektu se objeví křivka.
+* S vypnutou volbou `Aktivovat` umístěte křivku tam, kde objektu sedí. Objekt se zatím nehýbe.
+* Zapněte `Aktivovat` a pak posouváním bodů křivky objekt ohněte.
+* Až budete s výsledkem spokojeni, zvolte `Dokončit`.
+
+#### Panel nástrojů ohybu {#bend-toolbar}
+
+* `Aktivovat` - Ohýbá objekt podle křivky. Když je vypnuto, křivka se pohybuje bez ohýbání objektu, takže ji můžete nejprve umístit.
+* `Zachycení` - Přichytí křivku k jiným objektům, se stejnými volbami `Zachycení` a `Přilnutí` jako u [Trubky](#tube-top-toolbar).
+* `Typ křivky` - Jak křivka prochází svými body, viz [typy křivek](stroke.md#bezier).
+
+Když je `Aktivovat` vypnuto:
+
+* `Vynulovat` - Vrátí křivku na výchozí místo.
+* `Auto přizpůsobení` - Položí křivku podél středu objektu.
+* `Podle povrchu` - Položí křivku podél objektu po jeho povrchu.
+* `Medián` - Body, které táhnete, se umístí doprostřed objektu pod ukazatelem, místo na jeho povrch.
+
+Když je `Aktivovat` zapnuto:
+
+* `Dokončit` - Použije ohyb na objekt a odstraní křivku.
+* `Vynulovat` - Odstraní ohyb.
+* ![](/icons/eye_open.webp) - Zobrazí nebo skryje ohyb, abyste ho mohli porovnat s originálem.
+* `Převrátit křivku` - Prohodí 2 konce křivky. Tvar se tím nezmění.
+* `Poloměr` - Mění velikost objektu podél křivky: jedna hodnota pro celou křivku, jedna pro každý konec, nebo jedna pro každý bod.
+* `Zkrut` - Zkroutí objekt podél křivky, se stejnými možnostmi.
+* `Plynulost` - Jak plynule tvar sleduje křivku. Nižší hodnoty těsně sledují každý řez pro ostřejší zúžení a zaškrcení, vyšší hodnoty prolínají měkčeji.
+
+Poslední 2 tlačítka se u primitiv nezobrazují:
+
+* `Maska` - Maskované části se neohýbají.
+* `Skrýt` - Skryté části se neohýbají.
+
+### ![](/icons/tool_conform.webp) Přilnutí {#conform}
+Přitáhněte objekt k jiným objektům a on je obalí, místo aby jimi prošel. Použijte ho, když chcete postavě obléct šaty, popruhy, brnění nebo obvaz. Funguje i na rovinách a jiných otevřených plochách. Když je vybraná [vrstva](layers.md#layers), výsledek se uloží do ní.
+
+Levý panel nástrojů určuje, jak objektem pohybujete:
+
+* `Přeměnit` - Táhnete přímo objekt, jako nástrojem [Přeměnit](#transform). Úchyt kolem něj má kulatou tečku pro otáčení a čtvercovou pro změnu velikosti.
+* `Elastický` - Táhne část objektu s pružným útlumem, jako nástroj [Elastický](#elastic).
+* `Gizmo` - Přesouvá, otáčí a mění velikost objektu gizmem.
+* `Útlum` - Také gizmo, ale jeho účinek se vzdáleností slábne.
+
+#### Panel nástrojů přilnutí {#conform-toolbar}
+
+* `Dokončit` - Skončí a zachová aktuální tvar.
+* `Přichytit` - (jen `Přeměnit`) Objekt sleduje povrch pod vaším prstem a natáčí se podle něj.
+* `Obalit` - Přitáhne síť na blízké povrchy. Dalším klepnutím ji přitáhnete blíž.
+* `Přitažení` - Při tažení přitahuje blízké části sítě k jiným povrchům. Při 0 % síť jen koliduje, bez přilnutí.
+* `Tuhost` - Jak moc objekt vzdoruje deformaci. Zvyšte ji u tvrdých částí, jako je brnění, snižte ji u látky.
+* `Detail` - Jak jemně se objekt může deformovat. Vyšší hodnoty sledují menší tvary, ale jsou pomalejší.
+* `Vlastní kolize` - Zabrání objektu procházet sám sebou.
+* `Maska` - Maskované části se nedeformují.
+* `Skrýt` - Skryté části se ignorují.
+
+::: tip
+Nastavení se projeví při dalším tažení. Pokud objekt neobaluje dost těsně, zvyšte `Přitažení` a `Detail`, snižte `Tuhost` a pak znovu táhněte nebo klepněte na `Obalit`.
+:::
 
 ### ![](/icons/tool_view.webp) Pohled {#view}
 Tento „nástroj" nedělá nic zvláštního, je to prostě způsob, jak si model prohlížet, aniž byste scénu měnili.
@@ -1017,3 +1157,5 @@ Kliknutím pravým tlačítkem nebo dlouhým stiskem na nástroj v panelu nástr
 * `Ikona` - Změní ikonu nástroje. Pokud má nástroj vlastní ikonu, toto tlačítko ji odstraní.
 * `→ ...` - Přesune nástroj do jiné složky panelu nástrojů, nebo do nové
 * `Resetovat` - Obnoví výchozí nastavení nástroje
+
+Klonované nástroje mají navíc `Přejmenovat` a `Smazat`.

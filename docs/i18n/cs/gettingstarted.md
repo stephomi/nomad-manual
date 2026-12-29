@@ -9,13 +9,7 @@ Inspiruje se desktopovými modelovacími aplikacemi jako ZBrush a Blender a klad
 Pokud s 3d modelováním začínáte úplně poprvé, hodí se znát pár základů.
 
 ::: tip Máte radši video?
-Na YouTube je dnes SPOUSTA videonávodů pro začátečníky, tady je několik skvělých odkazů:
-
-* [Nomad Sculpt Crash Course od Dave Reed](https://www.youtube.com/watch?v=69m86ICy2Q4)
-* [Nomad Sculpt Beginner tutorial od Small Robot Studio](https://www.youtube.com/watch?v=J644wXoTiww)
-* [Série NOMAD FOR BEGINNERS od SouthernGFX](https://www.youtube.com/watch?v=bEh0WxRoOmg)
-
-Vyplatí se podívat i na hlavní kanály těchto autorů, často přidávají nové návody.
+Na YouTube je SPOUSTA videonávodů pro začátečníky, seznam najdete v části [Zdroje od komunity](index.md#community-resources).
 :::
 
 ## Váš první model {#your-first-sculpt}
@@ -77,7 +71,7 @@ S tímto nastavením můžete kameru ovládat čistě perem:
 
 ## Přidejte barvu {#add-color}
 
-V Nomadu můžete povrch modelu malovat. V nabídce nástrojů vpravo najděte nástroj `Malovat` a klepněte na něj. Na levém panelu se objeví barevná koule. Klepněte na ni a otevře se výběr barvy. Vyberte barvu a malujte po modelu.
+V Nomadu můžete povrch modelu malovat. V nabídce nástrojů vpravo najděte nástroj `Malovat` a klepněte na něj. Dole na levém panelu se objeví náhled aktuální barvy a materiálu. Klepnutím na něj otevřete nabídku malování, sjeďte dolů k výběru barvy, vyberte barvu a malujte po modelu.
 
 ![](/videos/gettingstarted_10.mp4)
 
@@ -130,7 +124,7 @@ Umístění a pořadí všech panelů nástrojů můžete zrcadlově převrátit
 * `Drátový model` - Zapne nebo vypne překryv drátového modelu. Dlouhým stiskem nebo potáhnutím nahoru zobrazíte jeho možnosti.
 * `Inspektor` - Zapne nebo vypne zobrazení dalších dat o aktuální síti. Ve výchozím stavu ukazuje UV, ale dlouhým stiskem nebo potáhnutím nahoru můžete zkoumat i jiné vlastnosti, pokud existují, a zvolit, jestli se zobrazí na pozadí, nebo na síti.
 * `Záznamy` - Zobrazí nebo skryje okno s ladicími záznamy Nomadu.
-* `Skupina tváří` - Zapne nebo vypne překryv skupin tváří, viz nástroj [SkupinaPovrch](tools.md#facegroup).
+* `Skupina ploch` - Zapne nebo vypne překryv skupin ploch, viz nástroj [Skupina ploch](tools.md#facegroup).
 
 Tyto zkratky můžete přidávat, odebírat a měnit jejich pořadí v nabídce [Rozhraní](interface.md#add-shortcuts-bottom).
 
@@ -147,9 +141,6 @@ Chcete se dozvědět víc o tom, jak řídit míru detailu modelu? Zamiřte do �
 Chcete pracovat s více objekty? Skládat jednoduché objekty a primitiva do větší scény? Zamiřte do části [Scéna](scene.md).
 
 Chcete se o Nomadu dozvědět *úplně všechno*? Dobrá volba! Tento manuál pokrývá celý Nomad, obsahuje spoustu tipů a triků a nahoře má skvělé vyhledávání. Pro další informace použijte navigaci vlevo.
-
-Pokud máte radši video, Holger Schönischka natočil pro Nomad na YouTube obrovskou sbírku tipů a triků: https://www.youtube.com/@ProcreateFX/videos
-
 
 ## Kde získat pomoc {#getting-help}
 

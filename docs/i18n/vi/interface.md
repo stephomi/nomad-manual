@@ -216,31 +216,29 @@ Giữ yên con trỏ ở cuối nét vẽ để nắn nó thành một đường
 ### ![](/icons/stylus.webp) Sử dụng các mẫu đầu vào bổ sung {#use-extra-input-samples}
 Dùng các mẫu đầu vào bổ sung do thiết bị cung cấp. Hãy tắt nếu nét vẽ bị răng cưa hoặc lực nhấn hoạt động không đúng. Tùy chọn này không hiển thị trên iOS.
 
-### ![](/icons/tool_mask.webp) Mặt nạ {#mask}
+### Trên nền {#smooth}
+Chọn các công cụ được áp dụng: `Làm mịn`, `Mặt nạ`, `Ẩn` và `Nhóm mặt`. Giữ phím tắt hoặc nút của công cụ, rồi kéo từ nền để vẽ dây thòng lọng. `Làm mịn` vẽ nó bằng công cụ [Chọn](tools.md#select).
 
-![](/images/interface_gesture_mask.webp)
+Khi tắt, thao tác kéo sẽ bắt đầu một [nét vẽ ngoài bề mặt](#allow-air-stroke) nếu điều đó được cho phép, nếu không thì nó di chuyển máy ảnh. Mỗi [ràng buộc](#context-menu) có thể ghi đè thiết lập này.
 
-`Phím tắt một lần chạm` - Bật các phím tắt một lần chạm sau mà không cần giữ nút mặt nạ. Nó cho phép các cử chỉ:
+### Phím tắt một lần chạm {#mask}
+Dùng các phím tắt của `Mặt nạ` và `Ẩn` chỉ với một lần chạm, không cần giữ nút của chúng.
+
+Với công cụ Mặt nạ:
 * chạm vào nền để đảo ngược mặt nạ
 * chạm vào vùng đã phủ mặt nạ để làm mờ mặt nạ
 * chạm vào vùng chưa phủ mặt nạ để làm sắc nét mặt nạ
 
-#### Nhấn lâu {#toggle-mask-selmask}
-![](/images/interface_gesture_togglemask.webp)
+#### ![](/icons/tool_hide.webp) Ẩn {#hide}
+Với công cụ Ẩn:
+* chạm vào nền để đảo ngược các mặt bị ẩn
+* chạm vào lưới để ẩn phần được chạm
 
-Nhấn lâu khi dùng công cụ Mặt nạ sẽ chuyển giữa cọ mặt nạ và dây thòng lọng (Chọn Mặt Nạ):
-* `Nhấn lâu - Điêu khắc` - Nhấn lâu rồi tiếp tục kéo: nét vẽ được tạo bằng chế độ còn lại, và chế độ trước sẽ quay lại khi kết thúc nét.
-* `Nhấn lâu - Chuyển đổi` - Nhấn lâu rồi thả ra mà không di chuyển để chuyển qua lại giữa hai chế độ.
+### Nhấn lâu + kéo {#toggle-mask-selmask}
+Chọn các công cụ được áp dụng: `Làm mịn`, `Mặt nạ` và `Ẩn`. Nhấn lâu rồi tiếp tục kéo: `Mặt nạ` và `Ẩn` chuyển giữa cọ và dây thòng lọng, `Làm mịn` chuyển sang công cụ [Chọn](tools.md#select). Chế độ trước sẽ quay lại khi kết thúc nét.
 
-### ![](/icons/tool_smooth.webp) Làm mịn {#smooth}
-`Nhấn lâu - Dây thòng lọng` - Nhấn lâu khi dùng công cụ Làm mịn sẽ chuyển sang công cụ Chọn trong suốt nét vẽ chọn.
-
-### ![](/icons/tool_hide.webp) Ẩn {#hide}
-![](/images/interface_gesture_hide.webp)
-
-`Phím tắt một lần chạm` sẽ bật các phím tắt sau cho công cụ Ẩn:
-* Chạm vào một nhóm mặt để ẩn nó
-* Chạm vào khoảng trống để đảo ngược các đa giác bị ẩn
+### Nhấn lâu + thả {#long-press-release}
+Chọn các công cụ được áp dụng: `Mặt nạ` và `Ẩn`. Nhấn lâu rồi thả ra mà không di chuyển để chuyển giữa cọ và dây thòng lọng, và ở lại chế độ đó.
 
 ### ![](/icons/finger3.webp) Ba ngón tay {#three-fingers}
 ![](/images/interface_gesture_threefingers.webp)
@@ -268,6 +266,8 @@ Trên máy Mac, `Hai ngón tay` chọn tác dụng của hai ngón tay trên bà
 * `Tắt` - Cuộn bằng hai ngón tay để thu phóng, giống bánh xe chuột. Các ngón tay không được nhận diện riêng lẻ.
 * `Di chuyển` - Hai ngón tay để di chuyển khung nhìn, nhấc một ngón lên để xoay quanh. Giống như trên máy tính bảng.
 * `Xoay quỹ đạo` - Hai ngón tay để xoay quanh khung nhìn, nhấc một ngón lên để di chuyển.
+
+`Trình sửa đường cong` chọn tác dụng của việc cuộn bằng hai ngón tay trong các trình sửa đường cong và hình: `Thu phóng` như bánh xe chuột, hoặc `Di chuyển`.
 
 ### Trợ năng {#accessibility}
 
@@ -321,7 +321,7 @@ Bên dưới chúng, một số ràng buộc có thêm tùy chọn:
 * `Tịnh tiến (khi thả phím)` / `Thu phóng (khi thả phím)` - Với ràng buộc thu phóng và di chuyển máy ảnh, chuyển sang chế độ còn lại khi bạn thả phím.
 * Hướng kéo - Với `Quay ánh sáng`, `Bán Kính Công Cụ` và `Cường Độ Công Cụ`, chọn kéo ngang hoặc kéo dọc.
 * `Đồng bộ` - Với các chức năng thêm, nhân bản hoặc tạo thực thể cho đối tượng, chọn có đồng bộ kết quả hay không. Mặc định, nó dùng giá trị đồng bộ đặt trong menu Cảnh.
-* `Trên Nền` - Với phím tắt nhanh Làm mịn và Mặt nạ, kéo trên nền trong khi giữ phím để vẽ dây thòng lọng: dây thòng lọng chọn cho Làm mịn, dây thòng lọng mặt nạ cho Mặt nạ.
+* `Trên nền` - Với phím tắt nhanh Làm mịn và Mặt nạ, kéo trên nền trong khi giữ phím để vẽ dây thòng lọng: dây thòng lọng chọn cho Làm mịn, dây thòng lọng mặt nạ cho Mặt nạ.
 * `Cưỡng ép camera` - Với các ràng buộc máy ảnh, vẫn di chuyển máy ảnh ngay cả khi cùng phím tắt đó cũng được dùng cho một ràng buộc khác, thường là phím tắt công cụ hoặc Thêm/Trừ.
 * `Xoay tuyến tính` - Với ràng buộc nghiêng, nghiêng khung nhìn bằng thao tác kéo ngang, dọc hoặc chéo thay vì di chuyển quanh trục xoay.
 
@@ -379,13 +379,7 @@ Khi bật, bạn có thể đặt số khung hình mỗi giây mà Nomad sẽ re
 Các tùy chọn giao diện khác từng nằm ở đây nay đã chuyển sang thẻ [Giao diện](#interface).
 
 ### ![](/icons/turntable.webp) Đĩa xoay {#gif-turntable}
-Nomad có thể xuất ảnh gif động xoay tròn mô hình. Lưu ý rằng do giới hạn của định dạng gif, chất lượng sẽ thấp. Quay màn hình thường là cách tốt hơn.
-
-* `Thời lượng` - độ dài của vòng xoay, tính bằng giây
-* `Lấy mẫu khung tối đa` - Nhiều hiệu ứng render chất lượng cao của Nomad đến từ việc kết hợp nhiều khung hình với nhau. Thanh trượt này đặt số khung hình được kết hợp, và ô chọn của nó dùng để bật hoặc tắt.
-* `Trung tâm xoay` - điểm mà máy ảnh xoay quanh: `Giữ nguyên hiện tại` giữ trục xoay hiện tại, `(0, 0, 0)` dùng tâm thế giới, `Cảnh` dùng tâm của cảnh.
-* `Nền trong suốt` - Dùng tùy chọn trong suốt cho gif. Lưu ý rằng gif chỉ hỗ trợ độ trong suốt 1 bit, nên viền có thể bị răng cưa nặng.
-* `Xuất (GIF)` - bắt đầu xuất gif.
+Tính năng xuất đĩa xoay đã được chuyển sang tab riêng trong menu Tệp tin, xem [Đĩa xoay](files.md#turntable).
 
 ### ![](/icons/postprocess.webp) Hậu kỳ {#post-process}
 * `Lọc` - Tùy chọn gỡ lỗi
@@ -405,7 +399,17 @@ Nomad có thể xuất ảnh gif động xoay tròn mô hình. Lưu ý rằng do
 * `Nhật ký` - Mở cửa sổ xem nhật ký
 * `Ghi nhật ký sự kiện` - Ghi các sự kiện con trỏ của bạn (ngón tay, bút, chuột) vào cửa sổ nhật ký, để tìm hiểu các vấn đề về thiết bị nhập.
 * `FPS` - thêm bộ đếm khung hình mỗi giây vào thống kê của khung nhìn.
+* `Bộ nhớ` - mở bảng [Bộ nhớ](#memory).
 * `Cửa sổ đánh giá ứng dụng` - Tùy chọn gỡ lỗi, trên iOS và Android.
+
+### ![](/icons/ram.webp) Bộ nhớ {#memory}
+Một bảng cho biết những gì đang dùng bộ nhớ của thiết bị: cảnh, lịch sử, kết cấu, kết xuất... Đây là nơi nên xem khi Nomad cảnh báo sắp hết bộ nhớ. Bạn cũng có thể mở nó bằng cách chạm vào [thống kê](settings.md#stats-memory-tap) bộ nhớ trong khung nhìn.
+
+* `Dòng thời gian` - Bộ nhớ đã thay đổi thế nào theo thời gian. Chạm vào biểu đồ để xem một thời điểm trước đó.
+* `Phân bổ` - Một bản đồ bộ nhớ, trong đó khối lớn hơn dùng nhiều hơn. Di con trỏ lên một khối để xem chi tiết.
+* `Tạm dừng` - Dừng cập nhật để bạn xem kỹ hơn.
+* `Hiện chi tiết trong thống kê` - Hiện cả các hạng mục trong [thống kê](settings.md#stats-memory) của khung nhìn.
+* `Hiện FPS` - Hiện số khung hình mỗi giây.
 
 ### ![](/icons/image.webp) Biểu tượng tùy chỉnh {#custom-icons}
 Thay biểu tượng của Nomad bằng các tệp png của riêng bạn.

@@ -23,7 +23,7 @@ Nella casella strumenti di Nomad gli strumenti hanno un codice colore (disattiva
 * <span class=stamp>**Strumenti timbro**</span> (Timbro, VDM)
 * <span class=selection>**Strumenti basati sulla selezione**</span>, in cui prima si disegna una maschera 2d e poi avviene un'operazione (Rifila, Dividi, Proietta)
 * <span class=creation>**Strumenti di creazione**</span> (Tubo, Lathe, Inserisci)
-* <span class=transform>**Strumenti di trasformazione**</span> (Trasforma, Gizmo, Disponi, Reticolo)
+* <span class=transform>**Strumenti di trasformazione**</span> (Trasforma, Gizmo, Disponi, Reticolo, Piega, Conforma)
 * <span class=misc>**Strumenti vari**</span> (Gruppo di facce, Nascondi)
 * <span class=view>**Strumenti di visualizzazione**</span> (Vista, Misura, Seleziona)
 
@@ -66,9 +66,13 @@ Tocca il pulsante della forma nella barra a sinistra (mostra la forma attuale, `
 * `Curva` - (solo Proietta) - Una curva a mano libera per la proiezione
 * `Tracciato` - (solo Proietta) - Una curva definita da punti. Vedi [Modifica delle forme](#shape-editing) più sotto per saperne di più.
 * `Linea` - Trascina una linea per definire un segmento piano. Di default agisce subito sulla mesh; cambia l'opzione `Modifica` se non vuoi questo comportamento (tieni premuta o scorri sull'icona della linea)
-* `Banda` - Una striscia tra due guide parallele, con un gradiente al suo interno. `Estendi` mantiene il valore pieno oltre la guida più lontana invece di fermarsi alla banda, `Inverti` scambia la guida da cui parte il gradiente.
+* `Banda` - Una striscia tra due guide parallele, con un gradiente al suo interno. `Inverti` scambia la guida da cui parte il gradiente, e `Estendi` imposta cosa succede oltre le guide:
+    * `Estendi: no` - Si ferma alla banda.
+    * `Estendi: un lato` - Il lato lontano riceve il valore pieno.
+    * `Estendi: entrambi` - Continua anche il lato vicino, con il valore dell'inizio del gradiente.
 * `Rett.` -  Trascina una linea diagonale per definire gli angoli di un rettangolo. Tieni premuto o scorri per mostrare l'opzione `Modifica`, `Quadrato` per forzare un quadrato e `Centrato` perché il primo clic sia il centro del rettangolo.
 * `Ellisse` - Trascina una linea diagonale per definire la dimensione di un'ellisse. Tieni premuto o scorri per mostrare l'opzione `Modifica`, `Cerchio` per forzare un cerchio e `Centrata` perché il primo clic sia il centro dell'ellisse.
+* `Forma` - Trascina per posizionare una forma della tua libreria di forme. La barra in cima al viewport mostra la forma attuale, toccala per sceglierne un'altra. È la stessa libreria della primitiva [Forma](scene.md#shape), quindi puoi importare i tuoi file SVG.
 * `Rifletti` - inverte la maschera della forma, o la direzione dello strumento Proietta.
 
 La maggior parte degli strumenti ha un'opzione `Modifica` che decide cosa succede quando finisci di disegnare la forma:
@@ -84,6 +88,17 @@ La modifica dei poligoni e quella delle curve funzionano in modo simile:
 * Fai clic e trascina sui tratti di curva o di linea per creare nuovi punti.
 * Per eliminare un punto, trascinalo sul punto vicino finché non diventa rosso.
 * L'icona del cestino nell'angolo dell'icona del poligono o del tracciato elimina la forma.
+
+Mentre una forma è in attesa di conferma, una barra in cima al viewport offre altre opzioni. Dipendono dalla forma:
+
+* Libreria di forme - Sostituisce la forma con una della tua libreria.
+* `Modifica` - Apre la forma nell'[editor di forme](scene.md#shape-editor).
+* Tipo di curva - Come la curva passa per i suoi punti, vedi i [tipi di curva](stroke.md#bezier).
+* `Schermo` - Fissa la forma allo schermo, così puoi muovere la fotocamera dietro di essa.
+* `Sposta` / `Ruota` / `Scala` - Cosa può cambiare trascinando la forma con 1 o 2 dita. Per esempio, disattiva `Scala` per ruotare una forma senza cambiarne la dimensione.
+* `Scostamento` - Espande o restringe la forma in modo uniforme lungo il contorno.
+* `Banda` - Trasforma il contorno in una striscia di questa larghezza. A 0, viene riempita l'intera forma.
+* `Giunzione` - Gli angoli dello scostamento: un valore negativo li smussa, 0 li mantiene netti, un valore positivo li arrotonda.
 
 ### Menu delle impostazioni {#settings-menu}
 
@@ -101,6 +116,7 @@ Molti strumenti hanno impostazioni aggiuntive che si trovano nel menu `Strumento
 | ![](/icons/tool_inflate.webp) <br> [Gonfia](#inflate)  | ![](/icons/tool_nudge.webp)   <br> [Spingi](#nudge)    | ![](/icons/tool_stamp.webp)      <br> [Timbro](#stamp)           | [VDM](#vdm)                                                  | ![](/icons/tool_clearLayer.webp) <br> [DelLayer](#delete-layer) | ![](/icons/tool_tube.webp)    <br> [Tubo](#tube)       |
 | ![](/icons/tool_lathe.webp)   <br> [Lathe](#lathe)     | ![](/icons/tool_insert.webp)  <br> [Inserisci](#insert) | ![](/icons/tool_transform.webp)  <br> [Trasforma](#transform)    | ![](/icons/tool_gizmo.webp)     <br> [Gizmo](#gizmo)         | ![](/icons/tool_faceGroup.webp) <br> [Gruppo di facce](#facegroup) | ![](/icons/tool_hide.webp)    <br> [Nascondi](#hide)   |
 | ![](/icons/tool_measure.webp) <br> [Misura](#measure)  | [Disponi](#arrange)                                      | ![](/icons/tool_remesh.webp)     <br> [Quad Remesher](#quad-remesher) | ![](/icons/tool_select.webp)    <br> [Seleziona](#select)    | ![](/icons/tool_lattice.webp)   <br> [Reticolo](#lattice)    | ![](/icons/tool_view.webp)    <br> [Vista](#view)      |
+| ![](/icons/tool_bend.webp)    <br> [Piega](#bend)      | ![](/icons/tool_conform.webp) <br> [Conforma](#conform) |                                                                   |                                                         |                                                         |                                                                     |
 
 ------
 
@@ -113,6 +129,10 @@ Lo strumento Argilla è utile per costruire la tua scultura aggiungendo material
 Il pennello standard. `Sub` toglie materiale.
 
 ![](/videos/tool_brush.mp4)
+
+#### Impostazioni di Pennello {#brush-settings}
+
+* `Resta nel raggio` - I vertici non superano mai il raggio del pennello, così un'intensità alta non lascia punte dietro di sé. Disattivalo per un effetto più forte.
 
 ### ![](/icons/tool_move.webp) Sposta {#move}
 La zona sotto il pennello resta attaccata al pennello, permettendo una deformazione elastica. La selezione viene mantenuta durante lo spostamento: se allontani il pennello e poi lo riporti al punto di partenza, non vedrai alcuna deformazione.
@@ -174,10 +194,10 @@ La modalità Sub è `Rilassa`, che leviga solo la wireframe cercando di conserva
 * `Rilassa` - Leviga i bordi dei gruppi di facce. Usa un'intensità superiore al 100% per levigare i bordi rapidamente. `Auto` leviga solo se l'anteprima dei gruppi di facce è attiva, `No` disattiva, `Sì` attiva. 
 
 ##### Vertice {#vertex}
-* `Mantieni volume` - Leviga senza restringere la superficie, così levigature ripetute non sgonfiano le tue forme. Il pulsante a ingranaggio accanto contiene i valori `Restringi` e `Gonfia` usati a questo scopo.
+* `Mantieni volume` - Leviga senza restringere la superficie, così levigature ripetute non sgonfiano le tue forme.
 * `Mantieni bordi` - Sulle mesh con bordi aperti, per esempio un piano, gli angoli possono venire levigati. Attivando questa opzione i vertici sul bordo della mesh restano fermi.
-* `Levigatura stabile` - Cerca di rendere la levigatura indipendente dalla topologia. Funziona meglio con una densità di topologia variabile e con un'intensità di levigatura alta.
 * `Rilassa` - uguale alla modalità alternativa Rilassa nella barra degli strumenti a sinistra.
+* `Levigatura uniforme` - Adatta la levigatura alla dimensione locale dei poligoni, così le zone grossolane non si levigano più in fretta di quelle dense. Funziona meglio con una densità di topologia variabile e con un'intensità di levigatura alta.
 
 ##### Pittura {#painting}
 * `Levigatura schermo` - Usa questa opzione per una levigatura indipendente dalla topologia, anche con molti poligoni. `Auto`, `No` o `Sì`.
@@ -199,6 +219,8 @@ Come le selezioni nei programmi di pittura 2d, le maschere si possono dipingere 
 A differenza dei programmi di pittura 2d, si possono creare anche a partire dai gruppi di facce, e le maschere si possono usare per creare nuova geometria con operazioni di estrusione/estrazione. 
 
 ![](/videos/tool_mask1.mp4)
+
+Quando mascheri con una forma che resta modificabile, l'opzione `Anteprima` del popup delle forme mostra la maschera sulla mesh mentre regoli la forma. Confermala per mantenere la maschera.
 
  In cima al viewport compare una barra degli strumenti con controlli aggiuntivi. 
 
@@ -277,6 +299,7 @@ Quando è attiva, leviga la forma estratta; funziona meglio con un numero di pol
 * `Dritto` - Pareti semplici sui lati della forma estratta.
 * `Smusso` - (solo Estrai con `Involucro`) Un bordo inclinato sullo spigolo frontale. `Smusso` ne imposta la larghezza, in % di `Altezza` o in unità del mondo (il pulsante accanto cambia unità), `Divisioni dello smusso` lo suddivide (`Auto` di default), e una curva ti permette di modellarne il profilo.
 * `Profilo` - Modella le pareti con una curva di profilo, con una `Larghezza` in % di `Altezza` o in unità del mondo.
+* `Angoli` - (`Smusso` e `Profilo`) Il piccolo pulsante accanto alla larghezza mantiene netti gli angoli del contorno lungo il bordo, invece di arrotondarli.
 * `Maschera` - L'altezza segue la maschera: le parti sfocate della maschera hanno un'altezza minore, per ottenere forme morbide e di altezza variabile.
 * `Divisioni parete` - Il numero di edge loop sui lati. Con `Auto`, Nomad sceglie il numero di divisioni che crea poligoni quadrati, in linea con i poligoni della zona mascherata.
 
@@ -296,6 +319,13 @@ Applica colore e proprietà del materiale. Per saperne di più sui materiali puo
 La modalità Sub è `Cancella` e rimuove la pittura.
 
 Oltre ai tratti di pennello, Dipingi può anche riempire delle forme (`Lazo`, `Rett.`, `Banda`...), vedi [Controlli di selezione](#selection-controls).
+
+#### Gradiente di pittura {#paint-gradient}
+Con le forme, la pittura può variare all'interno della forma. Il popup del tratto contiene:
+
+* `Gradiente` - Una curva che imposta come la pittura sfuma attraverso la forma. Con `Banda`, puoi specchiare la curva attorno al centro: modifichi una metà e l'altra la segue.
+* `Materiale finale` - Sfuma verso un secondo materiale, invece di svanire. Il pulsante accanto al titolo vi copia il tuo materiale di pittura attuale.
+* `Estendi` - Continua oltre il contorno: la superficie attorno alla forma riceve il materiale finale.
 
 #### Impostazioni di Dipingi {#paint-settings}
 * `Filtro livelli` - Funziona come il blocco alfa dei livelli in Photoshop o Procreate. Se dipingi su un livello e questa opzione è attiva, puoi modificare solo dove c'è già della pittura; le zone non dipinte restano protette. È disponibile solo quando è selezionato un livello.
@@ -405,7 +435,7 @@ Con `Riempi`:
 ### ![](/icons/tool_split.webp) Dividi {#split}
 Simile allo strumento [Rifila](#trim), ma mentre Rifila scarta la selezione, Dividi la conserva come nuovo oggetto.
 
-La modalità Sub è `Dividi`: ogni pezzo viene tenuto come oggetto a sé, quindi le forme sovrapposte (per esempio con la simmetria) vengono tagliate in parti separate invece di essere unite in una sola.
+La modalità Sub è `Dividi`: ogni pezzo viene tenuto come oggetto a sé, quindi le forme sovrapposte (per esempio con la simmetria) vengono tagliate in parti separate invece di essere unite in una sola. È disponibile solo quando la simmetria è attiva.
 
 #### Impostazioni di Dividi {#split-settings}
 
@@ -471,7 +501,7 @@ La modalità Sub è `Piega` e spinge una piega di materiale lungo il tratto: un 
 
 Fai clic e trascina per sollevare una zona della scultura con la forma dell'Alfa selezionata.
 
-È semplicemente lo [strumento Pennello](#brush) con il tipo di tratto impostato su `Blocco + raggio`. 
+È semplicemente lo [strumento Pennello](#brush) con il [tipo di tratto](stroke.md#stroke) impostato su `Raggio ancorato`. 
 
 `Sub` spinge il timbro verso l'interno invece di estrarlo dalla superficie.
 
@@ -480,8 +510,8 @@ Timbro di solito funziona meglio con geometria ad alta risoluzione. Se cerchi on
 
 I due tipi di tratto servono a cose diverse. 
 
-* `Blocco + raggio` ha un'*altezza* fissa: trascinando regoli la larghezza e la rotazione del timbro. Ideale per le texture della pelle, che devono avere la stessa profondità/altezza ma rotazioni e scale diverse per nascondere la ripetizione.
-* `Blocco + intensità` ha una *larghezza* fissa: trascinando regoli la rotazione e l'altezza del timbro. Ideale per i rivetti, che devono avere tutti la stessa dimensione ma rotazioni e altezze diverse. 
+* `Raggio ancorato` ha un'*altezza* fissa: trascinando regoli la larghezza e la rotazione del timbro. Ideale per le texture della pelle, che devono avere la stessa profondità/altezza ma rotazioni e scale diverse per nascondere la ripetizione.
+* `Intensità ancorata` ha una *larghezza* fissa: trascinando regoli la rotazione e l'altezza del timbro. Ideale per i rivetti, che devono avere tutti la stessa dimensione ma rotazioni e altezze diverse. 
 
 :::
 
@@ -489,7 +519,7 @@ I due tipi di tratto servono a cose diverse.
 
 ### ![](/icons/tool_vdm.webp) VDM {#vdm}
 
-Applica come timbro una mappa di displacement vettoriale (VDM). A differenza di un'alfa, che può solo spingere la superficie in su o in giù, una VDM contiene una forma 3d completa, quindi può timbrare sporgenze come orecchie, corna o foglie arricciate. Funziona come [Timbro](#stamp), con gli stessi tipi di tratto `Blocco + raggio` e `Blocco + intensità`.
+Applica come timbro una mappa di displacement vettoriale (VDM). A differenza di un'alfa, che può solo spingere la superficie in su o in giù, una VDM contiene una forma 3d completa, quindi può timbrare sporgenze come orecchie, corna o foglie arricciate. Funziona come [Timbro](#stamp), con gli stessi tipi di tratto `Raggio ancorato` e `Intensità ancorata`.
 
 `Sub` (`Inverti`) inverte la profondità del timbro, per premerlo nella superficie come uno stampo.
 
@@ -504,6 +534,9 @@ Il pulsante `Crea` nella barra a sinistra ti permette di creare i tuoi timbri:
 Evita DynTopo quando scolpisci un piano VDM: danneggia le UV del piano e distorce il timbro. Tieni anche la scultura lontana dal bordo del piano, altrimenti il timbro mostrerà uno spigolo netto.
 :::
 
+#### Impostazioni di VDM {#vdm-settings}
+
+* `Fusione` - Quanto dolcemente si fondono i timbri sovrapposti sul [livello](layers.md#layers) attivo. 0% mantiene una giunzione netta, valori più alti ammorbidiscono la transizione.
 
 ### ![](/icons/tool_clearLayer.webp) DelLayer {#delete-layer}
 Questo strumento può azzerare localmente i livelli; serve un livello attivo, altrimenti non succede nulla. Cancella i dati scolpiti del livello e, quando la pittura è attiva, anche la sua pittura.
@@ -529,6 +562,7 @@ La barra degli strumenti a sinistra ha le seguenti opzioni:
 
 * `Sincronizza` - Se il tubo attuale è istanziato e ha nodi figli diversi tra un'istanza e l'altra, questa opzione li risincronizza.
 * `Aggancio` - Se attivo, le modalità curva e tracciato si agganciano agli altri oggetti mentre disegni. Se disattivo, si aggancia il primo punto e il resto del tubo viene disegnato a quella profondità.
+* `Conforma` - Quanto da vicino il tubo segue la superficie quando si aggancia. Valori più bassi ignorano i piccoli rilievi.
 * `Spostamento` - Imposta la profondità dell'aggancio: con 0% il centro della sezione del tubo si aggancia alla superficie, i valori positivi lo sollevano dalla superficie, quelli negativi lo abbassano. 100% equivale al raggio del tubo.
 * `Vista` - Nessuna modalità di disegno, così puoi muovere liberamente la fotocamera.
 * `Curva` - Disegna un tubo a mano libera. Ha un piccolo menu a comparsa:
@@ -549,16 +583,28 @@ Quando un tubo è selezionato, in cima al viewport compare una barra degli strum
 * `Conferma` - converte il tubo in poligoni normali così da poterlo scolpire.
 * `Modifica` - mostra i punti della curva per poterli manipolare
 * `Specchia` - aggiunge un ripetitore specchio come genitore di questa curva
-* `Aggancio` - aggancia i punti della curva alle superfici vicine
+* `Aggancio` - aggancia la curva alle superfici vicine. Il popup imposta cosa fa la curva tra i suoi punti:
+    * `Punti` - Solo i punti di controllo si agganciano alla superficie.
+    * `Normale` - L'intera curva resta sulla superficie, spinta su di essa lungo la normale della superficie.
+    * `Vista` - L'intera curva resta sulla superficie, spinta su di essa lungo la direzione da cui stavi guardando quando l'hai disegnata.
+    * `Sezione` - La curva diventa un anello attorno alla forma, tagliato attraverso i suoi due punti.
+* `Conforma` - Con `Aggancio`, quanto da vicino la curva segue la superficie. Valori più bassi ignorano i piccoli rilievi.
 * `Chiuso` - Unisce l'inizio e la fine della curva per formare un anello
-* `B-spline` - Passa dall'interpolazione Catmull-rom a quella B-spline e viceversa.
+* `Tipo di curva` - Come la curva passa per i suoi punti: `Catmull-Rom`, `B-spline`, `Smusso` o `Bézier`, vedi i [tipi di curva](stroke.md#bezier).
 * `Estremità` - Passa ciclicamente tra estremità chiuse su entrambi i lati del tubo, solo all'inizio o alla fine, o nessuna chiusura.
 * `Apertura` - Aggiunge spessore al tubo, trasformandolo in una canna. Passa ciclicamente tra un'apertura a entrambe le estremità, solo alla fine, o nessuna apertura. 
 * `Raggio` - Passa ciclicamente tra un raggio uniforme, un raggio all'inizio e alla fine, o un raggio per ogni punto della curva. Si modificano con le maniglie arancioni sulla curva.
 * `Torsione` - Passa ciclicamente tra nessuna torsione, una torsione uniforme, una torsione all'inizio e alla fine, o una torsione per ogni punto della curva. Si modificano con le maniglie rosa sulla curva.
 * `Profilo` - Passa ciclicamente tra nessun profilo (cioè un profilo circolare), un profilo uniforme, un profilo all'inizio e alla fine, o un profilo per ogni punto.
 * `Modifica profilo` - Mostra un editor del profilo. Funziona in modo simile agli strumenti di [Modifica delle forme](#shape-editing), può salvare e caricare preset di profilo e ha un interruttore per modificare il profilo nello spazio 3d.
-* `Spirale` - Apre un menu per aggiungere una torsione a spirale al tubo. Questo menu ha le opzioni `Angolo di torsione`, `Spostamento`, `Scala` e `Offset angolare`.
+* `Spirale` - Avvolge il tubo attorno alla sua curva, come una molla, una corda o una treccia. Il menu contiene:
+    * `Avvolgimento` - Quanti giri compie lungo la curva.
+    * `Rotazione` - Ruota l'intera spirale attorno alla curva.
+    * `Distanza` - La distanza tra la spirale e la curva.
+    * `Fili` - Il numero di fili. `Compattare` li dimensiona in modo che aderiscano l'uno all'altro.
+    * `Corda`, `Nastro`, `Treccia`, `Guaina` - Come sono disposti i fili: attorcigliati insieme, affiancati, oppure intrecciati in una treccia piatta o tonda.
+    * `Anima` - (`Corda` e `Guaina`) Riempie il centro con un tubo dritto.
+    * `Profondità` e `Durezza` - (`Treccia` e `Guaina`) Di quanto e con quanta nettezza i fili passano l'uno sopra e sotto l'altro.
 * `Divisioni X` - il numero di divisioni attorno al tubo; con 4 divisioni, per esempio, ottieni un tubo a sezione quadrata. 
 * `Densità costante` - se attiva, mantiene i poligoni quadrati. Se disattivata, ti permette di impostare le `Divisioni Y` lungo il tubo.
 * `...` - Menu delle impostazioni di Tubo.
@@ -573,8 +619,8 @@ Sotto la barra degli strumenti c'è un interruttore per l'eliminazione dei punti
 
 #### Impostazioni di Tubo {#tube-settings}
 * `Primitiva` - pulsanti per attivare/disattivare le UV, o per confermare il tubo.
-* `Post-suddivisione` - una scorciatoia per impostare il livello di multires prima di confermare.
-* `Suddivisione lineare` - scorciatoia per impostare il livello di suddivisione lineare prima di confermare. 
+* `Evita pieghe` - Schiaccia il lato interno delle curve strette, così il tubo non si ripiega su sé stesso.
+* `Post-suddivisione` - una scorciatoia per impostare il livello di multires prima di confermare. Ogni livello ha poi un piccolo pulsante che imposta come viene suddiviso, vedi [Post-suddivisione](scene.md#post-subdivision).
 * `Divisione X` - uguale a Divisioni X nella barra degli strumenti.
 * `Divisione Y` - uguale a Divisioni Y nella barra degli strumenti.
 * `Curva (Ripetitore)` - converte il tubo in un [Ripetitore curva](scene.md#curve)
@@ -624,15 +670,14 @@ Quando un lathe è selezionato, in cima al viewport compare una barra degli stru
 * `Chiuso` - Unisce l'inizio e la fine della curva per formare un anello
 * `Estremità` - Se Chiuso è disattivato, passa ciclicamente tra estremità chiuse su entrambi i lati, solo all'inizio o alla fine, o nessuna chiusura.
 * `Apertura` - Aggiunge spessore al lathe, trasformandolo in una canna. Passa ciclicamente tra un'apertura a entrambe le estremità, solo alla fine, o nessuna apertura. 
-* `B-spline` - Passa dall'interpolazione Catmull-rom a quella B-spline e viceversa.
+* `Tipo di curva` - Come la curva passa per i suoi punti: `Catmull-Rom`, `B-spline`, `Smusso` o `Bézier`, vedi i [tipi di curva](stroke.md#bezier).
 * `Divisioni X` - il numero di divisioni attorno al lathe; con 4 divisioni, per esempio, ottieni un lathe a profilo quadrato. 
 * `Densità costante` - se attiva, mantiene i poligoni quadrati. Se disattivata, ti permette di impostare le `Divisioni Y` lungo il tubo.
 * `...` - Menu delle impostazioni di Lathe.
 
 #### Impostazioni di Lathe {#lathe-settings}
-* `Primitiva` - pulsanti per attivare/disattivare le UV, o per confermare il tubo.
-* `Post-suddivisione` - una scorciatoia per impostare il livello di multires prima di confermare.
-* `Suddivisione lineare` - scorciatoia per impostare il livello di suddivisione lineare prima di confermare. 
+* `Primitiva` - pulsanti per attivare/disattivare le UV, o per confermare il lathe.
+* `Post-suddivisione` - una scorciatoia per impostare il livello di multires prima di confermare. Ogni livello ha poi un piccolo pulsante che imposta come viene suddiviso, vedi [Post-suddivisione](scene.md#post-subdivision).
 * `Divisione X` - uguale a Divisioni X nella barra degli strumenti.
 * `Divisione Y` - uguale a Divisioni Y nella barra degli strumenti.
 * `Curva (Ripetitore)` - converte il profilo della curva in un [Ripetitore curva](scene.md#curve)
@@ -640,7 +685,29 @@ Quando un lathe è selezionato, in cima al viewport compare una barra degli stru
 ### ![](/icons/tool_insert.webp) Inserisci {#insert}
 Posiziona un oggetto sulla superficie di un altro. Nell'uso è simile allo strumento Timbro, ma per forme 3d complete.
 
-Se selezioni una primitiva nella barra a sinistra, facendo clic e trascinando su una superficie qualsiasi posizioni una primitiva dove fai clic, e il trascinamento ne imposta la dimensione. Quando finisci di trascinare, Inserisci passa alla modalità [Trasforma](#transform).
+Scegli cosa inserire dalla barra in cima al viewport, poi fai clic e trascina su una superficie qualsiasi: l'oggetto si posiziona dove fai clic, e il trascinamento ne imposta la dimensione. Mentre trascini, Inserisci passa il controllo a [Trasforma](#transform), quindi nella barra a sinistra compaiono i suoi pulsanti.
+
+#### Preset di Inserisci {#insert-presets}
+
+Il primo pulsante della barra mostra cosa stai per inserire. Toccalo per aprire i preset, che contengono sia le [primitive](scene.md#primitives) sia le tue mesh:
+
+* `Salva come preset` - Salva l'oggetto selezionato, così puoi inserirlo in qualsiasi progetto.
+* Importa - Aggiunge file di mesh dal tuo dispositivo. Funzionano anche i pennelli ZBrush `.zbp`.
+* `Rinomina` / `Elimina` - Gestisce i tuoi preset.
+* `Inserisci come istanze` - Le copie inserite della stessa mesh salvata condividono la geometria: scolpendone una cambiano tutte.
+
+::: tip
+Se vieni da ZBrush, una mesh salvata funziona come un pennello Insert Mesh (IMM).
+:::
+
+#### Barra di Inserisci {#insert-toolbar}
+
+* `Clona` / `Istanza` - Inserisce una copia o un'istanza dell'oggetto selezionato, invece di un preset.
+* `Superficie` / `Vertice` - Aggancia alla superficie, o al vertice più vicino.
+* `Sincronizza` - Quando l'oggetto di destinazione è istanziato, il nuovo oggetto viene aggiunto anche su tutte le altre istanze.
+* `Continua a inserire` - Resta in Inserisci dopo ogni posizionamento, pronto per mettere l'oggetto successivo.
+
+#### Clonare e istanziare {#insert-clone}
 
 In modalità Istanza, trascinando crei una nuova istanza e la fai scorrere sulla superficie. La dimensione viene copiata dalla prima forma: in questo modo puoi posizionare molte istanze della stessa dimensione di un oggetto su altre superfici.
 
@@ -648,7 +715,7 @@ Non sei limitato a inserire primitive! Seleziona *qualsiasi* forma nella gerarch
 
 Se un oggetto ha un pivot personalizzato, questo viene usato come punto di ancoraggio. Guarda il video qui sotto.
 
-La barra a sinistra ha anche `Vista`, per muovere la fotocamera senza inserire nulla, e `Sincronizza`: quando l'oggetto di destinazione è istanziato, il nuovo oggetto viene aggiunto anche su tutte le altre istanze.
+I preset hanno anche `Vista`, per muovere la fotocamera senza inserire nulla.
 
 ![](/videos/tool_insert.mp4)
 
@@ -698,7 +765,7 @@ La maniglia nel viewport ha le seguenti funzioni:
 
 * `Sposta` - Trascina sulla linea con la freccia per spostare su X/Y/Z. Trascina il punto color pesca al centro del gizmo per traslare liberamente nello spazio dello schermo. Fai clic sui quadrati rosso, verde e blu per traslare sui piani X/Y/Z.
 * `Ruota` - Trascina sui cerchi rosso/verde/blu per ruotare su X/Y/Z. Trascina la sfera all'interno dei cerchi per ruotare liberamente.
-* `Scala`- Trascina sui punti esterni rosso/verde/blu per scalare su X/Y/Z. Trascina sui coni esterni rosso/verde/blu per scalare sui piani X/Y/Z. Trascina sul cerchio esterno color pesca per una scala uniforme.
+* `Scala`- Trascina sui cubi esterni rosso/verde/blu per scalare su X/Y/Z. Trascina sulle palline schiacciate rossa/verde/blu per scalare su due assi insieme. Trascina sull'angolo arancione per una scala uniforme. Nelle [impostazioni](#gizmo-settings) puoi spostare questo angolo, o sostituirlo con un anello attorno al gizmo.
 
 ![](/images/tool_gizmo.webp)
 
@@ -759,11 +826,16 @@ Attivo solo quando `Pivot` è acceso, stabilisce cosa succede quando tocchi una 
 
 ![](/images/tool_gizmo_settings.webp)
 
+* `Ombreggiato` - disegna le frecce, gli anelli e le maniglie di scala con un'illuminazione morbida, come il cubo del navigatore
 * `Compatto` - cambia la disposizione del gizmo per mettere le maniglie extra fuori o dentro la sfera di rotazione
 * `Dimensione widget` - la dimensione del gizmo
 * `Spessore` - lo spessore delle linee del gizmo
 * `Opacità` - l'opacità del gizmo
-* `Nascondi durante l'interazione` - stabilisce se il gizmo viene nascosto temporaneamente mentre lo trascini
+* `Opacità durante il trascinamento` - l'opacità delle altre maniglie mentre ne trascini una. Allo 0% scompaiono, così puoi vedere il tuo modello
+* `Scala su due assi` - mostra le maniglie che scalano su due assi insieme. Quando sono nascoste, l'angolo della scala uniforme sta più vicino al gizmo
+* `Scala uniforme` - l'aspetto della maniglia di scala uniforme:
+    * `Angolo` - Piccole maniglie ad angolo che restano in un punto fisso attorno al gizmo. `Posizione` sceglie quali dei 4 angoli mostrare.
+    * `Anello` - Un grande anello attorno al gizmo.
 
 -----
 
@@ -828,7 +900,7 @@ I gruppi di facce ti permettono di organizzare l'oggetto in facce di colori dive
 * `Gruppo` - Il pulsante mostra il gruppo di facce attuale. Toccalo per vedere i gruppi di facce disponibili come tasselli e sceglierne uno. Tocca un tassello per rinominarlo, cambiarne il colore o eliminarlo. `Rimuovi inutilizzati` elimina i tasselli non usati, `Ripristina` li rimuove tutti. L'icona più ti permette di creare nuovi tasselli.
 * `Punto` - Dipingi sull'oggetto per definire i gruppi di facce. Quando '+ Gruppo di facce' è attivo, ogni nuovo tratto crea automaticamente un nuovo gruppo di facce, utile per definire rapidamente le regioni. Un tocco riempie la regione selezionata. Il cursore imposta il raggio del punto.
 * `Rilassa` - Leviga i bordi dei gruppi di facce. Molto utile per definire bordi puliti per il remeshing quad, o per definire pannelli nella modellazione hard surface. I cursori controllano raggio e intensità del rilassamento.
-* Forme - Crea gruppi di facce con le forme invece che con un pennello, tramite `Blocco + raggio`, `Lazo`, `Poligono`, `Linea`, `Rett.` ed `Ellisse`. Vedi [Controlli di selezione](#selection-controls) per saperne di più.
+* Forme - Crea gruppi di facce con le forme invece che con un pennello, tramite `Raggio ancorato`, `Lazo`, `Poligono`, `Linea`, `Rett.`, `Ellisse` e `Forma`. Vedi [Controlli di selezione](#selection-controls) per saperne di più.
 * `Scegli` - La modalità Sub. Se attiva, seleziona il tassello in cui inizia il tratto e lo applica per tutto il resto del tratto. Molto utile per sistemare le regioni dei gruppi di facce: se un gruppo di facce si è esteso troppo, attiva `Scegli`, inizia un tratto da dove il tassello del gruppo è corretto e trascina fino al bordo per riassegnare il tassello giusto.
 
 #### Barra in alto di Gruppo di facce {#facegroup-top-toolbar}
@@ -846,7 +918,10 @@ Una barra in cima al viewport contiene controlli aggiuntivi:
 
 #### Impostazioni di Gruppo di facce {#facegroup-settings}
 
-Il menu `Strumento` estrae i gruppi di facce in nuovi oggetti, con le stesse opzioni di `Estrai` nelle [Impostazioni di Maschera](#mask-settings). Il pulsante `Gruppo di facce` in alto sceglie quali gruppi estrarre, e c'è un cursore `Spazio` in più: sposta ogni bordo verso l'interno lungo la superficie, mentre un valore negativo lo sposta verso l'esterno per sovrapporsi. Per pannelli adiacenti, usa metà dello spazio desiderato.
+Il menu `Strumento` estrae i gruppi di facce in nuovi oggetti, con le stesse opzioni di `Estrai` nelle [Impostazioni di Maschera](#mask-settings). Il pulsante `Gruppo di facce` in alto sceglie quali gruppi estrarre, e ci sono 2 opzioni in più:
+
+* `Separa` - Crea un oggetto separato per ogni gruppo di facce selezionato. Se disattivato, i gruppi di facce selezionati restano uniti in un unico oggetto.
+* `Spazio` - Sposta ogni bordo verso l'interno lungo la superficie, mentre un valore negativo lo sposta verso l'esterno per sovrapporsi. Per pannelli adiacenti, usa metà dello spazio desiderato.
 
 ### ![](/icons/tool_hide.webp) Nascondi {#hide}
 Nasconde o isola parti dell'oggetto. 
@@ -983,6 +1058,7 @@ Una barra in cima al viewport contiene:
 * `Conferma` - Applica la deformazione all'oggetto e rimuove la gabbia.
 * `Ripristina` - Rimuove la gabbia e la sua deformazione.
 * `Opacità` - L'opacità di visualizzazione della gabbia.
+* `Occluso` - L'opacità di visualizzazione delle parti della gabbia che si trovano dietro l'oggetto.
 * `Lato specchio` - Con la simmetria, passa ciclicamente tra i lati della gabbia mostrati e selezionabili, con una propria `Opacità` per il lato nascosto.
 * `Punti della griglia` - Quali punti della gabbia si possono spostare: la griglia completa, la superficie e il punto centrale, oppure solo la superficie.
 * `Rigidità` - Quanto è rigida la deformazione, da morbida (0%) a rigida e lineare (100%).
@@ -992,6 +1068,70 @@ Una barra in cima al viewport contiene:
 
 #### Impostazioni di Reticolo {#lattice-settings}
 * `Velocità di rollio` - Le stesse opzioni di rollio dello strumento [Sposta](#move-settings), usate quando trascini i punti della gabbia.
+
+### ![](/icons/tool_bend.webp) Piega {#bend}
+Piega un oggetto lungo una curva. L'oggetto si estende tra le 2 estremità della curva, e la segue mentre ne sposti i punti. Ottimo per code, tentacoli, corna, o per incurvare un ornamento dritto. Funziona anche sulle primitive, e la piega resta modificabile finché non la confermi.
+
+Di solito si procede così:
+
+* Seleziona un oggetto e scegli lo strumento Piega. Lungo l'oggetto compare una curva.
+* Con `Attiva` spento, posiziona la curva dove si adatta all'oggetto. L'oggetto non si muove ancora.
+* Accendi `Attiva`, poi sposta i punti della curva per piegare l'oggetto.
+* Tocca `Conferma` quando il risultato ti piace.
+
+#### Barra di Piega {#bend-toolbar}
+
+* `Attiva` - Piega l'oggetto con la curva. Quando è spento, la curva si muove senza piegare l'oggetto, così puoi prima posizionarla.
+* `Aggancio` - Aggancia la curva agli altri oggetti, con le stesse opzioni `Aggancio` e `Conforma` del [Tubo](#tube-top-toolbar).
+* `Tipo di curva` - Come la curva passa per i suoi punti, vedi i [tipi di curva](stroke.md#bezier).
+
+Quando `Attiva` è spento:
+
+* `Ripristina` - Riporta la curva alla posizione predefinita.
+* `Adatta auto` - Dispone la curva lungo il centro dell'oggetto.
+* `Adatta alla superficie` - Dispone la curva lungo l'oggetto, seguendone la superficie.
+* `Mediana` - I punti che trascini finiscono al centro dell'oggetto sotto il puntatore, invece che sulla sua superficie.
+
+Quando `Attiva` è acceso:
+
+* `Conferma` - Applica la piega all'oggetto e rimuove la curva.
+* `Ripristina` - Rimuove la piega.
+* ![](/icons/eye_open.webp) - Mostra o nasconde la piega, per confrontarla con l'originale.
+* `Capovolgi curva` - Scambia le 2 estremità della curva. Non cambia la forma.
+* `Raggio` - Scala l'oggetto lungo la curva: un valore per tutta la curva, uno per ogni estremità, o uno per punto.
+* `Torsione` - Torce l'oggetto lungo la curva, con le stesse scelte.
+* `Morbidezza` - Quanto morbidamente la forma segue la curva. Valori più bassi seguono ogni sezione da vicino, per rastremazioni e strozzature più nette; valori più alti danno una fusione più morbida.
+
+Gli ultimi 2 pulsanti non compaiono per le primitive:
+
+* `Maschera` - Le parti mascherate non si piegano.
+* `Nascondi` - Le parti nascoste non si piegano.
+
+### ![](/icons/tool_conform.webp) Conforma {#conform}
+Trascina un oggetto contro altri e li avvolge, invece di attraversarli. Usalo per adattare vestiti, cinghie, armature o una benda a un personaggio. Funziona anche sui piani e sulle altre superfici aperte. Quando è selezionato un [livello](layers.md#layers), il risultato finisce in quel livello.
+
+La barra a sinistra sceglie come sposti l'oggetto:
+
+* `Trasforma` - Trascina direttamente l'oggetto, come con lo strumento [Trasforma](#transform). La maniglia attorno all'oggetto ha un punto rotondo per ruotare e uno quadrato per scalare.
+* `Elastico` - Tira una parte dell'oggetto con un'attenuazione elastica, come lo strumento [Elastico](#elastic).
+* `Gizmo` - Sposta, ruota e scala l'oggetto con il gizmo.
+* `Attenuazione` - Ancora il gizmo, ma il suo effetto svanisce con la distanza.
+
+#### Barra di Conforma {#conform-toolbar}
+
+* `Conferma` - Termina, e mantiene la forma attuale.
+* `Aggancia` - (solo `Trasforma`) L'oggetto segue la superficie sotto il dito, e ruota con essa.
+* `Avvolgi` - Tira la mesh sulle superfici vicine. Tocca di nuovo per avvicinarla ancora.
+* `Attrai` - Tira le parti vicine della mesh verso le altre superfici mentre trascini. Allo 0%, la mesh si limita a collidere, senza aderire.
+* `Rigidità` - Quanto l'oggetto resiste alla deformazione. Alzala per parti dure come un'armatura, abbassala per i tessuti.
+* `Dettaglio` - Quanto finemente l'oggetto può deformarsi. Valori più alti seguono forme più piccole, ma sono più lenti.
+* `Autocollisione` - Impedisce all'oggetto di attraversare sé stesso.
+* `Maschera` - Le parti mascherate non si deformano.
+* `Nascondi` - Le parti nascoste vengono ignorate.
+
+::: tip
+Le impostazioni valgono per il trascinamento successivo. Se l'oggetto non avvolge abbastanza da vicino, alza `Attrai` e `Dettaglio`, abbassa `Rigidità`, poi trascina di nuovo o tocca `Avvolgi`.
+:::
 
 ### ![](/icons/tool_view.webp) Vista {#view}
 Questo "strumento" non fa nulla di particolare: è semplicemente un modo per guardare il modello senza modificare la scena.

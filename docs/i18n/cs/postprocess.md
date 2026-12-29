@@ -42,7 +42,7 @@ Zlepšuje kvalitu efektů postprocesu na úkor výkonu.
 
 Rozptýlí pixely, aby se omezily artefakty v podobě pruhů (například v přechodech nebo vinětaci). Obvykle by měl být zapnutý, ale pro některé operace ho můžete vypnout (např. při exportu hloubkových map nebo jiných datově specifických operacích).
 
-### ![](/icons/denoise.webp) Odzvučovač (oidn) {#oidn}
+### ![](/icons/denoise.webp) Odšumění (oidn) {#oidn}
 
 Po nasčítání všech snímků obraz odšumí. Díky tomu můžete použít mnohem méně vzorků. Odšumování je náročné na procesor, takže ho zapínejte jen tehdy, když je obraz zašuměný. Není dostupné na všech zařízeních.
 
@@ -67,8 +67,8 @@ Vyžaduje režim stínování [Osvětlené (PBR)](shading.md#pbr).
 
 Globální osvětlení simuluje, jak se světlo odráží mezi povrchy; například červená stěna vrhne červený nádech na blízký bílý objekt. Ve spojení s ambientní okluzí a odrazy může realističnost renderu ohromně zvýšit. Stejně jako odrazy vyžaduje režim stínování [Osvětlené (PBR)](shading.md#pbr).
 
-`Síla` - Intenzita globálního osvětlení. 
-
+* `Síla` - Intenzita globálního osvětlení.
+* `Odraz od zadních ploch` - Nechá světlo odrážet i od zadní strany objektů v popředí. Vypněte ho, pokud barvy z osvětlené strany objektu prosvítají jeho stínem.
 
 
 | SSGI vypnuto               | SSGI zapnuto              |
@@ -215,7 +215,8 @@ Efekt doostření podobný tomu ve Photoshopu nebo v aplikacích na úpravu fote
 Simuluje pixel art ze starých her. Tento efekt přepisuje [Rozlišení vykreslování](#resolution-multiplier).
 
 * `Posuvník` - velikost pixelů
-* `Povolit vzorkování rámce` - pokud se objevuje hodně černých pixelů, zkuste tuto možnost zapnout. Bez ní efekt pixel art vypne [vzorkování snímků](#max-frame-sampling).
+* `Úrovně barev` - zredukuje obrázek na několik plochých barevných stupňů, jako omezené palety starých konzolí. Hodnota je počet stupňů pro každý z kanálů červené, zelené a modré. Zapnete je zaškrtávacím políčkem.
+* `Dithering` (_jen s úrovněmi barev_) - promíchá sousední pixely do vzoru, aby skryl pruhy mezi 2 barevnými stupni. Při 0 % zůstanou stupně ploché.
 
 | Pixely vypnuty              | Pixely zapnuty             |
 | :-------------------------: | :------------------------: |

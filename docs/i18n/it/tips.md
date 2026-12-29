@@ -134,10 +134,10 @@ Nomad è pensato per i tablet, ma funziona bene anche sui telefoni. Scolpire su 
 
 ## Deformatore di gonfiaggio {#inflate-or-peak-deformer}
 
-Molte app 3d hanno un deformatore di gonfiaggio, che spinge tutti i vertici lungo la loro normale di una quantità regolabile. Nomad per ora non ha deformatori, ma è possibile imitare questo comportamento con il pennello gonfia:
+Molte app 3d hanno un deformatore di gonfiaggio, che spinge tutti i vertici lungo la loro normale di una quantità regolabile. In Nomad, usa i cursori `Gonfia` o `Palloncino` del [menu Operazione](./operation.md#inflate). Puoi farlo anche con il pennello gonfia, che ti permette di agire su una zona precisa:
 
 * Seleziona il pennello gonfia
-* Dal [menu Tratto](./stroke.md#stroke) cambia il metodo del tratto in `Blocco + raggio`
+* Dal [menu Tratto](./stroke.md#stroke) cambia il metodo del tratto in `Raggio ancorato`
 * Rendi il raggio del pennello più grande della scultura, allontanando la fotocamera se serve.
 * Tocca e trascina un tratto sulla superficie dell'oggetto: quando il raggio è più grande dell'oggetto, tutta la forma viene gonfiata in modo uniforme di una quantità fissa.
 * Regola l'intensità del pennello per controllare quanto gonfiare
@@ -154,7 +154,7 @@ Il remeshing dei voxel è ottimo per ottenere poligoni distribuiti in modo unifo
 
 ![](/videos/tip_pimples_before.mp4)
 
-Per correggerli scolpendo, prova l'opzione `Levigatura stabile` nelle impostazioni dello strumento leviga. Gestisce bene la topologia irregolare del remeshing dei voxel e dà risultati puliti.
+Per correggerli scolpendo, prova l'opzione `Levigatura uniforme` nelle impostazioni dello strumento leviga. Gestisce bene la topologia irregolare del remeshing dei voxel e dà risultati puliti.
 
 ![](/videos/tip_pimples_stable_smooth.mp4)
 

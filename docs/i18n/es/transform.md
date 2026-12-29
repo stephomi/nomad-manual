@@ -54,7 +54,7 @@ Si está activada, la escala es un solo valor, igual en los tres ejes. Desactív
 El tamaño y el centro de la caja envolvente de la selección, en unidades del mundo. Con varios objetos seleccionados, abarca todos ellos.
 
 * `Tamaño` - El ancho, el alto y la profundidad. Con el botón de enlace activado, al cambiar un tamaño los otros dos se escalan en la misma proporción, conservando las proporciones.
-* `Centrada` - El centro de la caja envolvente. El botón de diana mueve la selección para que su centro quede en el origen del mundo.
+* `Centro` - El centro de la caja envolvente. El botón de diana mueve la selección para que su centro quede en el origen del mundo.
 
 ::: tip
 `Tamaño` es la forma más rápida de dar a un objeto un tamaño real, por ejemplo antes de una impresión 3d: indica la altura que quieres y el enlace conserva las proporciones.

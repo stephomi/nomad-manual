@@ -144,9 +144,11 @@ Kısa cevap: Evet. Uzun cevap: Doğrudan değil, ama Nomad'ın mükemmel verteks
 * Pişirmeden sonra bir OBJ dışa aktarmak dokuları da dışa aktarır; bunları doğrudan dokular üzerinde boyamak için Procreate gibi bir uygulamaya götürebilirsiniz.
 
 ### Döner platform videosu kaydedebilir miyim? {#video}
-Şimdilik planlanmıyor; iOS'ta kullanımı çok kolay bir [ekran kaydı özelliği](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) var.
+Evet, [Dosyalar menüsünün](files.md#turntable) `Döner platform` sekmesi sahnenizin MP4 videosunu ya da animasyonlu GIF'ini dışa aktarır.
 
-iOS'ta bunu sol üstten aşağı kaydırıp kayıt düğmesine dokunarak yaparsınız. 3 saniyelik bir geri sayım başlar; menüyü kaydırarak Nomad'ı ortaya çıkarın ve döner platform özelliğini kullanın. Bittiğinde sağ üstten yeniden aşağı kaydırın ve kayıt düğmesine tekrar dokunun. Videonun başındaki ve sonundaki fazla kısımları çıkarmak için videoyu fotoğraf arşivinden düzenleyin.
+Şekillendirme oturumunuz gibi başka bir şeyi kaydetmek için cihazınızın ekran kaydedicisini kullanın. iOS'ta kullanımı çok kolay bir [ekran kaydı özelliği](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) var.
+
+iOS'ta bunu sağ üstten aşağı kaydırıp kayıt düğmesine dokunarak yaparsınız. 3 saniyelik bir geri sayım başlar; menüyü kaydırarak Nomad'ı ortaya çıkarın. Bittiğinde sağ üstten yeniden aşağı kaydırın ve kayıt düğmesine tekrar dokunun. Videonun başındaki ve sonundaki fazla kısımları çıkarmak için videoyu fotoğraf arşivinden düzenleyin.
 
 ### [favori-özellik] için üst düzey bir düğme ekleyebilir misiniz? {#interface}
 Evet, alt araç çubuğu artık [arayüz](interface.md#shortcuts) menüsünden özelleştirilebiliyor ve artık kayan araç çubukları da oluşturulabiliyor.
@@ -164,7 +166,7 @@ Hayır, ama planlanıyor. Şimdilik şekilleri birbirine bağlayabilir ve eksen 
 Mobilde en fazla 4, masaüstünde en fazla 6 ışık kullanabilirsiniz. Bu, Nomad'daki gerçek zamanlı işleme motorunun bir sınırlamasıdır. [Bu eğitimde](https://www.youtube.com/watch?v=QhrUGH7CuUA) gösterildiği gibi, yayıcı nesneler ve süreç sonrası işlemlerdeki küresel aydınlanma ile daha fazla ışık varmış gibi gösterebilirsiniz
 
 ### Zbrush araçlarını içe aktarabilir miyiz? {#zbrush-import}
-Hayır, Zbrush kendine özel bir format kullanıyor. Alfa haritalarını çıkarıp Nomad'da kullanabilmeniz gerekir. 
+Evet, Nomad ZBrush araçlarını (.ztl) ve projelerini (.zpr) içe aktarır. Fırçaların (.zbp) alfalarını ve VDM'lerini, malzemeleri (.zmt) de matcap olarak içe aktarabilir. Bkz. [İçe aktar](files.md#import).
 
 ### Renkler neden boyadığımla eşleşmiyor? İşlemede neden beyaz elde edemiyorum? {#paint-pbr}
 Bir kâğıt parçasının, bir masa lambasının ve güneşin fotoğrafını çektiğinizi düşünün. Eski kameralar ve ekranlar hepsini 'beyaz' yapar. Daha modern sistemler ise kâğıdın yansıttığı beyaz, lambanın yaydığı ışık ve güneşin aşırı parlaklığı arasındaki farkı gösterebilir.

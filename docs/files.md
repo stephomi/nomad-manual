@@ -1,20 +1,23 @@
 # ![](/icons/open.webp) Files {#files}
 
-The files menu allows you to save and load nomad projects, import and export 3d models, export rendered images, and link Nomad with other apps. It has three tabs: `Files`, `Render` and `Link`.
+The files menu allows you to save and load nomad projects, import and export 3d models, export rendered images, and link Nomad with other apps. It has four tabs: `Files`, `Render`, `Turntable` and `Link`.
 
 ![](/images/file_menu.webp)
 
-## Project {#project}
+## Current project {#project}
 ![](/images/file_project.webp)
 
 The thumbnail at the top shows the current project, with the size of its file, auto save and saved history next to it. Tap the thumbnail to bring up a mini browser of your projects, then tap a project to get a menu to open, add, overwrite, clone, rename or delete it.
 
 When the project has changes that aren't saved yet, `Unsaved changes!` is shown under the thumbnail.
 
-### Scope {#scope}
-On desktop, choose where your projects are saved:
-* `Internal` - The default, same as on mobile. Projects are saved only inside the main Nomad folder.
-* `In Place` - When you open a project from outside the Nomad folder, saving overwrites the original file. Auto Save doesn't work for these external projects.
+### New projects {#scope}
+On desktop and iOS, choose where your new projects are saved. Nomad also asks the first time you save, and you can change it here later:
+* `Nomad` - Projects are saved in the Nomad folder and listed in the Files menu.
+* `Computer` - (Desktop) It works like most desktop apps: `Save` opens the file explorer, and a project opened from your computer saves back to the same file.
+* `Files app` - (iOS) `Save` asks where to put a new project, in iCloud Drive or OneDrive for example. A project opened from the Files app saves back to the same file.
+
+With the last 2, tapping the thumbnail shows your `Recent files` instead of the project browser. A button in the list switches between these files and the projects inside Nomad.
 
 ### ![](/icons/nomad.webp) Preset {#preset}
 Access a collection of demos and character components. Select one, then select again to choose to `Open` it or `Add to scene`. You can also download free models from Poly Haven from this browser.
@@ -46,7 +49,15 @@ Display the project browser, when a project is selected its contents will be mer
 Display the project browser, any selected projects will be deleted from the file system.
 
 ### ![](/icons/new_file.webp) New {#new}
-Start a new project, if there are unsaved changes you will be asked to confirm. The confirmation lets you `Keep` or `Reset` the `Background`, `Environment`, `MatCap` and `X-Ray` settings, and choose whether the new project uses `Save history`.
+Start a new project, if there are unsaved changes you will be asked to confirm. The confirmation also has:
+
+* `Template` - What the new scene starts from. Tap the thumbnail to pick `Nomad`, the default scene, or one of your own templates. Tap a template of yours again to rename or delete it.
+* `Save as template` - Turn the current scene into a template. New scenes start from a copy of it: objects, lights, camera, background and post process.
+* `Save history` - Whether the new project keeps its undo history when you save it.
+
+::: tip
+If you always start by adding the same base mesh, lights or background, set up a scene once and save it as a template.
+:::
 
 ### ![](/icons/autosave.webp) Auto Save... {#auto-save}
 Menu to control auto save options. Enable `Auto Save` to save your project in a separate file at regular intervals. The badge on the button shows whether it's on.
@@ -69,7 +80,9 @@ If an auto save file exists for a project, it will automatically be loaded inste
 When a project has both an auto save and a manual save, this button opens the older of the two (`Open outdated auto save` or `Open outdated manual save`), with its date. Handy if the latest save isn't the one you wanted.
 
 ### ![](/icons/storage.webp) Recently deleted... {#recently-deleted}
-Nomad keeps the data of projects that left the projects folder, and files replaced by an import, for a number of days before deleting them for good. Files that failed to import stay until you delete them. This list shows them with their size and date, so you can delete them one by one or with `Delete all`.
+Nomad keeps the data of projects that left the projects folder, and files replaced by an import, for 30 days before deleting them for good. Files that failed to import stay until you delete them. This list shows them with their size and date.
+
+Tap a file to import it again, or to load its preview if it has none. `Load all previews` does it for the whole list. On desktop, `Explore` shows the file in your file browser. You can delete the files one by one or with `Delete all`.
 
 ## Import {#import}
 
@@ -88,10 +101,14 @@ Nomad can import these formats:
 - glTF (.glb, .gltf)
 - OBJ (.obj)
 - STL (.stl)
+- 3MF (.3mf)
 - PLY (.ply)
 - FBX (.fbx)
-- ZBrush (.ztl, .zpr)
+- ZBrush (.ztl, .zpr, .zbp)
 - USD (.usd, .usdz, .usda, .usdc), on platforms that support it
+- SVG (.svg), as a [Shape](scene.md#shape)
+
+ZBrush materials (.zmt) are imported as `MatCap`, and the alphas and VDM of ZBrush brushes (.zbp) can go to your brush libraries. The help button next to the `Import` title lists all the formats.
 
 ### ![](/icons/cog.webp) Settings {#advanced}
 The `Settings...` button next to the project thumbnail shows the main import options. These settings are not saved, and the import window shows the options that apply to the files you're importing.
@@ -142,6 +159,10 @@ Set the color mode interpreted from the file as `Auto`, `Linear`, or `sRGB`.
 #### ![](/icons/image.webp) Format {#normal-format-fbx}
 The normal map format of the textures: `Auto`, `OpenGL (+Y)` or `DirectX (-Y)`.
 
+### ZBrush {#zbrush}
+#### Dynamic subdivision {#zbrush-dynamic-subdivision}
+Turn ZBrush's Dynamic Subdivision into [multiresolution](topology.md#multiresolution) levels. Disable it to only import the low-poly meshes and save memory.
+
 ### USD {#usd}
 #### ![](/icons/paint.webp) Color Space {#color-space-usd}
 Set the color mode interpreted from the file as `Auto`, `Linear`, or `sRGB`.
@@ -178,7 +199,7 @@ Different file formats support different features, the options available will ch
 Click this to export the geometry using the selected settings. The button shows the selected format and an estimate of the file size. On Android, a `Share` button next to it sends the file straight to another app.
 
 ### File format {#file-format}
-Pick the format to export: `NOMAD`, `glTF`, `OBJ`, `FBX`, `PLY`, `STL` or `USD`. NOMAD is Nomad's own format, it won't load in other software, so it's mostly for re-importing into Nomad.
+Pick the format to export: `NOMAD`, `glTF`, `OBJ`, `FBX`, `PLY`, `STL`, `3MF` or `USD`. NOMAD is Nomad's own format, it won't load in other software, so it's mostly for re-importing into Nomad.
 
 ### Include {#allvisibleselected}
 Choose which objects will be exported: `All`, `Visible` or `Selected`. The number next to each option shows how many objects will be exported.
@@ -246,6 +267,20 @@ FBX only. `Binary` is smaller but might not work in every application, `Ascii` i
 ### Compressed {#compressed}
 FBX only. Reduces file size at the cost of slower export and import.
 
+### 3MF {#3mf}
+3MF is the format to pick for 3d printing. Unlike STL, slicers read the real size and the colors of your model. Layers are lost.
+
+* `Unit` - The real size of one Nomad unit: millimeters, centimeters, meters or inches. Slicers use it to scale the model.
+* `Colors` - What to do with the vertex colors:
+    * `None` - No colors.
+    * `Vertex` - Keep the painting as it is. Bambu Studio reads it and picks the filaments itself.
+    * `Filaments` - Reduce the painting to a few flat colors, for OrcaSlicer, PrusaSlicer and Bambu Studio. `Count` sets how many colors to keep at most, and the most used color becomes filament 1.
+* `Join all` - Everything becomes a single object. The slicer then keeps the parts in place, instead of dropping each one on the bed.
+
+::: tip
+With `Filaments`, paint with flat colors and hard edges: soft edges and gradients between 2 colors don't get a color of their own.
+:::
+
 ### Preset {#usd-preset}
 USD only. Pick the app you're exporting for: `OpenUSD`, `Apple`, `Procreate` or `Zbrush`. Some options are only available for some presets.
 
@@ -290,7 +325,7 @@ The `Preview` button next to the menu title makes the interface see-through, to 
 Frame the scene or the selection so it fits the render size. Tap again to switch between the two.
 
 ### ![](/icons/map.webp) Heightmap {#heightmap}
-Render the scene as a grayscale height map seen from the camera, the closest parts being the brightest. Enabling it switches to a `Square` size and frames the selection. A small bar in the viewport lets you adjust the `Focus` of the gradient.
+Render the scene as a grayscale height map seen from the camera, the closest parts being the brightest. Enabling it switches to the square `1∶1` ratio and frames the selection. A small bar in the viewport lets you adjust the `Focus` of the gradient.
 
 When `Heightmap` is on, a `Save as alpha` button appears next to the export button, to save the render as a new brush alpha instead of exporting a file.
 
@@ -300,16 +335,31 @@ Enable an alpha channel for the render, useful to combine the render with other 
 ### ![](/icons/sliders.webp) Show interface {#show-interface}
 Enable including Nomad's UI in the render.
 
-### Final size {#final-size}
-The resolution to use for the render: `Screen`, `720`, `1080`, `4096`, `Square` or `Custom`.
+### Ratio {#final-size}
+The shape of the image: the ratio of your screen, `1∶1`, `4∶3`, `3∶2`, `16∶9`, or custom (`x∶x`). The button next to them swaps the width and the height, to go from landscape to portrait.
 
-When the File menu is active, a dashed overlay will be drawn in the viewport to indicate the render region if it does not match the screen resolution.
+While the menu is open, a frame is drawn in the viewport to show what will be rendered, if it doesn't match the screen.
+
+### Resolution {#render-resolution}
+The size of the long side of the image, in pixels, up to 8192. The button next to the slider lists common sizes for the ratio you picked.
 
 ### Width / Height {#render-ratio}
-With `Custom`, set the width and height of the image. The link button between the two sliders keeps the ratio when you change one of them. With `Square`, only the width can be set.
+With the custom ratio, set the width and height of the image. You can also crop directly in the viewport: drag the corners and sides of the frame to resize it, and its center knob to move it.
 
 ### ![](/icons/export.webp) Export → PNG {#export-png}
-Click this button to start the render process. When complete you can then choose how to save or share the image. Very large sizes ask for a confirmation first: save your project before, in case your device runs out of memory.
+Click this button to start the render process, it shows the size of the image. When complete you can then choose how to save or share it. Very large sizes ask for a confirmation first, and Nomad warns you when the size may not fit in the memory left on your device: save your project before, in case your device runs out of memory.
+
+## ![](/icons/turntable.webp) Turntable {#turntable}
+
+Export an animation of the camera turning around your scene, ready to share.
+
+* `Export` - Start the export. The button shows the format and the size.
+* `Format` - `MP4` for a video, or `GIF` for an animated image. MP4 looks much better, GIF is limited to a few colors.
+* `Resolution` - The size of the long side, in pixels. The button next to the slider lists common sizes.
+* `Transparent background` - GIF only. A pixel is either transparent or opaque, so the edges can look jagged.
+* `Duration` - How long a full turn takes, from 1 to 4 seconds.
+* `Max frame sampling` - Many of Nomad's high quality rendering effects come from combining several frames together. This slider sets how many frames to combine, and its checkbox turns it on or off. Higher values look better but take longer to export.
+* `Rotation pivot` - What the camera rotates around: `Keep current` keeps the current pivot, `(0, 0, 0)` uses the center of the world, `Scene` the center of the scene.
 
 ## ![](/icons/network.webp) Link {#link}
 
@@ -324,6 +374,15 @@ Desktop only. Exchange meshes with ZBrush on this computer. `Send` imports them 
 * `Join` - Search the nearby devices, then tap the host's name to join it.
 
 To link two Nomad, pick `Host` on one device and `Join` on the others. To link with Blender, Nomad should be the host: the help button next to the `Link` title shows how to install the Nomad Blender Link extension.
+
+### Paired devices {#paired-devices}
+The key button lists the devices and apps that you accepted. Remove one from the list and Nomad will ask again the next time it connects.
+
+### Allow AI apps {#allow-ai-apps}
+Desktop only. Let AI apps on this computer control Nomad through MCP, a protocol that many AI assistants support. No sign-in or key is needed, but Nomad asks you once before an app takes control.
+
+* `MCP` - Copy the address, then add it to your AI app as an HTTP MCP server.
+* `Copy setup prompt` - Copy a message that you can send to your AI app, so it sets up the connection itself.
 
 ### ![](/icons/network.webp) Network port {#network-port}
 The network port used by the link. Change it only if another app already uses it.

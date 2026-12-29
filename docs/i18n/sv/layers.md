@@ -33,31 +33,54 @@ Om du använder lager för blendshapes/morph targets finns det extra lagerfunkti
 
 Rubriken visar namnet på det valda objektet. Lager finns inte på grundformer, så validera grundformen först.
 
-Tryck på `Lägg till lager` för att skapa ett nytt lager. `Slå ihop lager` slår ihop alla lager med basnätet; siffran bredvid ikonen visar hur många lager det finns.
-
-Varje lager har ett namn, ett reglage för dess styrka/faktor och alternativknappar. Tryck på ett lager för att göra det aktivt: skulptering och målning hamnar i det lagret. Tryck på `Bas` för att arbeta på basnätet igen.
-
-### ![](/icons/sort_right.webp) Expandera listan {#ui-expand-list}
-
-Som standard visar lagerlistan bara synligheten, blendläget och styrkan för varje lager, och det aktiva lagret är expanderat med alla sina kontroller. Pilen till vänster om rubriken expanderar alla kontroller för varje lager.
-
-![](/images/layers_expand.webp)
+Varje lager är en enda rad: dess namn, ett reglage för dess styrka/faktor och några knappar. Tryck på ett lager för att göra det aktivt: skulptering och målning hamnar i det lagret. Tryck på `Bas` för att arbeta på basnätet igen.
 
 ### Alternativ {#options}
 
+Ikonerna högst upp i menyn gäller det aktiva lagret. De ligger kvar på sin plats när du skrollar genom en lång lista:
+
+| Åtgärd         | Ikon                            | Beskrivning                                         |
+| :------------: | :-----------------------------: | :-------------------------------------------------  |
+| Lägg till      | ![](/icons/plus.webp)          | Skapa ett nytt lager. Om det aktiva lagret ligger i en [grupp](#groups) hamnar det nya i samma grupp |
+| Radera         | ![](/icons/trash.webp)         | Radera lagret                                       |
+| Klona          | ![](/icons/clone.webp)         | Duplicera lagret                                    |
+| Byt namn       | ![](/icons/pencil.webp)        | Redigera lagrets namn                               |
+| Grupp          | ![](/icons/folder.webp)        | Lägg lagret i en ny [grupp](#groups)                |
+| Dela upp grupp | ![](/icons/folder_remove.webp) | Ta bort det aktiva lagrets grupp. Dess lager blir kvar |
+| Slå samman ner | ![](/icons/merge_down.webp)    | Slå samman lagret med lagret under (eller basnätet) |
+| Slå ihop lager | ![](/icons/merge.webp)         | Slå ihop alla lager med basnätet                    |
+
+Varje lagerrad har sina egna knappar:
+
 | Åtgärd       | Ikon                         | Beskrivning                                         |
 | :----------: | :--------------------------: | :-------------------------------------------------  |
-| Synlig       | ![](/icons/eye_open.webp)   | Visa/dölj lagret                                    |
 | Blendläge    | ![](/icons/opacity.webp)    | Blendläge i photoshop-stil. De 4 ikonerna visar lägena för färg, grovhet, metallitet och opacitet. |
-| Redigera namn | ![](/icons/pencil.webp)    | Redigera lagrets namn                               |
-| Radera       | ![](/icons/trash.webp)      | Radera lagret                                       |
-| Duplicera    | ![](/icons/clone.webp)      | Duplicera lagret                                    |
-| Slå samman ner | ![](/icons/merge_down.webp) | Slå samman lagret med lagret under (eller basnätet) |
+| Synlig       | ![](/icons/eye_open.webp)   | Visa/dölj lagret                                    |
 | Mer          | ![](/icons/more.webp)       | Alternativen under [Mer...](#more)                  |
 
-När ett lager inte är expanderat finns `Redigera namn`, `Radera`, `Duplicera` och `Slå samman ner` i dess meny [Mer...](#more).
-
 För att flytta ett lager till en annan plats i lagerstacken håller du fingret på dess namn och drar.
+
+### ![](/icons/sort_right.webp) Sök och fäll ihop {#ui-expand-list}
+
+Rubriken har 2 knappar för långa listor: förstoringsglaset filtrerar lagren efter namn, och pilen fäller ihop eller fäller ut alla [grupper](#groups) på en gång.
+
+### ![](/icons/folder.webp) Grupper {#groups}
+
+Lägg lager i en grupp för att dölja eller tona dem tillsammans. Välj ett lager och tryck på `Grupp` för att skapa en, håll sedan fingret på de andra lagren och dra in dem i gruppen.
+
+Gruppraden fungerar som en lagerrad: den har ett namn, ett öga som visar eller döljer allt i gruppen, och ett reglage. Reglaget multipliceras med styrkan för dess lager, så ett lager på 100% i en grupp på 50% visas med halva styrkan. Tryck på pilen bredvid gruppen för att fälla ihop den.
+
+Papperskorgen på gruppraden raderar gruppen och alla dess lager. Vill du behålla lagren använder du `Dela upp grupp` i stället.
+
+### ![](/icons/link.webp) Exklusiv {#exclusive}
+
+Länkknappen på gruppraden visas när gruppen har minst 2 lager. När den är på delar gruppens lager på 100%: när du höjer ett sänks de andra, så att de tillsammans aldrig går över 100%. En linje binder ihop de länkade reglagen.
+
+::: tip
+`Exklusiv` är till för att blanda mellan poser eller ansiktsuttryck. Skulptera ett leende och en sur min på 2 lager och gruppera dem, så kan du gå från det ena till det andra utan att de någonsin läggs ovanpå varandra.
+
+[Grundformen Huvud](scene.md#head) kan skapa sådana lager åt dig, ett för varje sparad pose.
+:::
 
 ### Bas {#base}
 
@@ -69,7 +92,7 @@ Knappen med 3 punkter på raden `Bas` flyttar basnätets målning till ett nytt 
 
 ### ![](/icons/more.webp) Mer... {#more}
 
-Knappen 'Mer...' visar extra alternativ för det aktuella lagret, i två flikar: inställningarna (kugghjulsikonen) och extraheringen (kubikonen).
+Knappen 'Mer...' visar extra alternativ för lagret, i två flikar: inställningarna (kugghjulsikonen) och extraheringen (kubikonen). Inställningsfliken har också knapparna `Byt namn`, `Radera`, `Klona` och `Slå samman ner`, så att du kan använda dem på ett lager utan att välja det först.
 
 ![](/images/layers_more.webp) 
 
@@ -84,7 +107,7 @@ Förskjutningen kan användas för att göra ett lager med bulor till ett lager 
 ![](/videos/layer_happysad.mp4)
 
 
-Ett symmetriskt lager kan klonas och sedan delas upp i en vänster- och en högerform med Radera lager:
+Ett symmetriskt lager kan klonas och sedan delas upp i en vänster- och en högerform med verktyget [Radera lager](tools.md#delete-layer):
 ![](/videos/layer_leftright.mp4)
 
 Lager med negativa förskjutningsfaktorer kan bakas ned i tomma lager för att skapa nya positiva former.
@@ -141,6 +164,8 @@ Plus/minus bredvid värdet ställer in extruderingens riktning:
 
 Det här avsnittet syns när den avslutande åtgärden är `Skal`.
 
+Välj väggarnas form: `Rak`, `Fasning` för en sluttande kant, eller `Profil` för att rita dem med en kurva. De fungerar som [Sidor](tools.md#edge-loop-side) i maskextraheringen.
+
 `Väggdelningar` ställer in antalet indelningar längs skalets sidor. Med reglaget `Auto` påslaget räknar Nomad ut antalet kantslingor som ger kvadratiska polygoner.
 
 #### Glathet {#smoothness}
@@ -157,7 +182,7 @@ Knappen `Avancerat` längst ned i menyn visas när objektet har lager.
 
 #### Behåll detaljer i översta lager {#keep-top-layers-details}
 
-Ser till att små detaljer på högre lager förblir synliga när stora ändringar görs på lägre lager. Medan du skulpterar ignoreras deformationen från de översta lagren, men deras detaljer förblir synliga. Det fungerar bara bra om de översta lagren innehåller relativt små detaljer.
+Ser till att små detaljer på högre lager förblir synliga när stora ändringar görs på lägre lager. Medan du skulpterar ignoreras deformationen från de översta lagren, men deras detaljer förblir synliga. Det fungerar bara bra om de översta lagren innehåller relativt små detaljer. När du slår på det får du bekräfta först.
 
 Om du som standard skulpterar små rynkor på ett lager och sedan gör stora ändringar på baslagret försvinner rynkorna. Med det här alternativet aktiverat svävar de små detaljerna alltid ovanpå de stora ändringarna under. I följande video ser du hur rynkdetaljen tas bort som standard, men förblir synlig när 'behåll detaljer i översta lager' är aktiverat:
 

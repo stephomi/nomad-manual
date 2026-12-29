@@ -9,13 +9,7 @@ Elle s'inspire des logiciels de sculpture sur ordinateur comme ZBrush et Blender
 Si c'est votre première expérience de sculpture 3d, il est bon de connaître quelques bases.
 
 ::: tip Vous préférez la vidéo ?
-YouTube regorge désormais de tutoriels vidéo pour débutants, en voici quelques excellents :
-
-* [Nomad Sculpt Crash Course par Dave Reed](https://www.youtube.com/watch?v=69m86ICy2Q4)
-* [Nomad Sculpt Beginner tutorial par Small Robot Studio](https://www.youtube.com/watch?v=J644wXoTiww)
-* [La série NOMAD FOR BEGINNERS par SouthernGFX](https://www.youtube.com/watch?v=bEh0WxRoOmg)
-
-N'hésitez pas à parcourir les chaînes de ces créateurs, ils publient régulièrement de nouveaux tutoriels.
+YouTube regorge de tutoriels vidéo pour débutants, voir la liste dans [Ressources de la communauté](index.md#community-resources).
 :::
 
 ## Votre première sculpture {#your-first-sculpt}
@@ -77,7 +71,7 @@ Avec ces réglages, vous pouvez manipuler la caméra uniquement avec le stylet :
 
 ## Ajouter de la couleur {#add-color}
 
-Nomad vous permet de peindre la surface de votre sculpture. Dans le menu des outils à droite, trouvez l'outil `Peindre` et touchez-le. Une sphère colorée apparaît dans la barre d'outils de gauche. Touchez-la pour ouvrir le sélecteur de couleur. Choisissez une couleur, puis peignez sur votre modèle.
+Nomad vous permet de peindre la surface de votre sculpture. Dans le menu des outils à droite, trouvez l'outil `Peindre` et touchez-le. En bas de la barre d'outils de gauche apparaît un aperçu de la couleur et du matériau actuels. Touchez-le pour ouvrir le menu Peinture, faites défiler jusqu'au sélecteur de couleur, choisissez une couleur, puis peignez sur votre modèle.
 
 ![](/videos/gettingstarted_10.mp4)
 
@@ -147,9 +141,6 @@ Vous voulez mieux maîtriser le niveau de détail de votre sculpture ? Rendez-vo
 Vous voulez travailler avec plusieurs objets ? Assembler des objets simples et des primitives en une scène plus grande ? Rendez-vous dans la section [Scène](scene.md).
 
 Vous voulez *tout* savoir sur Nomad ? Bon choix ! Ce manuel couvre tout Nomad, contient plein d'astuces et dispose d'une excellente recherche en haut de la page. Utilisez la navigation à gauche pour en apprendre davantage.
-
-Si vous préférez la vidéo, Holger Schönischka a réalisé une énorme collection d'astuces pour Nomad sur YouTube : https://www.youtube.com/@ProcreateFX/videos
-
 
 ## Obtenir de l'aide {#getting-help}
 

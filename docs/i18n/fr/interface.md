@@ -217,31 +217,29 @@ Gardez le pointeur immobile à la fin d'un trait pour le transformer en ligne dr
 ### ![](/icons/stylus.webp) Utiliser des échantillons d'entrée supplémentaires {#use-extra-input-samples}
 Utilise les échantillons d'entrée supplémentaires fournis par l'appareil. Désactivez-la si vos traits sont saccadés ou si la pression se comporte mal. Cette option n'apparaît pas sur iOS.
 
-### ![](/icons/tool_mask.webp) Masque {#mask}
+### Sur l'arrière-plan {#smooth}
+Choisissez les outils concernés : `Lisser`, `Masque`, `Masquer` et `Groupe de faces`. Maintenez le raccourci ou le bouton de l'outil, puis faites glisser depuis l'arrière-plan pour dessiner un lasso. `Lisser` le dessine avec l'outil [Sélectionner](tools.md#select).
 
-![](/images/interface_gesture_mask.webp)
+Quand cette option est désactivée, le glissement commence un [trait hors surface](#allow-air-stroke) si c'est autorisé, sinon il déplace la caméra. Chaque [raccourci clavier](#context-menu) peut remplacer ce réglage.
 
-`Raccourcis en un appui` - Active les raccourcis en un appui suivants, sans avoir à maintenir le bouton Masque. Ils permettent ces gestes :
+### Raccourcis en un appui {#mask}
+Utilisez les raccourcis de `Masque` et `Masquer` d'un simple appui, sans avoir à maintenir leur bouton.
+
+Avec l'outil Masque :
 * toucher l'arrière-plan pour inverser le masque
 * toucher une zone masquée pour flouter le masque
 * toucher une zone non masquée pour rendre le masque plus net
 
-#### Appui long {#toggle-mask-selmask}
-![](/images/interface_gesture_togglemask.webp)
+#### ![](/icons/tool_hide.webp) Masquer {#hide}
+Avec l'outil Masquer :
+* toucher l'arrière-plan pour inverser les faces cachées
+* toucher le maillage pour cacher la partie touchée
 
-Un appui long avec l'outil Masque bascule entre la brosse de masque et le lasso (SelMasque) :
-* `Appui long - Sculpter` - Appui long, puis continuez à glisser : le trait est tracé avec l'autre mode, et le mode précédent revient à la fin du trait.
-* `Appui long - Basculer` - Appui long puis relâchez sans bouger pour passer de l'un à l'autre.
+### Appui long + glisser {#toggle-mask-selmask}
+Choisissez les outils concernés : `Lisser`, `Masque` et `Masquer`. Faites un appui long, puis continuez à glisser : `Masque` et `Masquer` basculent entre la brosse et le lasso, `Lisser` passe à l'outil [Sélectionner](tools.md#select). L'outil précédent revient à la fin du trait.
 
-### ![](/icons/tool_smooth.webp) Lisser {#smooth}
-`Appui long - Lasso` - Un appui long avec l'outil Lisser passe à l'outil Sélectionner le temps du trait de sélection.
-
-### ![](/icons/tool_hide.webp) Masquer {#hide}
-![](/images/interface_gesture_hide.webp)
-
-`Raccourcis en un appui` active les raccourcis suivants avec l'outil Masquer :
-* Toucher un groupe de faces pour le cacher
-* Toucher un espace vide pour inverser les polygones cachés
+### Appui long + relâcher {#long-press-release}
+Choisissez les outils concernés : `Masque` et `Masquer`. Faites un appui long, puis relâchez sans bouger pour basculer entre la brosse et le lasso, et y rester.
 
 ### ![](/icons/finger3.webp) Trois doigts {#three-fingers}
 ![](/images/interface_gesture_threefingers.webp)
@@ -269,6 +267,8 @@ Sur Mac, `Deux doigts` choisit ce que font deux doigts sur le pavé tactile. Le 
 * `Désactivé` - Le défilement à deux doigts zoome, comme la molette de la souris. Les doigts ne sont pas suivis individuellement.
 * `Panoramique` - Deux doigts déplacent la vue, et en lever un fait orbiter la vue. Comme sur une tablette.
 * `Orbite` - Deux doigts font orbiter la vue, et en lever un la déplace.
+
+`Éditeur de courbe` choisit ce que fait le défilement à deux doigts dans les éditeurs de courbe et de forme : `Zoom` comme la molette de la souris, ou `Panoramique`.
 
 ### Accessibilité {#accessibility}
 
@@ -380,13 +380,7 @@ Quand elle est activée, vous pouvez choisir le nombre d'images par seconde rend
 Les autres options d'interface qui se trouvaient ici sont maintenant dans l'onglet [Interface](#interface).
 
 ### ![](/icons/turntable.webp) Plateau tournant {#gif-turntable}
-Nomad peut exporter un plateau tournant en GIF animé. Notez qu'à cause des limites du format GIF, la qualité est faible. Un enregistrement d'écran est en général une meilleure solution.
-
-* `Durée` - la durée du plateau tournant, en secondes
-* `Max. d'images accumulées` - Beaucoup des effets de rendu haute qualité de Nomad viennent de la combinaison de plusieurs images. Ce curseur règle combien d'images combiner, et sa case à cocher l'active ou le désactive.
-* `Centre de rotation` - autour de quoi tourne la caméra : `Conserver` garde le pivot actuel, `(0, 0, 0)` utilise le centre du monde, `Scène` le centre de la scène.
-* `Arrière-plan transparent` - Utilise la transparence pour les GIF. Notez que le GIF ne gère qu'une transparence sur 1 bit : les bords peuvent être fortement crénelés.
-* `Exporter (GIF)` - lance l'export du GIF.
+L'exportation du plateau tournant a maintenant son propre onglet dans le menu Fichiers, voir [Plateau tournant](files.md#turntable).
 
 ### ![](/icons/postprocess.webp) Post-traitement {#post-process}
 * `Filtrage` - Option de débogage
@@ -406,7 +400,17 @@ Nomad peut exporter un plateau tournant en GIF animé. Notez qu'à cause des lim
 * `Logs` - Ouvre une fenêtre de journal
 * `Journaliser les événements` - Écrit vos événements de pointeur (doigt, stylet, souris) dans la fenêtre de journal, pour étudier les problèmes de saisie.
 * `FPS` - ajoute un compteur d'images par seconde aux statistiques de la vue.
+* `Mémoire` - ouvre le panneau [Mémoire](#memory).
 * `Fenêtre d’évaluation de l’app` - Option de débogage, sur iOS et Android.
+
+### ![](/icons/ram.webp) Mémoire {#memory}
+Un panneau qui montre ce qui utilise la mémoire de votre appareil : la scène, l'historique, les textures, le rendu... C'est le bon endroit où regarder quand Nomad vous avertit que la mémoire est presque pleine. Vous pouvez aussi l'ouvrir en touchant les [statistiques](settings.md#stats-memory-tap) de mémoire dans la vue.
+
+* `Chronologie` - L'évolution de la mémoire au fil du temps. Touchez le graphique pour revenir à un moment antérieur.
+* `Répartition` - Une carte de la mémoire, où les plus gros blocs en utilisent le plus. Survolez un bloc pour voir ses détails.
+* `Pause` - Arrête les mises à jour, pour regarder de plus près.
+* `Afficher les détails dans les statistiques` - Affiche aussi les catégories dans les [statistiques](settings.md#stats-memory) de la vue.
+* `Afficher les FPS` - Affiche le nombre d'images par seconde.
 
 ### ![](/icons/image.webp) Icônes personnalisées {#custom-icons}
 Remplace les icônes de Nomad par vos propres fichiers png.

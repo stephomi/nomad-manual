@@ -18,12 +18,18 @@ Ten panel pokazuje stos historii: numer kroku, nazwę operacji, obiekt, którego
 Stuknij wpis, aby wrócić (albo przeskoczyć do przodu) do tego stanu. Przytrzymaj wpis, aby trwale usunąć go razem z całą starszą historią. To szybki sposób na zwolnienie pamięci, gdy jesteś już zadowolony z rzeźby.
 
 ### ![](/icons/speed.webp) Odtwórz {#replay}
-Przycisk odtwarzania w lewym dolnym rogu cofa wszystko do samego początku, a potem ponawia operacje jedna po drugiej. To fajny sposób, żeby zobaczyć, jak powstawała twoja rzeźba. Suwak ustawia prędkość w operacjach na sekundę. Stuknij przycisk ponownie, aby zatrzymać odtwarzanie. Zatrzymuje je też cofnięcie, ponowienie albo stuknięcie wpisu.
+Przycisk odtwarzania w lewym dolnym rogu cofa wszystko do samego początku, a potem ponawia operacje jedna po drugiej. To fajny sposób, żeby zobaczyć, jak powstawała twoja rzeźba. Suwak ustawia prędkość w operacjach na sekundę, a dzięki opcji `Wygładzanie kamery` kamera płynnie przechodzi między widokami, zamiast przeskakiwać od jednego do drugiego. Wyższe wartości dają spokojniejszą kamerę.
 
 Przed startem okienko pozwala wybrać:
-* `Odwróć` - Cofa od bieżącego stanu do samego początku, zamiast odtwarzać od początku.
 * `Przywróć kamerę` - Kamera podąża za odtwarzanymi operacjami, nawet gdy opcja [Przywróć kamerę](#restore-camera) jest wyłączona.
-* `Wygładzanie kamery` - Kamera płynnie przechodzi między widokami, zamiast przeskakiwać od jednego do drugiego. Wyższe wartości dają spokojniejszą kamerę.
+* `Odwróć` - Cofa od bieżącego stanu do samego początku, zamiast odtwarzać od początku.
+* `Minimalizuj interfejs` - Ukrywa interfejs podczas odtwarzania, razem z przyciskami odtwarzania. Świetne do nagrywania filmu.
+* `Uchwyty` - Pokazuje w widoku gizmo, uchwyty i nakładki narzędzi.
+
+Stuknij ekran podczas odtwarzania, aby je wstrzymać. Możesz wtedy wybrać:
+* `Wznów` - Kontynuuje odtwarzanie.
+* `Zatrzymaj tutaj` - Zachowuje stan widoczny na ekranie. Jeśli potem coś zmienisz, wszystkie operacje po tym miejscu przepadną.
+* `Przejdź na koniec` - Przeskakuje do najnowszego stanu.
 
 ::: warning
 Odtwarzanie jest funkcją eksperymentalną.

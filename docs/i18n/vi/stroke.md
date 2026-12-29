@@ -56,28 +56,28 @@ Kéo như một nét vẽ thông thường.
 ![](/videos/stroke_dot.mp4) 
 
 ### ![](/icons/stroke_roll.webp) Lăn alpha {#roll}
-Alpha của cọ sẽ được xoay theo hướng của nét vẽ, rất hữu ích để tạo các đường khâu trên vải. 
+Alpha của cọ được lăn ra dọc theo nét vẽ, giống như một con lăn sơn có hoa văn: nó lặp lại nối tiếp nhau và đi theo hướng của nét vẽ. Rất hữu ích để tạo các đường khâu trên vải. 
 ![](/videos/stroke_roll.mp4) 
 
-### ![](/icons/radius.webp) Khóa + bán kính {#lock-radius}
+### ![](/icons/radius.webp) Bán kính neo {#lock-radius}
 Đóng dấu một nét cọ với **_độ cao_** cố định. Thao tác kéo sẽ đặt tỷ lệ và góc xoay.
 ![](/videos/stroke_lock_radius.mp4) 
 
-### ![](/icons/normal.webp) Khóa + cường độ {#lock-intensity}
+### ![](/icons/normal.webp) Cường độ neo {#lock-intensity}
 Đóng dấu một nét cọ với **_bán kính_** cố định. Thao tác kéo sẽ đặt độ cao và góc xoay.
 ![](/videos/stroke_lock_intensity.mp4) 
 
 ::: tip
-Hai chế độ `Khóa + bán kính` và `Khóa + cường độ` bỏ qua các thiết lập [Áp lực](#pressure), vì thao tác kéo đã đặt sẵn kích thước và độ mạnh.
+Hai chế độ `Bán kính neo` và `Cường độ neo` bỏ qua các thiết lập [Áp lực](#pressure), vì thao tác kéo đã đặt sẵn kích thước và độ mạnh.
 :::
 
 ![](/images/stroke_strokemodemove.webp)
 
-Hai công cụ `Di chuyển` và `Kéo` có 3 tùy chọn riêng:
+Hai công cụ `Di chuyển` và `Kéo` có 3 tùy chọn riêng. Với cả ba, cường độ đặt mức độ bề mặt đi theo con trỏ của bạn: ở 100% nó luôn nằm dưới con trỏ, ở 50% (mặc định của `Di chuyển`) nó chỉ đi được một nửa quãng đường.
 
 ### ![](/icons/snake.webp) Kéo {#drag}
 
-Liên tục cập nhật những gì nằm trong bán kính cọ trong suốt nét vẽ. Một nét vẽ nhanh sẽ bỏ lại bề mặt phía sau, còn một nét vẽ chậm sẽ giữ lấy vật liệu, tạo ra những hình dạng dài hơn. Đây là chế độ mặc định của công cụ `Kéo`. Khi dùng với `Tô pô động`, bạn có thể tạo những phần đùn ra uốn lượn như con rắn. 
+Liên tục cập nhật những gì nằm trong bán kính cọ trong suốt nét vẽ. Một nét vẽ nhanh sẽ bỏ lại bề mặt phía sau, còn một nét vẽ chậm sẽ giữ lấy vật liệu, tạo ra những hình dạng dài hơn. Đây là chế độ mặc định của công cụ `Kéo`. Khi dùng với `Tô pô động`, bạn có thể tạo những phần đùn ra uốn lượn như con rắn (với công cụ `Di chuyển`, hãy tăng cường độ lên 100% để làm việc này). 
 ![](/videos/stroke_drag.mp4) 
 
 
@@ -86,11 +86,21 @@ Chọn những gì nằm trong bán kính cọ ngay khi bắt đầu nét vẽ, 
 ![](/videos/stroke_grab.mp4) 
 
 
-### ![](/icons/radius.webp) Khóa + bán kính (kéo) {#lock-radius-drag}
-Bán kính bạn đặt sẽ bị bỏ qua, thay vào đó nó được tính động dựa trên khoảng cách bạn kéo nét vẽ ra xa điểm bắt đầu. Khoảng cách nhỏ = bán kính nhỏ, khoảng cách lớn = bán kính lớn. Dùng thanh trượt cường độ để điều khiển hình dạng của độ giảm dần. Rất hữu ích để dựng khối những hình dạng hữu cơ mềm dẻo như cao su.
+### ![](/icons/radius.webp) Bán kính neo (kéo) {#lock-radius-drag}
+Bán kính bạn đặt sẽ bị bỏ qua, thay vào đó nó được tính động dựa trên khoảng cách bạn kéo nét vẽ ra xa điểm bắt đầu. Khoảng cách nhỏ = bán kính nhỏ, khoảng cách lớn = bán kính lớn. Rất hữu ích để dựng khối những hình dạng hữu cơ mềm dẻo như cao su.
 ![](/videos/stroke_lockradius_drag.mp4) 
 
 Một số công cụ khác cũng liệt kê các kiểu nét vẽ riêng ở đây, ví dụ `Thư giãn`, `Làm mịn` và `Bôi nhòe` cho các công cụ làm mịn, hoặc các hình dạng như `Dây thòng lọng` và `Đường Cong` cho các công cụ dựa trên vùng chọn. Chúng được mô tả cùng với từng [công cụ](tools.md).
+
+### ![](/icons/cog.webp) Thanh bên {#side-bar}
+
+Nút bánh răng của tiêu đề `Nét vẽ` đặt cách thanh bên trái hiển thị các kiểu nét vẽ của công cụ hiện tại, với những công cụ có nhiều kiểu:
+
+* `Ẩn` - Không có nút nét vẽ. Chọn kiểu nét vẽ trong menu này.
+* `Một nút` - Một nút duy nhất mở danh sách các kiểu nét vẽ.
+* `Tất cả nét vẽ` - Mỗi kiểu nét vẽ một nút. Bán kính và cường độ được chuyển vào cửa sổ bật lên của từng kiểu.
+
+Mỗi công cụ giữ lựa chọn riêng. `Áp dụng cho mọi công cụ` dùng bố cục của công cụ hiện tại ở khắp nơi, và cửa sổ bật lên cũng liệt kê các công cụ khác, nên bạn có thể thiết lập chúng mà không cần chuyển công cụ.
 
 
 ### Điều chỉnh cường độ khoảng cách {#adjust-spacing-intensity}
@@ -198,7 +208,7 @@ Bật `Tỷ lệ Y` cho phép bạn kéo giãn alpha theo chiều dọc. Khi đ�
 
 Kết cấu alpha sẽ được xoay theo hướng của nét vẽ. Bạn có thể thêm một độ lệch góc xoay, và nếu biểu tượng ổ khóa được bật, kết cấu sẽ bị khóa ở góc xoay này so với màn hình.
 
-Nút hình bút bên cạnh sẽ xoay alpha khi bạn xoay thân bút cảm ứng (barrel roll), với các kiểu nét vẽ `Khóa + bán kính` và `Khóa + cường độ` khi góc xoay không bị khóa. Nó chỉ hoạt động với những bút cảm ứng có hỗ trợ tính năng này.
+Nút hình bút bên cạnh sẽ xoay alpha khi bạn xoay thân bút cảm ứng (barrel roll), với các kiểu nét vẽ `Bán kính neo` và `Cường độ neo` khi góc xoay không bị khóa. Nó chỉ hoạt động với những bút cảm ứng có hỗ trợ tính năng này.
 
 ### Lát gạch {#tiling}
 ![](/images/stroke_tiling.webp) 
@@ -249,14 +259,22 @@ Khi chọn chế độ này, bạn có thể tự vẽ đường cong giảm d�
 ### ![](/icons/curve_bevel.webp) Vát {#bevel}
 Các điểm được nối bằng những đoạn thẳng, với các góc bo tròn có kích thước tùy theo độ nét của từng điểm. Rất tiện cho những cọ đầu phẳng có cạnh vát gọn gàng ở mép.
 
+### ![](/icons/curve_bezier.webp) Bézier {#bezier}
+Mỗi điểm có các tay nắm để bạn kéo và uốn đường cong ở cả hai bên của nó, giống công cụ bút trong một ứng dụng vẽ vector. Nó tốn công hơn các loại khác một chút, nhưng cho bạn toàn quyền điều khiển.
+
 Trình sửa đường cong có 3 nút:
 
 | Mục       | Biểu tượng                  | Mô tả                                                |
 | :-------: | :-------------------------: | :--------------------------------------------------: |
-| Phóng to  | ![](/icons/maximize.webp)  | Mở rộng trình sửa đường cong                         |
+| Mở rộng   | ![](/icons/maximize.webp)  | Mở rộng trình sửa đường cong                         |
 | Đặt lại   | ![](/icons/reset.webp)     | Đưa đường cong về trạng thái mặc định                |
 | Đối xứng  | ![](/icons/symmetric.webp) | Hiển thị đường cong như một 'đầu cọ' đối xứng        |
 
+### Dịch ngang {#shift}
+Đẩy độ giảm dần về phía tâm hoặc mép cọ, mà không động đến các điểm của đường cong. Đây là cách nhanh để làm đầu cọ hẹp hơn hoặc rộng hơn.
+
+### ![](/icons/falloff_dome.webp) Vòm {#dome}
+Nút cạnh thanh trượt `Dịch ngang` bo tròn đỉnh của độ giảm dần thành một mái vòm thay vì một mũi nhọn.
 
 ### Ảnh hưởng {#influence}
 
@@ -316,14 +334,14 @@ Bạn có thể điều khiển cách tính mặt phẳng trung bình này bằn
 ### Bộ lọc pháp tuyến theo vùng {#keep-sharp-edges}
 Loại trừ những điểm có pháp tuyến lệch quá nhiều so với pháp tuyến của bề mặt.
 
-Nó sẽ thay đổi cách tính vùng mặt phẳng (Lấy mẫu khu vực), nên chủ yếu hữu ích cho các công cụ đất sét hoặc dựa trên làm phẳng, hoặc khi bạn muốn tô màu một bề mặt gần như phẳng mà không bị lem ra ngoài.
+Nó sẽ thay đổi cách tính vùng mặt phẳng (Lấy mẫu khu vực), nên chủ yếu hữu ích cho các công cụ đất sét hoặc dựa trên làm phẳng.
 
 Hai góc `Tối thiểu` và `Tối đa` điều khiển độ chuyển tiếp giữa các điểm bị loại trừ và các điểm bị tác động hoàn toàn, như được thể hiện qua đĩa màu nhỏ bên cạnh chúng.
 
-![](/videos/filter_keep_sharp_edges.mp4)
-
 ### Bộ lọc pháp tuyến cho độ rơi {#falloff-normal-filter}
-Giống như [Bộ lọc pháp tuyến theo vùng](#keep-sharp-edges), nó loại trừ những điểm có pháp tuyến lệch quá nhiều so với pháp tuyến của bề mặt, nhưng nó tác động lên độ giảm dần của cọ thay vì lên phép tính mặt phẳng. Nó hữu ích khi vẽ màu cho các nếp gấp hoặc chỗ gồ lên.
+Giống như [Bộ lọc pháp tuyến theo vùng](#keep-sharp-edges), nó loại trừ những điểm có pháp tuyến lệch quá nhiều so với pháp tuyến của bề mặt, nhưng nó tác động lên độ giảm dần của cọ thay vì lên phép tính mặt phẳng. Đây là bộ lọc nên dùng khi vẽ màu: màu nằm lại ở một bên của cạnh sắc thay vì lem qua nó, và nó cũng giúp ích khi vẽ màu cho các nếp gấp hoặc chỗ gồ lên. `Tối thiểu` và `Tối đa` hoạt động tương tự.
+
+![](/videos/filter_keep_sharp_edges.mp4)
 
 
 ### Bộ lọc độ sâu {#depth-masking}
@@ -336,12 +354,12 @@ Bạn có thể dùng nó để chỉ vẽ màu lên những vùng gồ ghề, h
 Đồ thị thể hiện một mặt cắt ngang của bề mặt; đường nằm ngang là vị trí của bề mặt, vòng tròn thể hiện bán kính giảm dần của nét vẽ màu ở trên và dưới bề mặt. `Độ lệch chiều cao` là tỷ lệ phần trăm phía trên hoặc phía dưới bề mặt để bắt đầu tính toán vùng loại trừ. Khi bật `Giảm độ sâu`, `Khu vực trên` và `Khu vực dưới` cho phép bạn co giãn độ giảm dần ở phía trên và phía dưới điểm lệch.
 
 #### Ví dụ: Vẽ màu trong các hốc lõm {#example-paint-in-cavities}
-Để chỉ vẽ màu ở những vùng hốc lõm, đặt độ lệch chiều cao là -100%, và chỉnh thanh trượt khu vực trên sao cho nó tách khỏi đường nằm ngang. Như vậy lần nhấn đầu tiên sẽ đặt độ sâu 'bằng không', và sau đó chỉ những vùng thấp hơn độ sâu này mới bị tác động.
+Để chỉ vẽ màu ở những vùng hốc lõm, để độ lệch chiều cao ở 0%, bật `Giảm độ sâu` và hạ `Khu vực trên` xuống khoảng 10%, để chỉ những gì nằm dưới bề mặt mới được vẽ màu. Đặt [Lấy mẫu khu vực](#area-sampling) là 100%: khi đó mặt phẳng nằm trên đỉnh của bề mặt thay vì tụt xuống từng rãnh.
 
 ![](/videos/stroke_depth_cavity.mp4)
 
 #### Ví dụ: Vẽ màu lên chỗ gồ lên {#example-paint-on-bumps}
-Để chỉ vẽ màu ở những vùng cao, đặt độ lệch chiều cao là +90%, để đáy của vòng tròn cắt đường nằm ngang một chút.  Khi bạn nhấn lên đỉnh của một vùng 'cao', độ sâu sẽ được đặt tại đó, để mọi thứ ở độ sâu đó, thấp hơn nó một chút, và mọi thứ cao hơn nó đều được vẽ màu. Những hốc lõm sâu sẽ bị bỏ qua.
+Để chỉ vẽ màu ở những vùng cao, đặt độ lệch chiều cao khoảng +50%, tắt `Giảm độ sâu` và đặt [Lấy mẫu khu vực](#area-sampling) là 100%. Mặt phẳng đi theo bề mặt tổng thể, nên mọi thứ ở độ cao của nó hoặc cao hơn đều được vẽ màu, còn những hốc lõm sâu sẽ bị bỏ qua.
 ![](/videos/stroke_depth_bump.mp4)
 
 
@@ -358,7 +376,7 @@ Mặc định, `Sử dụng cài đặt toàn cầu` được bật, nghĩa là 
 
 Đường cong này điều khiển cách bán kính cọ thay đổi theo áp lực. Mặc định là quan hệ tuyến tính, nên nếu bút cảm ứng của bạn phản hồi mượt mà, sự thay đổi bán kính cũng sẽ có cảm giác mượt mà. Tuy vậy, nhiều bút cảm ứng có phản hồi phi tuyến, và bạn có thể bù trừ điều đó bằng đường cong này. Ví dụ, nếu bạn cảm thấy bán kính không đạt tới giá trị tối đa khi ấn mạnh, hãy dùng một đường cong thiết lập sẵn như 'out-pow3', với độ cong hướng lên trên, để bán kính tăng sớm hơn.
 
-Hộp thoại này tương tự như phần hiển thị đường cong giảm dần: bạn có thể dùng thiết lập sẵn bằng cách chạm vào khung đường cong, hoặc tự vẽ đường cong với các chế độ `Catmull-Rom`, `B-spline` và `Vát`.
+Hộp thoại này tương tự như phần hiển thị đường cong giảm dần: bạn có thể dùng thiết lập sẵn bằng cách chạm vào khung đường cong, hoặc tự vẽ đường cong với các chế độ `Catmull-Rom`, `B-spline`, `Vát` và `Bézier`.
 
 Nếu bạn muốn bán kính không đổi, hãy tắt phần này.
 

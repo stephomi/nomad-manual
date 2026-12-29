@@ -18,12 +18,18 @@ Questo pannello mostra la pila della cronologia: il numero dei passaggi, il nome
 Tocca una voce per tornare indietro (o avanti) a quello stato. Tieni premuta una voce per eliminare definitivamente quella e tutta la cronologia precedente: un modo rapido per liberare memoria quando sei soddisfatto della tua scultura.
 
 ### ![](/icons/speed.webp) Riproduci {#replay}
-Il pulsante play in basso a sinistra torna alla radice, poi ripete le operazioni una alla volta: un modo divertente per vedere la tua scultura prendere forma. Il cursore imposta la velocità in operazioni al secondo. Tocca di nuovo il pulsante per fermarla; anche un annulla/ripeti o un tocco su una voce la interrompe.
+Il pulsante play in basso a sinistra torna alla radice, poi ripete le operazioni una alla volta: un modo divertente per vedere la tua scultura prendere forma. Il cursore imposta la velocità in operazioni al secondo, e `Fluidità fotocamera` fa scorrere dolcemente la fotocamera da una vista all'altra invece di farla saltare. Valori più alti danno una fotocamera più calma.
 
 Prima di partire, un popup ti permette di scegliere:
-* `Rovescia` - Annulla dallo stato attuale fino alla radice, invece di riprodurre dalla radice.
 * `Ripristina telecamera` - La fotocamera segue le operazioni riprodotte, anche quando [Ripristina telecamera](#restore-camera) è disattivato.
-* `Fluidità fotocamera` - La fotocamera scorre dolcemente da una vista all'altra invece di saltare da una all'altra. Valori più alti danno una fotocamera più calma.
+* `Rovescia` - Annulla dallo stato attuale fino alla radice, invece di riprodurre dalla radice.
+* `Interfaccia compatta` - Nasconde l'interfaccia durante la riproduzione, compresi i controlli di riproduzione. Ideale per registrare un video.
+* `Maniglie` - Mostra nel viewport il gizmo, le maniglie e gli elementi degli strumenti in sovrimpressione.
+
+Tocca lo schermo durante una riproduzione per metterla in pausa. Poi puoi scegliere:
+* `Riprendi` - Continua la riproduzione.
+* `Fermati qui` - Mantiene lo stato visibile sullo schermo. Se poi fai una modifica, tutte le operazioni successive a quel punto vanno perse.
+* `Vai alla fine` - Salta allo stato più recente.
 
 ::: warning
 La riproduzione è sperimentale.

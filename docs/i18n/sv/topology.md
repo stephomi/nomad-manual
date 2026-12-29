@@ -148,9 +148,9 @@ Skapar lägre multiresolution-nivåer för voxel-omnätningen. Om du använder d
 
 Det går också snabbare och använder mindre minne vid höga upplösningar. Men med låg upplösning och många nivåer förlorar du detaljer.
 
-::: tip Tips: Bygg multiresolution och stabil utjämning
+::: tip Tips: Bygg multiresolution och enhetlig utjämning
 
-Det här alternativet kan ibland ge "slingor" i geometrin som är svåra att jämna ut och som orsakar små knottror. Om det händer, aktivera `Stabil utjämning` bland alternativen för verktyget Jämna ut.
+Det här alternativet kan ibland ge "slingor" i geometrin som är svåra att jämna ut och som orsakar små knottror. Om det händer, aktivera `Enhetlig utjämning` bland alternativen för verktyget [Jämna ut](tools.md#smooth).
 
 :::
 
@@ -663,6 +663,6 @@ Undvik DynTopo på planet, det förstör dess UV:er och stämpeln blir förvrän
 :::
 
 ## ![](/icons/dot.webp) Grundform {#primitive}
-Parametrar för den markerade primitiven. De flesta finns också via knappen `…` i primitivens verktygsfält i vyn.
+Parametrar för den markerade primitiven. Knappen `…` i primitivens verktygsfält i vyn öppnar en kortare version, med de alternativ som verktygsfältet och handtagen inte har.
 
 ![](/images/topology_primitive_screenshot.webp)

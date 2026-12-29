@@ -67,8 +67,8 @@ Deze optie vereist de shadingmodus [Verlicht (PBR)](shading.md#pbr).
 
 Globale verlichting bootst na hoe licht tussen oppervlakken weerkaatst: een rode muur kleurt bijvoorbeeld een wit object ernaast rood. In combinatie met omgevingsocclusie en reflecties kan dit een render veel realistischer maken. Net als reflecties vereist het de shadingmodus [Verlicht (PBR)](shading.md#pbr).
 
-`Sterkte` - De intensiteit van de globale verlichting.
-
+* `Sterkte` - De intensiteit van de globale verlichting.
+* `Weerkaatsing achterkant` - Laat licht weerkaatsen op de achterkant van de objecten op de voorgrond. Zet het uit als kleuren van de verlichte kant van een object door de schaduw heen lekken.
 
 
 | SSGI uit                   | SSGI aan                  |
@@ -215,7 +215,8 @@ Een verscherpingseffect zoals in Photoshop of in fotobewerkingsapps.
 Bootst de pixelart van retrogames na. Dit effect overschrijft de [Renderresolutie](#resolution-multiplier).
 
 * `Schuifregelaar` - grootte van de pixels
-* `Frame-sampling toestaan` - krijg je veel zwarte pixels, zet dit dan aan. Zonder deze optie schakelt het pixelart-effect de [frame-sampling](#max-frame-sampling) uit.
+* `Kleurniveaus` - brengt de afbeelding terug tot een paar effen kleurstappen, zoals de beperkte paletten van oude spelcomputers. De waarde is het aantal stappen voor elk van de kanalen rood, groen en blauw. Zet het aan met het vinkje.
+* `Dithering` (_alleen met kleurniveaus_) - mengt naburige pixels in een patroon om de banden tussen 2 kleurstappen te verbergen. Bij 0% blijven de stappen effen.
 
 | Pixels uit                  | Pixels aan                 |
 | :-------------------------: | :------------------------: |

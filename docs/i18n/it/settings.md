@@ -196,6 +196,15 @@ Imposta in quale angolo si trova il navigatore.
 
 Mostra informazioni sulla memoria del sistema, sul numero totale di vertici della scena e sul numero di vertici della selezione attuale.
 
+### Cursore XYZ {#stats-cursor}
+Mostra le coordinate del punto sotto il cursore, nello spazio del `Mondo`, nello spazio dell'oggetto (`Locale`), o `Entrambi`.
+
+### ![](/icons/ram.webp) Dettagli memoria {#stats-memory}
+Mostra cosa usa la memoria, per categoria. Vedi il pannello [Memoria](interface.md#memory) per il quadro completo.
+
+### Il tocco apre Memoria {#stats-memory-tap}
+Tocca le statistiche della memoria per aprire il pannello [Memoria](interface.md#memory).
+
 ### Posizione {#stats-position}
 Imposta in quale angolo si trovano le statistiche.
 

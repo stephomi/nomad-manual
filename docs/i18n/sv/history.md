@@ -18,12 +18,18 @@ Den här panelen visar historikstapeln: antalet steg, åtgärdens namn, objektet
 Tryck på en post för att hoppa tillbaka (eller framåt) till det läget. Håll fingret på en post för att permanent radera den och all äldre historik, ett snabbt sätt att frigöra minne när du är nöjd med din skulptur.
 
 ### ![](/icons/speed.webp) Spela upp {#replay}
-Uppspelningsknappen längst ned till vänster spolar tillbaka till roten och gör sedan om åtgärderna en i taget, ett roligt sätt att se din skulptur växa fram. Reglaget ställer in hastigheten i åtgärder per sekund. Tryck på knappen igen för att stoppa; ångra/gör om eller ett tryck på en post stoppar också uppspelningen.
+Uppspelningsknappen längst ned till vänster spolar tillbaka till roten och gör sedan om åtgärderna en i taget, ett roligt sätt att se din skulptur växa fram. Reglaget ställer in hastigheten i åtgärder per sekund, och `Kamerautjämning` får kameran att glida mjukt mellan vyerna i stället för att hoppa till var och en. Högre värden ger en lugnare kamera.
 
 Innan den börjar får du välja i ett popup-fönster:
-* `Omvänd` - Ångrar från det aktuella läget tillbaka till roten, i stället för att spela upp från roten.
 * `Återställ kamera` - Kameran följer de uppspelade åtgärderna, även när [Återställ kamera](#restore-camera) är avstängt.
-* `Kamerautjämning` - Kameran glider mjukt mellan vyerna i stället för att hoppa till var och en. Högre värden ger en lugnare kamera.
+* `Omvänd` - Ångrar från det aktuella läget tillbaka till roten, i stället för att spela upp från roten.
+* `Minimera gränssnitt` - Döljer gränssnittet under uppspelningen, även uppspelningskontrollerna. Perfekt för att spela in en video.
+* `Handtag` - Visar gizmon, handtagen och verktygens överlagringar i vyn.
+
+Tryck på skärmen under en uppspelning för att pausa den. Sedan kan du välja:
+* `Fortsätt` - Fortsätter uppspelningen.
+* `Stanna här` - Behåller läget som visas på skärmen. Om du gör en ändring efteråt försvinner alla åtgärder efter den punkten.
+* `Gå till slutet` - Hoppar till det senaste läget.
 
 ::: warning
 Uppspelningen är experimentell.

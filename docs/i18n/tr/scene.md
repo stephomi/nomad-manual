@@ -15,7 +15,7 @@ Bu menü, Nomad'daki nesneleri, ışıkları, kameraları ve tekrarlayıcıları
 | [Birleştir](#join)     | ![](/icons/merge.webp)           | Seçili nesneleri, geometrilerini değiştirmeden tek bir nesnede birleştirir                                          |
 | [Ayır...](#separate)   | ![](/icons/separate.webp)        | Bir nesneyi birkaç nesneye bölmek için [Ayır](#separate) penceresini gösterir. Birleştirme işleminin tersidir       |
 | [Boolean...](#boolean) | ![](/icons/bool_subtract_circle.webp) | [Boolean](#boolean) penceresini gösterir                                                                       |
-| Klonlama               | ![](/icons/clone.webp)           | Seçili nesneleri yeni nesneler olarak çoğaltır                                                                      |
+| Klonla               | ![](/icons/clone.webp)           | Seçili nesneleri yeni nesneler olarak çoğaltır                                                                      |
 | Örnek                  | ![](/icons/link.webp)            | Seçili nesneleri örnek olarak çoğaltır; böylece birinde yapılan modelleme değişiklikleri tüm örneklere uygulanır.   |
 | Örneklemeyi kaldır     | ![](/icons/unlink.webp)          | Bir örneği benzersiz bir şekle dönüştürür; böylece modelleme değişiklikleri artık diğer örneklere kopyalanmaz       |
 | Senkronize             | ![](/icons/checked.webp)         | İşaretliyken işlemler yalnızca seçili nesnelere değil, seçili nesnelerin tüm örneklerine uygulanır. Yalnızca seçimde örnekler varken kullanılabilir. Hangi işlemlerin bu onay kutusunu izleyeceğini `Gelişmiş` penceresinin [Senkronize sekmesi](#sync) belirler. |
@@ -73,9 +73,9 @@ Bu seçeneklerin birçoğu, kolaylık olsun diye tekrarlanan, üstteki kısayol 
 |        İsim               |              ![](/icons/pencil.webp)           | Nesnenin adını değiştirir                                                                                                                                               |
 |   Örneklemeyi kaldır      |              ![](/icons/unlink.webp)           | Bir örneği benzersiz bir şekle dönüştürür; böylece modelleme değişiklikleri artık diğer örneklere kopyalanmaz.                                                          |
 |        Örnek              |               ![](/icons/link.webp)            | Nesneyi örnek olarak çoğaltır; böylece birinde yapılan modelleme değişiklikleri tüm örneklere uygulanır.                                                                |
-|        Klonlama           |              ![](/icons/clone.webp)            | Nesneyi yeni bir nesne olarak çoğaltır                                                                                                                                  |
+|        Klonla           |              ![](/icons/clone.webp)            | Nesneyi yeni bir nesne olarak çoğaltır                                                                                                                                  |
 |        Sil                |              ![](/icons/trash.webp)            | Nesneyi siler. `Alt öğeler` işaretli değilse alt öğeleri korunur.                                                                                                       |
-|      Alt öğeler           |            ![](/icons/hierarchy.webp)          | İşaretliyken `Örnek`, `Klonlama` ve `Sil` nesnenin alt öğelerine de uygulanır.                                                                                         |
+|      Alt öğeler           |            ![](/icons/hierarchy.webp)          | İşaretliyken `Örnek`, `Klonla` ve `Sil` nesnenin alt öğelerine de uygulanır.                                                                                         |
 |  Parçalara göre Ayır      |             ![](/icons/separate.webp)          | Bir nesne birbirine bağlı olmayan parçalardan oluşuyorsa, her biri için ayrı bir nesne oluşturur. Birleştirme işleminin tersidir.                                       |
 |  Gruplara göre Ayır       |            ![](/icons/group.webp)          | Bir nesnenin birden fazla yüz grubu varsa, her yüz grubu için ayrı bir nesne oluşturur.                                                                                    |
 |  Katmanlara göre Ayır     |              ![](/icons/layer.webp)            | Bir nesnenin katmanları varsa, temel ağ ve her katman için ayrı nesneler oluşturur. Blendshape'leri başka uygulamalara göndermek için kullanışlıdır.                    |
@@ -212,13 +212,14 @@ Primitif başlığının yanındaki `UV'ler` düğmesi primitiflerde UV'leri etk
 | İkosahedron        | ![](/icons/icosahedron.webp)             | -                                                                                                               |
 | UV Küre            | ![](/icons/circle.webp)                  | Düzensiz poligon yerleşimine sahip bir küre, bkz. [aşağıdaki uyarı](#uv-sphere)                                  |
 | Düzlem             | ![](/icons/rectangle.webp)               | Basit bir düzlem; kapalı olmayan tek primitifin bu olduğunu unutmayın                                            |
-| Metin              | ![](/icons/text.webp)                    | Yazı tipi, stil, hizalama, derinlik ve bükülme ayarlarıyla 3d metin. `Harfleri birleştir` birbirine değen harfleri kaynaştırır |
+| Metin              | ![](/icons/text.webp)                    | 3d metin, bkz. [Metin](#text)                                                                                   |
+| Şekil              | ![](/icons/star.webp)                    | 3d nesneye dönüştürülmüş 2d bir şekil ya da SVG dosyası, bkz. [Şekil](#shape)                                   |
 | Tüp                | ![](/icons/tube.webp)                    | bkz. [Tüp](tools#tube)                                                                                          |
 | Torna              | ![](/icons/lathe.webp)                   | bkz. [Torna](tools#lathe)                                                                                       |
 | Üç düzlemli        | ![](/icons/triplanar.webp)               | bkz. [Üç düzlemli](#triplanar)                                                                                  |
 | VDM                | ![](/icons/vdm.webp)                     | Vektör yer değiştirme damgası şekillendirmek için hazırlanmış bir düzlem: UV'leri vardır ve kameraya bakar      |
 | Gölge yakalayıcı   | ![](/icons/material_shadow_catcher.webp) | bkz. [Gölge yakalayıcı](#shadow-catcher)                                                                        |
-| Kafa               | ![](/icons/face.webp)                    | Erkek/kadın arasında geçiş yapmak için bir katmanı olan basit bir kafa                                           |
+| Kafa               | ![](/icons/head.webp)                    | Şekillendirip poz verebileceğiniz bir kafa, bkz. [Kafa](#head)                                                   |
 
 ::: tip
 Nomad'ı açtığınızda gelen temel ağın ne olduğunu merak ediyorsanız: o da alt bölümlenmiş bir küptür.
@@ -241,7 +242,8 @@ Bir primitif oluşturulduğunda, parametrelerini kontrol etmek için bir araç �
 Farklı primitiflerin araç çubuğunda ek seçenekler bulunur:
 
 * `Küre` Küre, şekillendirmeye daha uygun olduğu için alt bölümlenmiş bir küp olarak oluşturulur, ancak bu tam olarak yuvarlak olmadığı anlamına gelir. Bu seçenek şekli kusursuz bir küreye yaklaştırır. İkosahedron da bu seçeneği paylaşır.
-* `Kapak` Bir şeklin uç kapaklarını açıp kapatır; örneğin bir silindirin üstte, altta, her ikisinde de kapağı olabilir ya da hiç olmayabilir.
+* `Kapak` Bir şeklin uç kapaklarını açıp kapatır; örneğin bir silindirin üstte, altta, her ikisinde de kapağı olabilir ya da hiç olmayabilir. Bkz. [Kapak ve yan yüzey](#cap-and-side).
+* `Yan yüzey` Bir silindirde, metinde ya da şekilde duvarlara özel bir profil verir. Bkz. [Kapak ve yan yüzey](#cap-and-side).
 * `Delik` Bir şeklin ortasından geçen bir delik oluşturmayı açıp kapatır. Deliksiz, tek yarıçaplı delik ve üstte ve altta farklı yarıçaplı delik seçenekleri arasında geçiş yapar.
 * `Yarıçap` Bir silindirin tek bir yarıçapa mı, yoksa üstte ve altta farklı yarıçaplara mı sahip olacağını belirler.
 * `Disk` Bir düzlemin 4 kenarlı bir şekil mi, yoksa daire şeklinde mi olacağını belirler.
@@ -266,8 +268,31 @@ Primitif parametrelerinin çoğu kendini açıklar niteliktedir; tüm primitifle
 * `UV'ler` Menünün üstündeki küçük UV'ler düğmesi UV koordinatlarının oluşturulmasını açıp kapatır
 * `Tamamla` Küçük tamamla düğmesi primitifi şekillendirilip boyanabilen standart bir nesneye dönüştürür.
 * `Maks yüz` Cihazınızın çökmesini önlemek için nesnedeki poligon sayısına bir üst sınır koyar.
-* `İşlem sonrası altbölümleme` Topoloji menüsünün çoklu çözünürlük bölümünden seçilen sayıda alt bölümlemeyi uygular. Düşük topoloji bölümleriyle birlikte kullanıldığında yumuşatılmış, köşeleri yuvarlak primitifler yapmak için kullanılabilir. Örneğin bir küpün topoloji bölümlerini 2'ye, işlem sonrası alt bölümlemeyi 4'e ayarlamak köşeleri yumuşak bir küp oluşturur.
-* `Lineer altbölümleme` Normal yumuşak alt bölümlemeye geçmeden önce kaç seviye lineer alt bölümleme kullanılacağını belirler. Alt bölümlenmiş yüzeylerde köşelerin ne kadar keskin veya yumuşak olacağını kontrol etmek için kullanılabilir. Örneğin bir küpün topoloji bölümlerini 2'ye, işlem sonrası alt bölümlemeyi 4'e ayarlayın, sonra lineer alt bölümlemeyi 0 ile 4 arasında değiştirmeyi deneyin. Küpün köşeleri yumuşaktan keskine doğru değişir.
+* `İşlem sonrası altbölümleme` Primitifi alt bölümlere ayırır, bkz. [aşağı](#post-subdivision).
+
+### İşlem sonrası altbölümleme {#post-subdivision}
+
+Topoloji menüsünün çoklu çözünürlük bölümünden seçilen sayıda alt bölümlemeyi ekler. Düşük topoloji bölümleriyle birlikte kullanıldığında yumuşatılmış, köşeleri yuvarlak primitifler yapmak için kullanılabilir. Örneğin bir küpün topoloji bölümlerini 2'ye, işlem sonrası alt bölümlemeyi 4'e ayarlamak köşeleri yumuşak bir küp oluşturur.
+
+Kaydırıcının altında her seviyenin kendi küçük düğmesi vardır. O seviyeyi yumuşak, `Lineer` ve `Keskin sınır` arasında değiştirmek için düğmeye dokunun ya da birkaç seviyeyi birden ayarlamak için düğmelerin üzerinden sürükleyin. Alttaki düğmeler tüm seviyelere uygulanır:
+
+* `Lineer` - Yumuşatmadan alt bölümler, böylece şekil aynı kalır. Köşeleri daha keskin tutmak için ilk seviyelerde kullanın: yukarıdaki küpte `Lineer` yaptığınız her seviye köşelerin yuvarlaklığını azaltır.
+* `Keskin sınır` - [Yüz grupları](tools.md#facegroup) arasındaki sınırları keskin tutar, geri kalanını yumuşatır.
+* `Üçgenleri koru` - Üçgenleri dörtgenler yerine üçgenlere böler. Primitifte üçgenler varsa kullanılabilir.
+
+### Kapak ve yan yüzey {#cap-and-side}
+
+`Kapak` açılır penceresi bir silindirin, tüpün, tornanın, metnin ya da şeklin uçlarını kapatır:
+
+* `Yuvarlaklık` - Kapağın kenarını yuvarlar. Bunun yerine düz ya da özel bir pah elde etmek için pah düğmesini açın ve onu şekillendirmek için eğriyi kullanın.
+* `Örtüşmeyi sınırla` - Pah boyutunun yanındaki küçük düğme, kenarları çarpışmadan önce pahı durdurur. Tam pahı dar bölgelerin ötesine itmek için kapatın.
+
+`Yan yüzey` açılır penceresi bir silindirde, metinde ya da şekilde 2 kapak arasındaki duvarları şekillendirir:
+
+* `Düz` - Sade duvarlar.
+* `Profil` - Duvarlar bir profil eğrisini izler. `Genişlik` ne kadar uzağa gideceklerini belirler, negatif bir değer ters yöne gider. Kapakların yuvarlaklığı düz bir yan yüzey gerektirdiğinden kapatılır.
+
+Bir profili kaydedip başka nesnelerde kullanabilirsiniz. Bir profil için `Senkronize` seçeneğini açarsanız, onda yaptığınız düzenlemeler onu `Senkronize` açıkken kullanan diğer nesneleri de günceller.
 
 ### Topoloji {#topology}
 
@@ -290,6 +315,89 @@ Ardından poligon sayısını artırmak için `Genel alt bölümleme` kaydırıc
 Genel şekillendirme için uygun olmasa da gözler için kullanışlıdır: küreyi kutuplar göz bebeğine denk gelecek şekilde döndürürseniz, poligon yerleşimi irisi ve göz bebeğini boyamaya ve şekillendirmeye doğal olarak uyar.
 :::
 
+
+### ![](/icons/text.webp) Metin {#text}
+3d metin yazın; onu bir noktaya düz olarak yerleştirin ya da bir eğriyi izlemesini sağlayın. Araç çubuğunda şunlar bulunur:
+
+* `Yasla` - Metni diğer nesnelere yaslar. `Uydur`, metnin yüzeylerini ne kadar yakından izleyeceğini belirler; düşük değerler küçük çıkıntıları yok sayar ve rijide doğru düzleşir.
+* `Nokta` / `Eğri` - Metni tek bir noktayla ya da düzenleyebileceğiniz bir eğri boyunca yerleştirir.
+* `Kapalı` ve `Eğri türü` - (yalnızca `Eğri`) [Tüp](tools.md#tube-top-toolbar) ile aynı seçenekler.
+* `Kapak` ve `Yan yüzey` - Bkz. [Kapak ve yan yüzey](#cap-and-side).
+* `Yarıçap`, `Derinlik`, `Kıvır` - Metnin boyutu, kalınlığı ve burulması. Bir eğri üzerinde `Yarıçap` ve `Kıvır` yol boyunca değişebilir.
+* `Metni düzenle` - Metni değiştirir.
+* `Yazı tipi` - Bir yazı tipi seçin.
+* `Stil` - `Normal`, `Kalın`, `İtalik` ya da `Kalın İtalik`.
+* `Eğim` - Harfleri italik gibi eğer. Her yazı tipiyle çalışır.
+* `Bük` / `Rijit` - Harfleri eğri boyunca büker ya da her harfi düz tutar. `Bük` ile, dar bir eğrinin harfleri sıkıştıracağı yerlerde onları yelpaze gibi açmak için `Yelpaze` değerini artırın.
+* `Hizalama` - Metni sola, ortaya ya da sağa hizalar.
+* `Ofset` ve `Taban çizgisi` - Metni eğri boyunca kaydırır ya da eğriden uzaklaştırır.
+* `Aralık` - Harfler arasındaki boşluk.
+* `Metni kaydır` - Kelimeleri belirli bir `Genişlik` değerinde alt satıra geçirir, daha geniş kelimeler bölünmez. İkinci bir `Aralık` kaydırıcısı satırlar arasındaki mesafeyi belirler.
+
+[Primitif menüsündeki](#primitive-menu) `Harfleri birleştir`, birbirine değen harfleri dikişsiz tek bir parçada kaynaştırır.
+
+### ![](/icons/star.webp) Şekil {#shape}
+2d bir şekli 3d bir nesneye dönüştürün: bir yıldız, bir logo, bir süsleme ya da çizdiğiniz veya SVG dosyası olarak içe aktardığınız herhangi bir şey. [Metin](#text) ile aynı yerleştirme, kapak, yan yüzey ve bükme seçeneklerine sahiptir; ayrıca şunlar bulunur:
+
+* Şekil kitaplığı - Başka bir şekil seçin. Artı düğmesi kendi SVG dosyalarınızı içe aktarır, `Yeni` ise geçerli şekli kitaplığa kaydeder. Bir şekli geçerli şeklin yerine koymak yerine ona eklemek için şekle uzun basın.
+* `Düzenle` - [Şekil düzenleyiciyi](#shape-editor) açar.
+
+::: tip
+Logonuzu ya da deseninizi herhangi bir 2d vektör uygulamasında çizin, SVG olarak dışa aktarın ve Nomad'a alın. Şekillerinizi [Kes](tools.md#trim) ve [Maske](tools.md#mask) gibi araçlarla da kullanabilirsiniz, bkz. [Seçim kontrolleri](tools.md#selection-controls).
+:::
+
+#### Şekil düzenleyici {#shape-editor}
+Şeklin eğrilerini 2d bir tuval üzerinde düzenleyin; 3d nesne siz çalıştıkça güncellenir. Seçmek için bir eğriye dokunun, ardından noktalarını sürükleyin. Tuvalin etrafındaki düğmeler şunlardır:
+
+* `Daire` / `Kare` / kitaplık - Şekle bir eğri ekler.
+* `Klonla` / `Sil` - Seçili eğriyi çoğaltır ya da siler.
+* `Delik` - Eğri, doldurulmak yerine altındaki her şekli keser.
+* `Çakışmalar` - Bir şeklin eğrilerinin çakıştıkları yerde nasıl doldurulduğu. `Kes` ile çakışma boş kalır, böylece başka bir eğrinin içindeki eğri delik açar. `Doldur` ile eğriler birbirine eklenir.
+* `Sıra` - Şekillerin önden arkaya listesi.
+    * Yeniden sıralamak için bir satırı basılı tutun, ardından sürükleyin.
+    * Bir eğriyi bir satırla gruplamak için o satırın üst yarısına bırakın.
+    * Bir grubu bütün olarak taşımak, döndürmek ya da ölçeklemek için ona dokunun.
+* `X` / `Y` - Canlı bir aynayla düzenler.
+* `Merkez` - Şeklin tamamını ortalar.
+* `Gizmo` - Seçili eğriyi taşımak, döndürmek ve ölçeklemek için etrafında bir çerçeve gösterir.
+* `Basılı tut` - Açıkken, bir noktanın keskinliğini değiştirmek için ona uzun basın, ardından sürükleyin. Bir Bézier tutamağında, karşısındakini oynatmadan tutamağı hareket ettirir.
+* `Birleştir` - Açıkken, komşusunun üzerine sürüklediğiniz nokta onunla birleşir.
+* `Basitleştir` - Gerekli olmayan noktaları kaldırır. Daha fazlasını kaldırmak için `Tolerans` değerini artırın; çok fazla noktası olan SVG dosyaları için kullanışlıdır.
+* `Verteks` / `Izgara` - Diğer noktalara ya da ızgaraya yaslar.
+* `Şekilleri birleştir` - Çakışan şekilleri tek bir dış hatta kaynaştırır. Kapalıyken her şekil ayrı bir parça olarak kalır, delikler ise altlarındaki her şekli kesmeye devam eder.
+* `Görünümde göster` - Eğrileri doğrudan 3d nesnenin üzerinde de düzenlemenizi sağlar.
+
+Her eğrinin kendi türü vardır. `Bézier` eğrilerinin tutamakları bulunur, bkz. [Bézier](stroke.md#bezier).
+
+### ![](/icons/head.webp) Kafa {#head}
+Üzerinde şekillendirmeye başlamadan önce biçimlendirip poz verebileceğiniz bir insan kafası. Bir karaktere başlamanın ya da oranları ve ifadeleri incelemenin hızlı bir yoludur.
+
+Kafayı doğrudan görünüm alanında sürükleyebilirsiniz. Araç çubuğu, sürüklemenin ne yapacağını seçer:
+
+* `Şekil` - Oranları değiştirmek için kulakları, burnu, çeneyi, çene ucunu, yanakları, kaşları, gözleri, dudakları, kafatasını ya da boynu sürükleyin.
+* `Poz` - İfade vermek için yüzü; çevirmek, öne arkaya ya da yana eğmek için kafayı veya boynu sürükleyin.
+
+Diğer kontroller şunlardır:
+
+* `Kadın` / `Erkek` - Kadın kafası için sola, erkek kafası için sağa kaydırın.
+* `Rastgele` (`Şekil`) - Geçerli `Kadın` / `Erkek` ayarına uyan başka bir kafayı rastgele seçer. Poz korunur.
+* `Sıfırla` (`Şekil`) - Ortalama kafaya geri döner.
+* `Pozlar` - İfadeleriniz ve kafa pozlarınız, bkz. [aşağı](#head-poses).
+* `Rastgele` (`Poz`) - Rastgele başka bir ifade seçer. `Kafayı çevir` ile kafayı da çevirir ve öne, arkaya, yana eğer.
+* `Sıfırla` (`Poz`) - İfadeyi ve kafanın dönüşünü kaldırır. Kafa yüz hatlarını korur.
+* `Kaydırıcılar` - Kafayı 3 sekmedeki kaydırıcılarla ayarlayın: `Şekil`, `İfade` ve `Kafa ve gözler`.
+* `Simetri` - İki tarafı birden düzenler. Asimetrik yüzler için kapatın: sol ve sağ tarafın o zaman kendi kaydırıcıları olur.
+* `Bölgeler` - Kafanın sürükleyebileceğiniz kısımlarını renklendirir. `Bölge opaklığı` değerini ve nereyi sürükleyebileceğinizi gösteren şeklin `İpucu opaklığı` değerini değiştirmek için düğmeyi basılı tutun.
+
+#### Pozlar {#head-poses}
+İfadeleri ve kafa pozlarını kaydedin, tek dokunuşla onlara geri dönün. Açılır pencerede başlangıçta `Mutlu`, `Üzgün`, `Kızgın`, `Şaşkın`, `Korkmuş` ve `İğrenmiş` gibi birkaç yaygın ifade bulunur.
+
+* ![](/icons/plus.webp) - Geçerli pozu kaydeder. Ardından listedeki pozlarınızı güncelleyebilir, yeniden adlandırabilir, silebilir ya da yeniden sıralayabilirsiniz.
+* `Şiddet` - Geçerli ifadeyi ölçekler; abartmak için %150'ye kadar çıkabilir.
+
+::: tip
+Kafayı tamamladığınızda kaydedilen her poz bir [katmana](layers.md#layers) dönüşür. Karakterinizi nötr kafa üzerinde şekillendirin, ardından ifadeleri katman kaydırıcılarıyla karıştırın.
+:::
 
 ### ![](/icons/triplanar.webp) Üç düzlemli {#triplanar}
 Bu primitif özeldir: geometrisini şekillendirmek için üzerinde [Maske aracını](tools.md#mask) kullanmanız gerekir.
@@ -343,10 +451,10 @@ Bu düğümün alt öğesi yapılan nesneler bir ızgara düzeninde örneklenebi
 Bir eğri oluşturur; bu düğümün alt öğeleri eğri boyunca tekrarlanır. Seçiliyken şu kontrollere sahiptir:
 * `Eğri` - eğriyi düzenler: eğriye nokta ekleyin ve eğri üzerindeki noktaları taşıyın.
 * `Göster` - eğriyi ve noktalarını gösterir veya gizler.
-* `Yasla` - eğri noktalarını diğer geometriye yaslar.
+* `Yasla` - eğriyi diğer geometriye yaslar; seçenekleri [Tüp](tools.md#tube-top-toolbar) ile aynıdır.
 * `Sim` - eğriyi simetrik olarak düzenler.
 * `Kapalı` - eğrinin başlangıcını ve sonunu birleştirmek ile açık bir eğri olması arasında geçiş yapar.
-* `B-spline` - örneklerin eğriyi tam olarak takip etmesi ile daha yumuşak sonuç veren b-spline enterpolasyonu kullanması arasında geçiş yapar.
+* `Eğri türü` - eğrinin noktalarından nasıl geçtiği, bkz. [eğri türleri](stroke.md#bezier).
 * `Şekle uydur` - her kopyayı eğri boyunca büker, böylece kopyalar komşularıyla buluşur (`Yumuşak`, kenarlarını açı oluşturmadan buluşacak şekilde büker).
 * `Hizala` - kopyaları eğrinin yönünü takip edecek şekilde döndürür.
 * `Eksen` - kopyaların pivotu: eğrinin kendisi (`Eğrinin kendisi`) veya alt öğeleri.
@@ -381,7 +489,7 @@ Bu düğümün alt öğeleri bir nesnenin yüzeyine kopyalanır: yüz başına, 
 * Her - her N yüz, kenar veya vertekste bir kopya. `Rastgele` bunun yerine rastgele seçer, `Karıştır` ise başka bir rastgele küme çeker.
 * Aralık - dağıtırken iki kopya arasındaki en küçük mesafe.
 * Hizala - kopyalar orijinalin yönünü korumak yerine yüzeyin normalini takip ederek yüzeyin üzerinde durur.
-* Yakala - orijinali en yakın yüzey noktasına yansıtır, kopyalar da onu takip eder.
+* Alt öğeyi sıfırla - ilk alt öğeyi, normal boyunca duracak şekilde yeniden yüzeye yerleştirir. Boyutu korunur, diğer alt öğeler de onu takip eder.
 * Boyutu uydur, Yatır - kopyaları her yüzün şekline göre ölçekler ve gerer.
 * Şekle uydur - her kopyayı yüzünün üzerine veya kenarı boyunca büker, böylece komşu kopyalar boşluk kalmadan buluşur.
 
@@ -450,7 +558,7 @@ Görünümde bir üst öğe ile alt öğeleri arasında bir çizgi gösterir. A�
 * Çizgilerin rengi.
 
 ### ![](/icons/link.webp) Senkronize {#sync}
-`Senkronize` sekmesi her işlem için (`Ekle`, `Sil`, `Kilitle`, `Klonlama`, `Örnek`, `Örneklemeyi kaldır`, `Birleştir`, `Ayır` ve `Boolean`) işlemin seçimin tüm örneklerine uygulanıp uygulanmayacağını belirler:
+`Senkronize` sekmesi her işlem için (`Ekle`, `Sil`, `Kilitle`, `Klonla`, `Örnek`, `Örneklemeyi kaldır`, `Birleştir`, `Ayır` ve `Boolean`) işlemin seçimin tüm örneklerine uygulanıp uygulanmayacağını belirler:
 * `Otomatik` - sahne menüsünün üstündeki `Senkronize` onay kutusunu izler.
 * `Hayır` - yalnızca seçili nesneler.
 * `Evet` - her zaman tüm örnekler.

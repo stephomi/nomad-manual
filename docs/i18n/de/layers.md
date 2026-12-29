@@ -33,31 +33,54 @@ Wenn Sie Ebenen für Blendshapes/Morph Targets verwenden, finden Sie im [Szene-M
 
 Der Titel zeigt den Namen des ausgewählten Objekts. Für Grundformen sind keine Ebenen verfügbar; validieren Sie die Grundform also zuerst.
 
-Tippen Sie auf `Layer hinzufügen`, um eine neue Ebene anzulegen. `Layer zusammenführen` führt alle Ebenen in das Basis-Mesh zusammen; die Zahl neben dem Icon gibt an, wie viele Ebenen es gibt.
-
-Jede Ebene hat einen Namen, einen Regler für ihre Stärke bzw. ihren Faktor und Optionsschaltflächen. Tippen Sie auf eine Ebene, um sie zur aktiven Ebene zu machen: Sculpting und Bemalung landen dann in dieser Ebene. Tippen Sie auf `Basis`, um wieder am Basis-Mesh zu arbeiten.
-
-### ![](/icons/sort_right.webp) Liste aufklappen {#ui-expand-list}
-
-Standardmäßig zeigt die Ebenenliste nur Sichtbarkeit, Mischmodus und Stärke jeder Ebene; die aktive Ebene ist mit allen Steuerelementen aufgeklappt. Der Pfeil links neben dem Titel klappt die vollständigen Steuerelemente für alle Ebenen auf.
-
-![](/images/layers_expand.webp)
+Jede Ebene ist eine einzelne Zeile: ihr Name, ein Regler für ihre Stärke bzw. ihren Faktor und einige Schaltflächen. Tippen Sie auf eine Ebene, um sie zur aktiven Ebene zu machen: Sculpting und Bemalung landen dann in dieser Ebene. Tippen Sie auf `Basis`, um wieder am Basis-Mesh zu arbeiten.
 
 ### Optionen {#options}
 
+Die Icons oben im Menü wirken auf die aktive Ebene. Sie bleiben an ihrem Platz, wenn Sie durch eine lange Liste scrollen:
+
+| Aktion       | Symbol                          | Beschreibung                                        |
+| :----------: | :-----------------------------: | :-------------------------------------------------  |
+| Hinzufügen   | ![](/icons/plus.webp)          | Legt eine neue Ebene an. Befindet sich die aktive Ebene in einer [Gruppe](#groups), kommt die neue in dieselbe Gruppe |
+| Löschen      | ![](/icons/trash.webp)         | Löscht die Ebene                                    |
+| Klonen       | ![](/icons/clone.webp)         | Dupliziert die Ebene                                |
+| Umbenennen   | ![](/icons/pencil.webp)        | Bearbeitet den Namen der Ebene                      |
+| Gruppe       | ![](/icons/folder.webp)        | Legt die Ebene in eine neue [Gruppe](#groups)       |
+| Gruppierung aufheben | ![](/icons/folder_remove.webp) | Entfernt die Gruppe der aktiven Ebene. Ihre Ebenen bleiben erhalten |
+| Abwärts zusammenfügen | ![](/icons/merge_down.webp) | Führt die Ebene mit der darunterliegenden Ebene (oder dem Basis-Mesh) zusammen |
+| Layer zusammenführen | ![](/icons/merge.webp) | Führt alle Ebenen in das Basis-Mesh zusammen        |
+
+Jede Ebenenzeile hat ihre eigenen Schaltflächen:
+
 | Aktion       | Symbol                       | Beschreibung                                        |
 | :----------: | :--------------------------: | :-------------------------------------------------  |
-| Sichtbar     | ![](/icons/eye_open.webp)   | Blendet die Ebene ein/aus                           |
 | Mischmodus   | ![](/icons/opacity.webp)    | Der Mischmodus wie in Photoshop. Die 4 Icons zeigen die Modi für Farbe, Rauheit, Metallizität und Deckkraft. |
-| Name bearbeiten | ![](/icons/pencil.webp)  | Bearbeitet den Namen der Ebene                      |
-| Löschen      | ![](/icons/trash.webp)      | Löscht die Ebene                                    |
-| Duplizieren  | ![](/icons/clone.webp)      | Dupliziert die Ebene                                |
-| Abwärts zusammenfügen | ![](/icons/merge_down.webp) | Führt die Ebene mit der darunterliegenden Ebene (oder dem Basis-Mesh) zusammen |
+| Sichtbar     | ![](/icons/eye_open.webp)   | Blendet die Ebene ein/aus                           |
 | Mehr         | ![](/icons/more.webp)       | Optionen unter [Mehr…](#more)                       |
 
-Ist eine Ebene nicht aufgeklappt, finden Sie `Name bearbeiten`, `Löschen`, `Duplizieren` und `Abwärts zusammenfügen` in ihrem Menü [Mehr…](#more).
-
 Um eine Ebene an eine andere Stelle im Ebenenstapel zu verschieben, halten Sie ihren Namen gedrückt und ziehen Sie sie.
+
+### ![](/icons/sort_right.webp) Suchen und einklappen {#ui-expand-list}
+
+Der Titel hat 2 Schaltflächen für lange Listen: Die Lupe filtert die Ebenen nach Namen, und der Pfeil klappt alle [Gruppen](#groups) auf einmal ein oder aus.
+
+### ![](/icons/folder.webp) Gruppen {#groups}
+
+Legen Sie Ebenen in eine Gruppe, um sie gemeinsam auszublenden oder abzuschwächen. Wählen Sie eine Ebene aus und tippen Sie auf `Gruppe`, um eine Gruppe zu erstellen. Halten Sie dann die anderen Ebenen gedrückt und ziehen Sie sie hinein.
+
+Die Gruppenzeile funktioniert wie eine Ebenenzeile: Sie hat einen Namen, ein Auge, um den gesamten Inhalt ein- oder auszublenden, und einen Regler. Der Regler multipliziert die Stärke ihrer Ebenen, eine Ebene mit 100 % in einer Gruppe mit 50 % wird also mit halber Stärke angezeigt. Tippen Sie auf den Pfeil neben der Gruppe, um sie einzuklappen.
+
+Die Papierkorb-Schaltfläche der Gruppenzeile löscht die Gruppe und alle ihre Ebenen. Möchten Sie die Ebenen behalten, verwenden Sie stattdessen `Gruppierung aufheben`.
+
+### ![](/icons/link.webp) Exklusiv {#exclusive}
+
+Die Verknüpfungsschaltfläche in der Gruppenzeile erscheint, sobald die Gruppe mindestens 2 Ebenen hat. Ist sie aktiv, teilen sich die Ebenen der Gruppe 100 %: Erhöhen Sie eine, sinken die anderen, zusammen überschreiten sie also nie 100 %. Eine Linie verbindet die verknüpften Regler.
+
+::: tip
+`Exklusiv` ist dafür gedacht, zwischen Posen oder Gesichtsausdrücken zu überblenden. Sculpten Sie ein Lächeln und ein Stirnrunzeln auf 2 Ebenen und gruppieren Sie sie. Dann können Sie vom einen zum anderen wechseln, ohne dass sich die 2 je überlagern.
+
+Die [Grundform Kopf](scene.md#head) kann solche Ebenen für Sie erstellen, eine für jede gespeicherte Pose.
+:::
 
 ### Basis {#base}
 
@@ -69,7 +92,7 @@ Die Schaltfläche mit den 3 Punkten in der Zeile `Basis` verschiebt die Bemalung
 
 ### ![](/icons/more.webp) Mehr… {#more}
 
-Die Schaltfläche „Mehr…“ zeigt zusätzliche Optionen für die aktuelle Ebene, verteilt auf zwei Tabs: die Einstellungen (Zahnrad-Icon) und die Extraktion (Würfel-Icon).
+Die Schaltfläche „Mehr…“ zeigt zusätzliche Optionen für die Ebene, verteilt auf zwei Tabs: die Einstellungen (Zahnrad-Icon) und die Extraktion (Würfel-Icon). Der Einstellungs-Tab hat außerdem die Schaltflächen `Umbenennen`, `Löschen`, `Klonen` und `Abwärts zusammenfügen`, sodass Sie sie auf eine Ebene anwenden können, ohne sie vorher auszuwählen.
 
 ![](/images/layers_more.webp) 
 
@@ -84,7 +107,7 @@ Mit dem Versatz können Sie aus einer Ebene mit Beulen eine Ebene mit Vertiefung
 ![](/videos/layer_happysad.mp4)
 
 
-Eine symmetrische Ebene lässt sich klonen und dann mit EbeneEntf in eine linke und eine rechte Form aufteilen:
+Eine symmetrische Ebene lässt sich klonen und dann mit dem Werkzeug [`EbeneEntf`](tools.md#delete-layer) in eine linke und eine rechte Form aufteilen:
 ![](/videos/layer_leftright.mp4)
 
 Ebenen mit negativem Versatzfaktor lassen sich in leere Ebenen einbacken, um neue positive Formen zu erhalten.
@@ -141,6 +164,8 @@ Plus/Minus neben diesem Wert legt die Richtung der Extrusion fest:
 
 Dieser Abschnitt ist sichtbar, wenn `Hülle` als Abschluss gewählt ist.
 
+Wählen Sie die Form der Wände: `Gerade`, `Fase` für einen abgeschrägten Rand oder `Profil`, um sie mit einer Kurve zu zeichnen. Sie funktionieren wie die [Seiten](tools.md#edge-loop-side) bei der Extraktion einer Maske.
+
 `Wandunterteilungen` legt die Anzahl der Unterteilungen entlang der Seiten der Hülle fest. Ist der Schalter `Auto` aktiviert, berechnet Nomad die Anzahl der Kantenschleifen so, dass quadratische Polygone entstehen.
 
 #### Glätte {#smoothness}
@@ -157,7 +182,7 @@ Die Schaltfläche `Erweitert` unten im Menü erscheint, sobald das Objekt Ebenen
 
 #### Details der oberen Ebenen erhalten {#keep-top-layers-details}
 
-Sorgt dafür, dass kleine Details auf höheren Ebenen sichtbar bleiben, wenn Sie große Änderungen auf tieferen Ebenen vornehmen. Während Sie sculpten, wird die Verformung durch die oberen Ebenen ignoriert, ihre Details bleiben aber sichtbar. Das funktioniert nur gut, wenn diese oberen Ebenen relativ kleine Details enthalten.
+Sorgt dafür, dass kleine Details auf höheren Ebenen sichtbar bleiben, wenn Sie große Änderungen auf tieferen Ebenen vornehmen. Während Sie sculpten, wird die Verformung durch die oberen Ebenen ignoriert, ihre Details bleiben aber sichtbar. Das funktioniert nur gut, wenn diese oberen Ebenen relativ kleine Details enthalten. Beim Einschalten werden Sie zuerst um eine Bestätigung gebeten.
 
 Wenn Sie standardmäßig kleine Falten auf einer Ebene sculpten und danach große Änderungen an der Basis vornehmen, gehen die Falten verloren. Mit dieser Option schweben diese kleinen Details stets über den großen Änderungen darunter. Im folgenden Video sehen Sie, wie die Falten standardmäßig verschwinden, aber sichtbar bleiben, wenn „Details der oberen Ebenen erhalten“ aktiviert ist:
 

@@ -144,9 +144,11 @@ Krótka odpowiedź: tak. Dłuższa odpowiedź: nie bezpośrednio, ale jest kilka
 * Po wypaleniu eksport do OBJ zapisze też tekstury, które możesz przenieść do aplikacji takiej jak Procreate i malować bezpośrednio po nich.
 
 ### Czy mogę nagrać film z obracającym się modelem? {#video}
-Na razie nie jest to planowane, ale iOS ma bardzo łatwą w użyciu [funkcję nagrywania ekranu](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados).
+Tak, zakładka `Obrotnica` w [menu Pliki](files.md#turntable) eksportuje film MP4 lub animowany GIF twojej sceny.
 
-Na iOS przesuń palcem w dół od lewego górnego rogu i stuknij przycisk nagrywania. Pojawi się 3-sekundowe odliczanie – odsuń menu, by odsłonić Nomad, i użyj funkcji obrotu modelu (turntable). Na koniec ponownie przesuń palcem w dół od prawego górnego rogu i jeszcze raz stuknij przycisk nagrywania. W bibliotece zdjęć przytnij film, usuwając zbędne fragmenty na początku i na końcu.
+Aby nagrać coś innego, na przykład swoją sesję rzeźbienia, użyj nagrywania ekranu w swoim urządzeniu. iOS ma bardzo łatwą w użyciu [funkcję nagrywania ekranu](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados).
+
+Na iOS przesuń palcem w dół od prawego górnego rogu i stuknij przycisk nagrywania. Pojawi się 3-sekundowe odliczanie – odsuń menu, by odsłonić Nomad. Na koniec ponownie przesuń palcem w dół od prawego górnego rogu i jeszcze raz stuknij przycisk nagrywania. W bibliotece zdjęć przytnij film, usuwając zbędne fragmenty na początku i na końcu.
 
 ### Czy możesz dodać [ulubioną-funkcję] jako przycisk na głównym ekranie? {#interface}
 Tak, dolny pasek narzędzi można teraz dostosować w menu [Interfejs](interface.md#shortcuts), a także tworzyć pływające paski narzędzi.
@@ -164,7 +166,7 @@ Nie, ale jest to planowane. Na razie możesz łączyć kształty w hierarchię i
 Możesz używać do 4 świateł na urządzeniach mobilnych i do 6 na komputerze. To ograniczenie silnika renderowania w czasie rzeczywistym w Nomad. Można to obejść za pomocą obiektów emisyjnych i globalnego oświetlenia w postprocessingu, jak pokazano w [tym poradniku](https://www.youtube.com/watch?v=QhrUGH7CuUA)
 
 ### Czy można importować narzędzia z Zbrush? {#zbrush-import}
-Nie, Zbrush używa zastrzeżonego formatu. Powinieneś jednak móc wyodrębnić mapy alfa i używać ich w Nomad. 
+Tak, Nomad importuje narzędzia (.ztl) i projekty (.zpr) ZBrush. Potrafi też importować alfy i VDM z pędzli (.zbp) oraz materiały (.zmt) jako matcapy. Zobacz [Importuj](files.md#import).
 
 ### Dlaczego kolory nie zgadzają się z tym, co pomalowałem? Dlaczego w renderze nie mogę uzyskać bieli? {#paint-pbr}
 Wyobraź sobie zdjęcie kartki papieru, zdjęcie lampki biurowej i zdjęcie słońca. Starsze aparaty i ekrany pokażą je wszystkie po prostu jako „białe”. Nowocześniejsze systemy potrafią pokazać różnicę między bielą odbitą od papieru, światłem emitowanym przez lampkę i oślepiającą jasnością słońca.

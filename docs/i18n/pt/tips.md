@@ -134,10 +134,10 @@ O Nomad foi feito para tablets, mas também funciona bem em celulares. Esculpir 
 
 ## Deformador de inflar ou de pico {#inflate-or-peak-deformer}
 
-Muitos aplicativos 3d têm um deformador de inflar, que empurra todos os vértices ao longo da normal deles em uma quantidade ajustável. O Nomad ainda não tem deformadores, mas é possível imitar esse comportamento com o pincel de inflar:
+Muitos aplicativos 3d têm um deformador de inflar, que empurra todos os vértices ao longo da normal deles em uma quantidade ajustável. No Nomad, use os controles `Inflar` ou `Balão` do [menu Operação](./operation.md#inflate). Também é possível fazer isso com o pincel de inflar, que permite mirar em uma área:
 
 * Selecione o pincel de inflar.
-* No [menu Traçado](./stroke.md#stroke), mude o tipo de traçado para `Bloqueio + raio`.
+* No [menu Traçado](./stroke.md#stroke), mude o tipo de traçado para `Raio ancorado`.
 * Deixe o raio do pincel maior que a escultura, afastando a câmera da escultura se precisar.
 * Toque e arraste um traçado na superfície do objeto; quando o raio é maior que o objeto, a forma inteira é inflada por igual, em uma quantidade fixa.
 * Ajuste a intensidade do pincel para controlar o quanto inflar.
@@ -154,7 +154,7 @@ O remalhar voxels é ótimo para criar polígonos uniformes, mas às vezes gera 
 
 ![](/videos/tip_pimples_before.mp4)
 
-Para corrigir esculpindo, experimente a opção `Suavização estável` nos ajustes de suavização. Ela lida bem com a topologia irregular do remalhar voxels e dá resultados limpos.
+Para corrigir esculpindo, experimente a opção `Suavização uniforme` nos ajustes de suavização. Ela lida bem com a topologia irregular do remalhar voxels e dá resultados limpos.
 
 ![](/videos/tip_pimples_stable_smooth.mp4)
 

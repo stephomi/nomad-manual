@@ -69,7 +69,7 @@ Mit der Schaltfläche `Glänzend bemalen` übermalen Sie Ihr Modell mit einer Ra
 
 Es spielen 2 verschiedene Rauheiten eine Rolle: Die eine bestimmt, wie unscharf die Spiegelung an der Oberfläche ist, die andere das Innere (die Brechung).  
 Da es in Nomad aber nur einen gemalten Rauheitskanal gibt, teilen sich innere und äußere Rauheit denselben Wert.  
-Um unterschiedliche Werte zu erhalten (zum Beispiel einen Lutscher mit scharfer Oberfläche, aber unscharfem Inneren), überschreiben Sie die gemalte Rauheit mit den Reglern `Oberfläche` und `Innen` unter `Rauheit überschreiben`.
+Um unterschiedliche Werte zu erhalten (zum Beispiel einen Lutscher mit scharfer Oberfläche, aber unscharfem Inneren), überschreiben Sie die gemalte Rauheit mit den Reglern `Oberfläche` und `Innen`. Sie stehen unter der Überschrift `Glanz | Matt`: Niedrige Werte sind glänzend, hohe Werte rau.
 
 ![](/videos/refraction.mp4)
 
@@ -87,7 +87,7 @@ Macht das Objekt halbtransparent, indem zufällig einige Pixel verworfen werden.
 
 Macht das Objekt unsichtbar, sodass es nur noch die Schatten von Lichtern empfängt. Nützlich, um Nomad-Renderings mit anderen Bildern zu kombinieren, meist auf einer Ebene. Das Farbfeld legt die Farbe des Schattens fest.
 
-In der Szene muss ein Licht Schatten werfen, sonst bewirkt der Schattenfänger nichts. Die Schaltflächen `Metallisch → 0%` und `Metallisch → 100%` übermalen das Objekt: Vollständig metallisch kann der Schattenfänger auch die Szene spiegeln, wenn die Nachbearbeitung [Reflexion (SSR)](postprocess.md#reflection-ssr) aktiviert ist.
+Er erfordert den Shading-Modus PBR, und in der Szene muss ein Licht Schatten werfen, sonst bewirkt der Schattenfänger nichts. Die Schaltflächen `Metallisch → 0%` und `Metallisch → 100%` übermalen das Objekt: Vollständig metallisch kann der Schattenfänger auch die Szene spiegeln, wenn die Nachbearbeitung [Reflexion (SSR)](postprocess.md#reflection-ssr) aktiviert ist.
 
 ::: tip
 
@@ -166,7 +166,7 @@ Der Regler jeder Zeile legt fest, wie stark ihre Textur angewendet wird, von gar
 
 `Verschiebung` legt fest, wie weit die Displacement-Map die Oberfläche verschiebt. Die Schaltfläche `Anwenden` verschiebt die Vertices um das Displacement und entfernt anschließend die Map. Das Ergebnis landet in der aktiven Ebene.
 
-Die Paletten-Schaltfläche neben dem Titel öffnet die Material-Presets des Menüs [Zeichnen](painting.md): Tippen Sie auf eines, um seine Texturen auf das Objekt zu übertragen. Am Desktop werden importierte Bilder mit ihrer Originaldatei synchronisiert, wenn Sie zu Nomad zurückwechseln, und eine Synchronisierungs-Schaltfläche neben dem Titel lädt sie neu.
+Die Paletten-Schaltfläche neben dem Titel öffnet die Material-Presets des Menüs [Zeichnen](painting.md#material-presets): Tippen Sie auf eines, um es auf die ausgewählten Objekte anzuwenden. Ein hier gespeichertes Preset enthält das gesamte Material des Objekts (Materialtyp, Einstellungen und Texturen), sodass Sie es bei einem anderen Objekt wiederverwenden können. Die Leuchttextur ist nicht enthalten. Am Desktop werden importierte Bilder mit ihrer Originaldatei synchronisiert, wenn Sie zu Nomad zurückwechseln, und eine Synchronisierungs-Schaltfläche neben dem Titel lädt sie neu.
 
 Tippen Sie auf einen Textur-Slot, um eine Auswahl zu öffnen. Ist einem Material-Slot bereits eine Textur zugewiesen, öffnet ein erneutes Tippen ein Texturfeld:
 
@@ -174,7 +174,7 @@ Tippen Sie auf einen Textur-Slot, um eine Auswahl zu öffnen. Ist einem Material
 
 ![](/images/material_texture_panel.webp)
 
-Das Feld zeigt die Bildgröße und eine Vorschau der Textur.
+Das Feld zeigt die Bildgröße und eine Vorschau der Textur. Mit den drei Schaltflächen über der Vorschau wählen Sie, was sie zeigt: das Bild selbst, das Bild mit angewendeter [Transformation](#transform) oder eine 3d-Form mit dem Material. Ziehen Sie an der 3d-Form, um sie zu drehen.
 
 ### ![](/icons/open.webp) Öffnen {#open}
 Wählt eine andere Textur. Am Desktop zeigt `Durchsuchen` die Bilddatei in Ihrem Dateibrowser an.

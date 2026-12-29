@@ -24,14 +24,18 @@ De knoppen bovenaan beperken waar de operaties werken:
 
 ## Gladstrijken {#smoothing}
 
-* `Volume behouden` - Strijkt glad zonder dat het oppervlak krimpt. De tandwielknop bevat de waarden voor `Krimpen` en `Opblazen` die hiervoor worden gebruikt.
+De knoppen bovenaan bepalen hoe de schuifregelaars eronder werken:
+
 * `Randen behouden` - Vertices op de rand van de mesh (de rand van een gat) blijven op hun plek.
-* `Stabiel gladstrijken` - Probeert het gladstrijken onafhankelijk te maken van de topologie. Dit werkt het best wanneer de dichtheid van de polygonen sterk wisselt.
+* `Scherpe grens` - De grenzen tussen [vlakkengroepen](tools.md#facegroup) schuiven alleen langs zichzelf, zodat elke groep zijn omtrek behoudt.
+* `Uniform` - Past het gladstrijken aan de lokale grootte van de polygonen aan, zodat grove gebieden niet sneller glad worden dan dichte. Gebruik het wanneer de dichtheid van de polygonen sterk wisselt.
+* `Hoeken behouden` - Met `Scherpe grens` aan blijven de grenzen vast op plekken waar ze meer dan deze hoek afbuigen, zodat de hoeken scherp blijven terwijl de zijden glad worden. Zet het aan met het vinkje.
+
+Sleep daarna aan een schuifregelaar:
+
 * `Gladstrijken` - Strijkt het oppervlak glad. Sleep naar links om het in plaats daarvan te `Verscherpen`.
-* ![](/icons/group.webp) `Gladstrijken` - Strijkt de grenzen tussen [vlakkengroepen](tools.md#facegroup) glad, zodat kartelige groepsranden rechter worden. Sleep naar links om ze te verscherpen.
+* `Volume behouden` - Strijkt glad zonder dat het oppervlak krimpt. Sleep naar links om het in plaats daarvan te `Verscherpen`.
 * `Ontspannen` - Maakt de polygonen gelijkmatiger en behoudt de vorm.
-* ![](/icons/group.webp) `Ontspannen` - Ontspant de polygonen langs de grenzen van vlakkengroepen.
-* `Hoeken behouden` - Met `Gladstrijken` en `Ontspannen` voor vlakkengroepen blijven de grenzen vast op plekken waar ze meer dan deze hoek afbuigen, zodat de hoeken scherp blijven terwijl de zijden glad worden. Zet het aan met het vinkje.
 
 ## Polijsten {#polish}
 
@@ -39,7 +43,9 @@ Maakt het oppervlak vlak in strakke facetten, zoals het gereedschap [Polijsten](
 
 ## Opblazen {#inflate}
 
-Duwt het oppervlak naar buiten langs de normalen, of naar binnen als je naar links sleept. `Normaal (Ontspannen)` ontspant tegelijk de polygonen, zodat ze niet uitrekken; zet het uit met het vinkje.
+* `Opblazen` - Duwt het oppervlak naar buiten langs de normalen, of naar binnen als je naar links sleept.
+* `Ballon` - Blaast ronder en zachter op, alsof je lucht in het object blaast. Sleep naar links om het te laten krimpen: dunne delen zoals armen krimpen langzamer dan grote volumes, zodat ze langer overeind blijven. Hiervoor moet `Normaal (Ontspannen)` aan staan.
+* `Normaal (Ontspannen)` - Maakt de richting waarin het oppervlak beweegt vloeiender, zodat kleine details niet alle kanten op schieten. Verhoog het voor een gelijkmatiger resultaat, of zet het uit met het vinkje.
 
 ## Kleuraanpassingen {#color-adjustments}
 

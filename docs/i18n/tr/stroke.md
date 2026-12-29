@@ -56,28 +56,28 @@ Normal bir boya darbesi gibi sürükleyin.
 ![](/videos/stroke_dot.mp4) 
 
 ### ![](/icons/stroke_roll.webp) Yuvarla {#roll}
-Fırça alfası darbenin yönünü izleyecek şekilde döndürülür; kumaş dikişleri yapmak için kullanışlıdır. 
+Fırça alfası, desenli bir boya rulosu gibi darbe boyunca yuvarlanarak serilir: uç uca tekrarlanır ve darbenin yönünü izler. Kumaş dikişleri yapmak için kullanışlıdır. 
 ![](/videos/stroke_roll.mp4) 
 
-### ![](/icons/radius.webp) Yakala • dinamik yarıçap {#lock-radius}
+### ![](/icons/radius.webp) Sabit noktadan yarıçap {#lock-radius}
 Sabit **_yükseklikte_** bir fırça darbesi damgalar. Sürükleme, ölçeği ve dönüşü belirler.
 ![](/videos/stroke_lock_radius.mp4) 
 
-### ![](/icons/normal.webp) Yakala • dinamik yoğunluk {#lock-intensity}
+### ![](/icons/normal.webp) Sabit noktadan yoğunluk {#lock-intensity}
 Sabit **_yarıçapta_** bir fırça darbesi damgalar. Sürükleme, yüksekliği ve dönüşü belirler.
 ![](/videos/stroke_lock_intensity.mp4) 
 
 ::: tip
-`Yakala • dinamik yarıçap` ve `Yakala • dinamik yoğunluk` kipleri [Basım Şiddeti](#pressure) ayarlarını yok sayar, çünkü boyutu ve gücü zaten sürükleme belirler.
+`Sabit noktadan yarıçap` ve `Sabit noktadan yoğunluk` kipleri [Basım Şiddeti](#pressure) ayarlarını yok sayar, çünkü boyutu ve gücü zaten sürükleme belirler.
 :::
 
 ![](/images/stroke_strokemodemove.webp)
 
-`Taşı` ve `Sürükle` araçlarının kendilerine ait 3 seçeneği vardır:
+`Taşı` ve `Sürükle` araçlarının kendilerine ait 3 seçeneği vardır. Hepsinde yoğunluk, yüzeyin işaretçinizi ne kadar takip edeceğini belirler: %100'de işaretçinin altında kalır, %50'de (`Taşı` için varsayılan) yarısı kadar ilerler.
 
 ### ![](/icons/snake.webp) Sürükle {#drag}
 
-Darbe boyunca fırça yarıçapının içinde kalanı sürekli günceller. Hızlı bir darbe yüzeyi geride bırakır, yavaş bir darbe ise malzemeyi tutarak daha uzun şekiller oluşturur. `Sürükle` aracının varsayılan kipidir. `Dinamik topoloji` ile birlikte yılan gibi uzantılar yapmak için kullanılabilir. 
+Darbe boyunca fırça yarıçapının içinde kalanı sürekli günceller. Hızlı bir darbe yüzeyi geride bırakır, yavaş bir darbe ise malzemeyi tutarak daha uzun şekiller oluşturur. `Sürükle` aracının varsayılan kipidir. `Dinamik topoloji` ile birlikte yılan gibi uzantılar yapmak için kullanılabilir (`Taşı` aracıyla bunun için yoğunluğu %100'e çıkarın). 
 ![](/videos/stroke_drag.mp4) 
 
 
@@ -86,11 +86,21 @@ Fırça başladığında yarıçapın içinde kalanı seçer ve bu seçimi korur
 ![](/videos/stroke_grab.mp4) 
 
 
-### ![](/icons/radius.webp) Yakala • dinamik yarıçap (sürükleme) {#lock-radius-drag}
-Kullanıcının yarıçapı yok sayılır; yarıçap, darbenin başlangıç noktasından ne kadar uzağa sürüklendiğine göre dinamik olarak belirlenir. Kısa mesafe = küçük yarıçap, uzun mesafe = büyük yarıçap. Düşüşün şeklini kontrol etmek için yoğunluk kaydırıcısını kullanın. Organik, lastiğimsi şekilleri kabaca oluşturmak için kullanışlıdır.
+### ![](/icons/radius.webp) Sabit noktadan yarıçap (sürükleme) {#lock-radius-drag}
+Kullanıcının yarıçapı yok sayılır; yarıçap, darbenin başlangıç noktasından ne kadar uzağa sürüklendiğine göre dinamik olarak belirlenir. Kısa mesafe = küçük yarıçap, uzun mesafe = büyük yarıçap. Organik, lastiğimsi şekilleri kabaca oluşturmak için kullanışlıdır.
 ![](/videos/stroke_lockradius_drag.mp4) 
 
 Bazı başka araçlar da burada kendi darbe türlerini listeler; örneğin pürüzsüzleştirme araçları için `Rahatlat`, `Pürüzsüzleştir` ve `Leke`, seçime dayalı araçlar için `Lasso` ve `Eğri` gibi şekiller. Bunlar her [aracın](tools.md) kendi bölümünde anlatılır.
+
+### ![](/icons/cog.webp) Yan çubuk {#side-bar}
+
+`Darbe` başlığındaki dişli düğmesi, birden fazla darbesi olan araçlar için, sol yan çubuğun geçerli aracın darbelerini nasıl göstereceğini belirler:
+
+* `Gizli` - Darbe düğmesi yok. Darbeyi bu menüden seçin.
+* `Tek düğme` - Tek bir düğme darbe listesini açar.
+* `Tüm darbeler` - Her darbe için bir düğme. Yarıçap ve yoğunluk her darbenin açılır penceresine taşınır.
+
+Her araç kendi seçimini korur. `Tüm araçlara uygula`, geçerli aracın düzenini her yerde kullanır; açılır pencere diğer araçları da listeler, böylece onları araç değiştirmeden ayarlayabilirsiniz.
 
 
 ### Aralık yoğunluğunu ayarla {#adjust-spacing-intensity}
@@ -199,7 +209,7 @@ Nomad'da fırça, yarıçapını sizin belirlediğiniz bir dairedir. Dokular ise
 
 Alfa dokusu, darbenin yönünü izleyecek şekilde döndürülür. Bir döndürme kaydırması ekleyebilirsiniz; kilit simgesi etkinse doku, ekrana göre bu açıda kilitli kalır.
 
-Yanındaki kalem düğmesi, döndürme kilitli değilken `Yakala • dinamik yarıçap` ve `Yakala • dinamik yoğunluk` darbelerinde, kaleminizi kendi ekseni etrafında çevirdiğinizde (barrel roll) alfayı döndürür. Yalnızca bunu destekleyen kalem donanımlarında çalışır.
+Yanındaki kalem düğmesi, döndürme kilitli değilken `Sabit noktadan yarıçap` ve `Sabit noktadan yoğunluk` darbelerinde, kaleminizi kendi ekseni etrafında çevirdiğinizde (barrel roll) alfayı döndürür. Yalnızca bunu destekleyen kalem donanımlarında çalışır.
 
 ### Döşeme {#tiling}
 ![](/images/stroke_tiling.webp) 
@@ -250,14 +260,22 @@ Seçildiğinde kendi düşüş eğrilerinizi çizebilirsiniz. Düzenleyici Catmu
 ### ![](/icons/curve_bevel.webp) Pah {#bevel}
 Noktalar düz çizgilerle birleştirilir; köşeler yuvarlatılır ve yuvarlaklığın boyutu her noktanın keskinliğine bağlıdır. Kenarında temiz bir pah bulunan düz tepeli fırçalar için kullanışlıdır.
 
+### ![](/icons/curve_bezier.webp) Bézier {#bezier}
+Her noktanın, eğriyi iki yanında şekillendirmek için sürüklediğiniz tutamakları vardır; vektör çizim uygulamalarındaki kalem aracı gibi. Diğer türlere göre biraz daha fazla uğraş ister, ama size tam kontrol sağlar.
+
 Eğri düzenleyicide 3 düğme vardır:
 
 | Öğe     | Simge                        | Açıklama                                  |
 | :------: | :-------------------------: | :------------------------------------------: |
-| Büyüt | ![](/icons/maximize.webp)  | Eğri düzenleyiciyi genişletir                      |
+| Genişlet | ![](/icons/maximize.webp)  | Eğri düzenleyiciyi genişletir                      |
 | Sıfırla    | ![](/icons/reset.webp)     | Eğriyi varsayılan durumuna döndürür        |
 | Simetri | ![](/icons/symmetric.webp) | Eğriyi simetrik bir 'fırça ucu' olarak gösterir |
 
+### Kaydırma {#shift}
+Eğrinin noktalarına dokunmadan düşüşü fırçanın merkezine ya da kenarına doğru iter. Bir fırça ucunu daraltmanın ya da genişletmenin hızlı bir yoludur.
+
+### ![](/icons/falloff_dome.webp) Kubbe {#dome}
+`Kaydırma` kaydırıcısının yanındaki düğme, düşüşün ucunu sivri yerine kubbe gibi yuvarlar.
 
 ### Etki {#influence}
 
@@ -298,7 +316,7 @@ Yalnızca araçla dokunduğunuz yüzeye bağlı verteksleri şekillendirir. Örn
 
 Bu seçenekler, araçların ağ örgünüzün bazı kısımlarını çeşitli koşullarda etkilemesini engeller. Her biri `Otomatik`, `Hayır` veya `Evet` olarak ayarlanabilir; küçük ok, `Otomatik` değerinin o anda neye karşılık geldiğini gösterir.
 
-* `Gizle` - Ağ örgüsünün bazı kısımları gizleme aracıyla gizlendiyse, korunup korunmayacaklarını belirler. `Otomatik` durumunda gizli yüzler korunur, ancak tel kafesleri görünürse korunmaz (bkz. [Genel taslak](settings.md#wireframe) ayarları).
+* `Gizle` - Ağ örgüsünün bazı kısımları gizleme aracıyla gizlendiyse, korunup korunmayacaklarını belirler. `Otomatik` durumunda gizli yüzler korunur, ancak tel kafesleri görünürse korunmaz (bkz. [Tel kafes](settings.md#wireframe) ayarları).
 * `Maske` - Ağ örgüsünün bazı kısımları maskelendiyse, korunup korunmayacaklarını belirler. `Otomatik` durumunda maskeli kısımlar, maske [Gölgelendirme](shading) menüsünde görünür olduğu sürece korunur.
 * `Yüz Grubu` - Bir aracı yalnızca ilk dokunulan yüz grubunun içinde kullanıp kullanamayacağınızı belirler. `Otomatik` durumunda bu, yüz gruplarının [Gölgelendirme](shading) menüsünde görünür olup olmadığına bağlıdır.
 
@@ -317,17 +335,17 @@ Bu ortalama düzlemin nasıl hesaplanacağını, örnekleme alanını araç yar�
 ### Alan Normal Filtresi {#keep-sharp-edges}
 Normalleri yüzey normalinden çok fazla sapan noktaları dışarıda bırakır.
 
-Düzlem alanının nasıl hesaplandığını (Alan örnekleme) değiştirir; bu yüzden en çok kil ya da düzleştirme tabanlı araçlarda veya çoğunlukla düz bir yüzeyi taşırmadan boyamak istediğinizde işe yarar.
+Düzlem alanının nasıl hesaplandığını (Alan örnekleme) değiştirir; bu yüzden en çok kil ya da düzleştirme tabanlı araçlarda işe yarar.
 
 `Min` ve `Maks` açıları, dışarıda bırakılan noktalarla tamamen etkilenen noktalar arasındaki geçişi kontrol eder; yanlarındaki küçük renkli disk bunu gösterir.
 
+### Düşüş Normal Filtresi {#falloff-normal-filter}
+[Alan Normal Filtresi](#keep-sharp-edges) gibi, normalleri yüzey normalinden çok fazla sapan noktaları dışarıda bırakır, ancak düzlem hesabı yerine fırça düşüşüne etki eder. Boyama yaparken kullanmanız gereken budur: renk keskin bir kenarın üzerinden taşmak yerine bir tarafında kalır; kırışıkları ya da tümsekleri boyarken de yardımcı olur. `Min` ve `Maks` aynı şekilde çalışır.
+
 ![](/videos/filter_keep_sharp_edges.mp4)
 
-### Düşüş Normal Filtresi {#falloff-normal-filter}
-[Alan Normal Filtresi](#keep-sharp-edges) gibi, normalleri yüzey normalinden çok fazla sapan noktaları dışarıda bırakır, ancak düzlem hesabı yerine fırça düşüşüne etki eder. Kırışıkları ya da tümsekleri boyamak için kullanışlıdır.
 
-
-### Derinlik maskesi {#depth-masking}
+### Derinlik filtresi {#depth-masking}
 ![](/images/stroke_depthmask.webp)
 
 Hesaplanan düzlemin (Alan örnekleme) belirli bir mesafe üstünde ya da altında kalan noktaları dışarıda bırakır.
@@ -337,12 +355,12 @@ Yalnızca tümsekli bölgeleri ya da yalnızca oyuk bölgeleri boyamak için kul
 Grafik, yüzeyin bir kesitini temsil eder: yatay çizgi yüzeyin bulunduğu yerdir, daire ise boyanın düşüş yarıçapını yüzeyin üstüne ve altına göre gösterir. `Yükseklik ofseti`, maskeleme hesabına başlanacak noktanın yüzeyin yüzde kaç üstünde ya da altında olacağıdır. `Derinlik azaltma` etkinken `Üst alan` ve `Alt alan`, ofset noktasının üstündeki ve altındaki düşüşü ölçeklendirmenizi sağlar.
 
 #### Örnek: Oyuklara boyama {#example-paint-in-cavities}
-Yalnızca oyuk bölgeleri boyamak için yükseklik ofsetini -%100 yapın ve üst alan kaydırıcısını, daire yatay çizgiden uzaklaşacak şekilde ayarlayın. Böylece ilk tıklama 'sıfır' derinliği belirler ve yalnızca bu derinliğin altındaki alanlar etkilenir.
+Yalnızca oyuk bölgeleri boyamak için yükseklik ofsetini %0'da bırakın, `Derinlik azaltma` seçeneğini etkinleştirin ve `Üst alan` değerini yaklaşık %10'a düşürün; böylece yalnızca yüzeyin altında kalanlar boyanır. [Alan örnekleme](#area-sampling) değerini %100 yapın: düzlem o zaman her oluğun içine inmek yerine yüzeyin üstünde durur.
 
 ![](/videos/stroke_depth_cavity.mp4)
 
 #### Örnek: Tümseklere boyama {#example-paint-on-bumps}
-Yalnızca yüksek bölgeleri boyamak için yükseklik ofsetini +%90 yapın; böylece dairenin alt kısmı yatay çizgiyle biraz kesişir. 'Yüksek' bir bölgenin tepesine tıkladığınızda derinlik belirlenir; o derinlikteki her şey, biraz altı ve daha yüksekte kalan her şey boyanır. Derin oyuklar atlanır.
+Yalnızca yüksek bölgeleri boyamak için, `Derinlik azaltma` kapalı ve [Alan örnekleme](#area-sampling) %100'deyken yükseklik ofsetini yaklaşık +%50 yapın. Düzlem yüzeyin genelini izler; bu yüzden onun yüksekliğinde ya da üstünde kalan her şey boyanır, derin oyuklar atlanır.
 ![](/videos/stroke_depth_bump.mp4)
 
 
@@ -359,7 +377,7 @@ Varsayılan olarak `Global ayarları kullan` etkindir; yani tüm fırçalar ayn�
 
 Bu eğri, fırça yarıçapının basınçtan nasıl etkilendiğini kontrol eder. Varsayılan ilişki doğrusaldır; kaleminizin tepkisi düzgünse yarıçaptaki değişim de düzgün hissettirmelidir. Bununla birlikte birçok kalemin tepkisi doğrusal değildir ve bunu bu eğriyle telafi edebilirsiniz. Örneğin yarıçap yüksek basınçta en büyük değerine ulaşmıyor gibi geliyorsa, yarıçapı daha erken artırmak için 'out-pow3' gibi, kavisi yukarı doğru olan bir eğri önayarı kullanın.
 
-Bu pencere düşüş eğrisi ekranına benzer: eğri penceresine dokunarak bir önayar kullanabilir ya da `Catmull-Rom`, `B-spline` ve `Pah` kipleriyle kendi eğrilerinizi çizebilirsiniz.
+Bu pencere düşüş eğrisi ekranına benzer: eğri penceresine dokunarak bir önayar kullanabilir ya da `Catmull-Rom`, `B-spline`, `Pah` ve `Bézier` kipleriyle kendi eğrilerinizi çizebilirsiniz.
 
 Sabit bir yarıçap istiyorsanız bu bölümü devre dışı bırakın.
 

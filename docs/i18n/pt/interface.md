@@ -217,31 +217,29 @@ Segure o cursor parado no fim de um traçado para transformá-lo em uma linha re
 ### ![](/icons/stylus.webp) Use amostras de entrada extras {#use-extra-input-samples}
 Usa as amostras de entrada adicionais informadas pelo dispositivo. Desative se seus traçados ficarem serrilhados ou se a pressão se comportar de forma estranha. Esta opção não aparece no iOS.
 
-### ![](/icons/tool_mask.webp) Máscara {#mask}
+### No fundo {#smooth}
+Escolha as ferramentas a que isso se aplica: `Suavizar`, `Máscara`, `Ocultar` e `Grupo de faces`. Segure o atalho ou o botão da ferramenta e arraste a partir do fundo para desenhar um laço. `Suavizar` o desenha com a ferramenta [Selecionar](tools.md#select).
 
-![](/images/interface_gesture_mask.webp)
+Quando desativado, o arrasto começa um [traço no ar](#allow-air-stroke), se isso for permitido; caso contrário, move a câmera. Cada [atalho de teclado](#context-menu) pode substituir este ajuste.
 
-`Atalhos de um toque` - Ativa os atalhos de um toque abaixo sem precisar segurar o botão de máscara. Eles permitem os seguintes gestos:
+### Atalhos de um toque {#mask}
+Use os atalhos de `Máscara` e `Ocultar` com um único toque, sem precisar segurar o botão deles.
+
+Com a ferramenta Máscara:
 * toque no fundo para inverter a máscara
 * toque em uma área com máscara para desfocar a máscara
 * toque em uma área sem máscara para tornar a máscara mais nítida
 
-#### Manter pressionado {#toggle-mask-selmask}
-![](/images/interface_gesture_togglemask.webp)
+#### ![](/icons/tool_hide.webp) Ocultar {#hide}
+Com a ferramenta Ocultar:
+* toque no fundo para inverter as faces ocultas
+* toque na malha para ocultar a parte tocada
 
-Manter pressionado com a ferramenta Máscara alterna entre o pincel de máscara e o laço (SelMask):
-* `Manter pressionado - Esculpir` - Mantenha pressionado e continue arrastando: o traçado é feito com o outro modo, e o anterior volta no fim do traçado.
-* `Manter pressionado - Alternar` - Mantenha pressionado e solte sem mover para alternar entre os dois.
+### Manter pressionado + arrastar {#toggle-mask-selmask}
+Escolha as ferramentas a que isso se aplica: `Suavizar`, `Máscara` e `Ocultar`. Mantenha pressionado e continue arrastando: `Máscara` e `Ocultar` alternam entre o pincel e o laço, e `Suavizar` muda para a ferramenta [Selecionar](tools.md#select). A anterior volta no fim do traçado.
 
-### ![](/icons/tool_smooth.webp) Suavizar {#smooth}
-`Manter pressionado - Laço` - Manter pressionado com a ferramenta Suavizar muda para a ferramenta Selecionar durante o traçado de seleção.
-
-### ![](/icons/tool_hide.webp) Ocultar {#hide}
-![](/images/interface_gesture_hide.webp)
-
-`Atalhos de um toque` ativa os seguintes atalhos com a ferramenta Ocultar:
-* Toque em um grupo de faces para ocultá-lo
-* Toque em um espaço vazio para inverter os polígonos ocultos
+### Manter pressionado + soltar {#long-press-release}
+Escolha as ferramentas a que isso se aplica: `Máscara` e `Ocultar`. Mantenha pressionado e solte sem mover para alternar entre o pincel e o laço, e continuar nele.
 
 ### ![](/icons/finger3.webp) Três dedos {#three-fingers}
 ![](/images/interface_gesture_threefingers.webp)
@@ -269,6 +267,8 @@ No Mac, `Dois dedos` escolhe o que dois dedos fazem no trackpad. A pinça sempre
 * `Desativado` - Rolar com dois dedos aproxima a vista, como a roda do mouse. Os dedos não são lidos individualmente.
 * `Deslocar` - Dois dedos deslocam a vista, e levantar um deles orbita. Igual ao tablet.
 * `Orbitar` - Dois dedos orbitam a vista, e levantar um deles desloca.
+
+`Editor de curvas` escolhe o que a rolagem com dois dedos faz nos editores de curvas e de formas: `Zoom`, como a roda do mouse, ou `Deslocar`.
 
 ### Acessibilidade {#accessibility}
 
@@ -341,7 +341,7 @@ No fim do menu de vínculos há um menu de engrenagem com opções avançadas:
 * `Rotação linear` - Rola a vista com um arrasto horizontal, vertical ou diagonal, em vez de girar em torno do pivô.
 * `SpaceMouse` - Ativa o suporte ao SpaceMouse da 3Dconnexion. Em alguns sistemas, aparecem opções extras: o que ele move (`Objeto`, `Câmera`, `Primeira Pessoa`, `Drone`), `Atualizar pivô automaticamente` para levar o pivô até a superfície sob o cursor quando ele começa a se mover, e suas velocidades de `Translação`, `Zoom` e `Rotação`.
 * `Zonas mortas (deriva)` - Para controles `Gamepad`, `Joystick` e `Botão`. Aumente esses valores se a câmera se mexer enquanto o controle está parado.
-* `Raio da Ferramenta` - Como um arrasto com o vínculo de raio redimensiona o pincel (`Círculo`, `Centralizado` ou `dx`), e depois quanto os vínculos de raio somam (em pixels) ou multiplicam a cada toque.
+* `Raio da Ferramenta` - Como um arrasto com o vínculo de raio redimensiona o pincel (`Círculo`, `Centro` ou `dx`), e depois quanto os vínculos de raio somam (em pixels) ou multiplicam a cada toque.
 * `Intensidade da Ferramenta` - Quanto os vínculos de intensidade somam ou multiplicam a cada toque.
 * `Câmera - Velocidade` - A velocidade de `Translação` e de `Rotação` dos vínculos que deslocam e giram a vista.
 * `Redefinir vínculos` - volta todos os vínculos aos valores padrão.
@@ -379,13 +379,7 @@ Quando ativado, você pode definir quantos quadros por segundo o Nomad renderiza
 As outras opções de interface que ficavam aqui agora estão na aba [Interface](#interface).
 
 ### ![](/icons/turntable.webp) Mesa giratória {#gif-turntable}
-O Nomad pode exportar um GIF animado de mesa giratória. Por causa das limitações do formato GIF, a qualidade é baixa. Gravar a tela costuma ser uma opção melhor.
-
-* `Duração` - a duração da mesa giratória, em segundos
-* `Amostragem máxima de quadros` - Muitos efeitos de renderização de alta qualidade do Nomad vêm da combinação de vários quadros. Este controle define quantos quadros combinar, e a caixa de seleção dele liga ou desliga o recurso.
-* `Centro de rotação` - em torno do que a câmera gira: `Manter atual` mantém o pivô atual, `(0, 0, 0)` usa o centro do mundo, `Cena` o centro da cena.
-* `Fundo transparente` - Usa a opção de transparência dos GIFs. Os GIFs só aceitam transparência de 1 bit, então as bordas podem ficar bem serrilhadas.
-* `Exportar (GIF)` - inicia a exportação do GIF.
+A exportação da mesa giratória agora tem a sua própria aba no menu Arquivo, veja [Mesa giratória](files.md#turntable).
 
 ### ![](/icons/postprocess.webp) Pós-processamento {#post-process}
 * `Filtragem` - Opção de depuração
@@ -405,7 +399,17 @@ O Nomad pode exportar um GIF animado de mesa giratória. Por causa das limitaç�
 * `Registros` - Abre uma janela de registros
 * `Registrar eventos` - Grava seus eventos de ponteiro (dedo, stylus, mouse) na janela de registros, para investigar problemas de entrada.
 * `FPS` - adiciona um contador de quadros por segundo às estatísticas da viewport.
+* `Memória` - abre o painel [Memória](#memory).
 * `Janela de avaliação do app` - Opção de depuração, no iOS e no Android.
+
+### ![](/icons/ram.webp) Memória {#memory}
+Um painel que mostra o que usa a memória do seu dispositivo: a cena, o histórico, as texturas, a renderização... É um bom lugar para olhar quando o Nomad avisa que há pouca memória. Você também pode abri-lo tocando nas [estatísticas](settings.md#stats-memory-tap) de memória na viewport.
+
+* `Linha do tempo` - Como a memória mudou ao longo do tempo. Toque no gráfico para ver um momento anterior.
+* `Detalhamento` - Um mapa da memória, em que os blocos maiores usam mais. Passe o cursor sobre um bloco para ver os detalhes dele.
+* `Pausar` - Interrompe as atualizações, para olhar com mais calma.
+* `Mostrar detalhes nas estatísticas` - Mostra também as categorias nas [estatísticas](settings.md#stats-memory) da viewport.
+* `Mostrar FPS` - Mostra os quadros por segundo.
 
 ### ![](/icons/image.webp) Ícones personalizados {#custom-icons}
 Substitua os ícones do Nomad pelos seus próprios arquivos png.

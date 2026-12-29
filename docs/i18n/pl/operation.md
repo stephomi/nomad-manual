@@ -24,14 +24,18 @@ Przyciski u góry ograniczają obszar działania operacji:
 
 ## Wygładzanie {#smoothing}
 
-* `Zachowaj objętość` - Wygładza bez kurczenia powierzchni. Przycisk z kołem zębatym zawiera używane przy tym wartości `Pomniejsz` i `Napełnij`.
+Przyciski u góry zmieniają działanie suwaków pod nimi:
+
 * `Zachowaj granicę` - Wierzchołki na granicy siatki (krawędzi otworu) pozostają nieruchome.
-* `Stabilne wygładzanie` - Stara się, aby wygładzanie nie zależało od topologii. Sprawdza się najlepiej, gdy gęstość wielokątów jest bardzo zróżnicowana.
+* `Ostra granica` - Granice między [grupami powierzchni](tools.md#facegroup) przesuwają się tylko wzdłuż siebie, więc każda grupa zachowuje swój kontur.
+* `Równomierne` - Skaluje wygładzanie według lokalnego rozmiaru wielokątów, więc rzadkie obszary nie wygładzają się szybciej niż gęste. Używaj, gdy gęstość wielokątów jest bardzo zróżnicowana.
+* `Zachowaj narożniki` - Gdy włączona jest `Ostra granica`, granice pozostają nieruchome tam, gdzie skręcają bardziej niż o ten kąt, więc narożniki zostają ostre, a boki się wygładzają. Włączasz to jego polem wyboru.
+
+Następnie przeciągnij suwak:
+
 * `Gładkie` - Wygładza powierzchnię. Przeciągnij w lewo, aby zamiast tego użyć `Wyostrzenie`.
-* ![](/icons/group.webp) `Gładkie` - Wygładza granice między [grupami powierzchni](tools.md#facegroup), prostując postrzępione kontury grup. Przeciągnij w lewo, aby je wyostrzyć.
+* `Zachowaj objętość` - Wygładza bez kurczenia powierzchni. Przeciągnij w lewo, aby zamiast tego użyć `Wyostrzenie`.
 * `Złagodź` - Wyrównuje wielokąty, zachowując kształt.
-* ![](/icons/group.webp) `Złagodź` - Łagodzi wielokąty wzdłuż granic grup powierzchni.
-* `Zachowaj narożniki` - Przy `Gładkie` i `Złagodź` dla grup powierzchni granice pozostają nieruchome tam, gdzie skręcają bardziej niż o ten kąt, więc narożniki zostają ostre, a boki się wygładzają. Włączasz to jego polem wyboru.
 
 ## Poleruj {#polish}
 
@@ -39,7 +43,9 @@ Spłaszcza powierzchnię w czyste fasety, jak narzędzie [Poleruj](tools.md#poli
 
 ## Napełnij {#inflate}
 
-Wypycha powierzchnię na zewnątrz wzdłuż jej normalnych albo do środka, gdy przeciągasz w lewo. `Normalna (Złagodź)` jednocześnie łagodzi wielokąty, aby się nie rozciągały; możesz to wyłączyć jego polem wyboru.
+* `Napełnij` - Wypycha powierzchnię na zewnątrz wzdłuż jej normalnych albo do środka, gdy przeciągasz w lewo.
+* `Balon` - Napełnia w bardziej zaokrąglony, miękki sposób, jakbyś wdmuchiwał powietrze do obiektu. Przeciągnij w lewo, aby obiekt skurczyć: cienkie części, takie jak ręce, kurczą się wolniej niż duże bryły, więc przetrwają dłużej. Wymaga włączonej opcji `Normalna (Złagodź)`.
+* `Normalna (Złagodź)` - Wygładza kierunek, w którym porusza się powierzchnia, więc drobne detale nie rozbiegają się na wszystkie strony. Zwiększ wartość, aby uzyskać bardziej równomierny wynik, albo wyłącz tę opcję jej polem wyboru.
 
 ## Korekta kolorów {#color-adjustments}
 

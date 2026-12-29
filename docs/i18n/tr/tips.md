@@ -134,10 +134,10 @@ Nomad tabletler için tasarlanmıştır, ama telefonlarda da iyi çalışır. Te
 
 ## Şişirme ya da tepe deformörü {#inflate-or-peak-deformer}
 
-Birçok 3d uygulamada, tüm verteksleri normalleri boyunca ayarlanabilir bir miktarda iten bir şişirme deformörü bulunur. Nomad'da şu an deformör olmasa da bu davranışı şişirme fırçasıyla taklit etmek mümkündür:
+Birçok 3d uygulamada, tüm verteksleri normalleri boyunca ayarlanabilir bir miktarda iten bir şişirme deformörü bulunur. Nomad'da bunun için [İşlem menüsündeki](./operation.md#inflate) `Şişir` ya da `Balon` kaydırıcılarını kullanın. Bunu, tek bir bölgeyi hedeflemenizi sağlayan şişirme fırçasıyla da yapabilirsiniz:
 
 * Şişirme fırçasını seçin
-* [Darbe menüsünden](./stroke.md#stroke) darbe yöntemini `Yakala • dinamik yarıçap` olarak değiştirin
+* [Darbe menüsünden](./stroke.md#stroke) darbe yöntemini `Sabit noktadan yarıçap` olarak değiştirin
 * Fırça yarıçapını heykelinizden büyük yapın; gerekirse kamerayı heykelden uzaklaştırın.
 * Nesnenizin yüzeyine tıklayıp bir darbe sürükleyin; yarıçap nesneden büyük olduğunda şeklin tamamı sabit bir miktarda eşit olarak şişer.
 * Şişirme miktarını kontrol etmek için fırça yoğunluğunu ayarlayın
@@ -154,7 +154,7 @@ Voksel yeniden ağ örgülendirme eşit aralıklı poligonlar oluşturmak için 
 
 ![](/videos/tip_pimples_before.mp4)
 
-Heykel yaparak düzeltmek için pürüzsüzleştirme ayarlarındaki `Stabil düzleştirme` seçeneğini deneyin. Voksel yeniden ağ örgülendirmenin düzensiz topoloji düzeniyle başa çıkabilir ve temiz sonuçlar verir.
+Heykel yaparak düzeltmek için pürüzsüzleştirme ayarlarındaki `Düzgün yumuşatma` seçeneğini deneyin. Voksel yeniden ağ örgülendirmenin düzensiz topoloji düzeniyle başa çıkabilir ve temiz sonuçlar verir.
 
 ![](/videos/tip_pimples_stable_smooth.mp4)
 

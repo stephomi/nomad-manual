@@ -56,28 +56,28 @@ Arraste como em um traçado de pintura comum.
 ![](/videos/stroke_dot.mp4) 
 
 ### ![](/icons/stroke_roll.webp) Rolar {#roll}
-O alfa do pincel gira para acompanhar a direção do traçado, o que é útil para fazer costuras em tecidos.
+O alfa do pincel se desenrola ao longo do traçado, como um rolo de pintura com estampa: ele se repete de ponta a ponta e acompanha a direção do traçado. Útil para fazer costuras em tecidos.
 ![](/videos/stroke_roll.mp4) 
 
-### ![](/icons/radius.webp) Bloqueio + raio {#lock-radius}
+### ![](/icons/radius.webp) Raio ancorado {#lock-radius}
 Carimba um traçado com **_altura_** fixa. Arrastar define a escala e a rotação.
 ![](/videos/stroke_lock_radius.mp4) 
 
-### ![](/icons/normal.webp) Bloqueio + intensidade {#lock-intensity}
+### ![](/icons/normal.webp) Intensidade ancorada {#lock-intensity}
 Carimba um traçado com **_raio_** fixo. Arrastar define a altura e a rotação.
 ![](/videos/stroke_lock_intensity.mp4) 
 
 ::: tip
-Os modos `Bloqueio + raio` e `Bloqueio + intensidade` ignoram os ajustes de [Pressão](#pressure), já que o próprio arrasto define o tamanho e a força.
+Os modos `Raio ancorado` e `Intensidade ancorada` ignoram os ajustes de [Pressão](#pressure), já que o próprio arrasto define o tamanho e a força.
 :::
 
 ![](/images/stroke_strokemodemove.webp)
 
-As ferramentas `Mover` e `Arrastar` têm as suas próprias 3 opções:
+As ferramentas `Mover` e `Arrastar` têm as suas próprias 3 opções. Em todas elas, a intensidade define até onde a superfície acompanha o cursor: em 100% ela fica embaixo dele, em 50% (o padrão de `Mover`) ela percorre metade da distância.
 
 ### ![](/icons/snake.webp) Arrasto {#drag}
 
-Atualiza continuamente o que está dentro do raio do pincel durante o traçado. Um traçado rápido deixa a superfície para trás, enquanto um traçado lento segura o material, criando formas mais longas. É o modo padrão da ferramenta `Arrastar`. Com a `Topologia dinâmica`, dá para fazer extrusões parecidas com cobras.
+Atualiza continuamente o que está dentro do raio do pincel durante o traçado. Um traçado rápido deixa a superfície para trás, enquanto um traçado lento segura o material, criando formas mais longas. É o modo padrão da ferramenta `Arrastar`. Com a `Topologia dinâmica`, dá para fazer extrusões parecidas com cobras (com a ferramenta `Mover`, aumente a intensidade para 100% para isso).
 ![](/videos/stroke_drag.mp4) 
 
 
@@ -86,11 +86,21 @@ Seleciona o que está dentro do raio do pincel no início do traçado e mantém 
 ![](/videos/stroke_grab.mp4) 
 
 
-### ![](/icons/radius.webp) Bloqueio + raio (arrasto) {#lock-radius-drag}
-O raio definido por você é ignorado: ele é ajustado dinamicamente conforme a distância que você arrasta a partir do ponto inicial. Uma distância pequena dá um raio pequeno, uma distância maior dá um raio maior. Use o controle de intensidade para ajustar a forma do decaimento. Útil para esboçar formas orgânicas e borrachudas.
+### ![](/icons/radius.webp) Raio ancorado (arrasto) {#lock-radius-drag}
+O raio definido por você é ignorado: ele é ajustado dinamicamente conforme a distância que você arrasta a partir do ponto inicial. Uma distância pequena dá um raio pequeno, uma distância maior dá um raio maior. Útil para esboçar formas orgânicas e borrachudas.
 ![](/videos/stroke_lockradius_drag.mp4) 
 
 Algumas outras ferramentas mostram aqui os seus próprios tipos de traçado, por exemplo `Relaxar`, `Suavizar` e `Borrar` nas ferramentas de suavização, ou formas como `Laço` e `Curva` nas ferramentas baseadas em seleção. Eles são descritos junto com cada [ferramenta](tools.md).
+
+### ![](/icons/cog.webp) Barra lateral {#side-bar}
+
+O botão de engrenagem do título `Traçado` define como a barra lateral esquerda mostra os traçados da ferramenta atual, para as ferramentas que têm vários:
+
+* `Oculta` - Nenhum botão de traçado. Escolha o traçado neste menu.
+* `Um botão` - Um único botão abre a lista de traçados.
+* `Todos os traçados` - Um botão por traçado. O raio e a intensidade passam para a janela de cada traçado.
+
+Cada ferramenta guarda a sua própria escolha. `Aplicar a todas as ferramentas` usa a disposição da ferramenta atual em todas elas, e a janela também lista as outras ferramentas, para você ajustá-las sem trocar de ferramenta.
 
 
 ### Ajustar intensidade do espaçamento {#adjust-spacing-intensity}
@@ -198,12 +208,12 @@ Ativar `Dimensionamento Y` permite esticar o alfa verticalmente. O primeiro cont
 
 A textura do alfa gira para acompanhar a direção do traçado. Você pode somar um deslocamento de rotação e, se o ícone de cadeado estiver ativado, a textura fica travada nessa rotação em relação à tela.
 
-O botão de caneta ao lado gira o alfa quando você gira a caneta no próprio eixo (barrel roll), com os traçados `Bloqueio + raio` e `Bloqueio + intensidade`, enquanto a rotação está destravada. Só funciona com canetas compatíveis.
+O botão de caneta ao lado gira o alfa quando você gira a caneta no próprio eixo (barrel roll), com os traçados `Raio ancorado` e `Intensidade ancorada`, enquanto a rotação está destravada. Só funciona com canetas compatíveis.
 
-### Matrização {#tiling}
+### Repetição {#tiling}
 ![](/images/stroke_tiling.webp) 
 
-Quantas vezes a textura se repete dentro do perfil do pincel. Os modos `Matrização - X` e `Matrização - Y` permitem limitar a uma única textura no traçado (`Nenhum`), repetir a textura (`Repetir`) ou espelhá-la, invertendo uma textura a cada duas para criar padrões ou ajudar a fazer texturas sem emendas (`Espelhar`). Eles estão disponíveis com o traçado `Rolar`, a projeção `Ladrilho` ou uma `Matrização` acima de 1.
+Quantas vezes a textura se repete dentro do perfil do pincel. Os modos `Repetição - X` e `Repetição - Y` permitem limitar a uma única textura no traçado (`Nenhum`), repetir a textura (`Repetir`) ou espelhá-la, invertendo uma textura a cada duas para criar padrões ou ajudar a fazer texturas sem emendas (`Espelhar`). Eles estão disponíveis com o traçado `Rolar`, a projeção `Ladrilho` ou uma `Repetição` acima de 1.
 
 `Ajuste preciso (imagens não quadradas)` só faz diferença para alfas e texturas de pincel não quadrados. Quando ativado, cada imagem se repete por conta própria, sem espaçamento. Desative-o para manter o alfa e as outras imagens sincronizados quando as proporções forem diferentes.
 
@@ -249,14 +259,22 @@ Quando selecionado, você pode desenhar as suas próprias curvas de decaimento. 
 ### ![](/icons/curve_bevel.webp) Chanfro {#bevel}
 Os pontos são ligados por retas, com cantos arredondados cujo tamanho depende da nitidez de cada ponto. Prático para pincéis de topo plano com um chanfro limpo na borda.
 
+### ![](/icons/curve_bezier.webp) Bézier {#bezier}
+Cada ponto tem alças que você arrasta para moldar a curva dos dois lados dele, como a ferramenta caneta de um aplicativo de desenho vetorial. Dá um pouco mais de trabalho que os outros tipos, mas oferece controle total.
+
 O editor de curvas tem 3 botões:
 
 | Item     | Ícone                       | Descrição                                    |
 | :------: | :-------------------------: | :------------------------------------------: |
-| Maximizar | ![](/icons/maximize.webp) | Amplia o editor de curvas                    |
+| Expandir | ![](/icons/maximize.webp)  | Expande o editor de curvas                   |
 | Redefinir | ![](/icons/reset.webp)    | Volta a curva ao estado padrão               |
 | Simetria | ![](/icons/symmetric.webp) | Mostra a curva como uma "ponta de pincel" simétrica |
 
+### Deslocamento {#shift}
+Empurra o decaimento para o centro ou para a borda do pincel, sem mexer nos pontos da curva. É um jeito rápido de deixar a ponta do pincel mais estreita ou mais larga.
+
+### ![](/icons/falloff_dome.webp) Cúpula {#dome}
+O botão ao lado do controle `Deslocamento` arredonda a ponta do decaimento em forma de cúpula, em vez de deixá-la pontuda.
 
 ### Influência {#influence}
 
@@ -314,14 +332,14 @@ Em 0%, apenas o vértice ou triângulo mais próximo é levado em conta. Esses v
 ### Filtro de normal por área {#keep-sharp-edges}
 Exclui os pontos cuja normal se afasta demais da normal da superfície.
 
-Isso muda o cálculo da área do plano (Amostragem de área), então é útil principalmente para as ferramentas de argila ou baseadas em achatamento, ou para colorir uma superfície quase plana sem transbordar.
+Isso muda o cálculo da área do plano (Amostragem de área), então é útil principalmente para as ferramentas de argila ou baseadas em achatamento.
 
 Os ângulos `Mín.` e `Máx.` controlam a transição entre os pontos excluídos e os totalmente afetados, como mostra o pequeno disco colorido ao lado deles.
 
-![](/videos/filter_keep_sharp_edges.mp4)
-
 ### Filtro de normal por queda {#falloff-normal-filter}
-Assim como o [Filtro de normal por área](#keep-sharp-edges), exclui os pontos cuja normal se afasta demais da normal da superfície, mas age sobre o decaimento do pincel em vez do cálculo do plano. É útil para pintar vincos ou relevos.
+Assim como o [Filtro de normal por área](#keep-sharp-edges), exclui os pontos cuja normal se afasta demais da normal da superfície, mas age sobre o decaimento do pincel em vez do cálculo do plano. É o que você deve usar ao pintar: a cor fica de um lado da borda afiada em vez de transbordar para o outro, e isso ajuda a pintar vincos ou relevos. `Mín.` e `Máx.` funcionam do mesmo jeito.
+
+![](/videos/filter_keep_sharp_edges.mp4)
 
 
 ### Filtro de profundidade {#depth-masking}
@@ -334,12 +352,12 @@ Isso permite pintar só nas regiões em relevo, ou só nas cavidades.
 O gráfico representa um corte transversal da superfície: a linha horizontal é onde fica a superfície, e o círculo representa o raio de decaimento da pintura, acima e abaixo da superfície. `Deslocamento de altura` é uma porcentagem acima ou abaixo da superfície a partir da qual começa o cálculo da máscara. Com `Decaimento de profundidade` ativado, `Área superior` e `Área inferior` permitem dimensionar o decaimento acima e abaixo do ponto de deslocamento.
 
 #### Exemplo: pintar nas cavidades {#example-paint-in-cavities}
-Para pintar só as cavidades, coloque o deslocamento de altura em -100% e ajuste o controle da área superior para que ela se afaste da linha horizontal. Assim, o primeiro toque define a profundidade "zero", e só as áreas abaixo dessa profundidade são afetadas.
+Para pintar só as cavidades, deixe o deslocamento de altura em 0%, ative `Decaimento de profundidade` e reduza `Área superior` para cerca de 10%, para que só o que fica abaixo da superfície seja pintado. Coloque a [Amostragem de área](#area-sampling) em 100%: assim o plano se apoia no alto da superfície em vez de afundar em cada sulco.
 
 ![](/videos/stroke_depth_cavity.mp4)
 
 #### Exemplo: pintar nos relevos {#example-paint-on-bumps}
-Para pintar só as regiões altas, coloque o deslocamento de altura em +90%, para que a parte de baixo do círculo cruze um pouco a linha horizontal. Quando você toca no alto de uma zona "alta", isso define a profundidade: tudo o que estiver nessa profundidade, um pouco abaixo dela ou mais alto será pintado. As cavidades profundas ficam de fora.
+Para pintar só as regiões altas, coloque o deslocamento de altura em cerca de +50%, com `Decaimento de profundidade` desativado e a [Amostragem de área](#area-sampling) em 100%. O plano acompanha a superfície geral, então tudo o que estiver na altura dele ou acima é pintado, e as cavidades profundas ficam de fora.
 ![](/videos/stroke_depth_bump.mp4)
 
 
@@ -356,7 +374,7 @@ Por padrão, `Usar ajustes globais` está ativado, ou seja, todos os pincéis co
 
 Esta curva controla como a pressão afeta o raio do pincel. O padrão é uma relação linear: se a sua caneta tiver uma resposta suave, a variação do raio também deve parecer suave. Dito isso, muitas canetas têm uma resposta não linear, que você pode compensar com esta curva. Por exemplo, se o raio parecer não chegar ao valor máximo com pressão alta, use um pré‑ajuste de curva como "out-pow3", com uma curvatura voltada para cima, para aumentar o raio mais cedo.
 
-Esta janela é parecida com a da curva de decaimento: você pode usar um pré‑ajuste tocando na janela da curva, ou desenhar as suas próprias curvas com os modos `Catmull-Rom`, `B-spline` e `Chanfro`.
+Esta janela é parecida com a da curva de decaimento: você pode usar um pré‑ajuste tocando na janela da curva, ou desenhar as suas próprias curvas com os modos `Catmull-Rom`, `B-spline`, `Chanfro` e `Bézier`.
 
 Se quiser um raio constante, desative esta seção.
 

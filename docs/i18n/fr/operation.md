@@ -24,14 +24,18 @@ Les boutons du haut limitent les zones où s'appliquent les opérations :
 
 ## Lissage {#smoothing}
 
-* `Préserver le volume` - Lisse sans faire rétrécir la surface. Le bouton en forme de roue dentée contient les valeurs de `Réduire` et `Gonfler` utilisées pour cela.
-* `Préserver les bordures` - Les sommets situés sur la bordure du maillage (le bord d'un trou) ne bougent pas.
-* `Lissage stable` - Essaie de rendre le lissage indépendant de la topologie. Il fonctionne le mieux quand la densité de polygones varie beaucoup.
+Les boutons en haut changent le comportement des curseurs situés en dessous :
+
+* `Garder bordures` - Les sommets situés sur la bordure du maillage (le bord d'un trou) ne bougent pas.
+* `Bordure nette` - Les frontières entre [groupes de faces](tools.md#facegroup) glissent uniquement le long d'elles-mêmes, si bien que chaque groupe garde son contour.
+* `Uniforme` - Adapte le lissage à la taille locale des polygones, pour que les zones grossières ne se lissent pas plus vite que les zones denses. À utiliser quand la densité de polygones varie beaucoup.
+* `Préserver les coins` - Avec `Bordure nette` activé, les frontières restent fixes là où elles tournent de plus que cet angle : les coins restent nets pendant que les côtés se lissent. Cochez sa case pour l'activer.
+
+Faites ensuite glisser un curseur :
+
 * `Lisser` - Lisse la surface. Faites glisser vers la gauche pour appliquer `Netteté` à la place.
-* ![](/icons/group.webp) `Lisser` - Lisse les frontières entre [groupes de faces](tools.md#facegroup), ce qui redresse les contours irréguliers des groupes. Faites glisser vers la gauche pour les accentuer.
+* `Garder volume` - Lisse sans faire rétrécir la surface. Faites glisser vers la gauche pour appliquer `Netteté` à la place.
 * `Relâcher` - Régularise les polygones tout en gardant la forme.
-* ![](/icons/group.webp) `Relâcher` - Relâche les polygones le long des frontières des groupes de faces.
-* `Préserver les coins` - Avec `Lisser` et `Relâcher` sur les groupes de faces, les frontières restent fixes là où elles tournent de plus que cet angle : les coins restent nets pendant que les côtés se lissent. Cochez sa case pour l'activer.
 
 ## Polir {#polish}
 
@@ -39,7 +43,9 @@ Aplatit la surface en facettes nettes, comme l'outil [Polir](tools.md#polish). `
 
 ## Gonfler {#inflate}
 
-Pousse la surface vers l'extérieur le long de ses normales, ou vers l'intérieur quand vous faites glisser vers la gauche. `Normale (Relâcher)` relâche les polygones en même temps, pour qu'ils ne s'étirent pas ; décochez sa case pour le désactiver.
+* `Gonfler` - Pousse la surface vers l'extérieur le long de ses normales, ou vers l'intérieur quand vous faites glisser vers la gauche.
+* `Ballon` - Gonfle de façon plus ronde et plus douce, comme si vous souffliez de l'air dans l'objet. Faites glisser vers la gauche pour le rétrécir : les parties fines comme les bras rétrécissent moins vite que les gros volumes, et survivent donc plus longtemps. `Normale (Relâcher)` doit être activé.
+* `Normale (Relâcher)` - Lisse la direction dans laquelle la surface se déplace, pour que les petits détails n'éclatent pas dans tous les sens. Augmentez la valeur pour un résultat plus régulier, ou décochez sa case pour le désactiver.
 
 ## Ajustements de couleur {#color-adjustments}
 

@@ -9,13 +9,7 @@ ZBrush や Blender のようなデスクトップのスカルプトアプリか�
 3d スカルプトが初めてなら、いくつかの基本を知っておくとよいでしょう。
 
 ::: tip 動画のほうがいいですか？
-YouTube には初心者向けのチュートリアル動画がたくさんあります。おすすめのリンクを紹介します。
-
-* [Nomad Sculpt Crash Course（Dave Reed）](https://www.youtube.com/watch?v=69m86ICy2Q4)
-* [Nomad Sculpt Beginner tutorial（Small Robot Studio）](https://www.youtube.com/watch?v=J644wXoTiww)
-* [NOMAD FOR BEGINNERS シリーズ（SouthernGFX）](https://www.youtube.com/watch?v=bEh0WxRoOmg)
-
-これらのクリエイターのメインチャンネルもぜひチェックしてみてください。新しいチュートリアルを頻繁に公開しています。
+YouTube には初心者向けのチュートリアル動画がたくさんあります。[コミュニティの情報源](index.md#community-resources)のリストを見てください。
 :::
 
 ## はじめてのスカルプト {#your-first-sculpt}
@@ -77,7 +71,7 @@ Nomad を初めて起動すると、画面に球体が表示されます。球�
 
 ## 色を付ける {#add-color}
 
-Nomad では、スカルプトの表面にペイントできます。右側のツールメニューから `ペイント` ツールを探してクリックします。左のツールバーに色付きの球が表示されるので、それをクリックするとカラーピッカーが開きます。色を選んで、モデルにペイントしましょう。
+Nomad では、スカルプトの表面にペイントできます。右側のツールメニューから `ペイント` ツールを探してクリックします。左のツールバーの下部に、現在の色とマテリアルのプレビューが表示されます。タップしてペイントメニューを開き、カラーセレクターまで下にスクロールして色を選び、モデルにペイントしましょう。
 
 ![](/videos/gettingstarted_10.mp4)
 
@@ -147,9 +141,6 @@ Nomad の基本がわかったところで、インターフェースのほか�
 もっと多くのオブジェクトを扱いたいですか？シンプルなオブジェクトやプリミティブを組み合わせて、大きなシーンを作りたいですか？[シーン](scene.md)のセクションへどうぞ。
 
 Nomad の *すべて* を知りたいですか？いい選択です！このマニュアルは Nomad の全機能を扱っていて、たくさんのヒントやコツを紹介しています。上部には便利な検索機能もあります。左側のナビゲーションから、さらに読み進めてください。
-
-動画のほうがよければ、Holger Schönischka さんが YouTube で Nomad のヒントやコツを大量に公開しています：https://www.youtube.com/@ProcreateFX/videos
-
 
 ## ヘルプを得るには {#getting-help}
 

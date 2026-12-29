@@ -1,20 +1,23 @@
 # ![](/icons/open.webp) Fichiers {#files}
 
-Le menu Fichiers vous permet d'enregistrer et de charger des projets Nomad, d'importer et d'exporter des modèles 3d, d'exporter des images de rendu, et de relier Nomad à d'autres applications. Il comporte trois onglets : `Fichiers`, `Rendu` et `Liaison`.
+Le menu Fichiers vous permet d'enregistrer et de charger des projets Nomad, d'importer et d'exporter des modèles 3d, d'exporter des images de rendu, et de relier Nomad à d'autres applications. Il comporte quatre onglets : `Fichiers`, `Rendu`, `Plateau tournant` et `Liaison`.
 
 ![](/images/file_menu.webp)
 
-## Projet {#project}
+## Projet actuel {#project}
 ![](/images/file_project.webp)
 
 La miniature en haut montre le projet en cours, avec à côté la taille de son fichier, la sauvegarde automatique et l'historique enregistré. Touchez la miniature pour ouvrir un mini navigateur de vos projets, puis touchez un projet pour obtenir un menu permettant de l'ouvrir, l'ajouter, le remplacer, le cloner, le renommer ou le supprimer.
 
 Quand le projet contient des modifications pas encore enregistrées, `Modifications non enregistrées !` s'affiche sous la miniature.
 
-### Emplacement {#scope}
-Sur ordinateur, choisissez où vos projets sont enregistrés :
-* `Interne` - le réglage par défaut, comme sur mobile. Les projets sont enregistrés uniquement dans le dossier principal de Nomad.
-* `Sur place` - quand vous ouvrez un projet situé hors du dossier de Nomad, l'enregistrement remplace le fichier d'origine. La sauvegarde automatique ne fonctionne pas pour ces projets externes.
+### Nouveaux projets {#scope}
+Sur ordinateur et iOS, choisissez où vos nouveaux projets sont enregistrés. Nomad vous le demande aussi au premier enregistrement, et vous pouvez changer d'avis ici plus tard :
+* `Nomad` - les projets sont enregistrés dans le dossier de Nomad et listés dans le menu Fichiers.
+* `Ordinateur` - (ordinateur) comme dans la plupart des applications de bureau : `Enregistrer` ouvre l'explorateur de fichiers, et un projet ouvert depuis votre ordinateur est enregistré dans le même fichier.
+* `App Fichiers` - (iOS) `Enregistrer` vous demande où placer un nouveau projet, par exemple dans iCloud Drive ou OneDrive. Un projet ouvert depuis l'app Fichiers est enregistré dans le même fichier.
+
+Avec les 2 derniers, toucher la miniature affiche vos `Fichiers récents` au lieu du navigateur de projets. Un bouton dans la liste permet de passer de ces fichiers aux projets internes à Nomad, et inversement.
 
 ### ![](/icons/nomad.webp) Préréglage {#preset}
 Accédez à une collection de démos et d'éléments de personnages. Sélectionnez-en un, puis sélectionnez-le à nouveau pour choisir de l'`Ouvrir` ou de l'`Ajouter à la scène`. Ce navigateur permet aussi de télécharger des modèles gratuits depuis Poly Haven.
@@ -46,7 +49,15 @@ Affiche le navigateur de projets : quand vous sélectionnez un projet, son conte
 Affiche le navigateur de projets : les projets sélectionnés sont supprimés du système de fichiers.
 
 ### ![](/icons/new_file.webp) Nouveau {#new}
-Démarre un nouveau projet ; s'il y a des modifications non enregistrées, une confirmation vous est demandée. Cette confirmation vous permet de `Conserver` ou de `Réinitialiser` les réglages `Arrière-plan`, `Environnement`, `MatCap` et `Rayons X`, et de choisir si le nouveau projet utilise `Enregistrer l’historique`.
+Démarre un nouveau projet ; s'il y a des modifications non enregistrées, une confirmation vous est demandée. Cette confirmation propose aussi :
+
+* `Modèle` - Ce dont part la nouvelle scène. Touchez la miniature pour choisir `Nomad`, la scène par défaut, ou l'un de vos propres modèles. Touchez à nouveau l'un de vos modèles pour le renommer ou le supprimer.
+* `Enregistrer comme modèle` - Transforme la scène en cours en modèle. Les nouvelles scènes partent d'une copie de celui-ci : objets, lumières, caméra, arrière-plan et post-traitement.
+* `Enregistrer l’historique` - Indique si le nouveau projet garde son historique d'annulation quand vous l'enregistrez.
+
+::: tip
+Si vous commencez toujours par ajouter le même maillage de base, les mêmes lumières ou le même arrière-plan, préparez une scène une fois pour toutes et enregistrez-la comme modèle.
+:::
 
 ### ![](/icons/autosave.webp) Sauvegarde automatique... {#auto-save}
 Menu des options de sauvegarde automatique. Activez `Sauvegarde automatique` pour enregistrer votre projet dans un fichier séparé à intervalles réguliers. Le badge sur le bouton indique si elle est activée.
@@ -69,7 +80,9 @@ Si un fichier de sauvegarde automatique existe pour un projet, il est chargé au
 Quand un projet a à la fois une sauvegarde automatique et un enregistrement manuel, ce bouton ouvre le plus ancien des deux (`Ouvrir la sauvegarde automatique obsolète` ou `Ouvrir la sauvegarde manuelle obsolète`), avec sa date. Pratique si la dernière sauvegarde n'est pas celle que vous vouliez.
 
 ### ![](/icons/storage.webp) Supprimés récemment... {#recently-deleted}
-Nomad conserve pendant quelques jours les données des projets sortis du dossier des projets, ainsi que les fichiers remplacés par une importation, avant de les supprimer définitivement. Les fichiers dont l'importation a échoué restent jusqu'à ce que vous les supprimiez. Cette liste les affiche avec leur taille et leur date : vous pouvez les supprimer un par un ou avec `Tout supprimer`.
+Nomad conserve pendant 30 jours les données des projets sortis du dossier des projets, ainsi que les fichiers remplacés par une importation, avant de les supprimer définitivement. Les fichiers dont l'importation a échoué restent jusqu'à ce que vous les supprimiez. Cette liste les affiche avec leur taille et leur date.
+
+Touchez un fichier pour l'importer à nouveau, ou pour charger son aperçu s'il n'en a pas. `Charger tous les aperçus` le fait pour toute la liste. Sur ordinateur, `Explorer` affiche le fichier dans votre explorateur de fichiers. Vous pouvez supprimer les fichiers un par un ou avec `Tout supprimer`.
 
 ## Importer {#import}
 
@@ -88,10 +101,14 @@ Nomad peut importer ces formats :
 - glTF (.glb, .gltf)
 - OBJ (.obj)
 - STL (.stl)
+- 3MF (.3mf)
 - PLY (.ply)
 - FBX (.fbx)
-- ZBrush (.ztl, .zpr)
+- ZBrush (.ztl, .zpr, .zbp)
 - USD (.usd, .usdz, .usda, .usdc), sur les plateformes qui le gèrent
+- SVG (.svg), sous forme de [Forme](scene.md#shape)
+
+Les matériaux ZBrush (.zmt) sont importés comme `MatCap`, et les alphas et les VDM des pinceaux ZBrush (.zbp) peuvent aller dans vos bibliothèques de pinceaux. Le bouton d'aide à côté du titre `Importer` liste tous les formats.
 
 ### ![](/icons/cog.webp) Réglages {#advanced}
 Le bouton `Réglages...` à côté de la miniature du projet affiche les principales options d'importation. Ces réglages ne sont pas enregistrés, et la fenêtre d'importation montre les options qui s'appliquent aux fichiers que vous importez.
@@ -142,6 +159,10 @@ Choisit comment les couleurs du fichier sont interprétées : `Auto`, `Linéaire
 #### ![](/icons/image.webp) Format {#normal-format-fbx}
 Le format des cartes de normales des textures : `Auto`, `OpenGL (+Y)` ou `DirectX (-Y)`.
 
+### ZBrush {#zbrush}
+#### Subdivision dynamique {#zbrush-dynamic-subdivision}
+Convertit la Dynamic Subdivision de ZBrush en niveaux de [multirésolution](topology.md#multiresolution). Désactivez cette option pour n'importer que les maillages low-poly et économiser de la mémoire.
+
 ### USD {#usd}
 #### ![](/icons/paint.webp) Espace de couleur {#color-space-usd}
 Choisit comment les couleurs du fichier sont interprétées : `Auto`, `Linéaire` ou `sRGB`.
@@ -178,7 +199,7 @@ Chaque format de fichier gère des fonctionnalités différentes : les options d
 Touchez-le pour exporter la géométrie avec les réglages choisis. Le bouton affiche le format choisi et une estimation de la taille du fichier. Sur Android, un bouton `Partager` à côté envoie directement le fichier vers une autre application.
 
 ### Format de fichier {#file-format}
-Choisissez le format d'exportation : `NOMAD`, `glTF`, `OBJ`, `FBX`, `PLY`, `STL` ou `USD`. NOMAD est le format propre à Nomad : il ne s'ouvre pas dans d'autres logiciels, il sert donc surtout à réimporter dans Nomad.
+Choisissez le format d'exportation : `NOMAD`, `glTF`, `OBJ`, `FBX`, `PLY`, `STL`, `3MF` ou `USD`. NOMAD est le format propre à Nomad : il ne s'ouvre pas dans d'autres logiciels, il sert donc surtout à réimporter dans Nomad.
 
 ### Inclure {#allvisibleselected}
 Choisissez quels objets seront exportés : `Tout`, `Visible` ou `Sélectionné`. Le nombre à côté de chaque option indique combien d'objets seront exportés.
@@ -246,6 +267,20 @@ FBX uniquement. `Binaire` est plus compact mais peut ne pas fonctionner dans tou
 ### Compressé {#compressed}
 FBX uniquement. Réduit la taille du fichier, au prix d'une exportation et d'une importation plus lentes.
 
+### 3MF {#3mf}
+Le 3MF est le format à choisir pour l'impression 3d. Contrairement au STL, les slicers y lisent la taille réelle et les couleurs de votre modèle. Les calques sont perdus.
+
+* `Unité` - La taille réelle d'une unité de Nomad : millimètres, centimètres, mètres ou pouces. Les slicers s'en servent pour mettre le modèle à l'échelle.
+* `Couleurs` - Ce que deviennent les couleurs des sommets :
+    * `Aucune` - Pas de couleurs.
+    * `Sommets` - Garde la peinture telle quelle. Bambu Studio la lit et choisit lui-même les filaments.
+    * `Filaments` - Réduit la peinture à quelques couleurs unies, pour OrcaSlicer, PrusaSlicer et Bambu Studio. `Nombre` règle le nombre maximal de couleurs à garder, et la couleur la plus utilisée devient le filament 1.
+* `Tout joindre` - Tout devient un seul objet. Le slicer garde alors les parties en place, au lieu de poser chacune d'elles sur le plateau.
+
+::: tip
+Avec `Filaments`, peignez avec des couleurs unies et des bords nets : les bords doux et les dégradés entre 2 couleurs n'obtiennent pas de couleur à eux.
+:::
+
 ### Préréglage {#usd-preset}
 USD uniquement. Choisissez l'application pour laquelle vous exportez : `OpenUSD`, `Apple`, `Procreate` ou `Zbrush`. Certaines options ne sont disponibles qu'avec certains préréglages.
 
@@ -290,7 +325,7 @@ Le bouton `Aperçu` à côté du titre du menu rend l'interface transparente, po
 Cadre la scène ou la sélection pour qu'elle tienne dans la taille du rendu. Touchez à nouveau pour passer de l'une à l'autre.
 
 ### ![](/icons/map.webp) Carte de hauteur {#heightmap}
-Rend la scène sous forme de carte de hauteur en niveaux de gris vue depuis la caméra, les parties les plus proches étant les plus claires. L'activer passe à la taille `Carré` et cadre la sélection. Une petite barre dans la vue vous permet d'ajuster la `Mise au point` du dégradé.
+Rend la scène sous forme de carte de hauteur en niveaux de gris vue depuis la caméra, les parties les plus proches étant les plus claires. L'activer passe au format carré `1∶1` et cadre la sélection. Une petite barre dans la vue vous permet d'ajuster la `Mise au point` du dégradé.
 
 Quand `Carte de hauteur` est activé, un bouton `Enregistrer comme alpha` apparaît à côté du bouton d'exportation, pour enregistrer le rendu comme nouvel alpha de pinceau au lieu d'exporter un fichier.
 
@@ -300,16 +335,31 @@ Ajoute un canal alpha au rendu, utile pour combiner le rendu avec d'autres image
 ### ![](/icons/sliders.webp) Afficher l'interface {#show-interface}
 Inclut l'interface de Nomad dans le rendu.
 
-### Taille finale {#final-size}
-La résolution du rendu : `Écran`, `720`, `1080`, `4096`, `Carré` ou `Personnalisée`.
+### Proportions {#final-size}
+La forme de l'image : les proportions de votre écran, `1∶1`, `4∶3`, `3∶2`, `16∶9`, ou des proportions personnalisées (`x∶x`). Le bouton à côté échange la largeur et la hauteur, pour passer du paysage au portrait.
 
-Quand le menu Fichiers est ouvert, un cadre en pointillés s'affiche dans la vue pour indiquer la zone de rendu, si elle ne correspond pas à la résolution de l'écran.
+Tant que le menu est ouvert, un cadre s'affiche dans la vue pour montrer ce qui sera rendu, si cela ne correspond pas à l'écran.
+
+### Résolution {#render-resolution}
+La taille du grand côté de l'image, en pixels, jusqu'à 8192. Le bouton à côté du curseur liste des tailles courantes pour les proportions choisies.
 
 ### Largeur / Hauteur {#render-ratio}
-Avec `Personnalisée`, réglez la largeur et la hauteur de l'image. Le bouton de liaison entre les deux curseurs conserve les proportions quand vous modifiez l'un d'eux. Avec `Carré`, seule la largeur est réglable.
+Avec les proportions personnalisées, réglez la largeur et la hauteur de l'image. Vous pouvez aussi recadrer directement dans la vue : faites glisser les coins et les côtés du cadre pour le redimensionner, et sa poignée centrale pour le déplacer.
 
 ### ![](/icons/export.webp) Exporter → PNG {#export-png}
-Touchez ce bouton pour lancer le rendu. Une fois terminé, vous pouvez choisir comment enregistrer ou partager l'image. Les très grandes tailles demandent d'abord une confirmation : enregistrez votre projet avant, au cas où votre appareil manquerait de mémoire.
+Touchez ce bouton pour lancer le rendu ; il affiche la taille de l'image. Une fois terminé, vous pouvez choisir comment enregistrer ou partager l'image. Les très grandes tailles demandent d'abord une confirmation, et Nomad vous avertit quand la taille risque de ne pas tenir dans la mémoire disponible de votre appareil : enregistrez votre projet avant, au cas où votre appareil manquerait de mémoire.
+
+## ![](/icons/turntable.webp) Plateau tournant {#turntable}
+
+Exporte une animation de la caméra qui tourne autour de votre scène, prête à partager.
+
+* `Exporter` - Lance l'exportation. Le bouton affiche le format et la taille.
+* `Format` - `MP4` pour une vidéo, ou `GIF` pour une image animée. Le MP4 est bien plus beau, le GIF étant limité à peu de couleurs.
+* `Résolution` - La taille du grand côté, en pixels. Le bouton à côté du curseur liste des tailles courantes.
+* `Arrière-plan transparent` - GIF uniquement. Un pixel est soit transparent, soit opaque : les bords peuvent donc paraître crénelés.
+* `Durée` - Le temps que prend un tour complet, de 1 à 4 secondes.
+* `Max. d'images accumulées` - Beaucoup des effets de rendu haute qualité de Nomad viennent de la combinaison de plusieurs images. Ce curseur règle combien d'images combiner, et sa case à cocher l'active ou le désactive. Des valeurs élevées donnent un meilleur résultat, mais l'exportation est plus longue.
+* `Centre de rotation` - Autour de quoi tourne la caméra : `Conserver` garde le pivot actuel, `(0, 0, 0)` utilise le centre du monde, `Scène` le centre de la scène.
 
 ## ![](/icons/network.webp) Liaison {#link}
 
@@ -324,6 +374,15 @@ Sur ordinateur uniquement. Échange des maillages avec ZBrush sur cet ordinateur
 * `Rejoindre` - cherche les appareils à proximité ; touchez ensuite le nom de l'hôte pour le rejoindre.
 
 Pour relier deux Nomad, choisissez `Hôte` sur un appareil et `Rejoindre` sur les autres. Pour une liaison avec Blender, Nomad doit être l'hôte : le bouton d'aide à côté du titre `Liaison` explique comment installer l'extension Nomad Blender Link.
+
+### Appareils associés {#paired-devices}
+Le bouton en forme de clé liste les appareils et les applications que vous avez acceptés. Retirez-en un de la liste, et Nomad vous redemandera votre accord à sa prochaine connexion.
+
+### Autoriser les apps d’IA {#allow-ai-apps}
+Sur ordinateur uniquement. Laisse les applications d'IA de cet ordinateur contrôler Nomad via MCP, un protocole pris en charge par de nombreux assistants IA. Aucune connexion à un compte ni clé n'est nécessaire, mais Nomad vous demande une fois votre accord avant qu'une application prenne le contrôle.
+
+* `MCP` - Copie l'adresse, à ajouter ensuite dans votre application d'IA comme serveur MCP HTTP.
+* `Copier le prompt de configuration` - Copie un message à envoyer à votre application d'IA, pour qu'elle configure elle-même la connexion.
 
 ### ![](/icons/network.webp) Port réseau {#network-port}
 Le port réseau utilisé par la liaison. Ne le changez que si une autre application l'utilise déjà.

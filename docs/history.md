@@ -18,12 +18,18 @@ This panel displays the history stack, showing the number of steps, the operatio
 Tap an entry to jump back (or forward) to that state. Long press an entry to permanently delete it and all the older history, a quick way to free memory once you're happy with your sculpt.
 
 ### ![](/icons/speed.webp) Replay {#replay}
-The play button at the bottom left rewinds to the root, then redoes the operations one by one, a fun way to watch your sculpt being built. The slider sets the speed in operations per second. Tap the button again to stop, an undo/redo or a tap on an entry also stops it.
+The play button at the bottom left rewinds to the root, then redoes the operations one by one, a fun way to watch your sculpt being built. The slider sets the speed in operations per second, and `Camera smoothing` makes the camera glide between the views instead of jumping to each one. Higher values give a calmer camera.
 
 Before it starts, a popup lets you choose:
-* `Reverse` - Undo from the current state back to the root, instead of replaying from the root.
 * `Restore camera` - The camera follows the replayed operations, even when [Restore camera](#restore-camera) is off.
-* `Camera smoothing` - The camera glides between the views instead of jumping to each one. Higher values give a calmer camera.
+* `Reverse` - Undo from the current state back to the root, instead of replaying from the root.
+* `Minify UI` - Hide the interface during the replay, including the replay controls. Great for recording a video.
+* `Handles` - Show the gizmo, the handles and the tool overlays in the viewport.
+
+Tap the screen during a replay to pause it. You can then:
+* `Resume` - Continue the replay.
+* `Stop here` - Keep the state that is on screen. If you make an edit afterwards, all the operations after that point are lost.
+* `Go to end` - Jump to the most recent state.
 
 ::: warning
 Replay is experimental.

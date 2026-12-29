@@ -239,7 +239,7 @@ Die gemalte Farbe wird mit dem MatCap multipliziert: Bei einem schwarzen oder gr
 
 Viele Künstler bevorzugen diesen Modus zum Sculpten, weil sie sich damit ganz auf Form und Geometrie konzentrieren können.
 
-Ein Tippen auf die Kugel öffnet einen Bildbrowser. Sie können auch eigene MatCaps hinzufügen: Im Grunde eignet sich jedes Foto, jedes Rendering, sogar ein Gemälde einer Kugel, das eng auf ein Quadrat zugeschnitten ist. Online gibt es viele MatCap-Bibliotheken, eine nützliche Quelle ist die [MatCap-Bibliothek von nidorx](https://github.com/nidorx/matcaps).
+Ein Tippen auf die Kugel öffnet einen Bildbrowser. Sie können auch eigene MatCaps hinzufügen: Im Grunde eignet sich jedes Foto, jedes Rendering, sogar ein Gemälde einer Kugel, das eng auf ein Quadrat zugeschnitten ist. Auch ZBrush-Materialien (.zmt) funktionieren. Online gibt es viele MatCap-Bibliotheken, eine nützliche Quelle ist die [MatCap-Bibliothek von nidorx](https://github.com/nidorx/matcaps).
 
 ### Globales MatCap verwenden {#matcap-global}
 

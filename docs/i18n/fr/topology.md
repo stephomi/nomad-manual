@@ -148,9 +148,9 @@ Crée des niveaux de multirésolution inférieurs lors du remaillage voxel. Si v
 
 C'est aussi plus rapide et moins gourmand en mémoire à haute résolution. Mais avec une résolution basse et beaucoup de niveaux, vous perdrez des détails.
 
-::: tip Astuce : Construire une multirésolution et lissage stable
+::: tip Astuce : Construire une multirésolution et lissage uniforme
 
-Cette option crée parfois des « boucles » dans la géométrie, difficiles à lisser, qui forment de petits boutons. Dans ce cas, activez `Lissage stable` dans les options de l'outil Lisser.
+Cette option crée parfois des « boucles » dans la géométrie, difficiles à lisser, qui forment de petits boutons. Dans ce cas, activez `Lissage uniforme` dans les options de l'outil [Lisser](tools.md#smooth).
 
 :::
 
@@ -663,6 +663,6 @@ Les UV du plan définissent le carré qui est baké : l'objet doit donc avoir de
 :::
 
 ## ![](/icons/dot.webp) Primitive {#primitive}
-Les paramètres de la primitive sélectionnée. La plupart sont aussi accessibles depuis le bouton `…` de la barre d'outils de la primitive dans la vue 3d.
+Les paramètres de la primitive sélectionnée. Le bouton `…` de la barre d'outils de la primitive dans la vue 3d en ouvre une version plus courte, avec les options absentes de la barre d'outils et des poignées.
 
 ![](/images/topology_primitive_screenshot.webp)

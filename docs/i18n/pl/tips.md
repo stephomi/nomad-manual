@@ -134,10 +134,10 @@ Nomad jest zaprojektowany z myślą o tabletach, ale dobrze działa też na tele
 
 ## Deformator napełniania lub wypiętrzania {#inflate-or-peak-deformer}
 
-Wiele aplikacji 3d ma deformator napełniania, który przesuwa wszystkie wierzchołki wzdłuż ich normalnych o zadaną wartość. Nomad nie ma obecnie deformatorów, ale takie działanie można uzyskać pędzlem Napełnij:
+Wiele aplikacji 3d ma deformator napełniania, który przesuwa wszystkie wierzchołki wzdłuż ich normalnych o zadaną wartość. W Nomad użyj suwaka `Napełnij` lub `Balon` w [menu Operacja](./operation.md#inflate). Możesz to też zrobić pędzlem Napełnij, który pozwala skupić się na jednym obszarze:
 
 * Wybierz pędzel Napełnij
-* W [menu Pociągnięcie](./stroke.md#stroke) zmień typ pociągnięcia na `Blokada + promień`
+* W [menu Pociągnięcie](./stroke.md#stroke) zmień typ pociągnięcia na `Zakotwiczony promień`
 * Ustaw promień pędzla większy niż rzeźba; w razie potrzeby oddal kamerę od rzeźby.
 * Kliknij i przeciągnij pociągnięcie po powierzchni obiektu; gdy promień jest większy niż obiekt, cały kształt zostanie równomiernie napełniony o stałą wartość.
 * Intensywnością pędzla regulujesz stopień napełnienia
@@ -154,11 +154,11 @@ Remesh wokselowy świetnie tworzy równomiernie rozłożone wielokąty, ale czas
 
 ![](/videos/tip_pimples_before.mp4)
 
-Aby naprawić to rzeźbieniem, wypróbuj opcję `Stabilne wygładzanie` w ustawieniach wygładzania. Radzi sobie ona z nierównym układem topologii po remeshu wokselowym i daje czyste efekty.
+Aby naprawić to rzeźbieniem, wypróbuj opcję `Równomierne wygładzanie` w ustawieniach wygładzania. Radzi sobie ona z nierównym układem topologii po remeshu wokselowym i daje czyste efekty.
 
 ![](/videos/tip_pimples_stable_smooth.mp4)
 
-Aby naprawić samą topologię, użyj nowego prymitywu, narzędzi do przebudowy na czworokąty albo zewnętrznego programu do modelowania 3d, a następnie zrzutuj detale z oryginalnej siatki na nową przez `Topologia -> Zastosuj -> Rzutowanie → Wierzchołek`. 
+Aby naprawić samą topologię, użyj nowego prymitywu, narzędzi do przebudowy na czworokąty albo zewnętrznego programu do modelowania 3d, a następnie zrzutuj detale z oryginalnej siatki na nową przez `Topologia -> Wypal -> Rzutowanie → Wierzchołek`. 
 
 ![](/videos/tip_pimples_reproject.mp4)
 

@@ -239,7 +239,7 @@ Nomad 內建了好幾張室內和室外的環境貼圖範例，色調和亮度�
 
 藝術家通常偏好用這個模式雕刻，因為它能讓人專注在形狀和幾何本身。
 
-點一下球體會開啟影像瀏覽器。您也可以加入自己的 MatCap，一般來說，任何球體的照片、算繪圖，甚至是一幅球體的畫作，只要裁成緊貼球體的正方形，都可以使用。網路上有許多 MatCap 素材庫，[nidorx matcap library](https://github.com/nidorx/matcaps) 是很實用的資源。
+點一下球體會開啟影像瀏覽器。您也可以加入自己的 MatCap，一般來說，任何球體的照片、算繪圖，甚至是一幅球體的畫作，只要裁成緊貼球體的正方形，都可以使用。ZBrush 材質（.zmt）也可以。網路上有許多 MatCap 素材庫，[nidorx matcap library](https://github.com/nidorx/matcaps) 是很實用的資源。
 
 ### 使用全域 MatCap {#matcap-global}
 

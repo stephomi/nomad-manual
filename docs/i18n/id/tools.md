@@ -23,7 +23,7 @@ Alat-alat Nomad diberi kode warna di kotak peralatan (matikan `Alat berwarna` di
 * <span class=stamp>**Alat cap**</span> (Cap, VDM)
 * <span class=selection>**Alat berbasis seleksi**</span>, yang menggambar topeng 2d terlebih dahulu, lalu menjalankan sebuah operasi (Pangkas, Pisah, Proyeksi)
 * <span class=creation>**Alat pembuat**</span> (Tabung, Bubut, Masukkan)
-* <span class=transform>**Alat transformasi**</span> (Transformasi, Gizmo, Atur, Lattice)
+* <span class=transform>**Alat transformasi**</span> (Transformasi, Gizmo, Atur, Lattice, Tekuk, Sesuaikan)
 * <span class=misc>**Alat lain-lain**</span> (Grup Face, Sembunyi)
 * <span class=view>**Alat tampilan**</span> (Tampilan, Ukur, Pilih)
 
@@ -66,9 +66,13 @@ Ketuk tombol bentuk di bilah alat kiri (tombol ini menampilkan bentuk yang sedan
 * `Lengkung` - (Hanya Proyeksi) - Kurva bebas untuk proyeksi
 * `Jalur` - (Hanya Proyeksi) - Kurva yang ditentukan oleh titik-titik. Lihat [Menyunting bentuk](#shape-editing) di bawah untuk info lebih lanjut.
 * `Garis` - Seret sebuah garis untuk menentukan potongan bidang datar. Secara bawaan, operasi langsung dijalankan pada mesh; ubah opsi `Sunting` jika Anda tidak menginginkannya (tekan lama atau usap ikon garis).
-* `Pita` - Jalur di antara dua pemandu sejajar, dengan gradien melintanginya. `Perpanjang` mempertahankan nilai penuh melewati pemandu terjauh alih-alih berhenti di batas pita, `Balik` menukar pemandu tempat gradien dimulai.
+* `Pita` - Jalur di antara dua pemandu sejajar, dengan gradien melintanginya. `Balik` menukar pemandu tempat gradien dimulai, dan `Perpanjang` mengatur apa yang terjadi di luar kedua pemandu:
+    * `Perpanjang: Nonaktif` - Berhenti di batas pita.
+    * `Perpanjang: Satu sisi` - Sisi yang jauh mendapat nilai penuh.
+    * `Perpanjang: Keduanya` - Sisi yang dekat juga berlanjut, dengan nilai di awal gradien.
 * `Rect` - Seret garis diagonal untuk menentukan sudut-sudut persegi panjang. Tekan lama atau usap untuk memunculkan opsi `Sunting`, `Persegi` untuk memaksa bentuk persegi, dan `Terpusat` agar klik pertama menjadi pusat persegi panjang.
 * `Elips` - Seret garis diagonal untuk menentukan ukuran elips. Tekan lama atau usap untuk memunculkan opsi `Sunting`, `Lingkaran` untuk memaksa bentuk lingkaran, dan `Terpusat` agar klik pertama menjadi pusat elips.
+* `Bentuk` - Seret untuk menempatkan bentuk dari pustaka bentuk Anda. Bilah alat di bagian atas viewport menampilkan bentuk saat ini; ketuk untuk memilih yang lain. Pustakanya sama dengan pustaka primitif [Bentuk](scene.md#shape), jadi Anda bisa mengimpor file SVG sendiri.
 * `Balik` - Membalik topeng bentuk, atau arah alat proyeksi.
 
 Sebagian besar alat punya opsi `Sunting` yang menentukan apa yang terjadi setelah Anda selesai menggambar bentuk:
@@ -84,6 +88,17 @@ Penyuntingan poligon dan kurva bekerja dengan cara yang mirip:
 * Klik dan seret bagian kurva atau garis untuk membuat titik baru.
 * Untuk menghapus titik, seret titik ke titik tetangganya sampai berubah merah.
 * Ikon tempat sampah di sudut ikon poligon atau jalur akan menghapus bentuk.
+
+Selama sebuah bentuk menunggu untuk divalidasi, bilah alat di bagian atas viewport berisi opsi tambahan. Opsinya bergantung pada bentuknya:
+
+* Pustaka bentuk - Mengganti bentuk dengan bentuk dari pustaka Anda.
+* `Sunting...` - Membuka bentuk di [editor bentuk](scene.md#shape-editor).
+* Jenis kurva - Cara kurva melewati titik-titiknya, lihat [jenis kurva](stroke.md#bezier).
+* `Layar` - Menyematkan bentuk ke layar, sehingga Anda bisa menggerakkan kamera di belakangnya.
+* `Pindah` / `Putar` / `Skala` - Apa yang boleh diubah saat Anda menyeret bentuk dengan 1 atau 2 jari. Misalnya, matikan `Skala` untuk memutar bentuk tanpa mengubah ukurannya.
+* `Offset` - Memperbesar atau menyusutkan bentuk secara merata di sepanjang garis tepinya.
+* `Pita` - Mengubah garis tepi menjadi jalur selebar nilai ini. Pada 0, seluruh bentuk terisi.
+* `Sambungan` - Sudut-sudut pada offset: nilai negatif membuatnya bevel, 0 menjaganya tetap tajam, nilai positif membulatkannya.
 
 ### Menu pengaturan {#settings-menu}
 
@@ -101,6 +116,7 @@ Banyak alat punya pengaturan tambahan yang ada di menu `Alat`, di menu kanan ata
 | ![](/icons/tool_inflate.webp) <br> [Kembung](#inflate) | ![](/icons/tool_nudge.webp)   <br> [Dorongan](#nudge)  | ![](/icons/tool_stamp.webp)      <br> [Cap](#stamp)              | [VDM](#vdm)                                                  | ![](/icons/tool_clearLayer.webp) <br> [HapusLapisan](#delete-layer) | ![](/icons/tool_tube.webp)    <br> [Tabung](#tube)     |
 | ![](/icons/tool_lathe.webp)   <br> [Bubut](#lathe)     | ![](/icons/tool_insert.webp)  <br> [Masukkan](#insert) | ![](/icons/tool_transform.webp)  <br> [Transformasi](#transform) | ![](/icons/tool_gizmo.webp)     <br> [Gizmo](#gizmo)         | ![](/icons/tool_faceGroup.webp) <br> [Grup Face](#facegroup) | ![](/icons/tool_hide.webp)    <br> [Sembunyi](#hide)   |
 | ![](/icons/tool_measure.webp) <br> [Ukur](#measure)    | [Atur](#arrange)                                         | ![](/icons/tool_remesh.webp)     <br> [Quad Remesher](#quad-remesher) | ![](/icons/tool_select.webp)    <br> [Pilih](#select)        | ![](/icons/tool_lattice.webp)   <br> [Lattice](#lattice)     | ![](/icons/tool_view.webp)    <br> [Tampilan](#view)   |
+| ![](/icons/tool_bend.webp)    <br> [Tekuk](#bend)      | ![](/icons/tool_conform.webp) <br> [Sesuaikan](#conform) |                                                                   |                                                         |                                                         |                                                                     |
 
 ------
 
@@ -113,6 +129,10 @@ Alat Tanah Liat berguna untuk membangun bentuk pahatan Anda. `Kurang` akan mengu
 Kuas standar. `Kurang` akan mengurangi material.
 
 ![](/videos/tool_brush.mp4)
+
+#### Pengaturan Kuas {#brush-settings}
+
+* `Tetap dalam radius` - Verteks tidak pernah bergerak melewati jari-jari kuas, sehingga intensitas tinggi tidak bisa meninggalkan duri. Matikan untuk efek yang lebih kuat.
 
 ### ![](/icons/tool_move.webp) Pindah {#move}
 Area di bawah kuas akan menempel pada kuas, sehingga menghasilkan deformasi elastis. Seleksi dipertahankan selama pemindahan, jadi jika Anda menggerakkan kuas menjauh lalu kembali ke titik awal, tidak akan ada deformasi.
@@ -174,10 +194,10 @@ Mode sub-nya adalah `Santai`, yang hanya merapikan wireframe tetapi berusaha mem
 * `Santai` - Menghaluskan batas grup face. Gunakan intensitas di atas 100% untuk menghaluskan batas dengan cepat. `Otomatis` hanya menghaluskan jika pratinjau grup face aktif, `Tidak` menonaktifkannya, `Ya` mengaktifkannya.
 
 ##### Verteks {#vertex}
-* `Pertahankan volume` - Menghaluskan tanpa menyusutkan permukaan, sehingga penghalusan berulang tidak mengempiskan bentuk Anda. Tombol roda gigi di sebelahnya berisi nilai `Menyusut` dan `Kembung` yang dipakai untuk ini.
+* `Pertahankan volume` - Menghaluskan tanpa menyusutkan permukaan, sehingga penghalusan berulang tidak mengempiskan bentuk Anda.
 * `Pertahankan batas` - Pada mesh dengan tepi terbuka, misalnya bidang datar, sudut-sudutnya bisa ikut terhaluskan. Mengaktifkan opsi ini membuat verteks di batas mesh tetap diam.
-* `Pelembutan stabil` - Berusaha membuat penghalusan tidak bergantung pada topologi. Paling baik bekerja pada kepadatan topologi yang bervariasi dan dengan nilai intensitas penghalusan yang tinggi.
 * `Santai` - Sama dengan mode alternatif Santai di bilah alat kiri.
+* `Penghalusan seragam` - Menskalakan penghalusan menurut ukuran poligon setempat, sehingga area yang renggang tidak menjadi halus lebih cepat daripada area yang padat. Paling baik bekerja pada kepadatan topologi yang bervariasi dan dengan nilai intensitas penghalusan yang tinggi.
 
 ##### Pengecatan {#painting}
 * `Melembutkan layar` - Gunakan opsi ini untuk mendapatkan penghalusan yang tidak bergantung pada topologi, bahkan pada jumlah poligon tinggi. `Otomatis`, `Tidak`, atau `Ya`.
@@ -199,6 +219,8 @@ Mirip dengan seleksi di aplikasi lukis 2d, topeng bisa dicat dengan kuas atau di
 Berbeda dengan aplikasi lukis 2d, topeng juga bisa dibuat dari grup face, dan topeng bisa dipakai untuk membuat geometri baru melalui operasi bergaya ekstrusi/ekstraksi.
 
 ![](/videos/tool_mask1.mp4)
+
+Saat Anda memberi topeng dengan bentuk yang tetap bisa disunting, opsi `Pratinjau` di popup bentuk menampilkan topengnya pada mesh selama Anda menyesuaikan bentuk. Validasi bentuknya untuk mempertahankan topeng.
 
  Sebuah bilah alat akan muncul di bagian atas viewport dengan kontrol tambahan.
 
@@ -277,6 +299,7 @@ Jika aktif, bentuk hasil ekstraksi akan dihaluskan; ini bekerja lebih baik denga
 * `Lurus` - Dinding polos di sisi-sisi bentuk hasil ekstraksi.
 * `Bevel` - (Hanya Ekstrak dengan `Kulit`) Bibir miring di tepi depan. `Bevel` mengatur lebarnya, dalam % dari `Tinggi` atau dalam satuan dunia (tombol di sebelahnya untuk beralih), `Pembagian bevel` membaginya (`Otomatis` secara bawaan), dan sebuah kurva memungkinkan Anda membentuk profilnya.
 * `Profil` - Membentuk dinding dengan kurva profil, dengan `Lebar` dalam % dari `Tinggi` atau dalam satuan dunia.
+* `Pojok` - (`Bevel` dan `Profil`) Tombol kecil di sebelah lebar menjaga pojok-pojok garis tepi tetap tajam di sepanjang bibirnya, alih-alih membulatkannya.
 * `Topeng` - Tingginya mengikuti topeng: bagian topeng yang kabur mendapat tinggi lebih rendah, sehingga Anda bisa membuat bentuk dengan tinggi yang lembut dan bervariasi.
 * `Pembagian dinding` - Jumlah loop tepi di sisi-sisinya. Dengan `Otomatis`, Nomad memilih jumlah pembagian yang menghasilkan poligon persegi, sesuai dengan poligon di area bertopeng.
 
@@ -295,6 +318,13 @@ Menerapkan warna dan properti material. Untuk mempelajari lebih lanjut tentang m
 Mode sub-nya adalah `Hapus`, yang menghapus cat.
 
 Selain goresan kuas, Melukis juga bisa mengisi bentuk (`Tali`, `Rect`, `Pita`...), lihat [Kontrol seleksi](#selection-controls).
+
+#### Gradien cat {#paint-gradient}
+Dengan bentuk, cat bisa berubah di sepanjang bentuk tersebut. Popup goresannya berisi:
+
+* `Gradien` - Kurva yang mengatur bagaimana cat memudar di sepanjang bentuk. Dengan `Pita`, Anda bisa mencerminkan kurva di sekitar bagian tengahnya: sunting satu paruh, dan paruh lainnya mengikuti.
+* `Bahan akhir` - Berpadu ke material kedua, alih-alih memudar hingga hilang. Tombol di sebelah judul menyalin material cat Anda saat ini ke dalamnya.
+* `Perpanjang` - Terus berlanjut melewati garis tepi: permukaan di sekitar bentuk mendapat material akhir.
 
 #### Pengaturan Melukis {#paint-settings}
 * `Penyaringan Layer` - Fungsinya seperti alpha lock lapisan di Photoshop atau Procreate. Jika Anda mengecat di sebuah lapisan dan opsi ini aktif, Anda hanya bisa mengubah bagian yang sudah ada catnya; area yang belum dicat akan terlindungi. Opsi ini hanya tersedia jika ada lapisan yang dipilih.
@@ -404,7 +434,7 @@ Dengan `Isi`:
 ### ![](/icons/tool_split.webp) Pisah {#split}
 Mirip dengan alat [Pangkas](#trim), hanya saja Pangkas membuang seleksi, sedangkan Pisah menyimpan seleksi sebagai objek baru.
 
-Mode sub-nya adalah `Bagi`: setiap potongan disimpan sebagai objek tersendiri, sehingga bentuk yang saling tumpang tindih (misalnya karena simetri) dipotong menjadi bagian-bagian terpisah, bukan digabung menjadi satu.
+Mode sub-nya adalah `Bagi`: setiap potongan disimpan sebagai objek tersendiri, sehingga bentuk yang saling tumpang tindih (misalnya karena simetri) dipotong menjadi bagian-bagian terpisah, bukan digabung menjadi satu. Mode ini hanya tersedia saat simetri aktif.
 
 #### Pengaturan Pisah {#split-settings}
 
@@ -470,7 +500,7 @@ Mode sub-nya adalah `Lipatan`, yang mendorong lipatan material sepanjang goresan
 
 Klik dan seret untuk menaikkan area pahatan sesuai bentuk Alpha yang dipilih.
 
-Ini sebenarnya adalah [alat Kuas](#brush) dengan jenis goresan `Kunci + jari-jari`.
+Ini sebenarnya adalah [alat Kuas](#brush) dengan [jenis goresan](stroke.md#stroke) `Jari-jari jangkar`.
 
 `Kurang` akan menekan cap ke dalam alih-alih menariknya keluar dari permukaan.
 
@@ -479,8 +509,8 @@ Cap biasanya bekerja paling baik pada geometri beresolusi tinggi. Jika Anda menc
 
 Kedua mode goresan berguna untuk hal yang berbeda.
 
-* `Kunci + jari-jari` punya *tinggi* yang tetap; menyeret mengatur lebar dan rotasi cap. Cocok untuk tekstur kulit yang perlu kedalaman/tinggi yang sama, tetapi rotasi dan skala berbeda agar pola berulangnya tersamarkan.
-* `Kunci + intensitas` punya *lebar* yang tetap; menyeret mengatur rotasi dan tinggi cap. Cocok untuk paku keling, yang semuanya harus berukuran sama, tetapi dengan rotasi dan tinggi berbeda.
+* `Jari-jari jangkar` punya *tinggi* yang tetap; menyeret mengatur lebar dan rotasi cap. Cocok untuk tekstur kulit yang perlu kedalaman/tinggi yang sama, tetapi rotasi dan skala berbeda agar pola berulangnya tersamarkan.
+* `Intensitas jangkar` punya *lebar* yang tetap; menyeret mengatur rotasi dan tinggi cap. Cocok untuk paku keling, yang semuanya harus berukuran sama, tetapi dengan rotasi dan tinggi berbeda.
 
 :::
 
@@ -488,7 +518,7 @@ Kedua mode goresan berguna untuk hal yang berbeda.
 
 ### ![](/icons/tool_vdm.webp) VDM {#vdm}
 
-Mengecap peta pergeseran vektor (VDM). Berbeda dengan alpha, yang hanya bisa mendorong permukaan ke atas atau ke bawah, VDM menyimpan bentuk 3d lengkap, sehingga bisa mengecap bentuk menjorok seperti telinga, tanduk, atau daun yang melengkung. Cara kerjanya seperti [Cap](#stamp), dengan mode goresan `Kunci + jari-jari` dan `Kunci + intensitas` yang sama.
+Mengecap peta pergeseran vektor (VDM). Berbeda dengan alpha, yang hanya bisa mendorong permukaan ke atas atau ke bawah, VDM menyimpan bentuk 3d lengkap, sehingga bisa mengecap bentuk menjorok seperti telinga, tanduk, atau daun yang melengkung. Cara kerjanya seperti [Cap](#stamp), dengan mode goresan `Jari-jari jangkar` dan `Intensitas jangkar` yang sama.
 
 `Kurang` (`Balik`) membalik kedalaman cap, untuk menekannya ke dalam permukaan seperti cetakan.
 
@@ -503,6 +533,9 @@ Tombol `Buat` di bilah alat kiri memungkinkan Anda membuat cap sendiri:
 Hindari DynTopo saat memahat bidang VDM, karena merusak UV bidang dan membuat cap terdistorsi. Jauhkan juga pahatan dari tepi bidang, atau cap akan menampilkan tepi yang keras.
 :::
 
+#### Pengaturan VDM {#vdm-settings}
+
+* `Campuran` - Seberapa halus cap yang tumpang tindih berpadu di [lapisan](layers.md#layers) aktif. 0% mempertahankan sambungan yang tajam, nilai yang lebih tinggi melembutkan peralihannya.
 
 ### ![](/icons/tool_clearLayer.webp) Hapus Lapisan {#delete-layer}
 Alat ini bisa mereset lapisan secara lokal; Anda memerlukan lapisan yang aktif, kalau tidak, tidak akan terjadi apa-apa. Alat ini menghapus data pahatan lapisan, dan juga catnya jika pengecatan diaktifkan.
@@ -528,16 +561,17 @@ Bilah alat kiri berisi opsi berikut:
 
 * `Sinkron` - Jika tabung saat ini merupakan instans, dan ada node anak tabung yang berbeda di antara instans-instansnya, opsi ini akan menyinkronkannya kembali.
 * `Snap` - Jika aktif, mode kurva dan jalur akan menempel ke objek lain saat Anda menggambar. Jika nonaktif, hanya titik pertama yang menempel, lalu sisa tabung digambar pada kedalaman itu.
+* `Sesuaikan` - Seberapa rapat tabung mengikuti permukaan saat menempel. Nilai yang lebih rendah mengabaikan tonjolan kecil.
 * `Offset` - Mengatur kedalaman tempelan; 0% membuat bagian tengah penampang tabung menempel di permukaan, nilai positif mengangkatnya dari permukaan, nilai negatif menurunkannya. 100% sama dengan jari-jari tabung.
 * `Tampilan` - Tanpa mode menggambar, sehingga Anda bisa menggerakkan kamera dengan bebas.
 * `Lengkung` - Menggambar tabung secara bebas. Opsi ini punya menu kecil:
     * `Sunting` - Apa yang terjadi saat Anda menyelesaikan goresan, lihat [Kontrol seleksi](#selection-controls): langsung membuat tabung, mempertahankan kurva agar bisa disunting dengan lingkaran validasi hijau di sebelahnya, atau `Tahan` di akhir goresan untuk terus menyunting.
-    * `Tutup` - Menjadikan tabung sebuah lingkaran tertutup.
+    * `Tertutup` - Menjadikan tabung sebuah lingkaran tertutup.
     * `Terus menggambar` - Setelah memvalidasi sebuah tabung, tetap di alat ini untuk menggambar tabung berikutnya.
     * `Ketepatan` - Berapa banyak titik kurva yang dipakai untuk mengubah jalur yang digambar menjadi tabung. 0% memakai jumlah titik paling sedikit, tetapi melewatkan perubahan lengkung kecil pada jalur. 100% sangat akurat, dan memakai banyak titik.
 * `Jalur` - Membuat tabung dengan mengklik untuk menentukan titik-titik kurva. Ketuk lingkaran hijau untuk memvalidasi jalur. Opsi ini punya menu kecil:
     * `B-spline` - Metode menggambar kurva alternatif, di mana titik-titik kurva biasanya tidak terletak tepat di kurva, tetapi bisa menghasilkan bentuk yang lebih halus dibanding metode bawaan.
-    * `Tutup` - Menjadikan tabung sebuah lingkaran tertutup
+    * `Tertutup` - Menjadikan tabung sebuah lingkaran tertutup
     * `Layar` - Jika aktif, jalur 'disematkan' ke layar, sehingga Anda bisa menggerakkan tampilan dan objek sementara jalur tetap di tempatnya. Jika nonaktif, jalur menjadi bagian dari adegan 3d, dan akan bergerak bersama kamera dan objek.
 * `Penampang` - Kurva menjadi cincin yang melingkari bentuk, memotong melalui kedua titiknya searah dengan arah pandang Anda.
 
@@ -548,16 +582,28 @@ Saat sebuah tabung dipilih, sebuah bilah alat akan muncul di bagian atas viewpor
 * `Finalisasi` - Mengubah tabung menjadi poligon biasa agar bisa dipahat.
 * `Sunting` - Menampilkan titik-titik kurva agar bisa dimanipulasi
 * `Cermin` - Menambahkan pengulang cermin sebagai induk kurva ini
-* `Snap` - Menempelkan titik-titik kurva ke permukaan terdekat
-* `Tutup` - Menyambungkan awal dan akhir kurva menjadi lingkaran tertutup
-* `B-spline` - Beralih antara interpolasi Catmull-rom dan B-spline.
+* `Snap` - Menempelkan kurva ke permukaan terdekat. Popup-nya mengatur apa yang dilakukan kurva di antara titik-titiknya:
+    * `Titik` - Hanya titik kontrol yang menempel ke permukaan.
+    * `Normal` - Seluruh kurva tetap di permukaan, didorong ke permukaan mengikuti normalnya.
+    * `Tampilan` - Seluruh kurva tetap di permukaan, didorong ke permukaan mengikuti arah pandang Anda saat menggambarnya.
+    * `Penampang` - Kurva menjadi cincin yang melingkari bentuk, memotong melalui kedua titiknya.
+* `Sesuaikan` - Dengan `Snap`, seberapa rapat kurva mengikuti permukaan. Nilai yang lebih rendah mengabaikan tonjolan kecil.
+* `Tertutup` - Menyambungkan awal dan akhir kurva menjadi lingkaran tertutup
+* `Jenis kurva` - Cara kurva melewati titik-titiknya: `Catmull-Rom`, `B-spline`, `Bevel` atau `Bézier`, lihat [jenis kurva](stroke.md#bezier).
 * `Tutup` - Berganti antara tutup di kedua ujung tabung, hanya di awal atau akhir, atau tanpa tutup.
 * `Lubang` - Menambahkan ketebalan pada tabung, mengubahnya menjadi pipa. Berganti antara lubang di kedua ujung, hanya di ujung akhir, atau tanpa lubang.
 * `Radius` - Berganti antara radius seragam, radius di awal dan akhir, atau radius per titik kurva. Semuanya disunting dengan pegangan oranye pada kurva.
-* `Lilitan` - Berganti antara tanpa lilitan, lilitan seragam, lilitan di awal dan akhir, atau lilitan per titik kurva. Semuanya disunting dengan pegangan merah muda pada kurva.
+* `Putar` - Berganti antara tanpa puntiran, puntiran seragam, puntiran di awal dan akhir, atau puntiran per titik kurva. Semuanya disunting dengan pegangan merah muda pada kurva.
 * `Profil` - Berganti antara tanpa profil (jadi profil lingkaran), profil seragam, profil di awal dan akhir, atau profil per titik.
 * `Sunting profil` - Menampilkan editor profil. Fungsinya mirip dengan alat [Menyunting bentuk](#shape-editing), bisa menyimpan dan memuat prasetel profil, dan punya tombol untuk menyunting profil di ruang 3d.
-* `Spiral` - Membuka menu untuk menambahkan lilitan spiral pada tabung. Menu ini punya opsi `Sudut lilitan`, `Offset`, `Skala`, dan `Offset sudut`.
+* `Spiral` - Melilitkan tabung di sekeliling kurvanya, seperti pegas, tali, atau kepang. Popup-nya berisi:
+    * `Lilitan` - Jumlah putaran yang dibuat di sepanjang kurva.
+    * `Rotasi` - Memutar seluruh spiral mengelilingi kurva.
+    * `Sebaran` - Jarak antara spiral dan kurva.
+    * `Untaian` - Jumlah untaian. `Rapatkan` mengatur ukurannya agar saling menempel.
+    * `Tali`, `Pita`, `Kepang`, `Selubung` - Cara untaian disusun: dipilin bersama, berdampingan, atau dianyam menjadi kepang pipih atau bulat.
+    * `Inti` - (`Tali` dan `Selubung`) Mengisi bagian tengah dengan tabung lurus.
+    * `Kedalaman` dan `Kekerasan` - (`Kepang` dan `Selubung`) Seberapa jauh dan seberapa tajam untaian saling melintas di atas dan di bawah satu sama lain.
 * `Pembagian X` - Jumlah pembagian di sekeliling tabung; 4 pembagian akan membuat tabung persegi, misalnya.
 * `Kepadatan konstan` - Jika aktif, poligon tetap berbentuk persegi. Jika nonaktif, Anda bisa mengatur `Pembagian Y` sepanjang tabung.
 * `...` - Menu pengaturan tabung.
@@ -572,8 +618,8 @@ Di bawah bilah alat ada tombol hapus titik kurva. Saat Anda menyeret sebuah titi
 
 #### Pengaturan Tabung {#tube-settings}
 * `Primitif` - Tombol untuk mengaktifkan/menonaktifkan UV, atau untuk memvalidasi tabung.
-* `Pembagian pasca` - Pintasan untuk mengatur level multiresolusi sebelum memvalidasi.
-* `Subdivisi linear` - Pintasan untuk mengatur level subdivisi linear sebelum memvalidasi.
+* `Hindari lipatan` - Memampatkan sisi dalam tekukan yang tajam, agar tabung tidak terlipat pada dirinya sendiri.
+* `Pembagian pasca` - Pintasan untuk mengatur level multiresolusi sebelum memvalidasi. Setiap level lalu punya tombol kecil yang mengatur cara level itu disubdivisi, lihat [Pembagian pasca](scene.md#post-subdivision).
 * `Pembagian X` - Sama dengan Pembagian X di bilah alat.
 * `Pembagian Y` - Sama dengan Pembagian Y di bilah alat.
 * `Kurva (Pengulang)` - Mengubah tabung menjadi [Pengulang Kurva](scene.md#curve)
@@ -601,12 +647,12 @@ Bilah alat kiri berisi opsi berikut:
 * `Tampilan` - Tanpa mode menggambar, sehingga Anda bisa menggerakkan kamera dengan bebas.
 * `Lengkung` - Menggambar profil bubutan dalam satu goresan. Opsi ini punya menu kecil:
     * `Sunting` - Apa yang terjadi saat Anda mengangkat pena, lihat [Kontrol seleksi](#selection-controls): langsung membuat bubutan, mempertahankan kurva agar bisa disunting dengan lingkaran hijau di sebelahnya untuk membuat bubutan, atau `Tahan` di akhir goresan untuk terus menyunting.
-    * `Tutup` - Menyambungkan awal dan akhir kurva menjadi lingkaran tertutup
+    * `Tertutup` - Menyambungkan awal dan akhir kurva menjadi lingkaran tertutup
     * `Terus menggambar` - Setelah memvalidasi sebuah bubutan, tetap di alat ini untuk menggambar bubutan berikutnya.
     * `Ketepatan` - Berapa banyak titik kurva yang dipakai untuk mengubah jalur yang digambar menjadi tabung. 0% memakai jumlah titik paling sedikit, tetapi melewatkan perubahan lengkung kecil pada jalur. 100% sangat akurat, dan memakai banyak titik.
 * `Jalur` - Membuat bubutan dengan mengklik untuk menentukan titik-titik kurva. Ketuk lingkaran hijau untuk memvalidasi jalur. Opsi ini punya menu kecil:
     * `B-spline` - Metode menggambar kurva alternatif, di mana titik-titik kurva biasanya tidak terletak tepat di kurva, tetapi bisa menghasilkan bentuk yang lebih halus dibanding metode bawaan.
-    * `Tutup` - Menjadikan tabung sebuah lingkaran tertutup
+    * `Tertutup` - Menjadikan tabung sebuah lingkaran tertutup
     * `Layar` - Jika aktif, jalur 'disematkan' ke layar, sehingga Anda bisa menggerakkan tampilan dan objek sementara jalur tetap di tempatnya. Jika nonaktif, jalur menjadi bagian dari adegan 3d, dan akan bergerak bersama kamera dan objek.
 
 #### Bilah alat atas Bubut {#lathe-top-toolbar}
@@ -620,18 +666,17 @@ Saat sebuah bubutan dipilih, sebuah bilah alat akan muncul di bagian atas viewpo
 * `Snap` - Menempelkan titik-titik kurva ke permukaan terdekat
 * `Stabil` - Jika aktif, profil kurva menjadi anak dari garis pusat bubutan. Jika nonaktif, garis pusat bisa disunting tanpa menggerakkan kurva, sehingga bentuk yang lebih rumit bisa dibuat.
 * `Fokus` - Memutar tampilan agar profil kurva terlihat lurus menghadap kamera.
-* `Tutup` - Menyambungkan awal dan akhir kurva menjadi lingkaran tertutup
-* `Tutup` - Jika Tutup (lingkaran) nonaktif, berganti antara tutup di kedua ujung, hanya di awal atau akhir, atau tanpa tutup.
+* `Tertutup` - Menyambungkan awal dan akhir kurva menjadi lingkaran tertutup
+* `Tutup` - Jika Tertutup nonaktif, berganti antara tutup di kedua ujung, hanya di awal atau akhir, atau tanpa tutup.
 * `Lubang` - Menambahkan ketebalan pada bubutan, mengubahnya menjadi pipa. Berganti antara lubang di kedua ujung, hanya di ujung akhir, atau tanpa lubang.
-* `B-spline` - Beralih antara interpolasi Catmull-rom dan B-spline.
+* `Jenis kurva` - Cara kurva melewati titik-titiknya: `Catmull-Rom`, `B-spline`, `Bevel` atau `Bézier`, lihat [jenis kurva](stroke.md#bezier).
 * `Pembagian X` - Jumlah pembagian di sekeliling bubutan; 4 pembagian akan membuat bubutan berprofil persegi, misalnya.
 * `Kepadatan konstan` - Jika aktif, poligon tetap berbentuk persegi. Jika nonaktif, Anda bisa mengatur `Pembagian Y` sepanjang tabung.
 * `...` - Menu pengaturan bubutan.
 
 #### Pengaturan Bubut {#lathe-settings}
-* `Primitif` - Tombol untuk mengaktifkan/menonaktifkan UV, atau untuk memvalidasi tabung.
-* `Pembagian pasca` - Pintasan untuk mengatur level multiresolusi sebelum memvalidasi.
-* `Subdivisi linear` - Pintasan untuk mengatur level subdivisi linear sebelum memvalidasi.
+* `Primitif` - Tombol untuk mengaktifkan/menonaktifkan UV, atau untuk memvalidasi bubutan.
+* `Pembagian pasca` - Pintasan untuk mengatur level multiresolusi sebelum memvalidasi. Setiap level lalu punya tombol kecil yang mengatur cara level itu disubdivisi, lihat [Pembagian pasca](scene.md#post-subdivision).
 * `Pembagian X` - Sama dengan Pembagian X di bilah alat.
 * `Pembagian Y` - Sama dengan Pembagian Y di bilah alat.
 * `Kurva (Pengulang)` - Mengubah profil kurva menjadi [Pengulang Kurva](scene.md#curve)
@@ -639,7 +684,29 @@ Saat sebuah bubutan dipilih, sebuah bilah alat akan muncul di bagian atas viewpo
 ### ![](/icons/tool_insert.webp) Masukkan {#insert}
 Menempatkan sebuah objek di permukaan objek lain. Cara pakainya mirip alat Cap, tetapi untuk bentuk 3d utuh.
 
-Jika Anda memilih sebuah primitif dari bilah alat kiri, klik-seret di permukaan mana pun akan menempatkan primitif di titik yang Anda klik, dan seretannya menentukan ukurannya. Setelah selesai menyeret, Masukkan akan beralih ke mode [Transformasi](#transform).
+Pilih apa yang ingin dimasukkan dari bilah alat di bagian atas viewport, lalu klik-seret di permukaan mana pun: objeknya mendarat di titik yang Anda klik, dan seretannya menentukan ukurannya. Selama Anda menyeret, Masukkan menyerahkan kendali ke [Transformasi](#transform), sehingga tombol-tombolnya muncul di bilah alat kiri.
+
+#### Prasetel Masukkan {#insert-presets}
+
+Tombol pertama di bilah alat menampilkan apa yang akan Anda masukkan. Ketuk untuk membuka prasetel, yang berisi [primitif](scene.md#primitives) sekaligus mesh Anda sendiri:
+
+* `Simpan sebagai prasetel` - Menyimpan objek yang dipilih, sehingga Anda bisa memasukkannya di proyek mana pun.
+* Impor - Menambahkan file mesh dari perangkat Anda. Kuas `.zbp` ZBrush juga bisa.
+* `Ganti nama` / `Hapus` - Mengelola prasetel Anda sendiri.
+* `Masukkan sebagai instans` - Semua hasil penempatan dari mesh tersimpan yang sama berbagi geometrinya: memahat salah satunya mengubah semuanya.
+
+::: tip
+Jika Anda terbiasa dengan ZBrush, mesh yang disimpan bekerja seperti kuas Insert Mesh (IMM).
+:::
+
+#### Bilah alat Masukkan {#insert-toolbar}
+
+* `Kloning` / `Instans` - Memasukkan salinan atau instans dari objek yang dipilih, alih-alih prasetel.
+* `Permukaan` / `Verteks` - Menempel ke permukaan, atau ke verteks terdekat.
+* `Sinkron` - Jika objek sasaran merupakan instans, objek baru juga ditambahkan ke semua instans lainnya.
+* `Terus memasukkan` - Tetap di Masukkan setelah setiap penempatan, siap menempatkan yang berikutnya.
+
+#### Kloning dan instans {#insert-clone}
 
 Dalam mode Instans, menyeret akan membuat instans baru dan menggesernya di atas permukaan. Ukurannya disalin dari bentuk pertama; dengan cara ini Anda bisa menempatkan banyak instans berukuran sama dari sebuah objek di atas permukaan lain.
 
@@ -647,7 +714,7 @@ Anda tidak harus memasukkan primitif saja! Pilih bentuk *apa pun* di outliner; j
 
 Jika sebuah objek punya poros khusus, poros itu akan dipakai sebagai titik jangkar. Lihat video di bawah.
 
-Bilah alat kiri juga punya `Tampilan`, untuk menggerakkan kamera tanpa memasukkan apa pun, dan `Sinkron`: jika objek sasaran merupakan instans, objek baru juga ditambahkan ke semua instans lainnya.
+Prasetelnya juga punya `Tampilan`, untuk menggerakkan kamera tanpa memasukkan apa pun.
 
 ![](/videos/tool_insert.mp4)
 
@@ -697,7 +764,7 @@ Pegangan di viewport punya fitur-fitur berikut:
 
 * `Pindah` - Seret garis+panah untuk memindahkan di sumbu X/Y/Z. Seret titik berwarna persik di tengah gizmo untuk memindahkan bebas di ruang layar. Klik kotak merah, hijau, biru untuk memindahkan di bidang X/Y/Z.
 * `Putar` - Seret lingkaran merah/hijau/biru untuk memutar di sumbu X/Y/Z. Seret bola di dalam lingkaran-lingkaran itu untuk memutar bebas.
-* `Skala` - Seret titik merah/hijau/biru di bagian luar untuk mengubah skala di sumbu X/Y/Z. Seret kerucut merah/hijau/biru di bagian luar untuk mengubah skala di bidang X/Y/Z. Seret lingkaran persik di bagian luar untuk mengubah skala secara seragam.
+* `Skala` - Seret kubus merah/hijau/biru di bagian luar untuk mengubah skala di sumbu X/Y/Z. Seret bola pipih merah/hijau/biru untuk mengubah skala dua sumbu sekaligus. Seret sudut oranye untuk mengubah skala secara seragam. Di [pengaturan](#gizmo-settings) Anda bisa memindahkan sudut ini, atau menggantinya dengan cincin di sekeliling gizmo.
 
 ![](/images/tool_gizmo.webp)
 
@@ -758,11 +825,16 @@ Hanya aktif saat `Poros` menyala; menentukan apa yang terjadi saat Anda mengetuk
 
 ![](/images/tool_gizmo_settings.webp)
 
+* `Berbayang` - Menggambar panah, cincin, dan pegangan skala dengan pencahayaan lembut, seperti kubus navigator
 * `Kompak` - Mengubah tata letak gizmo untuk meletakkan pegangan tambahan di luar atau di dalam bola rotasi
 * `Ukuran Gizmo` - Ukuran gizmo
 * `Ketebalan` - Ukuran garis-garis pada gizmo
 * `Opasitas` - Opasitas gizmo
-* `Sembunyikan saat berinteraksi` - Mengatur apakah gizmo disembunyikan sementara saat sedang diseret
+* `Opasitas saat menyeret` - Opasitas pegangan lainnya selama Anda menyeret salah satunya. Pada 0%, pegangan-pegangan itu menghilang, sehingga Anda bisa melihat model Anda
+* `Skala dua sumbu` - Menampilkan pegangan yang mengubah skala dua sumbu sekaligus. Jika disembunyikan, sudut skala seragam berada lebih dekat ke gizmo
+* `Skala seragam` - Tampilan pegangan skala seragam:
+    * `Sudut` - Pegangan sudut kecil yang tetap di tempatnya di sekeliling gizmo. `Posisi` memilih mana dari 4 sudut yang ditampilkan.
+    * `Cincin` - Cincin besar di sekeliling gizmo.
 
 -----
 
@@ -804,7 +876,7 @@ Latih ini beberapa kali! Pahami bahwa nilai poros itu tersembunyi dan Nomad meng
 * `Rotasi` - Nilai rotasi X, Y, Z
 * `Skala` - Skala seragam jika opsi itu aktif, atau skala X, Y, Z jika nonaktif.
 * `Miring` - Nilai kemiringan (shear) X, Y, Z, hanya ditampilkan jika objek sudah dimiringkan
-* `Skala Uniform` - Beralih antara mengubah skala secara seragam atau terpisah di setiap sumbu
+* `Skala seragam` - Beralih antara mengubah skala secara seragam atau terpisah di setiap sumbu
 
 Di sebelah kiri, Anda bisa memindahkan poros gizmo; lihat cara kerjanya di video di bawah.
 Ini terutama berguna untuk rotasi, karena tidak mengubah apa pun pada translasi.
@@ -827,7 +899,7 @@ Grup face memungkinkan Anda menata objek menjadi kumpulan face dengan warna berb
 * `Grup` - Tombol ini menampilkan grup face saat ini. Ketuk untuk menampilkan grup face yang tersedia sebagai petak-petak warna dan memilih salah satunya. Ketuk sebuah petak untuk mengganti nama atau warnanya, atau menghapusnya. `Hapus yang tidak digunakan` menghapus petak yang tidak terpakai, `Setel ulang` menghapus semuanya. Ikon plus memungkinkan Anda membuat petak baru.
 * `Titik` - Cat di atas objek untuk menentukan grup face. Jika '+ Grup Face' aktif, setiap goresan baru otomatis membuat grup face baru, berguna untuk menentukan area dengan cepat. Satu ketukan akan mengisi penuh area yang dipilih. Penggesernya mengatur jari-jari titik.
 * `Santai` - Menghaluskan batas grup face. Sangat berguna untuk membuat tepi yang rapi sebelum quad remeshing, atau untuk menentukan panel pada pemodelan hard surface. Penggesernya mengatur jari-jari dan intensitas operasi santai.
-* Bentuk - Membuat grup face dengan bentuk alih-alih kuas, melalui `Kunci + jari-jari`, `Tali`, `Poligon`, `Garis`, `Rect`, dan `Elips`. Lihat [Kontrol seleksi](#selection-controls) untuk info lebih lanjut.
+* Bentuk - Membuat grup face dengan bentuk alih-alih kuas, melalui `Jari-jari jangkar`, `Tali`, `Poligon`, `Garis`, `Rect`, `Elips`, dan `Bentuk`. Lihat [Kontrol seleksi](#selection-controls) untuk info lebih lanjut.
 * `Pilih` - Mode sub. Jika aktif, petak tempat goresan dimulai akan dipilih, lalu dipakai untuk sisa goresan. Sangat berguna untuk merapikan area grup face; jika sebuah grup face meluas terlalu jauh, aktifkan `Pilih`, mulai goresan dari tempat petak grup face sudah benar, lalu seret sampai ke batasnya untuk menetapkan ulang petak yang benar.
 
 #### Bilah alat atas Grup Face {#facegroup-top-toolbar}
@@ -845,7 +917,10 @@ Sebuah bilah alat di bagian atas viewport berisi kontrol tambahan:
 
 #### Pengaturan Grup Face {#facegroup-settings}
 
-Menu `Alat` mengekstrak grup face menjadi objek baru, dengan opsi yang sama seperti `Ekstrak` di [Pengaturan Topeng](#mask-settings). Tombol `Grup Face` di bagian atas memilih grup mana yang diekstrak, dan ada penggeser `Celah` tambahan: penggeser ini menggeser setiap batas ke dalam di sepanjang permukaan, sedangkan nilai negatif menggesernya ke luar sehingga tumpang tindih. Untuk panel yang bersebelahan, gunakan setengah dari celah yang diinginkan.
+Menu `Alat` mengekstrak grup face menjadi objek baru, dengan opsi yang sama seperti `Ekstrak` di [Pengaturan Topeng](#mask-settings). Tombol `Grup Face` di bagian atas memilih grup mana yang diekstrak, dan ada 2 opsi tambahan:
+
+* `Pisahkan` - Membuat objek terpisah untuk setiap grup face yang dipilih. Jika nonaktif, grup face yang dipilih tetap digabung menjadi satu objek.
+* `Celah` - Menggeser setiap batas ke dalam di sepanjang permukaan, sedangkan nilai negatif menggesernya ke luar sehingga tumpang tindih. Untuk panel yang bersebelahan, gunakan setengah dari celah yang diinginkan.
 
 ### ![](/icons/tool_hide.webp) Sembunyi {#hide}
 Menyembunyikan atau mengisolasi bagian-bagian objek.
@@ -982,15 +1057,80 @@ Sebuah bilah alat di bagian atas viewport berisi:
 * `Finalisasi` - Menerapkan deformasi pada objek dan menghapus sangkarnya.
 * `Atur ulang` - Menghapus sangkar beserta deformasinya.
 * `Opasitas` - Opasitas tampilan sangkar.
+* `Tertutup` - Opasitas tampilan bagian sangkar yang berada di belakang objek.
 * `Sisi cermin` - Dengan simetri, berganti sisi cermin sangkar mana yang ditampilkan dan bisa dipilih, dengan `Opasitas` tersendiri untuk sisi yang tersembunyi.
 * `Titik grid` - Titik sangkar mana yang bisa dipindahkan: seluruh kisi, permukaan dan titik pusat, atau hanya permukaan.
 * `Kekakuan` - Seberapa kaku deformasinya, dari halus (0%) sampai kaku dan linear (100%).
-* `Falloff` - Seberapa jauh deformasi memudar di luar sangkar.
+* `Penurunan` - Seberapa jauh deformasi memudar di luar sangkar.
 * `Sejajarkan` - Menyejajarkan sangkar dengan objek, atau dengan dunia.
 * `X`, `Y`, `Z` `Pembagian` - Jumlah sel sangkar di setiap sumbu. Tombol mode di sebelahnya mengatur hubungan ketiganya: `x = y = z` memakai jumlah yang sama di 3 sumbu, `Seragam` menjaga jarak antar-titik tetap sama di setiap sumbu, dan `Kustom` memungkinkan Anda mengatur setiap sumbu dengan bebas.
 
 #### Pengaturan Lattice {#lattice-settings}
 * `Kecepatan putar` - Opsi putar yang sama seperti pada alat [Pindah](#move-settings), dipakai saat menyeret titik-titik sangkar.
+
+### ![](/icons/tool_bend.webp) Tekuk {#bend}
+Menekuk objek mengikuti sebuah kurva. Objek membentang di antara kedua ujung kurva, dan mengikutinya saat Anda menggerakkan titik-titiknya. Sangat cocok untuk ekor, tentakel, tanduk, atau untuk melengkungkan ornamen yang lurus. Alat ini juga bekerja pada primitif, dan tekukannya tetap bisa diubah sampai Anda memvalidasinya.
+
+Menekuk biasanya dilakukan seperti ini:
+
+* Pilih sebuah objek dan ambil alat Tekuk. Sebuah kurva muncul di sepanjang objek.
+* Dengan `Aktifkan` mati, tempatkan kurva agar pas dengan objek. Objeknya belum bergerak.
+* Nyalakan `Aktifkan`, lalu gerakkan titik-titik kurva untuk menekuk objek.
+* Tekan `Finalisasi` jika hasilnya sudah sesuai.
+
+#### Bilah alat Tekuk {#bend-toolbar}
+
+* `Aktifkan` - Menekuk objek dengan kurva. Saat mati, kurva bergerak tanpa menekuk objek, sehingga Anda bisa menempatkannya terlebih dahulu.
+* `Snap` - Menempelkan kurva ke objek lain, dengan opsi `Snap` dan `Sesuaikan` yang sama seperti pada [Tabung](#tube-top-toolbar).
+* `Jenis kurva` - Cara kurva melewati titik-titiknya, lihat [jenis kurva](stroke.md#bezier).
+
+Selama `Aktifkan` mati:
+
+* `Setel ulang` - Mengembalikan kurva ke tempat bawaannya.
+* `Pas otomatis` - Meletakkan kurva di sepanjang bagian tengah objek.
+* `Pas permukaan` - Meletakkan kurva di sepanjang objek, mengikuti permukaannya.
+* `Medial` - Titik-titik yang Anda seret mendarat di bagian tengah objek di bawah penunjuk, bukan di permukaannya.
+
+Selama `Aktifkan` menyala:
+
+* `Finalisasi` - Menerapkan tekukan pada objek dan menghapus kurvanya.
+* `Setel ulang` - Menghapus tekukan.
+* ![](/icons/eye_open.webp) - Menampilkan atau menyembunyikan tekukan, untuk membandingkannya dengan bentuk asli.
+* `Balikkan kurva` - Menukar kedua ujung kurva. Ini tidak mengubah bentuknya.
+* `Radius` - Mengubah skala objek di sepanjang kurva: satu nilai untuk seluruh kurva, satu untuk setiap ujung, atau satu per titik.
+* `Putar` - Memuntir objek di sepanjang kurva, dengan pilihan yang sama.
+* `Kehalusan` - Seberapa halus bentuk mengikuti kurva. Nilai yang lebih rendah mengikuti setiap irisan dengan rapat untuk peruncingan dan penyempitan yang lebih tajam, nilai yang lebih tinggi berpadu lebih lembut.
+
+2 tombol terakhir tidak muncul untuk primitif:
+
+* `Topeng` - Bagian yang ditopeng tidak ikut menekuk.
+* `Sembunyi` - Bagian yang disembunyikan tidak ikut menekuk.
+
+### ![](/icons/tool_conform.webp) Sesuaikan {#conform}
+Seret sebuah objek ke objek lain, dan objek itu akan membungkusnya alih-alih menembusnya. Gunakan untuk mengepaskan pakaian, tali, baju zirah, atau perban pada karakter. Alat ini juga bekerja pada bidang datar dan permukaan terbuka lainnya. Jika sebuah [lapisan](layers.md#layers) dipilih, hasilnya masuk ke lapisan itu.
+
+Bilah alat kiri memilih cara Anda menggerakkan objek:
+
+* `Transformasi` - Menyeret objek secara langsung, seperti alat [Transformasi](#transform). Pegangan di sekelilingnya punya titik bulat untuk memutar, dan titik persegi untuk mengubah skala.
+* `Elastis` - Menarik sebagian objek dengan penurunan elastis, seperti alat [Elastis](#elastic).
+* `Gizmo` - Memindahkan, memutar, dan mengubah skala objek dengan gizmo.
+* `Penurunan` - Gizmo juga, tetapi efeknya memudar seiring jarak.
+
+#### Bilah alat Sesuaikan {#conform-toolbar}
+
+* `Finalisasi` - Menyelesaikan, dan mempertahankan bentuk saat ini.
+* `Snap` - (Hanya `Transformasi`) Objek mengikuti permukaan di bawah jari Anda, dan ikut berputar bersamanya.
+* `Bungkus` - Menarik mesh ke permukaan di dekatnya. Ketuk lagi untuk menariknya lebih rapat.
+* `Tarik` - Menarik bagian mesh yang berdekatan ke permukaan lain selama Anda menyeret. Pada 0%, mesh hanya bertabrakan, tanpa menempel.
+* `Kekakuan` - Seberapa kuat objek menahan deformasi. Naikkan untuk bagian yang keras seperti baju zirah, turunkan untuk kain.
+* `Detail` - Seberapa halus objek bisa berubah bentuk. Nilai yang lebih tinggi mengikuti bentuk yang lebih kecil, tetapi lebih lambat.
+* `Tabrakan diri` - Mencegah objek menembus dirinya sendiri.
+* `Topeng` - Bagian yang ditopeng tidak berubah bentuk.
+* `Sembunyi` - Bagian yang disembunyikan diabaikan.
+
+::: tip
+Pengaturannya berlaku untuk seretan Anda berikutnya. Jika objek tidak membungkus dengan cukup rapat, naikkan `Tarik` dan `Detail`, turunkan `Kekakuan`, lalu seret lagi atau ketuk `Bungkus`.
+:::
 
 ### ![](/icons/tool_view.webp) Tampilan {#view}
 "Alat" ini tidak melakukan apa-apa; ini hanyalah cara untuk melihat model tanpa mengubah adegan Anda.

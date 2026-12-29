@@ -33,31 +33,54 @@ Se você usa camadas como blendshapes/morph targets, há recursos extras de cama
 
 O título mostra o nome do objeto selecionado. As camadas não estão disponíveis em primitivas, então valide a primitiva antes.
 
-Toque em `Adicionar camada` para criar uma nova camada. `Combinar Camadas` mescla todas as camadas na malha base; o número ao lado do ícone indica quantas camadas existem.
-
-Cada camada tem um nome, um controle deslizante para a força/fator dela e botões de opções. Toque em uma camada para torná-la ativa: a escultura e a pintura vão para essa camada. Toque em `Base` para voltar a trabalhar na malha base.
-
-### ![](/icons/sort_right.webp) Expandir lista {#ui-expand-list}
-
-Por padrão, a lista de camadas mostra apenas a visibilidade, o modo de mistura e a força de cada camada, e a camada ativa aparece expandida com todos os controles. A seta à esquerda do título expande todos os controles de todas as camadas.
-
-![](/images/layers_expand.webp)
+Cada camada é uma única linha: o nome, um controle deslizante para a força/fator dela e alguns botões. Toque em uma camada para torná-la ativa: a escultura e a pintura vão para essa camada. Toque em `Base` para voltar a trabalhar na malha base.
 
 ### Opções {#options}
 
+Os ícones no topo do menu atuam na camada ativa. Eles ficam no lugar quando você rola uma lista longa:
+
+| Ação            | Ícone                           | Descrição                                           |
+| :-------------: | :-----------------------------: | :-------------------------------------------------  |
+| Adicionar       | ![](/icons/plus.webp)          | Cria uma nova camada. Se a camada ativa estiver em um [grupo](#groups), a nova vai para o mesmo grupo |
+| Apagar          | ![](/icons/trash.webp)         | Apaga a camada                                      |
+| Clonar          | ![](/icons/clone.webp)         | Duplica a camada                                    |
+| Renomear        | ![](/icons/pencil.webp)        | Edita o nome da camada                              |
+| Grupo           | ![](/icons/folder.webp)        | Coloca a camada em um novo [grupo](#groups)         |
+| Desagrupar      | ![](/icons/folder_remove.webp) | Remove o grupo da camada ativa. As camadas dele são mantidas |
+| Combinar abaixo | ![](/icons/merge_down.webp)    | Combina a camada com a camada de baixo (ou com a malha base) |
+| Combinar camadas | ![](/icons/merge.webp)        | Mescla todas as camadas na malha base               |
+
+Cada linha de camada tem os seus próprios botões:
+
 | Ação            | Ícone                        | Descrição                                           |
 | :-------------: | :--------------------------: | :-------------------------------------------------  |
-| Visível         | ![](/icons/eye_open.webp)   | Mostra/oculta a camada                              |
 | Mistura         | ![](/icons/opacity.webp)    | O modo de mistura no estilo do Photoshop. Os 4 ícones mostram os modos de Cor, Aspereza, Metalidade e Opacidade. |
-| Editar nome     | ![](/icons/pencil.webp)     | Edita o nome da camada                              |
-| Apagar          | ![](/icons/trash.webp)      | Apaga a camada                                      |
-| Duplicar        | ![](/icons/clone.webp)      | Duplica a camada                                    |
-| Combinar abaixo | ![](/icons/merge_down.webp) | Combina a camada com a camada de baixo (ou com a malha base) |
+| Visível         | ![](/icons/eye_open.webp)   | Mostra/oculta a camada                              |
 | Mais            | ![](/icons/more.webp)       | Opções em [Mais...](#more)                          |
 
-Quando uma camada não está expandida, `Editar nome`, `Apagar`, `Duplicar` e `Combinar abaixo` ficam no menu [Mais...](#more) dela.
-
 Para mover uma camada para outra posição na pilha, toque e segure no nome dela e depois arraste.
+
+### ![](/icons/sort_right.webp) Buscar e recolher {#ui-expand-list}
+
+O título tem 2 botões para as listas longas: a lupa filtra as camadas pelo nome, e a seta recolhe ou expande todos os [grupos](#groups) de uma vez.
+
+### ![](/icons/folder.webp) Grupos {#groups}
+
+Coloque camadas em um grupo para ocultá-las ou atenuá-las juntas. Selecione uma camada e toque em `Grupo` para criar um, depois toque e segure nas outras camadas e arraste-as para dentro.
+
+A linha do grupo funciona como a de uma camada: tem um nome, um olho para mostrar ou ocultar tudo o que está dentro e um controle deslizante. O controle multiplica a força das camadas dele, então uma camada a 100% em um grupo a 50% aparece com metade da força. Toque na seta ao lado do grupo para recolhê-lo.
+
+O botão de lixeira da linha do grupo apaga o grupo e todas as camadas dele. Para manter as camadas, use `Desagrupar`.
+
+### ![](/icons/link.webp) Exclusivo {#exclusive}
+
+O botão de vínculo na linha do grupo aparece quando o grupo tem pelo menos 2 camadas. Quando está ligado, as camadas do grupo dividem 100% entre si: aumentar uma diminui as outras, então juntas elas nunca passam de 100%. Uma linha une os controles vinculados.
+
+::: tip
+`Exclusivo` foi feito para misturar poses ou expressões faciais. Esculpa um sorriso e uma cara fechada em 2 camadas, agrupe-as e você pode passar de uma para a outra sem nunca somar as 2.
+
+A [primitiva Cabeça](scene.md#head) pode criar essas camadas para você, uma para cada pose salva.
+:::
 
 ### Base {#base}
 
@@ -69,7 +92,7 @@ O botão de 3 pontos da linha `Base` move a pintura da malha base para uma nova 
 
 ### ![](/icons/more.webp) Mais... {#more}
 
-O botão 'Mais...' mostra opções extras para a camada atual, em duas abas: os ajustes (ícone de engrenagem) e a extração (ícone de cubo).
+O botão 'Mais...' mostra opções extras para a camada, em duas abas: os ajustes (ícone de engrenagem) e a extração (ícone de cubo). A aba de ajustes também tem os botões `Renomear`, `Apagar`, `Clonar` e `Combinar abaixo`, para você usá-los em uma camada sem precisar selecioná-la antes.
 
 ![](/images/layers_more.webp) 
 
@@ -84,7 +107,7 @@ O deslocamento pode transformar uma camada de saliências em uma camada de cavid
 ![](/videos/layer_happysad.mp4)
 
 
-Uma camada simétrica pode ser clonada e depois separada em formas esquerda/direita com a ferramenta ApagCamada:
+Uma camada simétrica pode ser clonada e depois separada em formas esquerda/direita com a ferramenta [`ApagCamada`](tools.md#delete-layer):
 ![](/videos/layer_leftright.mp4)
 
 Camadas com fatores de deslocamento negativos podem ser seladas em camadas vazias para criar novas formas positivas.
@@ -141,6 +164,8 @@ O mais/menos ao lado deste valor define a direção da extrusão:
 
 Esta seção aparece quando a ação de fechamento é `Casca`.
 
+Escolha a forma das paredes: `Reto`, `Chanfro` para uma borda inclinada ou `Perfil` para desenhá-las com uma curva. Eles funcionam como os [Lados](tools.md#edge-loop-side) da extração de máscara.
+
 `Divisões da parede` define o número de divisões ao longo das laterais da casca. Com a opção `Auto` ligada, o Nomad calcula o número de loops de arestas para criar polígonos quadrados.
 
 #### Suavidade {#smoothness}
@@ -157,7 +182,7 @@ O botão `Avançado` na parte de baixo do menu aparece quando o objeto tem camad
 
 #### Manter detalhes das camadas superiores {#keep-top-layers-details}
 
-Garante que os pequenos detalhes das camadas superiores continuem visíveis quando você faz grandes mudanças nas camadas inferiores. Enquanto você esculpe, a deformação vinda das camadas superiores é ignorada, mas os detalhes delas continuam visíveis. Só funciona bem se essas camadas superiores tiverem detalhes relativamente pequenos.
+Garante que os pequenos detalhes das camadas superiores continuem visíveis quando você faz grandes mudanças nas camadas inferiores. Enquanto você esculpe, a deformação vinda das camadas superiores é ignorada, mas os detalhes delas continuam visíveis. Só funciona bem se essas camadas superiores tiverem detalhes relativamente pequenos. Ao ativar esta opção, o Nomad pede uma confirmação antes.
 
 Por padrão, se você esculpir pequenas rugas em uma camada e depois fizer grandes mudanças na camada base, as rugas se perdem. Ativar esta opção faz esses pequenos detalhes ficarem sempre por cima das grandes mudanças de baixo. No vídeo a seguir, veja como o detalhe da ruga é removido por padrão, mas continua visível quando 'Manter detalhes das camadas superiores' está ativado:
 

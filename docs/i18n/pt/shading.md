@@ -239,7 +239,7 @@ A cor da pintura é multiplicada pelo matcap, ou seja, se você tiver um matcap 
 
 Os artistas costumam preferir este modo para esculpir, porque ele permite se concentrar na forma e na própria geometria.
 
-Tocar na esfera abre um navegador de imagens. Você também pode adicionar o seu próprio matcap: em geral, qualquer foto, renderização ou até pintura de uma esfera, recortada bem justa em um quadrado, serve. Há muitas bibliotecas de matcaps na internet, e um bom recurso é a [biblioteca de matcaps nidorx](https://github.com/nidorx/matcaps).
+Tocar na esfera abre um navegador de imagens. Você também pode adicionar o seu próprio matcap: em geral, qualquer foto, renderização ou até pintura de uma esfera, recortada bem justa em um quadrado, serve. Os materiais do ZBrush (.zmt) também funcionam. Há muitas bibliotecas de matcaps na internet, e um bom recurso é a [biblioteca de matcaps nidorx](https://github.com/nidorx/matcaps).
 
 ### Usar MatCap global {#matcap-global}
 

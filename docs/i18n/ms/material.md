@@ -56,7 +56,7 @@ Mod pencampuran boleh menyebabkan kelipan dan objek muncul-hilang pada bentuk ya
 Anda boleh menjadikan mesh anda separa lut sinar dengan bahan ini. Ia serupa dengan bahan pencampuran, tetapi sementara pencampuran bercampur dengan persekitarannya, penambahan sentiasa lebih terang daripada objek di belakangnya; sesuai untuk kesan terang seperti sinaran cahaya, api dan letupan.
 
 Anda boleh menetapkan nilai kelegapan melebihi 1, yang bermakna objek akan menjadi lebih terang.  
-Ini berguna jika anda mahu menggunakan [pemekaran](postprocess.md#bloom) dan parameter `Ambang` supaya hanya objek ini bercahaya seperti objek pancaran.
+Ini berguna jika anda mahu menggunakan [bloom](postprocess.md#bloom) dan parameter `Ambang` supaya hanya objek ini bercahaya seperti objek pancaran.
 
 Mod ini cenderung mempunyai kurang artifak berbanding [Pencampuran](#blending) (kelutsinaran bebas susunan).
 
@@ -69,7 +69,7 @@ Anda boleh menggunakan butang `Cat berkilat` untuk mengecat semula model anda de
 
 Terdapat 2 kekasaran berbeza yang terlibat: satu mengawal tahap kekaburan pantulan pada permukaan, dan satu lagi mengawal bahagian dalam (pembiasan).  
 Walau bagaimanapun, oleh sebab Nomad hanya mempunyai satu saluran kekasaran cat, kekasaran dalaman dan luaran akan berkongsi nilai yang sama.  
-Untuk mendapatkan nilai yang berbeza (contohnya lolipop dengan permukaan tajam tetapi bahagian dalam yang kabur), gunakan peluncur `Permukaan` dan `Dalaman` di bawah `Gantikan kekasaran` untuk menggantikan kekasaran yang dicat.
+Untuk mendapatkan nilai yang berbeza (contohnya lolipop dengan permukaan tajam tetapi bahagian dalam yang kabur), gunakan peluncur `Permukaan` dan `Dalaman` untuk menggantikan kekasaran yang dicat. Kedua-duanya terletak di bawah tajuk `Kilauan | Kekasaran`: nilai rendah berkilat, nilai tinggi kasar.
 
 ![](/videos/refraction.mp4)
 
@@ -87,7 +87,7 @@ Menjadikan objek separa lut sinar dengan membuang sebahagian piksel secara rawak
 
 Menjadikan objek tidak kelihatan, dan hanya menerima bayang daripada lampu. Berguna untuk menggabungkan hasil pemaparan Nomad dengan imej lain, biasanya pada satah. Petak warna menetapkan warna bayang.
 
-Mesti ada lampu yang menghasilkan bayang dalam adegan; jika tidak, penangkap bayang tidak melakukan apa-apa. Butang `Kemetalan → 0%` dan `Kemetalan → 100%` mengecat semula objek: apabila logam sepenuhnya, penangkap bayang juga boleh memantulkan adegan apabila pemprosesan pasca [Pantulan (SSR)](postprocess.md#reflection-ssr) didayakan.
+Ia memerlukan mod shading PBR, dan mesti ada lampu yang menghasilkan bayang dalam adegan; jika tidak, penangkap bayang tidak melakukan apa-apa. Butang `Kemetalan → 0%` dan `Kemetalan → 100%` mengecat semula objek: apabila logam sepenuhnya, penangkap bayang juga boleh memantulkan adegan apabila pemprosesan pasca [Pantulan (SSR)](postprocess.md#reflection-ssr) didayakan.
 
 ::: tip
 
@@ -166,7 +166,7 @@ Peluncur pada setiap baris menetapkan sejauh mana teksturnya digunakan, daripada
 
 `Sesaran` menetapkan sejauh mana peta sesaran menolak permukaan. Butang `Gunakan` menggerakkan verteks mengikut sesaran, kemudian membuang peta itu. Hasilnya dimasukkan ke dalam lapisan aktif.
 
-Butang palet di sebelah tajuk membuka pratetap bahan dalam menu [cat](painting.md): ketuk salah satu untuk menyalin teksturnya ke objek. Pada desktop, imej yang diimport disegerakkan dengan fail asalnya apabila anda kembali ke Nomad, dan butang segerak di sebelah tajuk memuatkannya semula.
+Butang palet di sebelah tajuk membuka pratetap bahan dalam menu [cat](painting.md#material-presets): ketuk salah satu untuk menggunakannya pada objek yang dipilih. Pratetap yang disimpan dari sini memuatkan keseluruhan bahan objek (jenis bahan, tetapan dan tekstur), jadi anda boleh menggunakannya semula pada objek lain. Tekstur pancaran tidak disertakan. Pada desktop, imej yang diimport disegerakkan dengan fail asalnya apabila anda kembali ke Nomad, dan butang segerak di sebelah tajuk memuatkannya semula.
 
 Mengklik slot tekstur akan memaparkan pemilih. Selepas tekstur ditetapkan kepada slot bahan, mengklik sekali lagi akan memaparkan panel tekstur:
 
@@ -174,7 +174,7 @@ Mengklik slot tekstur akan memaparkan pemilih. Selepas tekstur ditetapkan kepada
 
 ![](/images/material_texture_panel.webp)
 
-Panel ini menunjukkan saiz imej dan pratonton tekstur.
+Panel ini menunjukkan saiz imej dan pratonton tekstur. Tiga butang di atas pratonton menentukan apa yang dipaparkannya: imej itu sendiri, imej dengan [Transformasi](#transform) digunakan, atau bentuk 3d dengan bahan itu. Seret bentuk 3d untuk memutarnya.
 
 ### ![](/icons/open.webp) Buka {#open}
 Pilih tekstur lain. Pada desktop, `Teroka` menunjukkan fail imej dalam pelayar fail anda.

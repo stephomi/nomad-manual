@@ -20,7 +20,7 @@ Menu topologi Nomad mempunyai beberapa tab, dalam dua baris:
 | Kaedah                                | Ikon                         | Penerangan                                                       |
 | :-----------------------------------: | :--------------------------: | :--------------------------------------------------------------: |
 | [Multiresolusi](#multiresolution)     | ![](/icons/multires.webp)   | Sunting beberapa tahap perincian menggunakan pembahagian          |
-| [Remes voxel](#voxel-remesher)        | ![](/icons/voxel.webp)      | Kira semula topologi baharu dengan ketumpatan seragam             |
+| [Remesh voxel](#voxel-remesher)        | ![](/icons/voxel.webp)      | Kira semula topologi baharu dengan ketumpatan seragam             |
 | [Topologi dinamik](#dynamic-topology) | ![](/icons/dynamic.webp)    | Tambah/buang muka secara setempat dalam masa nyata semasa mengukir atau mengecat |
 | [Pelbagai](#misc)                     | ![](/icons/topo_extra.webp) | Tutup lubang, paksa manifold dan tukar kepada triplanar           |
 | [Primitif](#primitive)                | ![](/icons/dot.webp)        | Pilihan primitif                                                  |
@@ -60,7 +60,7 @@ Satu aspek penting multiresolusi ialah anda boleh kembali ke resolusi yang lebih
 ::: warning
 Jika anda menggunakan alat yang mengubah topologi objek anda, anda akan kehilangan semua resolusi lain objek tersebut!
 Anda sepatutnya sentiasa menerima amaran jika ini akan berlaku, contohnya apabila anda menggunakan:
-- [Remes voxel](#voxel-remesher)
+- [Remesh voxel](#voxel-remesher)
 - [Topologi dinamik](#dynamic-topology)
 - [alat Potong (Trim)](tools.md#trim)
 - [alat Pisahkan](tools.md#split)
@@ -70,7 +70,7 @@ Anda sepatutnya sentiasa menerima amaran jika ini akan berlaku, contohnya apabil
 ### Peluncur multiresolusi {#multiresolution-slider}
 Peluncur ini menunjukkan bilangan tahap pembahagian dalam objek semasa. Jika terdapat 6 bar menegak, terdapat 6 tahap pembahagian. Bulatan menunjukkan tahap pembahagian yang sedang dipaparkan.
 
-Ikon kecil di atas peluncur menunjukkan pilihan (`Kunci tahap 0`, `Linear`, `Sempadan tajam`, `Simpan segitiga`) yang digunakan bagi setiap tahap.
+Ikon kecil di atas peluncur menunjukkan pilihan (`Kunci tahap 0`, `Linear`, `Sempadan tajam`, `Kekalkan segitiga`) yang digunakan bagi setiap tahap.
 
 ### Terbalikkan {#reverse}
 Apabila berada pada tahap pembahagian terendah, butang terbalikkan akan cuba mencipta tahap di bawah tahap semasa. Perhatikan bahawa ini biasanya hanya boleh berlaku jika objek itu pada asalnya dicipta dengan pembahagian, contohnya dalam Nomad atau dalam aplikasi 3d lain yang menyokong permukaan pembahagian multiresolusi.
@@ -99,7 +99,7 @@ Bahagikan mesh tanpa menggunakan sebarang pelicinan.
 ### ![](/icons/group.webp) Sempadan tajam {#sharp-border}
 Jika objek anda mempunyai kumpulan muka, mendayakan pilihan ini akan mengekalkan ketajaman sempadan kumpulan muka. Ini boleh ditetapkan pada setiap tahap pembahagian (peluncur pembahagian akan memaparkan ikon kecil di atas tahap tersebut untuk menunjukkannya).
 
-### ![](/icons/triangle.webp) Simpan segitiga {#keep-triangles}
+### ![](/icons/triangle.webp) Kekalkan segitiga {#keep-triangles}
 Kebanyakan sistem permukaan pembahagian standard akan cuba menukar semua poligon kepada kuad semasa operasi pembahagian. Suis ini memaksa pembahagian menggunakan segi tiga sebaliknya.
 
 ::: tip
@@ -115,18 +115,18 @@ Paparkan tahap tertinggi dengan semua perinciannya semasa anda mengukir pada tah
 Apabila [Kerangka dawai](settings.md#wireframe) dihidupkan, hanya paparkan kerangka dawai tahap terendah. Kerangka dawai yang padat pada tahap tinggi boleh melindungi bentuk.
 
 
-## ![](/icons/voxel.webp) Remes voxel {#voxel-remesher}
+## ![](/icons/voxel.webp) Remesh voxel {#voxel-remesher}
 ![](/images/topology_voxel_menu.webp)
-Apabila menggunakan `Remes voxel`, topologi keseluruhan mesh akan dipaksa mempunyai resolusi seragam, bermakna semua poligon mempunyai saiz yang lebih kurang sama. Ini sangat berguna apabila anda tidak mahu memikirkan topologi dan hanya mahu mengukir secara bebas.
+Apabila menggunakan `Remesh voxel`, topologi keseluruhan mesh akan dipaksa mempunyai resolusi seragam, bermakna semua poligon mempunyai saiz yang lebih kurang sama. Ini sangat berguna apabila anda tidak mahu memikirkan topologi dan hanya mahu mengukir secara bebas.
 
-Aliran kerja mengukir yang biasa boleh bermula dengan menggunakan `Remes voxel` untuk membina bentuk kasar dengan resolusi rendah.
+Aliran kerja mengukir yang biasa boleh bermula dengan menggunakan `Remesh voxel` untuk membina bentuk kasar dengan resolusi rendah.
 Hanya tekan butang *Remesh* sekali-sekala apabila anda terlalu meregangkan mesh, untuk mengelakkan herotan yang berlebihan.
 
 ![](/videos/voxel_remesher.mp4)
 
 
 ::: tip Voxel?
-Seperti yang dinyatakan di atas, Nomad ialah perisian berasaskan poligon, tetapi `Remes voxel` ialah satu pengecualian di mana pendekatan lain digunakan (buat sementara) untuk melakukan remesh.
+Seperti yang dinyatakan di atas, Nomad ialah perisian berasaskan poligon, tetapi `Remesh voxel` ialah satu pengecualian di mana pendekatan lain digunakan (buat sementara) untuk melakukan remesh.
 
 Satu perbezaan besar ialah pendekatan voxel tidak menerima persilangan diri, jadi persilangan ini akan diselesaikan.
 Ia juga tidak menyokong mesh yang mempunyai lubang.
@@ -148,9 +148,9 @@ Cipta tahap multiresolusi yang lebih rendah untuk remesh voxel. Jika anda menggu
 
 Ia juga lebih pantas dan menggunakan kurang memori pada resolusi tinggi. Tetapi dengan resolusi rendah dan banyak tahap, anda akan kehilangan perincian.
 
-::: tip Petua: Bina multiresolusi dan pelicinan stabil
+::: tip Petua: Bina multiresolusi dan pelicinan seragam
 
-Pilihan ini kadangkala boleh menyebabkan 'gelung' dalam geometri yang sukar dilicinkan, sehingga menghasilkan bintil-bintil kecil. Jika ini berlaku, dayakan 'Melicinkan stabil' dalam pilihan alat lancar.
+Pilihan ini kadangkala boleh menyebabkan 'gelung' dalam geometri yang sukar dilicinkan, sehingga menghasilkan bintil-bintil kecil. Jika ini berlaku, dayakan `Pelicinan seragam` dalam pilihan alat [Lancar](tools.md#smooth).
 
 :::
 
@@ -220,7 +220,7 @@ Dengan cara itu, jika anda mengukir perincian yang sangat kecil atau membuat sap
 ### ![](/icons/pressure.webp) Guna tekanan pada jejari {#use-pressure-on-radius}
 Hanya relevan jika `Jejari` diaktifkan. Apabila didayakan, tahap perincian akan sentiasa mencerminkan saiz berus, walaupun saiz berus dipengaruhi oleh tekanan pensel.
 
-### Guna jatuhan strok {#use-stroke-falloff}
+### Guna pengurangan strok {#use-stroke-falloff}
 
 Turut sertakan lengkung pengurangan berus dan alpha dalam pengiraan DynTopo.
 
@@ -243,7 +243,7 @@ Letakkan titik pada permukaan licin yang mengikut kelengkungan di sekelilingnya,
 Resolusi yang digunakan untuk operasi remesh. Jika DynTopo dalam mod 'Tetap', ia akan menjadi nilai yang sama dengan peluncur Perincian di bahagian atas menu ini. Penitis mengambil perincian daripada ketumpatan mesh di tempat yang anda ketuk.
 
 ### Remesh {#dyn-remesh}
-Laksanakan remesh global menggunakan algoritma DynTopo. Biasanya anda sepatutnya menggunakan [Remes voxel](#voxel-remesher) untuk remesh penuh.
+Laksanakan remesh global menggunakan algoritma DynTopo. Biasanya anda sepatutnya menggunakan [Remesh voxel](#voxel-remesher) untuk remesh penuh.
 
 Namun, satu kelebihannya berbanding voxel ialah mesh tidak perlu tertutup, dan kawasan bertopeng akan dilindungi, jadi anda mempunyai kawalan yang lebih baik ke atas tempat untuk meletakkan lebih banyak atau kurang ketumpatan.
 
@@ -264,7 +264,7 @@ Jika objek anda mempunyai lubang, anda boleh mengisinya.
 ![](/videos/hole_filling.mp4)
 
 ::: tip
-Apabila anda menjalankan Remes voxel, semua lubang ditutup secara automatik, sama ada anda menggunakannya pada 1 atau beberapa mesh.
+Apabila anda menjalankan Remesh voxel, semua lubang ditutup secara automatik, sama ada anda menggunakannya pada 1 atau beberapa mesh.
 :::
 
 #### Tutup lubang {#close-holes}
@@ -663,6 +663,6 @@ Elakkan DynTopo pada satah, kerana ia merosakkan UV-nya dan cop akan menjadi her
 :::
 
 ## ![](/icons/dot.webp) Primitif {#primitive}
-Parameter bagi primitif yang dipilih. Kebanyakannya juga tersedia daripada butang `…` pada bar alat ruang pandang primitif.
+Parameter bagi primitif yang dipilih. Butang `…` pada bar alat ruang pandang primitif membuka versi yang lebih ringkas, dengan pilihan yang tidak terdapat pada bar alat dan pemegang.
 
 ![](/images/topology_primitive_screenshot.webp)

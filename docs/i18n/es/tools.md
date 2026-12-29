@@ -23,7 +23,7 @@ Las herramientas de Nomad tienen un código de colores en la caja de herramienta
 * <span class=stamp>**Herramientas de sello**</span> (Sello, VDM)
 * <span class=selection>**Herramientas basadas en selección**</span>, en las que primero se dibuja una máscara 2d y luego se aplica una operación (Recortar, Dividir, Proyectar)
 * <span class=creation>**Herramientas de creación**</span> (Tubo, Torno, Insertar)
-* <span class=transform>**Herramientas de transformación**</span> (Transformar, Gizmo, Organizar, Enrejado)
+* <span class=transform>**Herramientas de transformación**</span> (Transformar, Gizmo, Organizar, Enrejado, Curvar, Conformar)
 * <span class=misc>**Herramientas varias**</span> (Grupo de caras, Ocultar)
 * <span class=view>**Herramientas de vista**</span> (Vista, Medir, Seleccionar)
 
@@ -66,9 +66,13 @@ Pulsa el botón de forma de la barra de herramientas de la izquierda (muestra la
 * `Curva` - (Solo Proyectar) - Una curva a mano alzada para la proyección
 * `Ruta` - (Solo Proyectar) - Una curva definida por puntos. Consulta [Edición de formas](#shape-editing) más abajo para saber más.
 * `Línea` - Arrastra una línea para definir un corte plano. Por defecto actúa sobre la malla de inmediato; cambia la opción `Editar` si no quieres que sea así (mantén pulsado o desliza sobre el icono de la línea)
-* `Banda` - Una franja entre dos guías paralelas, con un degradado que la atraviesa. `Extender` mantiene el valor completo más allá de la guía lejana en lugar de detenerse en la banda, y `Invertir` cambia la guía desde la que empieza el degradado.
+* `Banda` - Una franja entre dos guías paralelas, con un degradado que la atraviesa. `Invertir` cambia la guía desde la que empieza el degradado, y `Extender` define qué pasa más allá de las guías:
+    * `Extender: no` - Se detiene en la banda.
+    * `Extender: un lado` - El lado lejano recibe el valor completo.
+    * `Extender: ambos` - El lado cercano también continúa, con el valor del principio del degradado.
 * `Rect` - Arrastra una línea diagonal que define las esquinas de un rectángulo. Mantén pulsado o desliza para mostrar la opción `Editar`, `Cuadrado` para forzar un cuadrado y `Centrado` para que el primer clic sea el centro del rectángulo.
 * `Elipse` - Arrastra una línea diagonal que define el tamaño de una elipse. Mantén pulsado o desliza para mostrar la opción `Editar`, `Círculo` para forzar un círculo y `Centrado` para que el primer clic sea el centro de la elipse.
+* `Forma` - Arrastra para colocar una forma de tu biblioteca de formas. La barra de herramientas de la parte superior de la vista muestra la forma actual; tócala para elegir otra. Es la misma biblioteca que la de la primitiva [Forma](scene.md#shape), así que puedes importar tus propios archivos SVG.
 * `Voltear` - Invierte la máscara de la forma, o la dirección de la herramienta Proyectar.
 
 La mayoría de las herramientas tienen una opción `Editar` que decide qué pasa cuando terminas de dibujar la forma:
@@ -84,6 +88,17 @@ La edición de polígonos y la de curvas funcionan de forma parecida:
 * Toca y arrastra sobre los tramos de curva o de línea para crear puntos nuevos.
 * Para borrar un punto, arrástralo sobre su vecino hasta que se ponga rojo.
 * El icono de la papelera, en la esquina del icono del polígono o de la ruta, borra la forma.
+
+Mientras una forma está pendiente de validar, una barra de herramientas en la parte superior de la vista tiene más opciones, que dependen de la forma:
+
+* Biblioteca de formas - Sustituye la forma por una de tu biblioteca.
+* `Editar` - Abre la forma en el [editor de formas](scene.md#shape-editor).
+* Tipo de curva - Cómo pasa la curva por sus puntos, consulta los [tipos de curva](stroke.md#bezier).
+* `Pantalla` - Fija la forma a la pantalla, para que puedas mover la cámara por detrás.
+* `Mover` / `Rotar` / `Escala` - Qué puede cambiar al arrastrar la forma con 1 o 2 dedos. Por ejemplo, desactiva `Escala` para rotar una forma sin cambiar su tamaño.
+* `Desplazamiento` - Expande o encoge la forma por igual a lo largo de su contorno.
+* `Banda` - Convierte el contorno en una franja de este ancho. Con 0, se rellena toda la forma.
+* `Unión` - Las esquinas del desplazamiento: un valor negativo las bisela, 0 las mantiene vivas y un valor positivo las redondea.
 
 ### Menú de configuración {#settings-menu}
 
@@ -101,6 +116,7 @@ Muchas herramientas tienen ajustes adicionales en el menú `Herramienta`, en el 
 | ![](/icons/tool_inflate.webp) <br> [Inflar](#inflate)  | ![](/icons/tool_nudge.webp)   <br> [Desplazar](#nudge) | ![](/icons/tool_stamp.webp)      <br> [Sello](#stamp)            | [VDM](#vdm)                                                  | ![](/icons/tool_clearLayer.webp) <br> [Eli. capa](#delete-layer) | ![](/icons/tool_tube.webp)    <br> [Tubo](#tube)       |
 | ![](/icons/tool_lathe.webp)   <br> [Torno](#lathe)     | ![](/icons/tool_insert.webp)  <br> [Insertar](#insert) | ![](/icons/tool_transform.webp)  <br> [Transformar](#transform)  | ![](/icons/tool_gizmo.webp)     <br> [Gizmo](#gizmo)         | ![](/icons/tool_faceGroup.webp) <br> [Grupo de caras](#facegroup) | ![](/icons/tool_hide.webp)    <br> [Ocultar](#hide)    |
 | ![](/icons/tool_measure.webp) <br> [Medir](#measure)   | [Organizar](#arrange)                                    | ![](/icons/tool_remesh.webp)     <br> [Quad Remesher](#quad-remesher) | ![](/icons/tool_select.webp)    <br> [Seleccionar](#select)  | ![](/icons/tool_lattice.webp)   <br> [Enrejado](#lattice)    | ![](/icons/tool_view.webp)    <br> [Vista](#view)      |
+| ![](/icons/tool_bend.webp)    <br> [Curvar](#bend)     | ![](/icons/tool_conform.webp) <br> [Conformar](#conform) |                                                                   |                                                         |                                                         |                                                                     |
 
 ------
 
@@ -113,6 +129,10 @@ La herramienta Arcilla sirve para ir construyendo tu escultura. `Sub` quita mate
 El pincel estándar. `Sub` quita material.
 
 ![](/videos/tool_brush.mp4)
+
+#### Configuración de Brocha {#brush-settings}
+
+* `Limitar al radio` - Los vértices nunca se mueven más allá del radio del pincel, así que una intensidad alta no puede dejar picos. Desactívalo para un efecto más fuerte.
 
 ### ![](/icons/tool_move.webp) Mover {#move}
 La zona bajo el pincel se queda pegada a él, lo que permite una deformación elástica. La selección se mantiene durante el movimiento: si alejas el pincel y luego lo devuelves a donde empezaste, no verás ninguna deformación.
@@ -174,10 +194,10 @@ El modo Sub es `Relajar`, que solo suaviza la malla de alambre pero intenta cons
 * `Relajar` - Suaviza los bordes de los grupos de caras. Usa una intensidad superior al 100 % para suavizar los bordes rápidamente. `Automático` suaviza solo si la vista previa de grupos de caras está activada, `No` lo desactiva y `Sí` lo activa. 
 
 ##### Vértice {#vertex}
-* `Conservar volumen` - Suaviza sin encoger la superficie, para que suavizar una y otra vez no desinfle tus formas. El botón del engranaje que tiene al lado guarda las cantidades de `Encoger` e `Inflar` que se usan para ello.
+* `Conservar volumen` - Suaviza sin encoger la superficie, para que suavizar una y otra vez no desinfle tus formas.
 * `Conservar bordes` - En mallas con bordes abiertos, por ejemplo un plano, es posible que las esquinas se suavicen hasta desaparecer. Con esta opción activada, los vértices del borde de la malla se quedan quietos.
-* `Suavizado estable` - Intenta que el suavizado no dependa de la topología. Funciona mejor con densidades de topología variables y con una intensidad de suavizado alta.
 * `Relajar` - Lo mismo que el modo alternativo Relajar de la barra de herramientas de la izquierda.
+* `Suavizado uniforme` - Adapta el suavizado al tamaño local de los polígonos, para que las zonas poco densas no se suavicen más rápido que las densas. Funciona mejor con densidades de topología variables y con una intensidad de suavizado alta.
 
 ##### Pintura {#painting}
 * `Suavizado de pantalla` - Usa esta opción para obtener un suavizado independiente de la topología, incluso con muchos polígonos. `Automático`, `No` o `Sí`.
@@ -199,6 +219,8 @@ Igual que las selecciones en los programas de pintura 2d, las máscaras se puede
 A diferencia de los programas de pintura 2d, también se pueden crear a partir de grupos de caras, y las máscaras sirven para crear geometría nueva con operaciones de tipo extrusión o extracción. 
 
 ![](/videos/tool_mask1.mp4)
+
+Cuando enmascaras con una forma que sigue siendo editable, la opción `Vista previa` de la ventana emergente de formas muestra la máscara sobre la malla mientras ajustas la forma. Valídala para conservar la máscara.
 
  En la parte superior de la vista aparece una barra de herramientas con controles adicionales. 
 
@@ -277,6 +299,7 @@ Si está activa, suaviza la forma extraída; funciona mejor con muchos polígono
 * `Recto` - Paredes lisas a los lados de la forma extraída.
 * `Bisel` - (Solo Extraer con `Carcasa`) Un borde inclinado en el canto delantero. `Bisel` define su ancho, en % de `Altura` o en unidades del mundo (el botón de al lado cambia entre ambos), `Divisiones del bisel` lo subdivide (`Automático` por defecto), y una curva te permite dar forma a su perfil.
 * `Perfil` - Da forma a las paredes con una curva de perfil, con un `Ancho` en % de `Altura` o en unidades del mundo.
+* `Esquinas` - (`Bisel` y `Perfil`) El pequeño botón junto al ancho mantiene vivas las esquinas del contorno a lo largo del borde, en lugar de redondearlas.
 * `Máscara` - La altura sigue a la máscara: las partes desenfocadas de la máscara tienen menos altura, lo que permite formas suaves y de altura variable.
 * `Divisiones de pared` - El número de bucles de aristas en los lados. Con `Automático`, Nomad elige el número de divisiones que da polígonos cuadrados acordes con los polígonos de la zona enmascarada.
 
@@ -295,6 +318,13 @@ Aplica color y propiedades de material. Para saber más sobre los materiales, vi
 El modo Sub es `Borrar`, y quita la pintura.
 
 Además de los trazos de pincel, Pintar también puede rellenar formas (`Lazo`, `Rect`, `Banda`...); consulta [Controles de selección](#selection-controls).
+
+#### Degradado de pintura {#paint-gradient}
+Con las formas, la pintura puede cambiar a lo largo de la forma. La ventana emergente de trazo tiene:
+
+* `Degradado` - Una curva que define cómo se desvanece la pintura a lo largo de la forma. Con `Banda`, puedes reflejar la curva respecto al centro: editas una mitad y la otra la sigue.
+* `Material final` - Mezcla hacia un segundo material, en lugar de desvanecerse. El botón junto al título copia en él tu material de pintura actual.
+* `Extender` - Sigue más allá del contorno: la superficie que rodea la forma recibe el material final.
 
 #### Configuración de Pintar {#paint-settings}
 * `Filtrado de capas` - Funciona como el bloqueo de transparencia de capa de Photoshop o Procreate. Si pintas en una capa con esta opción activada, solo puedes modificar donde ya hay pintura; las zonas sin pintar quedan protegidas. Solo está disponible cuando hay una capa seleccionada.
@@ -404,7 +434,7 @@ Con `Rellenar`:
 ### ![](/icons/tool_split.webp) Dividir {#split}
 Parecida a la herramienta [Recortar](#trim), salvo que, mientras Recortar descarta la selección, Dividir la conserva como un objeto nuevo.
 
-El modo Sub es `Dividir`: cada trozo se conserva como su propio objeto, de modo que las formas que se solapan (por ejemplo con simetría) se cortan en piezas separadas en lugar de unirse en una sola.
+El modo Sub es `Dividir`: cada trozo se conserva como su propio objeto, de modo que las formas que se solapan (por ejemplo con simetría) se cortan en piezas separadas en lugar de unirse en una sola. Solo está disponible con la simetría activada.
 
 #### Configuración de Dividir {#split-settings}
 
@@ -470,7 +500,7 @@ El modo Sub es `Pliegue`, y empuja un pliegue de material a lo largo del trazo: 
 
 Haz clic y arrastra para elevar una zona de la escultura con la forma del alfa seleccionado.
 
-Es simplemente la [herramienta Brocha](#brush) con el tipo de trazo `Bloqueo + radio`. 
+Es simplemente la [herramienta Brocha](#brush) con el [tipo de trazo](stroke.md#stroke) `Radio anclado`. 
 
 `Sub` hunde el sello en lugar de sacarlo de la superficie.
 
@@ -479,8 +509,8 @@ Sello suele funcionar mejor con geometría de alta resolución. Si buscas en int
 
 Los dos modos de trazo sirven para cosas distintas. 
 
-* `Bloqueo + radio` tiene una *altura* fija, y al arrastrar ajustas el ancho y la rotación del sello. Va bien para texturas de piel, que necesitan la misma profundidad/altura pero distintas rotaciones y escalas para disimular los patrones repetidos.
-* `Bloqueo + intensidad` tiene un *ancho* fijo, y al arrastrar ajustas la rotación y la altura del sello. Va bien para remaches, que deben tener todos el mismo tamaño pero distintas rotaciones y alturas. 
+* `Radio anclado` tiene una *altura* fija, y al arrastrar ajustas el ancho y la rotación del sello. Va bien para texturas de piel, que necesitan la misma profundidad/altura pero distintas rotaciones y escalas para disimular los patrones repetidos.
+* `Intensidad anclada` tiene un *ancho* fijo, y al arrastrar ajustas la rotación y la altura del sello. Va bien para remaches, que deben tener todos el mismo tamaño pero distintas rotaciones y alturas. 
 
 :::
 
@@ -488,7 +518,7 @@ Los dos modos de trazo sirven para cosas distintas.
 
 ### ![](/icons/tool_vdm.webp) VDM {#vdm}
 
-Estampa un mapa de desplazamiento vectorial (VDM). A diferencia de un alfa, que solo puede empujar la superficie hacia arriba o hacia abajo, un VDM guarda una forma 3d completa, así que puede estampar salientes como orejas, cuernos u hojas enroscadas. Funciona como [Sello](#stamp), con los mismos modos de trazo `Bloqueo + radio` y `Bloqueo + intensidad`.
+Estampa un mapa de desplazamiento vectorial (VDM). A diferencia de un alfa, que solo puede empujar la superficie hacia arriba o hacia abajo, un VDM guarda una forma 3d completa, así que puede estampar salientes como orejas, cuernos u hojas enroscadas. Funciona como [Sello](#stamp), con los mismos modos de trazo `Radio anclado` e `Intensidad anclada`.
 
 `Sub` (`Invertir`) invierte la profundidad del sello, para hundirlo en la superficie como un molde.
 
@@ -503,6 +533,9 @@ El botón `Crear` de la barra de herramientas de la izquierda te permite hacer t
 Evita DynTopo al esculpir un plano VDM: daña las UV del plano y deforma el sello. Mantén también la escultura lejos del borde del plano, o el sello mostrará un borde duro.
 :::
 
+#### Configuración de VDM {#vdm-settings}
+
+* `Mezcla` - Con cuánta suavidad se fusionan los sellos que se solapan en la [capa](layers.md#layers) activa. 0 % mantiene una unión marcada; los valores más altos suavizan la transición.
 
 ### ![](/icons/tool_clearLayer.webp) Eliminar capa {#delete-layer}
 Esta herramienta restablece las capas localmente; necesitas una capa activa o no pasará nada. Borra los datos esculpidos de la capa, y también su pintura cuando la pintura está activada.
@@ -528,6 +561,7 @@ La barra de herramientas de la izquierda tiene estas opciones:
 
 * `Sincronizar` - Si el tubo actual está instanciado y hay nodos hijos del tubo que difieren entre las instancias, esto los vuelve a sincronizar.
 * `Ajustar` - Si está activo, los modos curva y ruta se ajustan a otros objetos mientras dibujas. Si está inactivo, el primer punto se ajusta y el resto del tubo se dibuja a esa profundidad.
+* `Conformar` - Con cuánta precisión sigue el tubo la superficie al ajustarse. Los valores bajos ignoran los bultos pequeños.
 * `Desplazamiento` - Define la profundidad del ajuste: con 0 % el centro de la sección del tubo se ajusta a la superficie, los valores positivos lo elevan sobre la superficie y los negativos lo hunden. 100 % equivale al radio del tubo.
 * `Vista` - Ningún modo de dibujo, para que puedas mover la cámara libremente.
 * `Curva` - Dibuja un tubo a mano alzada. Tiene un pequeño menú desplegable:
@@ -548,16 +582,28 @@ Cuando hay un tubo seleccionado, aparece en la parte superior de la vista una ba
 * `Validar` - Convierte el tubo en polígonos normales para poder esculpirlo.
 * `Editar` - Muestra los puntos de la curva para poder manipularlos
 * `Espejo` - Añade un repetidor espejo como padre de esta curva
-* `Ajustar` - Ajusta los puntos de la curva a las superficies cercanas
+* `Ajustar` - Ajusta la curva a las superficies cercanas. La ventana emergente define qué hace la curva entre sus puntos:
+    * `Puntos` - Solo los puntos de control se ajustan a la superficie.
+    * `Normal` - Toda la curva se queda sobre la superficie, empujada hacia ella a lo largo de la normal de la superficie.
+    * `Vista` - Toda la curva se queda sobre la superficie, empujada hacia ella en la dirección desde la que mirabas al dibujarla.
+    * `Sección` - La curva se convierte en un anillo alrededor de la forma, cortado a través de sus dos puntos.
+* `Conformar` - Con `Ajustar`, con cuánta precisión sigue la curva la superficie. Los valores bajos ignoran los bultos pequeños.
 * `Cerrado` - Une el principio y el final de la curva para formar un bucle
-* `B-spline` - Alterna entre la interpolación Catmull-Rom y B-spline.
+* `Tipo de curva` - Cómo pasa la curva por sus puntos: `Catmull-Rom`, `B-spline`, `Bisel` o `Bézier`, consulta los [tipos de curva](stroke.md#bezier).
 * `Tapa` - Alterna entre tapas en los dos extremos del tubo, solo al principio o al final, o sin tapas.
 * `Agujero` - Da grosor al tubo y lo convierte en una tubería. Alterna entre un agujero en los dos extremos, solo en el final, o sin agujeros. 
 * `Radio` - Alterna entre un radio uniforme, un radio al principio y al final, o un radio por punto de curva. Se editan con los tiradores naranjas de la curva.
 * `Torsión` - Alterna entre sin torsión, una torsión uniforme, una torsión al principio y al final, o una torsión por punto de curva. Se editan con los tiradores rosas de la curva.
 * `Perfil` - Alterna entre sin perfil (es decir, un perfil circular), un perfil uniforme, un perfil al principio y al final, o un perfil por punto.
 * `Editar perfil` - Muestra un editor de perfil. Funciona de forma parecida a las herramientas de [Edición de formas](#shape-editing), puede guardar y cargar perfiles predefinidos y tiene un interruptor para editar el perfil en el espacio 3d.
-* `Espiral` - Abre un menú para añadir una torsión en espiral al tubo. Este menú tiene las opciones `Ángulo de torsión`, `Desplazamiento`, `Escala` y `Desfase angular`.
+* `Espiral` - Enrolla el tubo alrededor de su curva, como un muelle, una cuerda o una trenza. La ventana emergente tiene:
+    * `Enrollado` - Cuántas vueltas da a lo largo de la curva.
+    * `Giro` - Gira toda la espiral alrededor de la curva.
+    * `Separación` - La distancia entre la espiral y la curva.
+    * `Hebras` - El número de hebras. `Compactar` ajusta su tamaño para que queden pegadas unas a otras.
+    * `Cuerda`, `Cinta`, `Trenza`, `Funda` - Cómo se disponen las hebras: retorcidas juntas, una al lado de otra, o entrelazadas en una trenza plana o redonda.
+    * `Núcleo` - (`Cuerda` y `Funda`) Rellena el centro con un tubo recto.
+    * `Profundidad` y `Dureza` - (`Trenza` y `Funda`) Cuánto y con qué brusquedad pasan las hebras por encima y por debajo unas de otras.
 * `División X` - El número de divisiones alrededor del tubo; por ejemplo, 4 divisiones dan un tubo cuadrado. 
 * `Densidad constante` - Si está activa, mantiene los polígonos cuadrados. Si está desactivada, puedes definir la `División Y` a lo largo del tubo.
 * `...` - Menú de configuración del tubo.
@@ -572,8 +618,8 @@ Debajo de la barra de herramientas hay un interruptor de borrado de puntos de cu
 
 #### Configuración de Tubo {#tube-settings}
 * `Primitivo` - Botones para activar o desactivar las UV, o para validar el tubo.
-* `Postsubdivisión` - Un atajo para fijar el nivel de multiresolución antes de validar.
-* `Subdivisión lineal` - Un atajo para fijar el nivel de subdivisión lineal antes de validar. 
+* `Evitar pliegues` - Aplasta el lado interior de las curvas muy pronunciadas, para que el tubo no se pliegue sobre sí mismo.
+* `Postsubdivisión` - Un atajo para fijar el nivel de multiresolución antes de validar. Cada nivel tiene entonces un pequeño botón que define cómo se subdivide, consulta [Postsubdivisión](scene.md#post-subdivision).
 * `División X` - Lo mismo que División X en la barra de herramientas.
 * `División Y` - Lo mismo que División Y en la barra de herramientas.
 * `Curva (Repetidor)` - Convierte el tubo en un [repetidor de curva](scene.md#curve)
@@ -623,15 +669,14 @@ Cuando hay un torno seleccionado, aparece en la parte superior de la vista una b
 * `Cerrado` - Une el principio y el final de la curva para formar un bucle
 * `Tapa` - Si Cerrado está desactivado, alterna entre tapas en los dos extremos del tubo, solo al principio o al final, o sin tapas.
 * `Agujero` - Da grosor al torno y lo convierte en una tubería. Alterna entre un agujero en los dos extremos, solo en el final, o sin agujeros. 
-* `B-spline` - Alterna entre la interpolación Catmull-Rom y B-spline.
+* `Tipo de curva` - Cómo pasa la curva por sus puntos: `Catmull-Rom`, `B-spline`, `Bisel` o `Bézier`, consulta los [tipos de curva](stroke.md#bezier).
 * `División X` - El número de divisiones alrededor del torno; por ejemplo, 4 divisiones dan un torno de perfil cuadrado. 
 * `Densidad constante` - Si está activa, mantiene los polígonos cuadrados. Si está desactivada, puedes definir la `División Y` a lo largo del tubo.
 * `...` - Menú de configuración del torno.
 
 #### Configuración de Torno {#lathe-settings}
-* `Primitivo` - Botones para activar o desactivar las UV, o para validar el tubo.
-* `Postsubdivisión` - Un atajo para fijar el nivel de multiresolución antes de validar.
-* `Subdivisión lineal` - Un atajo para fijar el nivel de subdivisión lineal antes de validar. 
+* `Primitivo` - Botones para activar o desactivar las UV, o para validar el torno.
+* `Postsubdivisión` - Un atajo para fijar el nivel de multiresolución antes de validar. Cada nivel tiene entonces un pequeño botón que define cómo se subdivide, consulta [Postsubdivisión](scene.md#post-subdivision).
 * `División X` - Lo mismo que División X en la barra de herramientas.
 * `División Y` - Lo mismo que División Y en la barra de herramientas.
 * `Curva (Repetidor)` - Convierte el perfil de la curva en un [repetidor de curva](scene.md#curve)
@@ -639,7 +684,29 @@ Cuando hay un torno seleccionado, aparece en la parte superior de la vista una b
 ### ![](/icons/tool_insert.webp) Insertar {#insert}
 Coloca un objeto sobre la superficie de otro. Al usarlo se parece a la herramienta Sello, pero con formas 3d completas.
 
-Si eliges un primitivo en la barra de herramientas de la izquierda, al hacer clic y arrastrar sobre cualquier superficie colocas un primitivo donde haces clic, y el arrastre define el tamaño. Cuando terminas de arrastrar, Insertar pasa al modo [Transformar](#transform).
+Elige qué insertar en la barra de herramientas de la parte superior de la vista y luego haz clic y arrastra sobre cualquier superficie: el objeto se coloca donde haces clic, y el arrastre define el tamaño. Mientras arrastras, Insertar cede el paso a [Transformar](#transform), así que sus botones aparecen en la barra de herramientas de la izquierda.
+
+#### Preajustes de Insertar {#insert-presets}
+
+El primer botón de la barra muestra lo que vas a insertar. Tócalo para abrir los preajustes, que contienen tanto las [primitivas](scene.md#primitives) como tus propias mallas:
+
+* `Guardar como preajuste` - Guarda el objeto seleccionado, para que puedas insertarlo en cualquier proyecto.
+* Importar - Añade archivos de malla desde tu dispositivo. Los pinceles `.zbp` de ZBrush también funcionan.
+* `Renombrar` / `Eliminar` - Gestiona tus propios preajustes.
+* `Insertar como instancias` - Las copias que colocas de una misma malla guardada comparten su geometría: al esculpir una cambian todas.
+
+::: tip
+Si vienes de ZBrush, una malla guardada funciona como un pincel Insert Mesh (IMM).
+:::
+
+#### Barra de herramientas de Insertar {#insert-toolbar}
+
+* `Clonar` / `Instancia` - Inserta una copia o una instancia del objeto seleccionado, en lugar de un preajuste.
+* `Superficie` / `Vértice` - Se ajusta a la superficie o al vértice más cercano.
+* `Sincronizar` - Cuando el objeto de destino está instanciado, el nuevo objeto se añade también en todas las demás instancias.
+* `Seguir insertando` - Te quedas en Insertar después de colocar cada objeto, listo para colocar el siguiente.
+
+#### Clonar e instanciar {#insert-clone}
 
 En el modo Instancia, al arrastrar se crea una nueva instancia y se desliza sobre la superficie. El tamaño se copia de la primera forma; así puedes colocar muchas instancias del mismo tamaño de un objeto sobre otras superficies.
 
@@ -647,7 +714,7 @@ En el modo Instancia, al arrastrar se crea una nueva instancia y se desliza sobr
 
 Si un objeto tiene un pivote personalizado, se usará como punto de anclaje. Mira el vídeo de abajo.
 
-La barra de herramientas de la izquierda también tiene `Vista`, para mover la cámara sin insertar nada, y `Sincronizar`: cuando el objeto de destino está instanciado, el nuevo objeto se añade también en todas las demás instancias.
+Los preajustes también tienen `Vista`, para mover la cámara sin insertar nada.
 
 ![](/videos/tool_insert.mp4)
 
@@ -697,7 +764,7 @@ El manipulador de la vista tiene estas funciones:
 
 * `Mover` - Arrastra la línea con flecha para mover en X/Y/Z. Arrastra el punto melocotón del centro del gizmo para trasladar libremente en el espacio de pantalla. Arrastra los cuadrados rojo, verde y azul para trasladar en los planos X/Y/Z.
 * `Rotar` - Arrastra los círculos rojo, verde y azul para rotar en X/Y/Z. Arrastra la esfera dentro de los círculos para rotar libremente.
-* `Escala` - Arrastra los puntos exteriores rojo, verde y azul para escalar en X/Y/Z. Arrastra los conos exteriores rojo, verde y azul para escalar en los planos X/Y/Z. Arrastra el círculo exterior melocotón para escalar de forma uniforme.
+* `Escala` - Arrastra los cubos exteriores rojo, verde y azul para escalar en X/Y/Z. Arrastra las bolas achatadas roja, verde y azul para escalar dos ejes a la vez. Arrastra la esquina naranja para escalar de forma uniforme. En la [configuración](#gizmo-settings) puedes mover esta esquina, o sustituirla por un anillo alrededor del gizmo.
 
 ![](/images/tool_gizmo.webp)
 
@@ -758,11 +825,16 @@ Solo está activo mientras `Pivote` está activado, y define qué pasa cuando to
 
 ![](/images/tool_gizmo_settings.webp)
 
+* `Sombreado` - Dibuja las flechas, los anillos y los manipuladores de escala con una iluminación suave, como el cubo del navegador
 * `Compacto` - Cambia la disposición del gizmo para poner los manipuladores adicionales fuera o dentro de la esfera de rotación
 * `Tamaño del widget` - El tamaño del gizmo
 * `Espesor` - El grosor de las líneas del gizmo
 * `Opacidad` - La opacidad del gizmo
-* `Ocultar en interacción` - Define si el gizmo se oculta temporalmente mientras lo arrastras
+* `Opacidad al arrastrar` - La opacidad de los demás manipuladores mientras arrastras uno. Con 0 % desaparecen, para que puedas ver tu modelo
+* `Escala en dos ejes` - Muestra los manipuladores que escalan dos ejes a la vez. Si están ocultos, la esquina de escala uniforme queda más cerca del gizmo
+* `Escala uniforme` - Qué aspecto tiene el manipulador de escala uniforme:
+    * `Esquina` - Pequeños manipuladores en las esquinas que se quedan en un lugar fijo alrededor del gizmo. `Posición` elige cuáles de las 4 esquinas se muestran.
+    * `Anillo` - Un anillo grande alrededor del gizmo.
 
 -----
 
@@ -827,7 +899,7 @@ Los grupos de caras te permiten organizar tu objeto en caras de distintos colore
 * `Grupo` - El botón muestra el grupo de caras actual. Tócalo para ver los grupos de caras disponibles como muestras y elegir uno. Toca una muestra para cambiarle el nombre o el color, o para borrarla. `Eliminar no utilizados` borra las muestras que no se usan y `Restablecer` las borra todas. El icono del más te permite crear muestras nuevas.
 * `Punto` - Pinta sobre el objeto para definir grupos de caras. Si '+ Grupo de caras' está activado, cada trazo nuevo crea automáticamente un grupo de caras nuevo, algo útil para definir regiones rápidamente. Un toque rellena la región seleccionada. El regulador define el radio del punto.
 * `Relajar` - Suaviza los bordes de los grupos de caras. Muy útil para definir bordes limpios para el remallado de quads, o para definir paneles en el modelado de superficies duras. Los reguladores controlan el radio y la intensidad del relajado.
-* Formas - Crea grupos de caras con formas en lugar de un pincel, mediante `Bloqueo + radio`, `Lazo`, `Polígono`, `Línea`, `Rect` y `Elipse`. Consulta [Controles de selección](#selection-controls) para saber más.
+* Formas - Crea grupos de caras con formas en lugar de un pincel, mediante `Radio anclado`, `Lazo`, `Polígono`, `Línea`, `Rect`, `Elipse` y `Forma`. Consulta [Controles de selección](#selection-controls) para saber más.
 * `Elegir` - El modo Sub. Si está activado, toma la muestra de la zona donde empieza el trazo y la aplica durante el resto del trazo. Muy útil para ordenar las regiones de grupos de caras: si un grupo de caras se ha extendido demasiado, activa `Elegir`, empieza un trazo desde donde la muestra del grupo de caras es correcta y arrastra hasta el borde para reasignar la muestra correcta.
 
 #### Barra de herramientas superior de Grupo de caras {#facegroup-top-toolbar}
@@ -845,7 +917,10 @@ Una barra de herramientas en la parte superior de la vista tiene controles adici
 
 #### Configuración de Grupo de caras {#facegroup-settings}
 
-El menú `Herramienta` extrae grupos de caras a objetos nuevos, con las mismas opciones que `Extraer` en la [configuración de Máscara](#mask-settings). El botón `Grupo de caras` de arriba elige qué grupos se extraen, y hay un regulador `Separación` adicional: desplaza cada borde hacia dentro a lo largo de la superficie, y un valor negativo lo desplaza hacia fuera para que se solapen. Para paneles vecinos, usa la mitad de la separación deseada.
+El menú `Herramienta` extrae grupos de caras a objetos nuevos, con las mismas opciones que `Extraer` en la [configuración de Máscara](#mask-settings). El botón `Grupo de caras` de arriba elige qué grupos se extraen, y hay 2 opciones adicionales:
+
+* `Separar` - Crea un objeto independiente por cada grupo de caras seleccionado. Si está desactivado, los grupos de caras seleccionados quedan fusionados en un solo objeto.
+* `Separación` - Desplaza cada borde hacia dentro a lo largo de la superficie, y un valor negativo lo desplaza hacia fuera para que se solapen. Para paneles vecinos, usa la mitad de la separación deseada.
 
 ### ![](/icons/tool_hide.webp) Ocultar {#hide}
 Oculta o aísla partes del objeto. 
@@ -982,6 +1057,7 @@ Una barra de herramientas en la parte superior de la vista tiene:
 * `Validar` - Aplica la deformación al objeto y quita la jaula.
 * `Restablecer` - Quita la jaula y su deformación.
 * `Opacidad` - La opacidad con la que se muestra la jaula.
+* `Ocluido` - La opacidad con la que se muestran las partes de la jaula que quedan detrás del objeto.
 * `Lado del espejo` - Con simetría, alterna qué lado del espejo de la jaula se muestra y se puede elegir, con su propia `Opacidad` para el lado oculto.
 * `Puntos de la retícula` - Qué puntos de la jaula se pueden mover: la retícula completa, la superficie y el punto central, o solo la superficie.
 * `Rigidez` - Lo rígida que es la deformación, de suave (0 %) a rígida y lineal (100 %).
@@ -991,6 +1067,70 @@ Una barra de herramientas en la parte superior de la vista tiene:
 
 #### Configuración de Enrejado {#lattice-settings}
 * `Velocidad de giro` - Las mismas opciones de giro que la herramienta [Mover](#move-settings), usadas al arrastrar los puntos de la jaula.
+
+### ![](/icons/tool_bend.webp) Curvar {#bend}
+Dobla un objeto a lo largo de una curva. El objeto se estira entre los 2 extremos de la curva y la sigue cuando mueves sus puntos. Ideal para colas, tentáculos o cuernos, o para curvar un adorno recto. También funciona con primitivas, y la curvatura sigue activa hasta que la validas.
+
+Un curvado típico se hace así:
+
+* Selecciona un objeto y elige la herramienta Curvar. Aparece una curva a lo largo del objeto.
+* Con `Activar` desactivado, coloca la curva donde encaje con el objeto. El objeto todavía no se mueve.
+* Activa `Activar` y luego mueve los puntos de la curva para doblar el objeto.
+* Pulsa `Validar` cuando te guste el resultado.
+
+#### Barra de herramientas de Curvar {#bend-toolbar}
+
+* `Activar` - Dobla el objeto con la curva. Si está desactivado, la curva se mueve sin doblar el objeto, así que puedes colocarla primero.
+* `Ajustar` - Ajusta la curva a otros objetos, con las mismas opciones `Ajustar` y `Conformar` que el [Tubo](#tube-top-toolbar).
+* `Tipo de curva` - Cómo pasa la curva por sus puntos, consulta los [tipos de curva](stroke.md#bezier).
+
+Mientras `Activar` está desactivado:
+
+* `Restablecer` - Devuelve la curva a su sitio por defecto.
+* `Ajuste automático` - Coloca la curva por el centro del objeto.
+* `Ajuste a superficie` - Coloca la curva a lo largo del objeto, siguiendo su superficie.
+* `Media` - Los puntos que arrastras quedan en el centro del objeto que hay bajo el puntero, en lugar de sobre su superficie.
+
+Mientras `Activar` está activado:
+
+* `Validar` - Aplica la curvatura al objeto y quita la curva.
+* `Restablecer` - Quita la curvatura.
+* ![](/icons/eye_open.webp) - Muestra u oculta la curvatura, para comparar con el original.
+* `Voltear curva` - Intercambia los 2 extremos de la curva. No cambia la forma.
+* `Radio` - Escala el objeto a lo largo de la curva: un valor para toda la curva, uno para cada extremo o uno por punto.
+* `Torsión` - Retuerce el objeto a lo largo de la curva, con las mismas opciones.
+* `Suavidad` - Con cuánta suavidad sigue la forma a la curva. Los valores bajos siguen cada sección al detalle, para estrechamientos y pellizcos más marcados; los altos mezclan con más suavidad.
+
+Los 2 últimos botones no aparecen con las primitivas:
+
+* `Máscara` - Las partes enmascaradas no se doblan.
+* `Ocultar` - Las partes ocultas no se doblan.
+
+### ![](/icons/tool_conform.webp) Conformar {#conform}
+Arrastra un objeto contra otros y se envuelve a su alrededor, en lugar de atravesarlos. Úsala para ajustar ropa, correas, armaduras o una venda a un personaje. También funciona con planos y otras superficies abiertas. Cuando hay una [capa](layers.md#layers) seleccionada, el resultado va a esa capa.
+
+La barra de herramientas de la izquierda elige cómo mueves el objeto:
+
+* `Transformar` - Arrastra el objeto directamente, como la herramienta [Transformar](#transform). El manipulador que lo rodea tiene un punto redondo para rotar y uno cuadrado para escalar.
+* `Elástico` - Tira de una parte del objeto con una atenuación elástica, como la herramienta [Elástico](#elastic).
+* `Gizmo` - Mueve, rota y escala el objeto con el gizmo.
+* `Atenuación` - De nuevo el gizmo, pero su efecto se desvanece con la distancia.
+
+#### Barra de herramientas de Conformar {#conform-toolbar}
+
+* `Validar` - Termina y conserva la forma actual.
+* `Ajustar` - (Solo `Transformar`) El objeto sigue la superficie bajo tu dedo y gira con ella.
+* `Envolver` - Tira de la malla hacia las superficies cercanas. Vuelve a tocar para acercarla más.
+* `Atraer` - Tira de las partes cercanas de la malla hacia otras superficies mientras arrastras. Con 0 %, la malla solo choca, sin pegarse.
+* `Rigidez` - Cuánto se resiste el objeto a la deformación. Súbela para partes duras como una armadura, bájala para la tela.
+* `Detalle` - Con cuánta finura puede deformarse el objeto. Los valores altos siguen formas más pequeñas, pero son más lentos.
+* `Autocolisión` - Impide que el objeto se atraviese a sí mismo.
+* `Máscara` - Las partes enmascaradas no se deforman.
+* `Ocultar` - Las partes ocultas se ignoran.
+
+::: tip
+Los ajustes se aplican al siguiente arrastre. Si el objeto no se envuelve lo bastante ceñido, sube `Atraer` y `Detalle`, baja `Rigidez` y luego vuelve a arrastrar o toca `Envolver`.
+:::
 
 ### ![](/icons/tool_view.webp) Vista {#view}
 Esta "herramienta" no hace nada en particular: es simplemente una forma de ver el modelo sin modificar la escena.

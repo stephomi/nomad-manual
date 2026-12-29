@@ -72,7 +72,7 @@ Berikut jenis cahaya yang saat ini didukung:
 | :-------------------------: | :-----------------------------------------------------: | :--------------: |
 | [Arah](#directional)        | Cahaya matahari yang sangat jauh tak terhingga          | Ya               |
 | [Lingkungan](#env-light)    | Cahaya jauh yang diselaraskan dengan HDR lingkungan     | Ya               |
-| [Lampu sorot](#spot)        | Cahaya berbentuk kerucut                                | Ya               |
+| [Sorot](#spot)              | Cahaya berbentuk kerucut                                | Ya               |
 | [Lampu titik](#point)       | Titik cahaya ke segala arah                             | Ya               |
 
 #### ![](/icons/sun.webp) Arah {#directional}
@@ -87,7 +87,7 @@ Memakai [HDR lingkungan](#environment) cocok untuk pencahayaan lembut secara kes
 
 Cahaya ini melakukannya untuk Anda. Cahaya akan otomatis diputar agar sejajar dengan bagian paling terang dari HDR, lalu Anda bisa mengatur intensitas dan sudutnya (kelembutan bayangan) secara terpisah. 
 
-#### ![](/icons/spotlight.webp) Lampu sorot {#spot}
+#### ![](/icons/spotlight.webp) Sorot {#spot}
 Lampu sorot memancarkan cahaya ke satu arah, dibatasi oleh bentuk kerucut.
 
 #### ![](/icons/light.webp) Lampu titik {#point}
@@ -148,7 +148,7 @@ Bilah alat ini muncul di bagian atas viewport saat sebuah cahaya dipilih.
 
 Ikon 3 titik pada cahaya di daftar membuka editor lengkapnya. Perlu diingat bahwa beberapa opsi khusus untuk jenis cahaya tertentu.
 
-* `Arah/Lingkungan/Titik` memungkinkan Anda mengubah jenis cahaya (lampu sorot dan lampu titik sama-sama bernama `Titik`).
+* `Arah/Lingkungan/Sorot/Titik` memungkinkan Anda mengubah jenis cahaya.
 * `Kotak warna`, jika diklik, membuka pemilih warna. 
 * `Intensitas` mengatur kekuatan cahaya.
 * `Lampiran` (_khusus arah_) menautkan cahaya ke dunia (`Tetap`), atau ke kamera (`Kamera`). Misalnya, jika Anda memakai cahaya arah di belakang karakter sebagai rim light, dengan lampiran kamera dipilih, cahaya akan selalu berada di belakang karakter saat kamera diputar.
@@ -239,7 +239,7 @@ Warna cat akan dikalikan dengan matcap, artinya jika Anda memakai matcap hitam/a
 
 Para seniman cenderung memilih mode ini untuk memahat, karena mereka bisa fokus pada bentuk dan geometrinya saja.
 
-Mengetuk bola akan membuka penjelajah gambar. Anda juga bisa menambahkan matcap sendiri; umumnya foto, render, bahkan lukisan sebuah bola apa pun yang dipotong rapat menjadi persegi bisa dipakai. Banyak pustaka matcap tersedia secara online, salah satu sumber yang berguna adalah [pustaka matcap nidorx](https://github.com/nidorx/matcaps).
+Mengetuk bola akan membuka penjelajah gambar. Anda juga bisa menambahkan matcap sendiri; umumnya foto, render, bahkan lukisan sebuah bola apa pun yang dipotong rapat menjadi persegi bisa dipakai. Material ZBrush (.zmt) juga bisa. Banyak pustaka matcap tersedia secara online, salah satu sumber yang berguna adalah [pustaka matcap nidorx](https://github.com/nidorx/matcaps).
 
 ### Gunakan MatCap global {#matcap-global}
 

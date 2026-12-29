@@ -11,10 +11,9 @@ with shot.py --full --highlight, and closed again.
 Start a fresh session first: Nomad numbers a project saved twice in one session ("viking 1"), and
 file_menu saves its project to show the thumbnail.
 
-The background overview needs the reference image in the ai= sandbox, under the name its project
-stores: it is copied from scenes/IMG_3307.webp.
+The reference image of the background overview is imported from scenes/IMG_3307.webp.
 """
-import glob, json, os, subprocess, sys, time
+import glob, json, os, subprocess, sys, tempfile, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import shot as shot_cli  # noqa: E402
@@ -56,7 +55,9 @@ SHOTS = {
     "file_menu": shot("viking", "menu_files", "Files", [tab("Files")]),
     "material_overview": shot("viking", "menu_material", "Material",
                               # tap the ring, then let the selection flash fade
-                              setup=[{"do": "drag", "points": [[533, 568], [533, 568]]}, {"do": "wait", "frames": 150}]),
+                              setup=[{"do": "drag", "points": [[533, 568], [533, 568]]},
+                                     {"do": "drag", "points": [PARK, [PARK[0] + 1, PARK[1]]], "hover": True},
+                                     {"do": "wait", "frames": 150}]),
     "shading_overview": shot("elephant", "menu_shading", "Shading"),
     "background_overview": shot("dragon_reference", "menu_background", "Background"),
     "camera_overview2": shot("woman", "menu_camera", "Camera",
@@ -141,41 +142,44 @@ def sampling():
           {"do": "action", "name": "menu_postprocess"}, {"do": "wait", "frames": 3}])
 
 
-def scene_row(y):
-    # a row of the scene tree, by its top in the panel
-    rows = send([{"do": "find", "type": "button", "in": "Scene"}])[0]["widgets"]
-    return widget({"widgets": rows}, lambda w: w["rect"][2] == 350 and abs(w["rect"][1] - y) < 2)
+def select(pred):
+    # selects the first node matching pred, then lets the selection flash fade
+    stack = send([{"do": "scene"}])[0]["nodes"]
+    while stack:
+        node = stack.pop(0)
+        if pred(node):
+            send([{"do": "select", "node": node["node"]}, {"do": "wait", "frames": 120}])
+            return
+        stack = node.get("children", []) + stack
+    fail("node to select not found")
 
 
 def load(scene):
     if scene == "dragon_reference":
-        # the user's scene: background settings and a reference image, no mesh. The image itself is not
-        # in the .nom, only its name, so it goes in the session's backgrounds folder first.
-        ref = SESSION + "backgrounds/IMG_3307.png"
-        if not os.path.exists(ref):
-            subprocess.run(["magick", os.path.join(MANUAL, ".agents/scenes/IMG_3307.webp"), ref], check=True)
-            fail("reference image copied: restart the Nomad session so it loads it")
+        # the user's scene: background settings and the placement of a reference image, no mesh. The image
+        # itself is not in the .nom, so it is imported on top.
+        ref = os.path.join(tempfile.mkdtemp(), "IMG_3307.png")
+        subprocess.run(["magick", os.path.join(MANUAL, ".agents/scenes/IMG_3307.webp"), ref], check=True)
         send([{"do": "import", "path": PROJECTS + scene + ".nom", "replace": True},
-              {"do": "import", "path": PROJECTS + "dragon.nom", "replace": False}, {"do": "wait", "frames": 30}])
+              {"do": "import", "path": PROJECTS + "dragon.nom", "replace": False}, {"do": "wait", "frames": 30},
+              {"do": "import", "path": ref, "as": "background"}, {"do": "wait", "frames": 10},
+              {"do": "edit", "look": {"background_type": "gradient", "background_image_display": True, "background_image_scale": 0.5018,
+                                      "background_image_position": [0.3935, 0.2081]}}])
         sampling()
-        send(act("tool_clay"))  # the user's scene leaves the Gizmo tool on (Clay's button only shows for a mesh)
-        send([{"do": "action", "name": "menu_scene"}, {"do": "wait", "frames": 5}])
-        row = scene_row(292)  # the dragon group, first row
-        send([{"do": "click", "id": row["id"]}, {"do": "action", "name": "menu_scene"}, {"do": "wait", "frames": 120}])
+        select(lambda n: n.get("vertices") == 238902)
         return
     send([{"do": "import", "path": PROJECTS + scene + ".nom", "replace": True}, {"do": "wait", "frames": 30}])
     sampling()
-    if scene == "elephant":  # opens with nothing selected: tap it, let the selection flash fade
-        send([{"do": "drag", "points": [[625, 450], [625, 450]]}, {"do": "wait", "frames": 120}])
-    if scene == "dragon":
-        # select the head mesh: expand the group in the scene tree and tap its row
+    if scene == "elephant":  # opens with nothing selected
+        select(lambda n: n["name"] == "Sphere 3")
+    if scene == "dragon":  # the head mesh, with its group expanded in the scene tree
+        select(lambda n: n.get("vertices") == 238902)
         send([{"do": "action", "name": "menu_scene"}, {"do": "wait", "frames": 5}])
         expand = widget(send([{"do": "find", "type": "button", "text": "sort_right", "in": "Scene"}])[0],
-                        lambda w: w["rect"][1] > 300)
+                        lambda w: w["rect"][1] > 260)
         if expand:
             send([{"do": "click", "id": expand["id"]}, {"do": "wait", "frames": 5}])
-        send([{"do": "drag", "points": [[145, 660], [145, 660]]}, {"do": "wait", "frames": 3},
-              {"do": "action", "name": "menu_scene"}, {"do": "wait", "frames": 3}])
+        send([{"do": "action", "name": "menu_scene"}, {"do": "wait", "frames": 3}])
 
 
 def open_panel(s):
@@ -209,6 +213,11 @@ def main():
         s = SHOTS[name]
         load(s["scene"])
         pick_tool(s["tool"])
+        if name == names[0]:
+            # the top bar button of a menu shows the icon of its last tab: back to the first one
+            for action, first in (("menu_files", "Files"), ("menu_multires", "Multires"), ("menu_stroke", "Stroke"), ("menu_interface", "Interface")):
+                send([{"do": "action", "name": action}, {"do": "wait", "frames": 5}, tab(first), {"do": "wait", "frames": 5}])
+                close_menus()
         if s["setup"]:
             send(s["setup"] + [{"do": "wait", "frames": 10}])
         panel = open_panel(s)

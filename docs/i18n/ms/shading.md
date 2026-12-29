@@ -239,7 +239,7 @@ Warna cat akan didarabkan dengan matcap, bermakna jika anda mempunyai matcap hit
 
 Artis lebih gemar menggunakan mod ini untuk mengukir kerana ia membolehkan mereka memberi tumpuan kepada bentuk dan geometri itu sendiri.
 
-Mengetik pada sfera akan membuka pelayar imej. Anda juga boleh menambah matcap anda sendiri; secara amnya, apa-apa foto, render, malah lukisan sfera yang dipotong rapat menjadi segi empat sama boleh digunakan. Banyak pustaka matcap tersedia dalam talian; salah satu sumber yang berguna ialah [pustaka matcap nidorx](https://github.com/nidorx/matcaps).
+Mengetik pada sfera akan membuka pelayar imej. Anda juga boleh menambah matcap anda sendiri; secara amnya, apa-apa foto, render, malah lukisan sfera yang dipotong rapat menjadi segi empat sama boleh digunakan. Bahan ZBrush (.zmt) juga boleh digunakan. Banyak pustaka matcap tersedia dalam talian; salah satu sumber yang berguna ialah [pustaka matcap nidorx](https://github.com/nidorx/matcaps).
 
 ### Gunakan MatCap global {#matcap-global}
 

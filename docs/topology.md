@@ -148,9 +148,9 @@ Create lower multiresolution levels for the voxel remesh. If you use the checker
 
 It also runs faster and uses less memory at high resolutions. But with a low resolution and many levels, you'll lose details.
 
-::: tip Tip: Build multiresolution and stable smoothing
+::: tip Tip: Build multiresolution and uniform smoothing
 
-This option can sometimes cause 'loops' in the geometry that can be difficult to smooth, causing little pimples. If this happens, enable 'Stable smoothing' in the smooth tool options. 
+This option can sometimes cause 'loops' in the geometry that can be difficult to smooth, causing little pimples. If this happens, enable `Uniform smoothing` in the [Smooth](tools.md#smooth) tool options. 
 
 :::
 
@@ -663,6 +663,6 @@ Avoid DynTopo on the plane, it degrades its UVs and the stamp comes out distorte
 :::
 
 ## ![](/icons/dot.webp) Primitive {#primitive}
-Parameters for the selected primitive. Most of them are also available from the `…` button of the primitive viewport toolbar.
+Parameters for the selected primitive. The `…` button of the primitive viewport toolbar opens a shorter version, with the options that the toolbar and the handles don't have.
 
 ![](/images/topology_primitive_screenshot.webp)

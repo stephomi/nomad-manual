@@ -23,7 +23,7 @@ Les outils de Nomad sont classés par couleur dans la boîte à outils (désacti
 * <span class=stamp>**Outils de tampon**</span> (Tampon, VDM)
 * <span class=selection>**Outils basés sur une sélection**</span>, où l'on dessine d'abord un masque 2d avant qu'une opération ne s'applique (Découper, Scinder, Projeter)
 * <span class=creation>**Outils de création**</span> (Tube, Tour, Insérer)
-* <span class=transform>**Outils de transformation**</span> (Transformation, Gizmo, Disposer, Treillis)
+* <span class=transform>**Outils de transformation**</span> (Transformation, Gizmo, Disposer, Treillis, Courber, Épouser)
 * <span class=misc>**Outils divers**</span> (Groupe de faces, Masquer)
 * <span class=view>**Outils de vue**</span> (Vue, Mesurer, Sélectionner)
 
@@ -66,9 +66,13 @@ Touchez le bouton de forme dans la barre d'outils de gauche (il affiche la forme
 * `Courbe` - (Projeter uniquement) - Une courbe à main levée pour la projection.
 * `Tracé` - (Projeter uniquement) - Une courbe définie par des points. Voir [Édition de forme](#shape-editing) plus bas.
 * `Ligne` - Tracez une ligne pour définir un plan de coupe. Par défaut, l'opération s'applique immédiatement au maillage ; changez l'option `Modifier` si vous ne le souhaitez pas (appui long ou glissement sur l'icône de la ligne).
-* `Bande` - Une bande entre deux guides parallèles, avec un dégradé d'un guide à l'autre. `Étendre` garde la pleine valeur au-delà du guide le plus éloigné au lieu de s'arrêter à la bande, `Inverser` change le guide de départ du dégradé.
+* `Bande` - Une bande entre deux guides parallèles, avec un dégradé d'un guide à l'autre. `Inverser` change le guide de départ du dégradé, et `Étendre` règle ce qui se passe au-delà des guides :
+    * `Étendre : non` - S'arrête à la bande.
+    * `Étendre : un côté` - Le côté éloigné reçoit la pleine valeur.
+    * `Étendre : les deux` - Le côté proche continue aussi, avec la valeur du début du dégradé.
 * `Rect` - Tracez une diagonale : elle définit les coins d'un rectangle. Un appui long ou un glissement affiche l'option `Modifier`, `Carré` pour forcer un carré, et `Centré` pour que le premier point soit le centre du rectangle.
 * `Ellipse` - Tracez une diagonale : elle définit la taille d'une ellipse. Un appui long ou un glissement affiche l'option `Modifier`, `Cercle` pour forcer un cercle, et `Centrée` pour que le premier point soit le centre de l'ellipse.
+* `Forme` - Faites glisser pour placer une forme de votre bibliothèque de formes. La barre d'outils en haut de la vue 3d affiche la forme actuelle, touchez-la pour en choisir une autre. C'est la même bibliothèque que pour la primitive [Forme](scene.md#shape) : vous pouvez donc importer vos propres fichiers SVG.
 * `Inverser` - Inverse le masque de la forme, ou la direction de l'outil Projeter.
 
 La plupart des outils ont une option `Modifier` qui décide de ce qui se passe quand vous finissez de dessiner la forme :
@@ -84,6 +88,17 @@ L'édition des polygones et celle des courbes fonctionnent de la même façon :
 * Touchez et faites glisser un segment de courbe ou de ligne pour créer de nouveaux points.
 * Pour supprimer un point, faites-le glisser sur son voisin jusqu'à ce qu'il devienne rouge.
 * L'icône de corbeille dans le coin de l'icône du polygone ou du tracé supprime la forme.
+
+Tant qu'une forme attend d'être validée, une barre d'outils en haut de la vue 3d propose d'autres options. Elles dépendent de la forme :
+
+* Bibliothèque de formes - Remplace la forme par une autre de votre bibliothèque.
+* `Modifier...` - Ouvre la forme dans l'[éditeur de forme](scene.md#shape-editor).
+* Type de courbe - Comment la courbe passe par ses points, voir les [types de courbe](stroke.md#bezier).
+* `Écran` - Épingle la forme à l'écran, pour pouvoir déplacer la caméra derrière elle.
+* `Déplacer` / `Pivoter` / `Échelle` - Ce que vous pouvez changer en faisant glisser la forme avec 1 ou 2 doigts. Par exemple, désactivez `Échelle` pour faire pivoter une forme sans changer sa taille.
+* `Décalage` - Agrandit ou rétrécit la forme de façon égale le long de son contour.
+* `Bande` - Transforme le contour en une bande de cette largeur. À 0, toute la forme est remplie.
+* `Jonction` - Les coins du décalage : une valeur négative les biseaute, 0 les garde vifs, une valeur positive les arrondit.
 
 ### Menu des réglages {#settings-menu}
 
@@ -101,6 +116,7 @@ Beaucoup d'outils ont des réglages supplémentaires dans le menu `Outil`, dans 
 | ![](/icons/tool_inflate.webp) <br> [Gonfler](#inflate) | ![](/icons/tool_nudge.webp)   <br> [Décaler](#nudge)     | ![](/icons/tool_stamp.webp)      <br> [Tampon](#stamp)            | [VDM](#vdm)                                                  | ![](/icons/tool_clearLayer.webp) <br> [SupprCalque](#delete-layer) | ![](/icons/tool_tube.webp)    <br> [Tube](#tube)       |
 | ![](/icons/tool_lathe.webp)   <br> [Tour](#lathe)     | ![](/icons/tool_insert.webp)  <br> [Insérer](#insert)   | ![](/icons/tool_transform.webp)  <br> [Transformation](#transform)    | ![](/icons/tool_gizmo.webp)     <br> [Gizmo](#gizmo)         | ![](/icons/tool_faceGroup.webp) <br> [Groupe de faces](#facegroup) | ![](/icons/tool_hide.webp)    <br> [Masquer](#hide)       |
 | ![](/icons/tool_measure.webp) <br> [Mesurer](#measure) | [Disposer](#arrange)                                      | ![](/icons/tool_remesh.webp)     <br> [Quad Remesher](#quad-remesher) | ![](/icons/tool_select.webp)    <br> [Sélectionner](#select)       | ![](/icons/tool_lattice.webp)   <br> [Treillis](#lattice)     | ![](/icons/tool_view.webp)    <br> [Vue](#view)       |
+| ![](/icons/tool_bend.webp)    <br> [Courber](#bend)       | ![](/icons/tool_conform.webp) <br> [Épouser](#conform) |                                                                   |                                                         |                                                         |                                                                     |
 
 ------
 
@@ -113,6 +129,10 @@ L'outil Argile est idéal pour construire les volumes de votre sculpture. `Soust
 Le pinceau standard. `Soustr.` retire de la matière.
 
 ![](/videos/tool_brush.mp4)
+
+#### Réglages de Pinceau {#brush-settings}
+
+* `Rester dans le rayon` - Les sommets ne sortent jamais du rayon du pinceau : une forte intensité ne peut donc pas laisser de pics derrière elle. Désactivez cette option pour un effet plus prononcé.
 
 ### ![](/icons/tool_move.webp) Déplacer {#move}
 La zone sous le pinceau colle au pinceau, ce qui permet une déformation élastique. La sélection est conservée pendant tout le déplacement : si vous éloignez le pinceau puis le ramenez à son point de départ, vous ne verrez aucune déformation.
@@ -174,10 +194,10 @@ Le sous-mode est `Relâcher` : il ne lisse que le maillage filaire en essayant d
 * `Relâcher` - Lisse les bordures des groupes de faces. Utilisez une intensité supérieure à 100 % pour lisser rapidement les bordures. `Auto` ne lisse que si l'aperçu des groupes de faces est activé, `Non` désactive, `Oui` active.
 
 ##### Sommet {#vertex}
-* `Préserver le volume` - Lisse sans rétrécir la surface, pour que des lissages répétés ne dégonflent pas vos formes. Le bouton en forme de roue dentée à côté contient les quantités `Réduire` et `Gonfler` utilisées pour cela.
+* `Préserver le volume` - Lisse sans rétrécir la surface, pour que des lissages répétés ne dégonflent pas vos formes.
 * `Préserver les bordures` - Sur les maillages à bords ouverts, comme un plan, les coins peuvent être lissés. Cette option garde immobiles les sommets situés sur le bord du maillage.
-* `Lissage stable` - Essaie de rendre le lissage indépendant de la topologie. Fonctionne mieux avec une densité de topologie variable et une forte intensité de lissage.
 * `Relâcher` - Identique au mode alternatif Relâcher de la barre d'outils de gauche.
+* `Lissage uniforme` - Adapte le lissage à la taille locale des polygones, pour que les zones grossières ne se lissent pas plus vite que les zones denses. Fonctionne mieux avec une densité de topologie variable et une forte intensité de lissage.
 
 ##### Peinture {#painting}
 * `Lissage écran` - Utilisez cette option pour obtenir un lissage indépendant de la topologie, même avec beaucoup de polygones. `Auto`, `Non` ou `Oui`.
@@ -199,6 +219,8 @@ Comme les sélections des logiciels de peinture 2d, les masques peuvent être pe
 Contrairement aux logiciels de peinture 2d, ils peuvent aussi être créés à partir des groupes de faces, et servir à créer de la nouvelle géométrie par extrusion ou extraction.
 
 ![](/videos/tool_mask1.mp4)
+
+Quand vous masquez avec une forme qui reste modifiable, l'option `Aperçu` de la fenêtre des formes affiche le masque sur le maillage pendant que vous ajustez la forme. Validez-la pour garder le masque.
 
  Une barre d'outils apparaît en haut de la vue 3d avec des commandes supplémentaires.
 
@@ -277,6 +299,7 @@ Une fois activé, lisse la forme extraite ; fonctionne mieux avec beaucoup de po
 * `Droit` - Des parois simples sur les côtés de la forme extraite.
 * `Biseau` - (Extraire avec `Coque` uniquement) Un bord incliné sur l'arête avant. `Biseau` règle sa largeur, en % de la `Hauteur` ou en unités du monde (le bouton à côté permet de basculer), `Divisions du biseau` le subdivise (`Auto` par défaut), et une courbe vous permet de modeler son profil.
 * `Profil` - Façonne les parois avec une courbe de profil, avec une `Largeur` en % de la `Hauteur` ou en unités du monde.
+* `Coins` - (`Biseau` et `Profil`) Le petit bouton à côté de la largeur garde nets les coins du contour le long du bord, au lieu de les arrondir.
 * `Masque` - La hauteur suit le masque : les zones floues du masque ont une hauteur plus faible, ce qui permet des formes douces et de hauteur variable.
 * `Divisions de la paroi` - Le nombre de boucles d'arêtes sur les côtés. Avec `Auto`, Nomad choisit le nombre de divisions qui donne des polygones carrés, assortis aux polygones de la zone masquée.
 
@@ -295,6 +318,13 @@ Applique la couleur et les propriétés du matériau. Pour en savoir plus sur le
 Le sous-mode est `Effacer` : il retire la peinture.
 
 En plus des traits de pinceau, Peindre peut aussi remplir des formes (`Lasso`, `Rect`, `Bande`...), voir [Commandes de sélection](#selection-controls).
+
+#### Dégradé de peinture {#paint-gradient}
+Avec les formes, la peinture peut varier à travers la forme. La fenêtre de trait contient :
+
+* `Dégradé` - Une courbe qui règle comment la peinture s'estompe à travers la forme. Avec `Bande`, vous pouvez refléter la courbe autour du milieu : modifiez une moitié, l'autre suit.
+* `Matériau de fin` - Passe progressivement à un second matériau, au lieu de s'estomper. Le bouton à côté du titre y copie votre matériau de peinture actuel.
+* `Étendre` - Continue au-delà du contour : la surface autour de la forme reçoit le matériau de fin.
 
 #### Réglages de Peindre {#paint-settings}
 * `Filtrage par calque` - Fonctionne comme le verrouillage de l'alpha d'un calque dans Photoshop ou Procreate. Quand vous peignez sur un calque avec cette option activée, vous ne pouvez modifier que les zones déjà peintes ; les zones non peintes sont protégées. Disponible uniquement quand un calque est sélectionné.
@@ -404,7 +434,7 @@ Avec `Remplir` :
 ### ![](/icons/tool_split.webp) Scinder {#split}
 Semblable à l'outil [Découper](#trim), à la différence que Découper supprime la sélection, alors que Scinder la conserve sous forme de nouvel objet.
 
-Le sous-mode est `Diviser` : chaque morceau est conservé comme un objet à part, de sorte que des formes qui se chevauchent (par exemple avec la symétrie) sont coupées en parties séparées au lieu d'être réunies en une seule.
+Le sous-mode est `Diviser` : chaque morceau est conservé comme un objet à part, de sorte que des formes qui se chevauchent (par exemple avec la symétrie) sont coupées en parties séparées au lieu d'être réunies en une seule. Il n'est disponible que lorsque la symétrie est activée.
 
 #### Réglages de Scinder {#split-settings}
 
@@ -470,7 +500,7 @@ Le sous-mode est `Pli` : il pousse un pli de matière le long du trait, avec un 
 
 Touchez et faites glisser pour soulever une zone de la sculpture selon la forme de l'alpha sélectionné.
 
-C'est simplement l'[outil Pinceau](#brush) avec le type de trait `Saisie + rayon`.
+C'est simplement l'[outil Pinceau](#brush) avec le [type de trait](stroke.md#stroke) `Rayon ancré`.
 
 `Soustr.` enfonce le tampon dans la surface au lieu de le faire ressortir.
 
@@ -479,8 +509,8 @@ Le Tampon donne généralement de meilleurs résultats sur une géométrie haute
 
 Les deux modes de trait servent à des choses différentes.
 
-* `Saisie + rayon` a une *hauteur* fixe ; le glissement règle la largeur et la rotation du tampon. Idéal pour les textures de peau, qui doivent avoir la même profondeur ou hauteur, mais des rotations et des échelles différentes pour cacher la répétition des motifs.
-* `Saisie + intensité` a une *largeur* fixe ; le glissement règle la rotation et la hauteur du tampon. Idéal pour des rivets, qui doivent tous avoir la même taille, mais des rotations et des hauteurs différentes.
+* `Rayon ancré` a une *hauteur* fixe ; le glissement règle la largeur et la rotation du tampon. Idéal pour les textures de peau, qui doivent avoir la même profondeur ou hauteur, mais des rotations et des échelles différentes pour cacher la répétition des motifs.
+* `Intensité ancrée` a une *largeur* fixe ; le glissement règle la rotation et la hauteur du tampon. Idéal pour des rivets, qui doivent tous avoir la même taille, mais des rotations et des hauteurs différentes.
 
 :::
 
@@ -488,7 +518,7 @@ Les deux modes de trait servent à des choses différentes.
 
 ### ![](/icons/tool_vdm.webp) VDM {#vdm}
 
-Applique une carte de déplacement vectoriel (VDM). Contrairement à un alpha, qui ne peut que pousser la surface vers le haut ou vers le bas, un VDM contient une vraie forme 3d : il peut donc tamponner des formes en surplomb, comme des oreilles, des cornes ou des feuilles enroulées. Il fonctionne comme le [Tampon](#stamp), avec les mêmes modes de trait `Saisie + rayon` et `Saisie + intensité`.
+Applique une carte de déplacement vectoriel (VDM). Contrairement à un alpha, qui ne peut que pousser la surface vers le haut ou vers le bas, un VDM contient une vraie forme 3d : il peut donc tamponner des formes en surplomb, comme des oreilles, des cornes ou des feuilles enroulées. Il fonctionne comme le [Tampon](#stamp), avec les mêmes modes de trait `Rayon ancré` et `Intensité ancrée`.
 
 `Soustr.` (`Inverser`) inverse la profondeur du tampon, pour l'enfoncer dans la surface comme un moule.
 
@@ -503,6 +533,9 @@ Le bouton `Créer` de la barre d'outils de gauche vous permet de fabriquer vos p
 Évitez la DynTopo quand vous sculptez un plan VDM : elle abîme les UV du plan et déforme le tampon. Gardez aussi la sculpture à distance du bord du plan, sinon le tampon aura une arête dure.
 :::
 
+#### Réglages de VDM {#vdm-settings}
+
+* `Fusion` - À quel point les tampons qui se chevauchent se fondent en douceur sur le [calque](layers.md#layers) actif. 0 % garde une jointure nette, des valeurs plus élevées adoucissent la transition.
 
 ### ![](/icons/tool_clearLayer.webp) SupprCalque {#delete-layer}
 Cet outil réinitialise localement les calques ; il faut un calque actif, sinon rien ne se passe. Il efface les données sculptées du calque, ainsi que sa peinture quand la peinture est activée.
@@ -527,7 +560,8 @@ Une fois le tube créé, son tracé peut être modifié dans l'espace 3d, avec d
 La barre d'outils de gauche propose les options suivantes :
 
 * `Synchroniser` - Si le tube actuel est instancié et que des nœuds enfants du tube diffèrent d'une instance à l'autre, ce bouton les resynchronise.
-* `Aligner` - Une fois activé, les modes Courbe et Tracé s'accrochent aux autres objets pendant que vous dessinez. Désactivé, seul le premier point s'accroche, puis le reste du tube est dessiné à cette profondeur.
+* `Accrocher` - Une fois activé, les modes Courbe et Tracé s'accrochent aux autres objets pendant que vous dessinez. Désactivé, seul le premier point s'accroche, puis le reste du tube est dessiné à cette profondeur.
+* `Adhérence` - À quel point le tube épouse la surface quand il s'y accroche. Des valeurs faibles ignorent les petites bosses.
 * `Décalage` - Règle la profondeur de l'accroche : à 0 %, le centre de la section du tube s'accroche à la surface ; les valeurs positives l'éloignent de la surface, les valeurs négatives l'enfoncent. 100 % correspond au rayon du tube.
 * `Vue` - Aucun mode de dessin, pour déplacer librement la caméra.
 * `Courbe` - Esquissez un tube à main levée. Il a un petit menu déroulant :
@@ -548,16 +582,28 @@ Quand un tube est sélectionné, une barre d'outils apparaît en haut de la vue 
 * `Valider` - Convertit le tube en polygones classiques pour pouvoir le sculpter.
 * `Modifier` - Affiche les points de la courbe pour pouvoir les manipuler.
 * `Miroir` - Ajoute un répéteur miroir comme parent de cette courbe.
-* `Aligner` - Accroche les points de la courbe aux surfaces proches.
+* `Accrocher` - Accroche la courbe aux surfaces proches. La fenêtre règle ce que fait la courbe entre ses points :
+    * `Points` - Seuls les points de contrôle s'accrochent à la surface.
+    * `Normale` - Toute la courbe reste sur la surface, plaquée dessus le long de la normale de la surface.
+    * `Vue` - Toute la courbe reste sur la surface, plaquée dessus dans la direction depuis laquelle vous regardiez quand vous l'avez dessinée.
+    * `Coupe` - La courbe devient un anneau autour de la forme, coupé à travers ses deux points.
+* `Adhérence` - Avec `Accrocher`, à quel point la courbe épouse la surface. Des valeurs faibles ignorent les petites bosses.
 * `Fermé` - Relie le début et la fin de la courbe pour former une boucle.
-* `B-spline` - Bascule entre l'interpolation Catmull-Rom et B-spline.
+* `Type de courbe` - Comment la courbe passe par ses points : `Catmull-Rom`, `B-spline`, `Biseau` ou `Bézier`, voir les [types de courbe](stroke.md#bezier).
 * `Capuchon` - Alterne entre des capuchons aux deux extrémités du tube, au début ou à la fin seulement, ou aucun capuchon.
 * `Trou` - Donne de l'épaisseur au tube pour en faire un tuyau. Alterne entre un trou aux deux extrémités, à la fin seulement, ou aucun trou.
 * `Rayon` - Alterne entre un rayon uniforme, un rayon au début et à la fin, ou un rayon par point de la courbe. Ils se modifient avec des poignées orange sur la courbe.
 * `Torsion` - Alterne entre aucune torsion, une torsion uniforme, une torsion au début et à la fin, ou une torsion par point de la courbe. Elles se modifient avec des poignées roses sur la courbe.
 * `Profil` - Alterne entre aucun profil (donc un profil circulaire), un profil uniforme, un profil au début et à la fin, ou un profil par point.
 * `Éditeur de profil` - Affiche un éditeur de profil. Il fonctionne comme les outils d'[Édition de forme](#shape-editing), peut enregistrer et charger des préréglages de profil, et propose une option pour modifier le profil dans l'espace 3d.
-* `Spirale` - Ouvre un menu pour ajouter une torsion en spirale au tube. Ce menu propose `Angle d'enroulement`, `Écart`, `Échelle` et `Décalage d'angle`.
+* `Spirale` - Enroule le tube autour de sa courbe, comme un ressort, une corde ou une tresse. Le menu contient :
+    * `Enroulement` - Le nombre de tours effectués le long de la courbe.
+    * `Rotation` - Fait tourner toute la spirale autour de la courbe.
+    * `Écart` - La distance entre la spirale et la courbe.
+    * `Brins` - Le nombre de brins. `Serrer` ajuste leur taille pour qu'ils se touchent.
+    * `Corde`, `Ruban`, `Tresse`, `Gaine` - La disposition des brins : torsadés ensemble, côte à côte, ou tissés en tresse plate ou ronde.
+    * `Âme` - (`Corde` et `Gaine`) Remplit le milieu avec un tube droit.
+    * `Profondeur` et `Dureté` - (`Tresse` et `Gaine`) À quelle distance et avec quelle netteté les brins passent les uns par-dessus et par-dessous les autres.
 * `Division X` - Le nombre de divisions autour du tube : avec 4 divisions, par exemple, le tube est carré.
 * `Densité constante` - Une fois activé, garde des polygones carrés. Désactivé, vous pouvez régler la `Division Y` sur la longueur du tube.
 * `...` - Menu des réglages du tube.
@@ -572,8 +618,8 @@ Sous la barre d'outils se trouve une option de suppression des points de courbe.
 
 #### Réglages du Tube {#tube-settings}
 * `Primitive` - Des boutons pour activer ou désactiver les UV, ou pour valider le tube.
-* `Subdivision secondaire` - Un raccourci pour régler le niveau de multirésolution avant la validation.
-* `Subdivision linéaire` - Un raccourci pour régler le niveau de subdivision linéaire avant la validation.
+* `Éviter les plis` - Écrase le côté intérieur des virages serrés, pour que le tube ne se replie pas sur lui-même.
+* `Subdivision secondaire` - Un raccourci pour régler le niveau de multirésolution avant la validation. Chaque niveau a alors un petit bouton qui règle la façon dont il est subdivisé, voir [Subdivision secondaire](scene.md#post-subdivision).
 * `Division X` - Identique à Division X dans la barre d'outils.
 * `Division Y` - Identique à Division Y dans la barre d'outils.
 * `Courbe (Répéteur)` - Convertit le tube en [Répéteur de courbe](scene.md#curve).
@@ -617,21 +663,20 @@ Quand un tour est sélectionné, une barre d'outils apparaît en haut de la vue 
 * `Valider` - Convertit le tour en polygones classiques pour pouvoir le sculpter.
 * `Modifier` - Affiche les points de la courbe pour pouvoir les manipuler.
 * `Miroir` - Ajoute un répéteur miroir comme parent de ce tour.
-* `Aligner` - Accroche les points de la courbe aux surfaces proches.
+* `Accrocher` - Accroche les points de la courbe aux surfaces proches.
 * `Stable` - Une fois activé, le profil de la courbe est rattaché à l'axe du tour. Désactivé, l'axe peut être modifié sans déplacer la courbe, ce qui permet des formes plus complexes.
 * `Mise au point` - Fait pivoter la vue pour voir le profil de la courbe parfaitement à plat face à la caméra.
 * `Fermé` - Relie le début et la fin de la courbe pour former une boucle.
 * `Capuchon` - Si Fermé est désactivé, alterne entre des capuchons aux deux extrémités du tube, au début ou à la fin seulement, ou aucun capuchon.
 * `Trou` - Donne de l'épaisseur au tour pour en faire un tuyau. Alterne entre un trou aux deux extrémités, à la fin seulement, ou aucun trou.
-* `B-spline` - Bascule entre l'interpolation Catmull-Rom et B-spline.
+* `Type de courbe` - Comment la courbe passe par ses points : `Catmull-Rom`, `B-spline`, `Biseau` ou `Bézier`, voir les [types de courbe](stroke.md#bezier).
 * `Division X` - Le nombre de divisions autour du tour : avec 4 divisions, par exemple, le tour a un profil carré.
 * `Densité constante` - Une fois activé, garde des polygones carrés. Désactivé, vous pouvez régler la `Division Y` sur la longueur du tube.
 * `...` - Menu des réglages du tour.
 
 #### Réglages du Tour {#lathe-settings}
-* `Primitive` - Des boutons pour activer ou désactiver les UV, ou pour valider le tube.
-* `Subdivision secondaire` - Un raccourci pour régler le niveau de multirésolution avant la validation.
-* `Subdivision linéaire` - Un raccourci pour régler le niveau de subdivision linéaire avant la validation.
+* `Primitive` - Des boutons pour activer ou désactiver les UV, ou pour valider le tour.
+* `Subdivision secondaire` - Un raccourci pour régler le niveau de multirésolution avant la validation. Chaque niveau a alors un petit bouton qui règle la façon dont il est subdivisé, voir [Subdivision secondaire](scene.md#post-subdivision).
 * `Division X` - Identique à Division X dans la barre d'outils.
 * `Division Y` - Identique à Division Y dans la barre d'outils.
 * `Courbe (Répéteur)` - Convertit le profil de la courbe en [Répéteur de courbe](scene.md#curve).
@@ -639,7 +684,29 @@ Quand un tour est sélectionné, une barre d'outils apparaît en haut de la vue 
 ### ![](/icons/tool_insert.webp) Insérer {#insert}
 Place un objet sur la surface d'un autre. À l'usage, c'est comparable au Tampon, mais pour des formes 3d complètes.
 
-Si vous choisissez une primitive dans la barre d'outils de gauche, toucher et faire glisser sur n'importe quelle surface place une primitive à l'endroit touché, et le glissement règle sa taille. Une fois le glissement terminé, Insérer passe en mode [Transformation](#transform).
+Choisissez ce que vous voulez insérer dans la barre d'outils en haut de la vue 3d, puis touchez et faites glisser sur n'importe quelle surface : l'objet se pose à l'endroit touché, et le glissement règle sa taille. Pendant le glissement, Insérer passe la main à [Transformation](#transform), dont les boutons s'affichent alors dans la barre d'outils de gauche.
+
+#### Préréglages d'Insérer {#insert-presets}
+
+Le premier bouton de la barre d'outils montre ce que vous allez insérer. Touchez-le pour ouvrir les préréglages, qui contiennent à la fois les [primitives](scene.md#primitives) et vos propres maillages :
+
+* `Enregistrer comme préréglage` - Enregistre l'objet sélectionné, pour pouvoir l'insérer dans n'importe quel projet.
+* Importer - Ajoute des fichiers de maillage depuis votre appareil. Les pinceaux ZBrush `.zbp` fonctionnent aussi.
+* `Renommer` / `Supprimer` - Gère vos propres préréglages.
+* `Insérer en tant qu’instances` - Les copies insérées d'un même maillage enregistré partagent leur géométrie : en sculpter une les modifie toutes.
+
+::: tip
+Si vous venez de ZBrush, un maillage enregistré fonctionne comme un pinceau Insert Mesh (IMM).
+:::
+
+#### Barre d'outils d'Insérer {#insert-toolbar}
+
+* `Cloner` / `Instancier` - Insère une copie ou une instance de l'objet sélectionné, au lieu d'un préréglage.
+* `Surface` / `Sommet` - Accroche à la surface, ou au sommet le plus proche.
+* `Synchroniser` - Quand l'objet cible est instancié, le nouvel objet est aussi ajouté sur toutes les autres instances.
+* `Continuer à insérer` - Reste dans Insérer après chaque dépôt, prêt à placer l'objet suivant.
+
+#### Cloner et instancier {#insert-clone}
 
 En mode Instance, faire glisser crée une nouvelle instance et la fait glisser sur la surface. Sa taille reprend celle de la première forme : vous pouvez ainsi placer de nombreuses instances de même taille d'un objet sur d'autres surfaces.
 
@@ -647,7 +714,7 @@ Vous n'êtes pas limité aux primitives ! Sélectionnez *n'importe quelle* forme
 
 Si un objet a un pivot personnalisé, celui-ci sert de point d'ancrage. Voir la vidéo ci-dessous.
 
-La barre d'outils de gauche propose aussi `Vue`, pour déplacer la caméra sans rien insérer, et `Synchroniser` : quand l'objet cible est instancié, le nouvel objet est aussi ajouté sur toutes les autres instances.
+Les préréglages proposent aussi `Vue`, pour déplacer la caméra sans rien insérer.
 
 ![](/videos/tool_insert.mp4)
 
@@ -697,7 +764,7 @@ La poignée affichée dans la vue 3d offre les fonctions suivantes :
 
 * `Déplacer` - Faites glisser une ligne fléchée pour déplacer sur X/Y/Z. Faites glisser le point couleur pêche au centre du gizmo pour déplacer librement dans le plan de l'écran. Faites glisser les carrés rouge, vert et bleu pour déplacer sur les plans X/Y/Z.
 * `Pivoter` - Faites glisser les cercles rouge, vert et bleu pour faire pivoter sur X/Y/Z. Faites glisser la sphère à l'intérieur des cercles pour une rotation libre.
-* `Échelle` - Faites glisser les points rouge, vert et bleu extérieurs pour mettre à l'échelle sur X/Y/Z. Faites glisser les cônes rouge, vert et bleu extérieurs pour mettre à l'échelle sur les plans X/Y/Z. Faites glisser le cercle extérieur couleur pêche pour une mise à l'échelle uniforme.
+* `Échelle` - Faites glisser les cubes rouge, vert et bleu extérieurs pour mettre à l'échelle sur X/Y/Z. Faites glisser les boules aplaties rouge, verte et bleue pour mettre à l'échelle sur deux axes à la fois. Faites glisser le coin orange pour une mise à l'échelle uniforme. Dans les [réglages](#gizmo-settings), vous pouvez déplacer ce coin, ou le remplacer par un anneau autour du gizmo.
 
 ![](/images/tool_gizmo.webp)
 
@@ -758,11 +825,16 @@ Actif uniquement quand `Pivot` est activé, il détermine ce qui se passe quand 
 
 ![](/images/tool_gizmo_settings.webp)
 
+* `Ombré` - Dessine les flèches, les anneaux et les poignées d'échelle avec un éclairage doux, comme le cube du navigateur.
 * `Compact` - Place les poignées supplémentaires du gizmo à l'extérieur ou à l'intérieur de la sphère de rotation.
 * `Taille du Gizmo` - La taille du gizmo.
 * `Épaisseur` - L'épaisseur des lignes du gizmo.
 * `Opacité` - L'opacité du gizmo.
-* `Masquer pendant l'action` - Masque temporairement ou non le gizmo pendant que vous le faites glisser.
+* `Opacité pendant le glissement` - L'opacité des autres poignées pendant que vous en faites glisser une. À 0 %, elles disparaissent, pour que vous puissiez voir votre modèle.
+* `Échelle sur deux axes` - Affiche les poignées qui mettent à l'échelle sur deux axes à la fois. Quand elles sont masquées, le coin d'échelle uniforme se rapproche du gizmo.
+* `Échelle uniforme` - L'apparence de la poignée d'échelle uniforme :
+    * `Coin` - De petites poignées de coin qui restent à un endroit fixe autour du gizmo. `Position` choisit lesquels des 4 coins sont affichés.
+    * `Anneau` - Un grand anneau autour du gizmo.
 
 -----
 
@@ -827,7 +899,7 @@ Les groupes de faces vous permettent d'organiser votre objet en zones de faces d
 * `Groupe` - Le bouton affiche le groupe de faces actuel. Touchez-le pour afficher les groupes de faces disponibles sous forme de pastilles et en choisir un. Touchez une pastille pour la renommer, changer sa couleur ou la supprimer. `Supprimer les inutilisés` supprime les pastilles inutilisées, `Réinitialiser` les supprime toutes. L'icône plus permet de créer de nouvelles pastilles.
 * `Point` - Peignez sur l'objet pour définir des groupes de faces. Quand « + Groupe de faces » est activé, chaque nouveau trait crée automatiquement un nouveau groupe de faces, pratique pour définir rapidement des zones. Un appui remplit la zone sélectionnée. Le curseur règle le rayon du point.
 * `Relâcher` - Lisse les bordures des groupes de faces. Très utile pour obtenir des bords nets avant un remaillage en quads, ou pour définir des panneaux en modélisation hard surface. Les curseurs règlent le rayon et l'intensité du relâchement.
-* Formes - Créez des groupes de faces avec des formes plutôt qu'au pinceau, via `Saisie + rayon`, `Lasso`, `Polygone`, `Ligne`, `Rect` et `Ellipse`. Voir [Commandes de sélection](#selection-controls) pour plus d'informations.
+* Formes - Créez des groupes de faces avec des formes plutôt qu'au pinceau, via `Rayon ancré`, `Lasso`, `Polygone`, `Ligne`, `Rect`, `Ellipse` et `Forme`. Voir [Commandes de sélection](#selection-controls) pour plus d'informations.
 * `Choisir` - Le sous-mode. Une fois activé, il sélectionne la pastille là où le trait commence, et l'applique pour le reste du trait. Très utile pour nettoyer les zones de groupes de faces : si un groupe de faces déborde, activez `Choisir`, commencez un trait là où la pastille est correcte, et faites glisser jusqu'à la bordure pour réattribuer la bonne pastille.
 
 #### Barre d'outils du haut des Groupes de faces {#facegroup-top-toolbar}
@@ -845,7 +917,10 @@ Une barre d'outils en haut de la vue 3d contient des commandes supplémentaires 
 
 #### Réglages des Groupes de faces {#facegroup-settings}
 
-Le menu `Outil` extrait les groupes de faces en nouveaux objets, avec les mêmes options que l'onglet `Extraire` des [Réglages de Masque](#mask-settings). Le bouton `Groupe de faces` en haut choisit les groupes à extraire, et un curseur `Écart` supplémentaire est proposé : il décale chaque bordure vers l'intérieur le long de la surface ; une valeur négative la décale vers l'extérieur pour créer un chevauchement. Pour des panneaux voisins, utilisez la moitié de l'écart souhaité.
+Le menu `Outil` extrait les groupes de faces en nouveaux objets, avec les mêmes options que l'onglet `Extraire` des [Réglages de Masque](#mask-settings). Le bouton `Groupe de faces` en haut choisit les groupes à extraire, et 2 options supplémentaires sont proposées :
+
+* `Séparer` - Crée un objet séparé pour chaque groupe de faces sélectionné. Désactivé, les groupes de faces sélectionnés restent fusionnés en un seul objet.
+* `Écart` - Décale chaque bordure vers l'intérieur le long de la surface ; une valeur négative la décale vers l'extérieur pour créer un chevauchement. Pour des panneaux voisins, utilisez la moitié de l'écart souhaité.
 
 ### ![](/icons/tool_hide.webp) Masquer {#hide}
 Cache ou isole des parties de l'objet.
@@ -982,6 +1057,7 @@ Une barre d'outils en haut de la vue 3d contient :
 * `Valider` - Applique la déformation à l'objet et retire la cage.
 * `Réinitialiser` - Retire la cage et sa déformation.
 * `Opacité` - L'opacité d'affichage de la cage.
+* `Occulté` - L'opacité d'affichage des parties de la cage situées derrière l'objet.
 * `Côté miroir` - Avec la symétrie, fait alterner le côté miroir de la cage qui est affiché et sélectionnable, avec sa propre `Opacité` pour le côté caché.
 * `Points de la grille` - Les points de la cage qui peuvent être déplacés : toute la grille, la surface et le point central, ou la surface seule.
 * `Rigidité` - La raideur de la déformation, de lisse (0 %) à rigide et linéaire (100 %).
@@ -991,6 +1067,70 @@ Une barre d'outils en haut de la vue 3d contient :
 
 #### Réglages du Treillis {#lattice-settings}
 * `Vitesse de roulis` - Les mêmes options de roulis que l'outil [Déplacer](#move-settings), utilisées quand vous faites glisser des points de la cage.
+
+### ![](/icons/tool_bend.webp) Courber {#bend}
+Courbez un objet le long d'une courbe. L'objet s'étire entre les 2 extrémités de la courbe, et la suit quand vous déplacez ses points. Idéal pour des queues, des tentacules, des cornes, ou pour cintrer un ornement droit. L'outil fonctionne aussi sur les primitives, et la courbure reste modifiable tant que vous ne l'avez pas validée.
+
+En général, on procède ainsi :
+
+* Sélectionnez un objet et choisissez l'outil Courber. Une courbe apparaît le long de l'objet.
+* Avec `Activer` désactivé, placez la courbe là où elle correspond à l'objet. L'objet ne bouge pas encore.
+* Activez `Activer`, puis déplacez les points de la courbe pour courber l'objet.
+* Touchez `Valider` quand le résultat vous plaît.
+
+#### Barre d'outils de Courber {#bend-toolbar}
+
+* `Activer` - Courbe l'objet avec la courbe. Désactivé, la courbe se déplace sans courber l'objet, pour que vous puissiez d'abord la placer.
+* `Accrocher` - Accroche la courbe aux autres objets, avec les mêmes options `Accrocher` et `Adhérence` que le [Tube](#tube-top-toolbar).
+* `Type de courbe` - Comment la courbe passe par ses points, voir les [types de courbe](stroke.md#bezier).
+
+Quand `Activer` est désactivé :
+
+* `Réinitialiser` - Remet la courbe à sa place par défaut.
+* `Ajustement auto` - Place la courbe au milieu de l'objet, sur sa longueur.
+* `Ajuster à la surface` - Place la courbe le long de l'objet, en suivant sa surface.
+* `Milieu` - Les points que vous faites glisser se placent au milieu de l'objet sous le pointeur, au lieu de sa surface.
+
+Quand `Activer` est activé :
+
+* `Valider` - Applique la courbure à l'objet et retire la courbe.
+* `Réinitialiser` - Retire la courbure.
+* ![](/icons/eye_open.webp) - Affiche ou masque la courbure, pour comparer avec l'original.
+* `Inverser la courbe` - Échange les 2 extrémités de la courbe. Cela ne change pas la forme.
+* `Rayon` - Met l'objet à l'échelle le long de la courbe : une valeur pour toute la courbe, une pour chaque extrémité, ou une par point.
+* `Torsion` - Tord l'objet le long de la courbe, avec les mêmes choix.
+* `Lissage` - Avec quelle douceur la forme suit la courbe. Des valeurs faibles suivent chaque tranche de près, pour des effilements et des pincements plus nets ; des valeurs élevées donnent un mélange plus doux.
+
+Les 2 derniers boutons ne s'affichent pas pour les primitives :
+
+* `Masque` - Les parties masquées ne se courbent pas.
+* `Masquer` - Les parties cachées ne se courbent pas.
+
+### ![](/icons/tool_conform.webp) Épouser {#conform}
+Faites glisser un objet contre d'autres et il les enveloppe, au lieu de les traverser. Utilisez cet outil pour ajuster des vêtements, des sangles, une armure ou un bandage sur un personnage. Il fonctionne aussi sur les plans et les autres surfaces ouvertes. Quand un [calque](layers.md#layers) est sélectionné, le résultat va dans ce calque.
+
+La barre d'outils de gauche choisit comment vous déplacez l'objet :
+
+* `Transformation` - Faites glisser l'objet directement, comme avec l'outil [Transformation](#transform). La poignée qui l'entoure a un point rond pour pivoter, et un point carré pour mettre à l'échelle.
+* `Élastique` - Tirez une partie de l'objet avec une atténuation élastique, comme avec l'outil [Élastique](#elastic).
+* `Gizmo` - Déplacez, faites pivoter et mettez à l'échelle l'objet avec le gizmo.
+* `Atténuation` - Le gizmo également, mais son effet s'estompe avec la distance.
+
+#### Barre d'outils d'Épouser {#conform-toolbar}
+
+* `Valider` - Termine, et garde la forme actuelle.
+* `Accrocher` - (`Transformation` uniquement) L'objet suit la surface sous votre doigt, et s'oriente avec elle.
+* `Envelopper` - Tire le maillage sur les surfaces proches. Touchez à nouveau pour le rapprocher encore.
+* `Attirer` - Tire les parties proches du maillage vers les autres surfaces pendant le glissement. À 0 %, le maillage entre seulement en collision, sans coller.
+* `Rigidité` - À quel point l'objet résiste à la déformation. Augmentez-la pour des parties dures comme une armure, baissez-la pour du tissu.
+* `Détail` - Avec quelle finesse l'objet peut se déformer. Des valeurs élevées suivent des formes plus petites, mais sont plus lentes.
+* `Auto-collision` - Empêche l'objet de se traverser lui-même.
+* `Masque` - Les parties masquées ne se déforment pas.
+* `Masquer` - Les parties cachées sont ignorées.
+
+::: tip
+Les réglages s'appliquent à votre prochain glissement. Si l'objet n'enveloppe pas d'assez près, augmentez `Attirer` et `Détail`, baissez `Rigidité`, puis faites glisser à nouveau ou touchez `Envelopper`.
+:::
 
 ### ![](/icons/tool_view.webp) Vue {#view}
 Cet « outil » ne fait rien de particulier : c'est simplement un moyen de regarder le modèle sans modifier votre scène.

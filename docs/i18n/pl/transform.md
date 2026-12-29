@@ -54,7 +54,7 @@ Gdy ta opcja jest włączona, skala jest jedną wartością, taką samą na wszy
 Rozmiar i środek prostopadłościanu otaczającego zaznaczenie, w jednostkach świata. Gdy zaznaczonych jest kilka obiektów, obejmuje je wszystkie.
 
 * `Rozmiar` - Szerokość, wysokość i głębokość. Gdy przycisk łącza jest włączony, zmiana jednego wymiaru skaluje dwa pozostałe o tyle samo, zachowując proporcje.
-* `Wyśrodkowany` - Środek prostopadłościanu otaczającego. Przycisk celownika przesuwa zaznaczenie tak, aby jego środek znalazł się w początku układu świata.
+* `Środek` - Środek prostopadłościanu otaczającego. Przycisk celownika przesuwa zaznaczenie tak, aby jego środek znalazł się w początku układu świata.
 
 ::: tip
 `Rozmiar` to najszybszy sposób, aby nadać obiektowi rzeczywiste wymiary, na przykład przed drukiem 3d: ustaw żądaną wysokość, a łącze zachowa proporcje.

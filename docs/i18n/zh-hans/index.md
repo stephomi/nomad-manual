@@ -41,49 +41,14 @@
 
 ## 社区资源 {#community-resources}
 
-<style>
-.video-grid {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-.video-grid iframe {
-  width: 100%;
-  aspect-ratio: 16/9;
-  border: 0;
-}
-</style>
+YouTube 上有大量 Nomad 视频教程，这里推荐一些很棒的：
 
-<div class="video-grid">
+* [Dave Reed](https://www.youtube.com/@drugfreedave) - [新手速成课程](https://www.youtube.com/watch?v=69m86ICy2Q4)、[卡哇伊风格角色](https://www.youtube.com/watch?v=Jm18bkWsAW0)
+* [Small Robot Studio](https://www.youtube.com/@SmallRobotStudio) - [Nomad 新手入门](https://www.youtube.com/watch?v=J644wXoTiww)、[对称和镜像](https://www.youtube.com/watch?v=vw3qpp81rF0)
+* [Glen Southern (SouthernGFX)](https://www.youtube.com/@SouthernGFX) - [Nomad 新手系列](https://www.youtube.com/watch?v=bEh0WxRoOmg)、[问题解答](https://www.youtube.com/watch?v=0Mj_yietOKI)
+* [Nebenzu](https://www.youtube.com/@nebenzu) - [3d 文字设计课程](https://www.youtube.com/playlist?list=PLCfNFqVeOd4H1nZ3siMScEb7OdJS5lycY)、[技法课程](https://www.youtube.com/playlist?list=PLCfNFqVeOd4G8qlp5kvTAOKnPADt5OVnA)
+* [DM Art classes](https://www.youtube.com/@dmartclasses8831) - [新手指南第 2 部分：基本体、拓扑、着色](https://www.youtube.com/watch?v=5VO0ZqyopGo)
+* [Holger Schönischka (ProcreateFX)](https://www.youtube.com/@ProcreateFX/videos) - [添加纹理](https://www.youtube.com/watch?v=BPw16T6Ayck)，以及大量技巧和窍门合集
+* [Laurent Briere](https://www.youtube.com/@LaurentBRIERE) - [Alpha 笔刷和衰减曲线](https://www.youtube.com/watch?v=LMom2pNzJXU)
 
-<div>
-<h3>Dave Reed</h3>
-<iframe src="https://www.youtube.com/embed/Jm18bkWsAW0?si=Hnt3tdsRf_doFdZq" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Glen Southern</h3>
-<iframe src="https://www.youtube.com/embed/0Mj_yietOKI?si=-XhtDM-oZcMRAfnJ" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>ProcreateFX</h3>
-<iframe src="https://www.youtube.com/embed/BPw16T6Ayck?si=q2WlYGp63OpukkuU" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Laurent Briere</h3>
-<iframe src="https://www.youtube.com/embed/LMom2pNzJXU?si=-ucaRBlF97D6cO24" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Small Robot Studio</h3>
-<iframe src="https://www.youtube.com/embed/vw3qpp81rF0?si=xs0Thy6kEGvHVi3q" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>DM Art classes</h3>
-<iframe src="https://www.youtube.com/embed/5VO0ZqyopGo?si=rtOLMvjwjCfPsdb4" allowfullscreen></iframe>
-</div>
-
-</div>
+值得去这些创作者的频道看看，他们经常发布新教程。

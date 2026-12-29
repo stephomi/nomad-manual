@@ -24,14 +24,18 @@ Her işlem bir kaydırıcıdır: daha fazla uygulamak için sağa, daha az uygul
 
 ## Pürüzsüzleştirme {#smoothing}
 
-* `Hacmi koru` - Yüzeyi küçültmeden pürüzsüzleştirir. Dişli düğmesi, bunun için kullanılan `Küçült` ve `Şişir` miktarlarını içerir.
+Üstteki düğmeler, altlarındaki kaydırıcıların davranışını değiştirir:
+
 * `Sınırı koru` - Ağ örgüsünün sınırındaki (bir deliğin kenarındaki) verteksler yerinde kalır.
-* `Stabil düzleştirme` - Pürüzsüzleştirmeyi topolojiden bağımsız hale getirmeye çalışır. Poligon yoğunluğu çok değişkense en iyi sonucu verir.
+* `Keskin sınır` - [Yüz grupları](tools.md#facegroup) arasındaki sınırlar yalnızca kendi üzerlerinde kayar, böylece her grup dış hattını korur.
+* `Düzgün` - Pürüzsüzleştirmeyi poligonların yerel boyutuna göre ölçekler; böylece seyrek bölgeler yoğun bölgelerden daha hızlı pürüzsüzleşmez. Poligon yoğunluğu çok değişkense kullanın.
+* `Köşeleri koru` - `Keskin sınır` açıkken, sınırlar bu açıdan daha fazla döndüğü yerlerde sabit kalır; böylece kenarlar pürüzsüzleşirken köşeler keskin kalır. Açmak için onay kutusunu kullanın.
+
+Ardından bir kaydırıcıyı sürükleyin:
+
 * `Pürüzsüzleştir` - Yüzeyi pürüzsüzleştirir. Bunun yerine `Keskinleştir` için sola sürükleyin.
-* ![](/icons/group.webp) `Pürüzsüzleştir` - [Yüz grupları](tools.md#facegroup) arasındaki sınırları pürüzsüzleştirir ve tırtıklı grup hatlarını düzeltir. Keskinleştirmek için sola sürükleyin.
+* `Hacmi koru` - Yüzeyi küçültmeden pürüzsüzleştirir. Bunun yerine `Keskinleştir` için sola sürükleyin.
 * `Rahatlat` - Şekli koruyarak poligonları eşitler.
-* ![](/icons/group.webp) `Rahatlat` - Yüz grubu sınırları boyunca poligonları rahatlatır.
-* `Köşeleri koru` - Yüz grubu `Pürüzsüzleştir` ve `Rahatlat` işlemlerinde, sınırlar bu açıdan daha fazla döndüğü yerlerde sabit kalır; böylece kenarlar pürüzsüzleşirken köşeler keskin kalır. Açmak için onay kutusunu kullanın.
 
 ## Parlat {#polish}
 
@@ -39,7 +43,9 @@ Her işlem bir kaydırıcıdır: daha fazla uygulamak için sağa, daha az uygul
 
 ## Şişir {#inflate}
 
-Yüzeyi normalleri boyunca dışarı, sola sürüklediğinizde ise içeri iter. `Normal (Rahatlat)` aynı anda poligonları da rahatlatır, böylece gerilmezler; kapatmak için onay kutusunu kullanın.
+* `Şişir` - Yüzeyi normalleri boyunca dışarı, sola sürüklediğinizde ise içeri iter.
+* `Balon` - Nesnenin içine hava üflemişsiniz gibi daha yuvarlak ve yumuşak bir biçimde şişirir. Küçültmek için sola sürükleyin: kollar gibi ince kısımlar büyük hacimlerden daha yavaş küçülür, bu yüzden daha uzun süre korunur. `Normal (Rahatlat)` seçeneğinin açık olması gerekir.
+* `Normal (Rahatlat)` - Yüzeyin hareket ettiği yönü yumuşatır, böylece küçük ayrıntılar her yöne dağılmaz. Daha düzgün bir sonuç için artırın ya da kapatmak için onay kutusunu kullanın.
 
 ## Renk ayarları {#color-adjustments}
 

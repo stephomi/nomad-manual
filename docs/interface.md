@@ -217,31 +217,29 @@ Hold the pointer still at the end of a stroke to snap it into a straight line or
 ### ![](/icons/stylus.webp) Use extra input samples {#use-extra-input-samples}
 Use the additional input samples reported by the device. Disable it if your strokes are jagged or pressure behaves incorrectly. This option isn't shown on iOS.
 
-### ![](/icons/tool_mask.webp) Mask {#mask}
+### On Background {#smooth}
+Pick the tools it applies to: `Smooth`, `Mask`, `Hide` and `Face Group`. Hold the shortcut or the button of the tool, and drag from the background to draw a lasso. `Smooth` draws it with the [Select](tools.md#select) tool.
 
-![](/images/interface_gesture_mask.webp)
+When it's off, the drag starts an [air stroke](#allow-air-stroke) if it's allowed, otherwise it moves the camera. Each [key binding](#context-menu) can override this setting.
 
-`One tap shortcuts` - Enable the following one tap shortcuts without having to hold the mask button. It will allow the following gestures:
+### One tap shortcuts {#mask}
+Use the shortcuts of `Mask` and `Hide` with a single tap, without having to hold their button.
+
+With the Mask tool:
 * tap on the background to invert the mask
 * tap on a masked area to blur the mask
 * tap on an unmasked area to sharpen the mask
 
-#### Long press {#toggle-mask-selmask}
-![](/images/interface_gesture_togglemask.webp)
+#### ![](/icons/tool_hide.webp) Hide {#hide}
+With the Hide tool:
+* tap on the background to invert the hidden faces
+* tap on the mesh to hide the tapped part
 
-A long press with the Mask tool switches between the mask brush and the lasso (SelMask):
-* `Long press - Sculpt` - Long press, then keep dragging: the stroke is drawn with the other mode, and the previous one comes back at the end of the stroke.
-* `Long press - Toggle` - Long press and release without moving to switch between the two.
+### Long press + drag {#toggle-mask-selmask}
+Pick the tools it applies to: `Smooth`, `Mask` and `Hide`. Long press, then keep dragging: `Mask` and `Hide` switch between the brush and the lasso, `Smooth` switches to the [Select](tools.md#select) tool. The previous one comes back at the end of the stroke.
 
-### ![](/icons/tool_smooth.webp) Smooth {#smooth}
-`Long press - Lasso` - A long press with the Smooth tool switches to the Select tool for the duration of the selection stroke.
-
-### ![](/icons/tool_hide.webp) Hide {#hide}
-![](/images/interface_gesture_hide.webp)
-
-`One tap shortcuts` will enable the following shortcuts with the hide tool:
-* Tap on a face group to hide it
-* Tap in empty space to invert the hidden polygons
+### Long press + release {#long-press-release}
+Pick the tools it applies to: `Mask` and `Hide`. Long press and release without moving to switch between the brush and the lasso, and stay there.
 
 ### ![](/icons/finger3.webp) Three fingers {#three-fingers}
 ![](/images/interface_gesture_threefingers.webp)
@@ -269,6 +267,8 @@ On a Mac, `Two fingers` chooses what two fingers on the trackpad do. Pinching al
 * `Off` - Two finger scrolling zooms, like the mouse wheel. The fingers are not read individually.
 * `Pan` - Two fingers pan the view, and lifting one of them orbits. Same as on a tablet.
 * `Orbit` - Two fingers orbit the view, and lifting one of them pans.
+
+`Curve editor` chooses what two finger scrolling does in the curve and shape editors: `Zoom` like the mouse wheel, or `Pan`.
 
 ### Accessibility {#accessibility}
 
@@ -380,13 +380,7 @@ When enabled, you can set the frame per second Nomad will render.
 The other interface options that used to be here are now in the [Interface](#interface) tab.
 
 ### ![](/icons/turntable.webp) Turntable {#gif-turntable}
-Nomad can export an animated gif turntable. Note that due to limitations of the gif format quality is low. Screen recording is usually a better method.
-
-* `Duration` - how long in seconds the turntable will be
-* `Max frame sampling` - Many of Nomad's high quality rendering effects come from combining several frames together. This slider sets how many frames to combine, and its checkbox turns it on or off.
-* `Rotation pivot` - what the camera rotates around: `Keep current` keeps the current pivot, `(0, 0, 0)` uses the center of the world, `Scene` the center of the scene.
-* `Transparent background` - Use the transparent option for gifs. Note that gif's only support 1 bit transparency, so edges can be badly aliased.
-* `Export (GIF)` - start the gif export process.
+The turntable export has moved to its own tab in the Files menu, see [Turntable](files.md#turntable).
 
 ### ![](/icons/postprocess.webp) Post Process {#post-process}
 * `Filtering` - Debug option
@@ -406,7 +400,17 @@ Nomad can export an animated gif turntable. Note that due to limitations of the 
 * `Logs` - Popup a log view
 * `Log events` - Write your pointer events (finger, stylus, mouse) to the log view, to investigate input issues.
 * `FPS` - add a frames-per-second counter to the viewport stats.
+* `Memory` - open the [Memory](#memory) panel.
 * `App review popup` - Debug option, on iOS and Android.
+
+### ![](/icons/ram.webp) Memory {#memory}
+A panel that shows what uses the memory of your device: the scene, the history, the textures, the render... It's a good place to look when Nomad warns you about low memory. You can also open it by tapping the memory [stats](settings.md#stats-memory-tap) in the viewport.
+
+* `Timeline` - How the memory changed over time. Tap the graph to look at an earlier moment.
+* `Breakdown` - A map of the memory, where bigger blocks use more. Hover a block to see its details.
+* `Pause` - Stop the updates, to take a closer look.
+* `Show details in stats` - Also show the categories in the viewport [stats](settings.md#stats-memory).
+* `Show FPS` - Show the frames per second.
 
 ### ![](/icons/image.webp) Custom icons {#custom-icons}
 Replace Nomad's icons with your own png files.

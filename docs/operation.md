@@ -24,14 +24,18 @@ The buttons at the top restrict where the operations apply:
 
 ## Smoothing {#smoothing}
 
-* `Preserve volume` - Smooths without shrinking the surface. The cog button holds the `Shrink` and `Inflate` amounts used for it.
-* `Preserve boundary` - Vertices on the boundary of the mesh (the edge of a hole) stay still.
-* `Stable smoothing` - Tries to make the smoothing independent of the topology. It works best when the polygon density varies a lot.
+The buttons at the top change how the sliders below them behave:
+
+* `Keep boundary` - Vertices on the boundary of the mesh (the edge of a hole) stay still.
+* `Sharp border` - The borders between [face groups](tools.md#facegroup) only slide along themselves, so each group keeps its outline.
+* `Uniform` - Scales the smoothing by the local size of the polygons, so coarse areas don't smooth faster than dense ones. Use it when the polygon density varies a lot.
+* `Keep corners` - With `Sharp border` on, the borders stay fixed where they turn more than this angle, so the corners stay sharp while the sides smooth. Use its checkbox to turn it on.
+
+Then drag a slider:
+
 * `Smooth` - Smooths the surface. Drag to the left to `Sharpen` it instead.
-* ![](/icons/group.webp) `Smooth` - Smooths the borders between [face groups](tools.md#facegroup), straightening jagged group outlines. Drag to the left to sharpen them.
+* `Keep volume` - Smooths without shrinking the surface. Drag to the left to `Sharpen` it instead.
 * `Relax` - Evens out the polygons, keeping the shape.
-* ![](/icons/group.webp) `Relax` - Relaxes the polygons along the face group borders.
-* `Keep corners` - With the face group `Smooth` and `Relax`, the borders stay fixed where they turn more than this angle, so the corners stay sharp while the sides smooth. Use its checkbox to turn it on.
 
 ## Polish {#polish}
 
@@ -39,7 +43,9 @@ Flattens the surface into clean facets, like the [Polish](tools.md#polish) tool.
 
 ## Inflate {#inflate}
 
-Pushes the surface outward along its normals, or inward when you drag to the left. `Normal (Relax)` relaxes the polygons at the same time, so they don't stretch; use its checkbox to turn it off.
+* `Inflate` - Pushes the surface outward along its normals, or inward when you drag to the left.
+* `Balloon` - Inflates in a rounder, softer way, as if you blew air into the object. Drag to the left to shrink it: thin parts such as arms shrink slower than big volumes, so they survive longer. It needs `Normal (Relax)` to be on.
+* `Normal (Relax)` - Smooths out the direction in which the surface moves, so small details don't explode in every direction. Raise it for a more even result, or use its checkbox to turn it off.
 
 ## Color adjustments {#color-adjustments}
 

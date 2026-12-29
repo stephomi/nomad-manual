@@ -213,13 +213,14 @@ Le bouton `UV` à côté du titre Primitive active les UV sur les primitives. Le
 | Icosaèdre          | ![](/icons/icosahedron.webp)             | -                                                                                                               |
 | Sphère UV          | ![](/icons/circle.webp)                  | Une sphère à la répartition de polygones irrégulière, voir l'[avertissement plus bas](#uv-sphere)               |
 | Plan               | ![](/icons/rectangle.webp)               | Un simple plan ; c'est la seule primitive qui n'est pas fermée                                                  |
-| Texte              | ![](/icons/text.webp)                    | Du texte 3d, avec une police, un style, un alignement, une profondeur et une courbure. `Fusionner les lettres` soude les lettres qui se touchent |
+| Texte              | ![](/icons/text.webp)                    | Du texte 3d, voir [Texte](#text)                                                                                |
+| Forme              | ![](/icons/star.webp)                    | Une forme 2d ou un fichier SVG transformé en objet 3d, voir [Forme](#shape)                                     |
 | Tube               | ![](/icons/tube.webp)                    | voir [Tube](tools#tube)                                                                                         |
 | Tour               | ![](/icons/lathe.webp)                   | voir [Tour](tools#lathe)                                                                                        |
 | Triplanaire        | ![](/icons/triplanar.webp)               | voir [Triplanaire](#triplanar)                                                                                  |
 | VDM                | ![](/icons/vdm.webp)                     | Un plan préparé pour sculpter un tampon de déplacement vectoriel : il a des UV et fait face à la caméra         |
 | Capteur d'ombres   | ![](/icons/material_shadow_catcher.webp) | voir [Capteur d'ombres](#shadow-catcher)                                                                        |
-| Tête               | ![](/icons/face.webp)                    | Une tête simple, avec un calque pour passer d'un visage masculin à féminin                                      |
+| Tête               | ![](/icons/head.webp)                    | Une tête à façonner et à mettre en pose, voir [Tête](#head)                                                     |
 
 ::: tip
 Si vous vous demandez ce qu'est le maillage de base au lancement de Nomad : c'est aussi une boîte subdivisée.
@@ -242,7 +243,8 @@ Une fois la primitive créée, une barre d'outils apparaît pour régler ses par
 Selon la primitive, la barre d'outils propose des options supplémentaires :
 
 * `Sphère` La sphère est construite à partir d'un cube subdivisé, plus adapté à la sculpture, mais du coup pas parfaitement rond. Cette option rapproche la forme d'une sphère parfaite. L'icosaèdre a aussi cette option.
-* `Capuchon` Active ou désactive les extrémités fermées d'une forme : un cylindre peut par exemple être fermé en haut, en bas, des deux côtés ou pas du tout.
+* `Capuchon` Active ou désactive les extrémités fermées d'une forme : un cylindre peut par exemple être fermé en haut, en bas, des deux côtés ou pas du tout. Voir [Capuchon et côté](#cap-and-side).
+* `Côté` Sur un cylindre, un texte ou une forme, donne aux parois un profil personnalisé. Voir [Capuchon et côté](#cap-and-side).
 * `Trou` Crée un trou au centre d'une forme. Le bouton passe successivement de aucun trou, à un trou d'un seul rayon, puis à un trou de rayons différents en haut et en bas.
 * `Rayon` Choisit si un cylindre a un seul rayon, ou un rayon différent en haut et en bas.
 * `Disque` Choisit si un plan est une forme à 4 côtés ou un cercle.
@@ -267,8 +269,31 @@ La plupart des paramètres de primitive parlent d'eux-mêmes, et certains sont c
 * `UV` Le petit bouton UV en haut du menu active ou désactive la création des coordonnées UV
 * `Valider` Le petit bouton Valider fige la primitive en objet standard, pour pouvoir la sculpter et la peindre.
 * `Nombre max. de faces` Fixe une limite au nombre de polygones de l'objet, pour éviter de faire planter votre appareil.
-* `Subdivision secondaire` Applique le nombre de subdivisions choisi, comme dans la section Multirésolution du menu Topologie. Associé à peu de divisions de topologie, cela donne des primitives lissées aux coins arrondis. Par exemple, une boîte avec 2 divisions de topologie et 4 subdivisions secondaires donne une boîte aux coins arrondis.
-* `Subdivision linéaire` Définit combien de niveaux de subdivision linéaire utiliser avant de passer à la subdivision lissée classique. Cela permet de régler la netteté ou la douceur des coins des surfaces subdivisées. Par exemple, réglez une boîte sur 2 divisions de topologie et 4 subdivisions secondaires, puis faites varier la subdivision linéaire entre 0 et 4 : les coins de la boîte passent de doux à vifs.
+* `Subdivision secondaire` Subdivise la primitive, voir [plus bas](#post-subdivision).
+
+### Subdivision secondaire {#post-subdivision}
+
+Applique le nombre de subdivisions choisi, comme dans la section Multirésolution du menu Topologie. Associé à peu de divisions de topologie, cela donne des primitives lissées aux coins arrondis. Par exemple, une boîte avec 2 divisions de topologie et 4 subdivisions secondaires donne une boîte aux coins arrondis.
+
+Sous le curseur, chaque niveau a son propre petit bouton. Touchez-le pour faire passer ce niveau de lisse à `Linéaire` ou `Bordure vive`, ou faites glisser sur les boutons pour régler plusieurs niveaux d'un coup. Les boutons en dessous agissent sur tous les niveaux :
+
+* `Linéaire` - Subdivise sans lisser, la forme reste donc la même. Utilisez-le sur les premiers niveaux pour garder des coins plus vifs : sur la boîte ci-dessus, chaque niveau passé en `Linéaire` rend les coins moins arrondis.
+* `Bordure vive` - Garde nettes les bordures entre les [groupes de faces](tools.md#facegroup), et lisse le reste.
+* `Conserver les triangles` - Divise les triangles en triangles, au lieu de quads. Disponible quand la primitive contient des triangles.
+
+### Capuchon et côté {#cap-and-side}
+
+La fenêtre `Capuchon` ferme les extrémités d'un cylindre, d'un tube, d'un tour, d'un texte ou d'une forme :
+
+* `Arrondi` - Arrondit l'arête du capuchon. Activez le bouton de biseau pour obtenir à la place un biseau droit ou personnalisé, et utilisez la courbe pour le façonner.
+* `Limiter le chevauchement` - Le petit bouton à côté de la taille du biseau arrête le biseau avant que ses arêtes ne se rencontrent. Désactivez-le pour pousser le biseau complet au-delà des parties étroites.
+
+La fenêtre `Côté` façonne les parois entre les 2 capuchons, sur un cylindre, un texte ou une forme :
+
+* `Droit` - Des parois simples.
+* `Profil` - Les parois suivent une courbe de profil. `Largeur` règle jusqu'où elles vont ; une valeur négative va dans l'autre sens. L'arrondi des capuchons a besoin d'un côté droit : il est donc désactivé.
+
+Vous pouvez enregistrer un profil et l'utiliser sur d'autres objets. Activez `Synchroniser` pour un profil, et ses modifications mettront aussi à jour les autres objets qui l'utilisent avec `Synchroniser` activé.
 
 ### Topologie {#topology}
 
@@ -291,6 +316,89 @@ Vous pouvez ensuite utiliser le curseur `Subdivision secondaire` pour augmenter 
 Même si elle ne convient pas à la sculpture en général, elle est utile pour les yeux : si vous tournez la sphère pour que les pôles soient au niveau de la pupille, la répartition des polygones se prête naturellement à la peinture et à la sculpture de l'iris et de la pupille.
 :::
 
+
+### ![](/icons/text.webp) Texte {#text}
+Écrivez du texte 3d, posez-le à plat sur un point ou faites-lui suivre une courbe. La barre d'outils contient :
+
+* `Accrocher` - Accroche le texte aux autres objets. `Adhérence` règle à quel point il épouse leur surface : des valeurs faibles ignorent les petites bosses et l'aplatissent jusqu'à le rendre rigide.
+* `Point` / `Courbe` - Place le texte avec un seul point, ou le long d'une courbe que vous pouvez modifier.
+* `Fermé` et `Type de courbe` - (`Courbe` uniquement) Les mêmes options que pour le [Tube](tools.md#tube-top-toolbar).
+* `Capuchon` et `Côté` - Voir [Capuchon et côté](#cap-and-side).
+* `Rayon`, `Profondeur`, `Torsion` - La taille, l'épaisseur et la torsion du texte. Sur une courbe, `Rayon` et `Torsion` peuvent varier en chemin.
+* `Modifier le texte` - Change le texte.
+* `Police` - Choisit une police.
+* `Style` - `Normal`, `Gras`, `Italique` ou `Gras italique`.
+* `Inclinaison` - Penche les lettres, comme un italique. Fonctionne avec n'importe quelle police.
+* `Courbure` / `Rigide` - Courbe les lettres le long de la courbe, ou garde chaque lettre droite. Avec `Courbure`, augmentez `Éventail` pour écarter les lettres en éventail là où une courbe serrée les tasserait les unes contre les autres.
+* `Alignement` - Aligne le texte à gauche, au centre ou à droite.
+* `Décalage` et `Ligne de base` - Fait glisser le texte le long de la courbe, ou l'en éloigne.
+* `Espacement` - L'espace entre les lettres.
+* `Retour à la ligne` - Renvoie les mots à la ligne selon une `Largeur` ; les mots plus larges restent entiers. Un second curseur `Espacement` règle la distance entre les lignes.
+
+Dans le [menu de la primitive](#primitive-menu), `Fusionner les lettres` soude les lettres qui se touchent en une seule pièce sans raccord.
+
+### ![](/icons/star.webp) Forme {#shape}
+Transformez une forme 2d en objet 3d : une étoile, un logo, un ornement, ou tout ce que vous dessinez ou importez en fichier SVG. Elle a les mêmes options de placement, de capuchon, de côté et de courbure que le [Texte](#text), et en plus :
+
+* Bibliothèque de formes - Choisissez une autre forme. Le bouton plus importe vos propres fichiers SVG, et `Nouveau` enregistre la forme actuelle dans la bibliothèque. Faites un appui long sur une forme pour l'ajouter à la forme actuelle, au lieu de la remplacer.
+* `Modifier...` - Ouvre l'[éditeur de forme](#shape-editor).
+
+::: tip
+Dessinez votre logo ou votre motif dans n'importe quelle application vectorielle 2d, exportez-le en SVG et importez-le dans Nomad. Vous pouvez aussi utiliser vos formes avec des outils comme [Découper](tools.md#trim) et [Masque](tools.md#mask), voir [Commandes de sélection](tools.md#selection-controls).
+:::
+
+#### Éditeur de forme {#shape-editor}
+Modifiez les courbes de la forme sur un canevas 2d ; l'objet 3d se met à jour au fur et à mesure. Touchez une courbe pour la sélectionner, puis faites glisser ses points. Les boutons autour du canevas sont :
+
+* `Cercle` / `Carré` / bibliothèque - Ajoute une courbe à la forme.
+* `Cloner` / `Supprimer` - Duplique ou supprime la courbe sélectionnée.
+* `Trou` - La courbe découpe toutes les formes situées en dessous, au lieu d'être remplie.
+* `Chevauchements` - Comment les courbes d'une forme se remplissent là où elles se chevauchent. Avec `Couper`, le chevauchement est vide : une courbe à l'intérieur d'une autre fait donc un trou. Avec `Remplir`, les courbes s'additionnent.
+* `Ordre` - La liste des formes, de l'avant vers l'arrière.
+    * Maintenez une ligne, puis faites-la glisser pour changer l'ordre.
+    * Déposez une courbe sur la moitié supérieure d'une ligne pour la grouper avec elle.
+    * Touchez un groupe pour le déplacer, le faire pivoter ou le mettre à l'échelle d'un bloc.
+* `X` / `Y` - Modifie la forme avec un miroir en direct.
+* `Centre` - Centre toute la forme.
+* `Gizmo` - Affiche un cadre autour de la courbe sélectionnée pour la déplacer, la faire pivoter et la mettre à l'échelle.
+* `Appui` - Une fois activé, faites un appui long sur un point, puis faites glisser pour changer sa netteté. Sur une poignée de Bézier, cela déplace la poignée sans celle d'en face.
+* `Fusionner` - Une fois activé, un point que vous faites glisser sur son voisin fusionne avec lui.
+* `Simplifier` - Supprime les points inutiles. Augmentez la `Tolérance` pour en supprimer davantage, utile pour les fichiers SVG qui ont trop de points.
+* `Sommet` / `Grille` - Accroche aux autres points, ou à la grille.
+* `Fusionner les formes` - Soude les formes qui se chevauchent en un seul contour. Désactivé, chaque forme reste une pièce séparée, mais les trous découpent toujours toutes les formes situées en dessous.
+* `Afficher dans la vue 3D` - Permet de modifier les courbes directement sur l'objet 3d également.
+
+Chaque courbe a son propre type. Les courbes `Bézier` ont des poignées, voir [Bézier](stroke.md#bezier).
+
+### ![](/icons/head.webp) Tête {#head}
+Une tête humaine que vous pouvez façonner et mettre en pose avant de sculpter dessus. C'est une façon rapide de commencer un personnage, ou d'étudier les proportions et les expressions.
+
+Vous pouvez faire glisser la tête directement dans la vue. La barre d'outils choisit l'effet du glissement :
+
+* `Forme` - Faites glisser les oreilles, le nez, la mâchoire, le menton, les joues, les sourcils, les yeux, les lèvres, le crâne ou le cou pour changer les proportions.
+* `Pose` - Faites glisser le visage pour composer des expressions, et faites glisser la tête ou le cou pour tourner, hocher ou pencher la tête.
+
+Les autres commandes sont :
+
+* `Femme` / `Homme` - Glissez vers la gauche pour une tête de femme, vers la droite pour une tête d'homme.
+* `Aléatoire` (`Forme`) - Choisit une autre tête au hasard, selon le réglage `Femme` / `Homme` actuel. La pose est conservée.
+* `Réinitialiser` (`Forme`) - Revient à la tête moyenne.
+* `Poses` - Vos expressions et vos poses de tête, voir [plus bas](#head-poses).
+* `Aléatoire` (`Pose`) - Choisit une autre expression au hasard. Avec `Tourner la tête`, la tête est aussi tournée, hochée et penchée.
+* `Réinitialiser` (`Pose`) - Retire l'expression et la rotation de la tête. La tête garde ses traits.
+* `Curseurs` - Réglez la tête avec des curseurs, dans 3 onglets : `Forme`, `Expression` et `Tête et yeux`.
+* `Symétrie` - Modifie les deux côtés à la fois. Désactivez-la pour des visages asymétriques : les côtés gauche et droit ont alors leurs propres curseurs.
+* `Zones` - Colore les parties de la tête que vous pouvez faire glisser. Maintenez le bouton pour changer l'`Opacité des zones`, et l'`Opacité du repère`, la forme qui montre où vous pouvez faire glisser.
+
+#### Poses {#head-poses}
+Enregistrez des expressions et des poses de tête, et retrouvez-les d'un simple appui. La fenêtre propose au départ quelques expressions courantes, comme `Joie`, `Tristesse`, `Colère`, `Surprise`, `Peur` et `Dégoût`.
+
+* ![](/icons/plus.webp) - Enregistre la pose actuelle. Vous pouvez ensuite mettre à jour, renommer, supprimer ou réordonner vos poses dans la liste.
+* `Force` - Règle l'intensité de l'expression actuelle, jusqu'à 150 % pour l'exagérer.
+
+::: tip
+Quand vous validez la tête, chaque pose enregistrée devient un [calque](layers.md#layers). Sculptez votre personnage sur la tête neutre, puis mélangez les expressions avec les curseurs des calques.
+:::
 
 ### ![](/icons/triplanar.webp) Triplanaire {#triplanar}
 Cette primitive est particulière : c'est avec l'[outil Masque](tools.md#mask) que vous façonnez sa géométrie.
@@ -344,10 +452,10 @@ Les objets placés en enfants de ce nœud peuvent être instanciés selon une gr
 Crée une courbe : les enfants de ce nœud sont répétés le long de la courbe. Quand il est sélectionné, il propose ces réglages :
 * `Courbe` - modifie la courbe : ajoutez des points à la courbe et déplacez ses points.
 * `Afficher` - affiche ou cache la courbe et ses points.
-* `Aligner` - accroche les points de la courbe à d'autres géométries.
+* `Accrocher` - accroche la courbe à d'autres géométries, avec les mêmes options que le [Tube](tools.md#tube-top-toolbar).
 * `Sym` - modifie la courbe de façon symétrique.
 * `Fermé` - relie le début et la fin de la courbe, ou la laisse ouverte.
-* `B-spline` - fait suivre exactement la courbe aux instances, ou utilise une interpolation B-spline, plus douce.
+* `Type de courbe` - comment la courbe passe par ses points, voir les [types de courbe](stroke.md#bezier).
 * `Déformer` - courbe chaque copie le long de la courbe, pour que les copies se rejoignent (`Lisse` courbe leurs côtés pour qu'elles se rejoignent sans angle).
 * `Aligner` - fait pivoter les copies pour qu'elles suivent la direction de la courbe.
 * `Pivot` - le pivot des copies : la courbe elle-même (`Elle-même`) ou ses enfants.
@@ -382,7 +490,7 @@ Les enfants de ce nœud sont copiés sur la surface d'un objet : une copie par f
 * Tous les - une copie toutes les N faces, arêtes ou sommets. `Aléatoire` les choisit au hasard, et `Redistribuer` tire un autre ensemble aléatoire.
 * Espacement - en mode dispersion, la distance minimale entre deux copies.
 * Aligner - les copies se dressent sur la surface en suivant sa normale, au lieu de garder l'orientation de l'original.
-* Accrocher - projette l'original sur le point de surface le plus proche ; les copies suivent.
+* Replacer l’enfant - remet le premier enfant sur la surface, dressé le long de la normale. Sa taille est conservée, et les autres enfants suivent.
 * Adapter la taille, Cisaillement - redimensionne et étire les copies selon la forme de chaque face.
 * Déformer - courbe chaque copie sur sa face, ou le long de son arête, pour que les copies voisines se rejoignent sans espace.
 

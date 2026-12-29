@@ -9,13 +9,7 @@ Si ispira ad app di scultura per computer come ZBrush e Blender, puntando su un'
 Se invece è la prima volta che scolpisci in 3d, è utile conoscere qualche nozione di base.
 
 ::: tip Preferisci i video?
-Su YouTube ormai ci sono TANTISSIMI tutorial per principianti, ecco alcuni ottimi link:
-
-* [Nomad Sculpt Crash Course di Dave Reed](https://www.youtube.com/watch?v=69m86ICy2Q4)
-* [Nomad Sculpt Beginner tutorial di Small Robot Studio](https://www.youtube.com/watch?v=J644wXoTiww)
-* [La serie NOMAD FOR BEGINNERS di SouthernGFX](https://www.youtube.com/watch?v=bEh0WxRoOmg)
-
-Vale la pena dare un'occhiata ai canali di questi autori, pubblicano spesso nuovi tutorial.
+Su YouTube ci sono TANTISSIMI tutorial per principianti, vedi l'elenco in [Risorse della community](index.md#community-resources).
 :::
 
 ## La tua prima scultura {#your-first-sculpt}
@@ -77,7 +71,7 @@ Con queste impostazioni puoi manovrare la fotocamera solo con la penna:
 
 ## Aggiungere il colore {#add-color}
 
-Nomad ti permette di dipingere la superficie della tua scultura. Nel menu degli strumenti a destra, trova lo strumento `Dipingi` e toccalo. Nella barra degli strumenti a sinistra comparirà una sfera colorata. Toccala per aprire il selettore dei colori. Scegli un colore e dipingi sul modello.
+Nomad ti permette di dipingere la superficie della tua scultura. Nel menu degli strumenti a destra, trova lo strumento `Dipingi` e toccalo. In fondo alla barra degli strumenti a sinistra compare un'anteprima del colore e del materiale attuali. Toccala per aprire il menu Pittura, scorri fino al selettore dei colori, scegli un colore e dipingi sul modello.
 
 ![](/videos/gettingstarted_10.mp4)
 
@@ -147,9 +141,6 @@ Vuoi imparare a controllare il livello di dettaglio della scultura? Vai alla sez
 Vuoi lavorare con più oggetti? Combinare oggetti semplici e primitive in una scena più grande? Vai alla sezione [Scena](scene.md).
 
 Vuoi sapere *tutto* di Nomad? Ottima scelta! Questo manuale copre tutto Nomad, contiene tanti consigli e trucchi, e ha un'ottima funzione di ricerca in alto. Usa la navigazione a sinistra per saperne di più.
-
-Se preferisci i video, Holger Schönischka ha creato su YouTube un'enorme raccolta di consigli e trucchi per Nomad: https://www.youtube.com/@ProcreateFX/videos
-
 
 ## Ottenere aiuto {#getting-help}
 

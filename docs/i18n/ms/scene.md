@@ -130,7 +130,7 @@ Kedua-dua objek tidak kelihatan = **persimpangan** boolean: cipta bentuk baharu 
 
 
 ### ![](/icons/voxel.webp) Merge voxel {#voxel-merge-button}
-Menekan butang ini akan melakukan operasi merge voxel pada objek yang dipilih. Apabila dilakukan pada satu objek, ia akan membina semula topologi menjadi poligon yang jaraknya sekata, berguna apabila objek mempunyai poligon yang teregang. Pilihan di bawah berfungsi seperti pilihan [Remes voxel](topology.md#voxel-remesher).
+Menekan butang ini akan melakukan operasi merge voxel pada objek yang dipilih. Apabila dilakukan pada satu objek, ia akan membina semula topologi menjadi poligon yang jaraknya sekata, berguna apabila objek mempunyai poligon yang teregang. Pilihan di bawah berfungsi seperti pilihan [Remesh voxel](topology.md#voxel-remesher).
 
 ### Resolusi {#resolution}
 Resolusi grid voxel 3d yang digunakan untuk pengiraan. Apabila nilai ini diubah, corak papan dam ditindih pada objek untuk mempratonton saiz poligon.
@@ -212,13 +212,14 @@ Suis `UVs` di sebelah tajuk Primitif mendayakan UV pada primitif. UV (sering dip
 | Ikosahedron       | ![](/icons/icosahedron.webp)             | -                                                                                                               |
 | Sfera UV          | ![](/icons/circle.webp)                  | Sfera dengan susun atur poligon yang tidak sekata, lihat [Amaran di bawah](#uv-sphere)                          |
 | Satah             | ![](/icons/rectangle.webp)               | Satah ringkas, perhatikan bahawa ini satu-satunya primitif yang tidak tertutup                                   |
-| Teks              | ![](/icons/text.webp)                    | Teks 3d, dengan fon, gaya, penjajaran, kedalaman dan lenturan. `Gabungkan huruf` mencantumkan huruf yang bersentuhan |
+| Teks              | ![](/icons/text.webp)                    | Teks 3d, lihat [Teks](#text)                                                                                    |
+| Bentuk            | ![](/icons/star.webp)                    | Bentuk 2d atau fail SVG yang dijadikan objek 3d, lihat [Bentuk](#shape)                                         |
 | Tiub              | ![](/icons/tube.webp)                    | lihat [Tiub](tools#tube)                                                                                        |
 | Pelarik           | ![](/icons/lathe.webp)                   | lihat [Larik](tools#lathe)                                                                                      |
 | Triplanar         | ![](/icons/triplanar.webp)               | lihat [Triplanar](#triplanar)                                                                                   |
 | VDM               | ![](/icons/vdm.webp)                     | Satah yang disediakan untuk mengukir cop anjakan vektor: ia termasuk UV dan menghadap kamera                    |
 | Penangkap bayang  | ![](/icons/material_shadow_catcher.webp) | lihat [Penangkap bayang](#shadow-catcher)                                                                       |
-| Kepala            | ![](/icons/face.webp)                    | Kepala ringkas dengan lapisan untuk mengadun antara lelaki/perempuan                                            |
+| Kepala            | ![](/icons/head.webp)                    | Kepala yang boleh anda bentuk dan beri pose, lihat [Kepala](#head)                                              |
 
 ::: tip
 Jika anda tertanya-tanya apakah mesh asas semasa anda melancarkan Nomad: ia juga kotak yang dibahagikan.
@@ -241,7 +242,8 @@ Setelah primitif dicipta, bar alat akan muncul untuk mengawal parameternya.
 Primitif yang berbeza mempunyai pilihan tambahan pada bar alat:
 
 * `Sfera` Sfera dibina sebagai kiub yang dibahagikan, kerana ini lebih baik untuk mengukir, tetapi ini bermakna ia tidak bulat dengan sempurna. Pilihan ini memaksa bentuk menjadi lebih hampir kepada sfera sempurna. Ikosahedron berkongsi pilihan ini.
-* `Tutup` Hidupkan atau matikan penutup hujung pada bentuk, contohnya silinder boleh mempunyai penutup di atas, di bawah, kedua-duanya atau tiada.
+* `Tutup` Hidupkan atau matikan penutup hujung pada bentuk, contohnya silinder boleh mempunyai penutup di atas, di bawah, kedua-duanya atau tiada. Lihat [Tutup dan sisi](#cap-and-side).
+* `Sisi` Pada silinder, teks atau bentuk, berikan dinding profil tersuai. Lihat [Tutup dan sisi](#cap-and-side).
 * `Lubang` Hidupkan atau matikan lubang yang menembusi tengah bentuk. Ia bergilir antara tiada lubang, lubang dengan satu jejari, atau lubang dengan jejari berbeza di atas dan di bawah.
 * `Jari-jari` Tentukan sama ada silinder mempunyai satu jejari, atau jejari yang berbeza di atas dan di bawahnya.
 * `Cakera` Tentukan sama ada satah berbentuk empat sisi atau bulat.
@@ -266,8 +268,31 @@ Kebanyakan parameter primitif sepatutnya mudah difahami, dan terdapat beberapa p
 * `UVs` Butang UVs kecil di bahagian atas menu menghidupkan atau mematikan penciptaan koordinat UV
 * `Muktamadkan` Butang muktamadkan kecil akan menukar primitif menjadi objek biasa supaya ia boleh diukir dan dicat.
 * `Muka maksimum` Tetapkan had atas bilangan poligon dalam objek untuk mengelakkan peranti anda ranap.
-* `Pembahagian selepas` Dayakan bilangan pembahagian yang dipilih daripada bahagian multiresolusi dalam menu topologi. Ini boleh digunakan untuk membuat primitif yang licin dengan bucu lembut, digabungkan dengan pembahagian topologi yang rendah. Contohnya, menetapkan pembahagian topologi kotak kepada 2, dan pembahagian selepas kepada 4, akan menghasilkan kotak dengan bucu yang licin.
-* `Pembahagian linear` Tetapkan berapa tahap pembahagian linear yang digunakan sebelum menggunakan pembahagian licin biasa. Ini boleh digunakan untuk mengawal sejauh mana tajam atau lembutnya bucu pada permukaan yang dibahagikan. Contohnya, tetapkan pembahagian topologi kotak kepada 2, pembahagian selepas kepada 4, kemudian cuba ubah pembahagian linear antara 0 dan 4. Bucu kotak akan berubah daripada lembut kepada tajam.
+* `Pembahagian selepas` Bahagikan primitif, lihat [di bawah](#post-subdivision).
+
+### Pembahagian selepas {#post-subdivision}
+
+Tambah bilangan pembahagian yang dipilih daripada bahagian multiresolusi dalam menu topologi. Ini boleh digunakan untuk membuat primitif yang licin dengan bucu lembut, digabungkan dengan pembahagian topologi yang rendah. Contohnya, menetapkan pembahagian topologi kotak kepada 2, dan pembahagian selepas kepada 4, akan menghasilkan kotak dengan bucu yang licin.
+
+Di bawah peluncur, setiap tahap mempunyai butang kecilnya sendiri. Ketuk butang itu untuk menukar tahap tersebut antara licin, `Linear` dan `Sempadan tajam`, atau seret merentasi butang-butang untuk menetapkan beberapa tahap sekali gus. Butang-butang di bawahnya bertindak pada semua tahap:
+
+* `Linear` - Bahagikan tanpa melicinkan, jadi bentuknya kekal sama. Gunakannya pada tahap-tahap pertama untuk mengekalkan bucu yang lebih tajam: pada kotak di atas, setiap tahap yang anda tukar kepada `Linear` menjadikan bucu kurang bulat.
+* `Sempadan tajam` - Kekalkan sempadan antara [kumpulan muka](tools.md#facegroup) tajam, dan licinkan yang selebihnya.
+* `Kekalkan segitiga` - Bahagikan segi tiga menjadi segi tiga, dan bukannya kuad. Tersedia apabila primitif mempunyai segi tiga.
+
+### Tutup dan sisi {#cap-and-side}
+
+Tetingkap timbul `Tutup` menutup hujung silinder, tiub, pelarik, teks atau bentuk:
+
+* `Kebulatan` - Bulatkan tepi penutup. Hidupkan butang serong untuk mendapatkan serong lurus atau tersuai, dan gunakan lengkung untuk membentuknya.
+* `Hadkan pertindihan` - Butang kecil di sebelah saiz serong menghentikan serong sebelum tepi-tepinya berlanggar. Matikannya untuk menolak serong penuh melepasi bahagian yang sempit.
+
+Tetingkap timbul `Sisi` membentuk dinding di antara 2 penutup, pada silinder, teks atau bentuk:
+
+* `Lurus` - Dinding biasa.
+* `Profil` - Dinding mengikut lengkung profil. `Lebar` menetapkan sejauh mana ia pergi, nilai negatif menghala ke arah bertentangan. Kebulatan penutup memerlukan sisi yang lurus, jadi ia dimatikan.
+
+Anda boleh menyimpan profil dan menggunakannya pada objek lain. Hidupkan `Segerak` untuk sesuatu profil, dan suntingan padanya turut mengemas kini objek lain yang menggunakannya dengan `Segerak` dihidupkan.
 
 ### Topologi {#topology}
 
@@ -290,6 +315,89 @@ Kemudian anda boleh menggunakan peluncur `Overall Subdivision` untuk menaikkan b
 Walaupun tidak sesuai untuk mengukir secara umum, ia berguna untuk mata; jika anda memutar sfera supaya kutubnya berada di anak mata, susun atur poligon akan sesuai secara semula jadi untuk mengecat dan mengukir iris dan anak mata.
 :::
 
+### ![](/icons/text.webp) Teks {#text}
+Tulis teks 3d, letakkannya rata pada satu titik, atau jadikannya mengikut lengkung. Bar alat mempunyai:
+
+* `Snap` - Lekapkan teks pada objek lain. `Sesuaikan` menetapkan serapat mana ia mengikut permukaan objek itu; nilai yang lebih rendah mengabaikan bonjolan kecil dan meratakan teks sehingga menjadi tegar.
+* `Titik` / `Lengkung` - Letakkan teks dengan satu titik, atau di sepanjang lengkung yang boleh anda sunting.
+* `Tertutup` dan `Jenis lengkung` - (`Lengkung` sahaja) Pilihan yang sama seperti [Tiub](tools.md#tube-top-toolbar).
+* `Tutup` dan `Sisi` - Lihat [Tutup dan sisi](#cap-and-side).
+* `Jejari`, `Kedalaman`, `Pintalan` - Saiz, ketebalan dan pintalan teks. Pada lengkung, `Jejari` dan `Pintalan` boleh berubah di sepanjang laluannya.
+* `Sunting teks` - Tukar teks.
+* `Fon` - Pilih fon.
+* `Gaya` - `Biasa`, `Tebal`, `Condong` atau `Tebal Condong`.
+* `Kecondongan` - Condongkan huruf, seperti huruf italik. Ia berfungsi dengan mana-mana fon.
+* `Bengkok` / `Tegar` - Bengkokkan huruf mengikut lengkung, atau kekalkan setiap huruf lurus. Dengan `Bengkok`, naikkan `Kipas` untuk mengembangkan huruf seperti kipas di tempat lengkung yang ketat akan menghimpitkannya.
+* `Penjajaran` - Jajarkan teks ke kiri, tengah atau kanan.
+* `Ofset` dan `Garis dasar` - Gelongsorkan teks di sepanjang lengkung, atau menjauhinya.
+* `Jarak` - Ruang di antara huruf.
+* `Balut` - Balut perkataan pada `Lebar` tertentu; perkataan yang lebih lebar kekal utuh. Peluncur `Jarak` kedua menetapkan jarak di antara baris.
+
+Dalam [menu primitif](#primitive-menu), `Gabungkan huruf` mencantumkan huruf yang bersentuhan menjadi satu bahagian tanpa kelim.
+
+### ![](/icons/star.webp) Bentuk {#shape}
+Tukarkan bentuk 2d menjadi objek 3d: bintang, logo, hiasan, atau apa-apa sahaja yang anda lukis atau import sebagai fail SVG. Ia mempunyai pilihan peletakan, penutup, sisi dan bengkokan yang sama seperti [Teks](#text), ditambah dengan:
+
+* Pustaka bentuk - Pilih bentuk lain. Butang tambah mengimport fail SVG anda sendiri, dan `Baru` menyimpan bentuk semasa ke pustaka. Tekan lama pada satu bentuk untuk menambahnya pada bentuk semasa, dan bukannya menggantikannya.
+* `Sunting` - Buka [penyunting bentuk](#shape-editor).
+
+::: tip
+Lukis logo atau corak anda dalam mana-mana aplikasi vektor 2d, eksport sebagai SVG dan import ke dalam Nomad. Anda juga boleh menggunakan bentuk anda dengan alat seperti [Potong](tools.md#trim) dan [Topeng](tools.md#mask), lihat [Kawalan pemilihan](tools.md#selection-controls).
+:::
+
+#### Penyunting bentuk {#shape-editor}
+Sunting lengkung bentuk pada kanvas 2d, objek 3d dikemas kini serta-merta. Ketuk satu lengkung untuk memilihnya, kemudian seret titik-titiknya. Butang di sekeliling kanvas mempunyai:
+
+* `Bulat` / `Segi empat sama` / pustaka - Tambah lengkung pada bentuk.
+* `Klona` / `Padam` - Klon atau padam lengkung yang dipilih.
+* `Lubang` - Lengkung memotong setiap bentuk di bawahnya, dan bukannya diisi.
+* `Pertindihan` - Cara lengkung sesuatu bentuk diisi di tempat ia bertindih. Dengan `Potong`, pertindihan itu kosong, jadi lengkung di dalam lengkung lain menghasilkan lubang. Dengan `Isi`, lengkung digabungkan.
+* `Susunan` - Senarai bentuk, dari depan ke belakang.
+    * Tahan satu baris, kemudian seret untuk menyusunnya semula.
+    * Lepaskan lengkung pada separuh atas sesuatu baris untuk mengumpulkannya dengan baris itu.
+    * Ketuk satu kumpulan untuk menggerakkan, memutar atau menskalanya secara keseluruhan.
+* `X` / `Y` - Sunting dengan cermin langsung.
+* `Tengah` - Pusatkan keseluruhan bentuk.
+* `Gizmo` - Tunjukkan bingkai di sekeliling lengkung yang dipilih untuk menggerakkan, memutar dan menskalanya.
+* `Tahan` - Apabila dihidupkan, tekan lama satu titik, kemudian seret untuk mengubah ketajamannya. Pada pemegang Bézier, ia menggerakkan pemegang itu tanpa menggerakkan pemegang yang bertentangan.
+* `Gabungkan` - Apabila dihidupkan, titik yang anda seret ke atas titik jirannya bergabung dengannya.
+* `Ringkaskan` - Buang titik yang tidak diperlukan. Naikkan `Toleransi` untuk membuang lebih banyak, berguna untuk fail SVG yang mempunyai terlalu banyak titik.
+* `Verteks` / `Grid` - Lekapkan pada titik lain, atau pada grid.
+* `Gabungkan bentuk` - Cantumkan bentuk yang bertindih menjadi satu garis luar. Apabila dimatikan, setiap bentuk kekal sebagai bahagian yang berasingan, manakala lubang masih memotong setiap bentuk di bawahnya.
+* `Tunjuk dalam viewport` - Turut menyunting lengkung terus pada objek 3d.
+
+Setiap lengkung mempunyai jenisnya sendiri. Lengkung `Bézier` mempunyai pemegang, lihat [Bézier](stroke.md#bezier).
+
+### ![](/icons/head.webp) Kepala {#head}
+Kepala manusia yang boleh anda bentuk dan beri pose sebelum mengukirnya. Ia cara pantas untuk memulakan watak, atau untuk mengkaji perkadaran dan ekspresi.
+
+Anda boleh menyeret kepala terus dalam ruang pandang. Bar alat menentukan apa yang dilakukan oleh seretan:
+
+* `Bentuk` - Seret telinga, hidung, rahang, dagu, pipi, kening, mata, bibir, tengkorak atau leher untuk mengubah perkadaran.
+* `Pose` - Seret muka untuk membuat ekspresi, dan seret kepala atau leher untuk menoleh, mengangguk atau menyengetkannya.
+
+Kawalan lain ialah:
+
+* `Perempuan` / `Lelaki` - Gelongsorkan ke kiri untuk kepala perempuan, ke kanan untuk kepala lelaki.
+* `Rawak` (`Bentuk`) - Pilih kepala lain secara rawak, sepadan dengan tetapan `Perempuan` / `Lelaki` semasa. Pose dikekalkan.
+* `Tetapkan semula` (`Bentuk`) - Kembali kepada kepala purata.
+* `Pose` - Ekspresi dan pose kepala anda, lihat [di bawah](#head-poses).
+* `Rawak` (`Pose`) - Pilih ekspresi lain secara rawak. Dengan `Putar kepala`, ia turut menoleh, mengangguk dan menyengetkan kepala.
+* `Tetapkan semula` (`Pose`) - Buang ekspresi dan putaran kepala. Kepala mengekalkan ciri-cirinya.
+* `Gelangsar` - Tetapkan kepala dengan peluncur, dalam 3 tab: `Bentuk`, `Ekspresi` dan `Kepala & mata`.
+* `Simetri` - Sunting kedua-dua sisi sekali gus. Matikannya untuk muka yang tidak sekata: sisi kiri dan kanan kemudiannya mempunyai peluncur masing-masing.
+* `Zon` - Warnakan bahagian kepala yang boleh anda seret. Tahan butang itu untuk mengubah `Kelegapan zon`, dan `Kelegapan petunjuk` bagi bentuk yang menunjukkan tempat yang boleh anda seret.
+
+#### Pose {#head-poses}
+Simpan ekspresi dan pose kepala, dan kembali kepadanya dengan satu ketukan. Tetingkap timbul bermula dengan beberapa ekspresi biasa, seperti `Gembira`, `Sedih`, `Marah`, `Terkejut`, `Takut` dan `Jijik`.
+
+* ![](/icons/plus.webp) - Simpan pose semasa. Anda kemudian boleh mengemas kini, menamakan semula, memadam atau menyusun semula pose anda dalam senarai.
+* `Kekuatan` - Skalakan ekspresi semasa, sehingga 150% untuk melebih-lebihkannya.
+
+::: tip
+Apabila anda memuktamadkan kepala, setiap pose yang disimpan menjadi [lapisan](layers.md#layers). Ukir watak anda pada kepala neutral, kemudian adunkan ekspresi dengan peluncur lapisan.
+:::
+
 ### ![](/icons/triplanar.webp) Triplanar {#triplanar}
 Primitif ini istimewa kerana anda perlu menggunakan [alat Topeng](tools.md#mask) padanya untuk membentuk geometri.
 
@@ -301,7 +409,7 @@ Ketuk dua kali pada satah dan kamera akan memfokus pada satah tersebut.
 Namun, ini tidak akan berfungsi jika anda memutar primitif dengan gizmo.
 :::
 
-Triplanar menggunakan maklumat topeng daripada 3 satah untuk mengisi grid voxel yang kemudiannya ditukar menjadi poligon (melalui [Remes voxel](topology.md#voxel-remesher)).
+Triplanar menggunakan maklumat topeng daripada 3 satah untuk mengisi grid voxel yang kemudiannya ditukar menjadi poligon (melalui [Remesh voxel](topology.md#voxel-remesher)).
 
 Setiap satah mempunyai satah simetrinya sendiri.
 
@@ -342,10 +450,10 @@ Apabila objek dijadikan anak kepada nod ini, ia boleh dijadikan instans dalam su
 Ini mencipta lengkung, dan anak-anak nod ini akan diulang sepanjang lengkung. Apabila dipilih, ia mempunyai kawalan untuk:
 * `Lengkung` - sunting lengkung: tambah titik pada lengkung, dan gerakkan titik pada lengkung.
 * `Tunjuk` - tunjukkan atau sembunyikan lengkung dan titik-titiknya.
-* `Snap` - lekapkan titik lengkung pada geometri lain.
+* `Snap` - lekapkan lengkung pada geometri lain, dengan pilihan yang sama seperti [Tiub](tools.md#tube-top-toolbar).
 * `Sim` - sunting lengkung secara simetri.
 * `Tertutup` - tentukan sama ada lengkung menyambungkan permulaan dan penghujungnya, atau kekal sebagai lengkung terbuka.
-* `B-spline` - tentukan sama ada instans mengikut lengkung dengan tepat, atau menggunakan interpolasi b-spline yang memberikan hasil lebih licin.
+* `Jenis lengkung` - cara lengkung melalui titik-titiknya, lihat [jenis lengkung](stroke.md#bezier).
 * `Lenturkan` - lenturkan setiap salinan sepanjang lengkung, supaya salinan bertemu dengan jirannya (`Licin` melenturkan sisinya supaya ia bertemu tanpa sudut).
 * `Selaras` - putar salinan untuk mengikut arah lengkung.
 * `Poros` - poros salinan: lengkung itu sendiri (`Lengkung`) atau anak-anaknya.
@@ -353,7 +461,7 @@ Ini mencipta lengkung, dan anak-anak nod ini akan diulang sepanjang lengkung. Ap
 * `Jejari` - kawalan pada setiap titik lengkung untuk menetapkan skala instans.
 * `Pintalan` - kawalan pada setiap titik lengkung untuk menetapkan putaran pintalan instans.
 * `Berselang-seli` - pusingkan setiap salinan yang berselang di sekitar lengkung: 90° untuk mata rantai, 180° untuk daun atau gigi zip, di sekitar `Paksi` yang anda pilih.
-* `Lingkaran...` - lilitkan salinan di sekeliling lengkung, dalam beberapa lembar (tali, jalinan, reben...).
+* `Pilin...` - lilitkan salinan di sekeliling lengkung, dalam beberapa lembar (tali, jalinan, reben...).
 * `Rawakkan...` - tambah variasi rawak pada salinan; setiap baris boleh sebaliknya menambah jumlah yang sama pada setiap salinan.
 
 Di bawah bar alat, suis `(gabungkan)` menggabungkan satu titik ke titik lain apabila anda menyeretnya ke atasnya. `IK` (kinematik songsang) membolehkan anda mengatur pose lengkung: seret satu titik dan titik-titik yang bersambung akan mengikut. Ketuk titik untuk mengunci atau membuka kuncinya, tekan lama untuk mengunci atau membuka kunci semuanya; titik yang dikunci kekal di tempatnya.
@@ -380,7 +488,7 @@ Anak-anak nod ini disalin pada permukaan sesuatu objek: satu salinan bagi setiap
 * Setiap - satu salinan bagi setiap N muka, tepi atau verteks. `Rawak` memilihnya secara rawak, dan `Kocok` mencabut set rawak yang lain.
 * Jarak - semasa menabur, jarak minimum antara dua salinan.
 * Selaras - salinan berdiri pada permukaan, mengikut normalnya, dan bukannya mengekalkan orientasi objek asal.
-* Lekap - unjurkan objek asal ke titik permukaan terdekat, dan salinan akan mengikut.
+* Tetap semula anak - kembalikan anak pertama ke permukaan, berdiri mengikut normal. Saiznya dikekalkan, dan anak-anak lain akan mengikut.
 * Sesuaikan saiz, Serong - skala dan regangkan salinan mengikut bentuk setiap muka.
 * Lenturkan - lenturkan setiap salinan pada mukanya, atau sepanjang tepinya, supaya salinan yang berjiran bertemu tanpa celah.
 

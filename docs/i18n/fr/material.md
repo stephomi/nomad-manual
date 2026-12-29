@@ -69,7 +69,7 @@ Le bouton `Peindre brillant` repeint votre modèle avec une rugosité et une mé
 
 Deux rugosités différentes entrent en jeu : celle qui détermine le flou du reflet à la surface, et celle qui détermine le flou de l'intérieur (la réfraction).  
 Mais comme Nomad n'a qu'un seul canal de rugosité peinte, la rugosité intérieure et la rugosité extérieure partagent la même valeur.  
-Pour avoir des valeurs différentes (par exemple une sucette à la surface nette mais à l'intérieur flou), utilisez les curseurs `Surface` et `Intérieur` sous `Remplacer la rugosité` pour remplacer la rugosité peinte.
+Pour avoir des valeurs différentes (par exemple une sucette à la surface nette mais à l'intérieur flou), utilisez les curseurs `Surface` et `Intérieur` pour remplacer la rugosité peinte. Ils se trouvent sous un en-tête `Brillance | Rugosité` : les valeurs basses sont brillantes, les valeurs hautes rugueuses.
 
 ![](/videos/refraction.mp4)
 
@@ -87,7 +87,7 @@ Rend l'objet semi-transparent en supprimant certains pixels de façon aléatoire
 
 Rend l'objet invisible, en ne gardant que les ombres qu'il reçoit des lumières. Utile pour combiner des rendus de Nomad avec d'autres images, généralement sur un plan. La pastille de couleur règle la couleur de l'ombre.
 
-Une lumière qui projette des ombres doit être présente dans la scène, sinon le capteur d'ombres n'a aucun effet. Les boutons `Métallité → 0%` et `Métallité → 100%` repeignent l'objet : entièrement métallique, le capteur d'ombres peut aussi refléter la scène quand le post-traitement [Réflexion (SSR)](postprocess.md#reflection-ssr) est activé.
+Il nécessite le mode d'ombrage PBR, et une lumière qui projette des ombres doit être présente dans la scène, sinon le capteur d'ombres n'a aucun effet. Les boutons `Métallité → 0%` et `Métallité → 100%` repeignent l'objet : entièrement métallique, le capteur d'ombres peut aussi refléter la scène quand le post-traitement [Réflexion (SSR)](postprocess.md#reflection-ssr) est activé.
 
 ::: tip
 
@@ -166,7 +166,7 @@ Le curseur de chaque ligne règle la force d'application de sa texture, de nulle
 
 `Déplacement` règle jusqu'où la carte de déplacement pousse la surface. Son bouton `Appliquer` déplace les sommets selon le déplacement, puis supprime la carte. Le résultat va dans le calque actif.
 
-Le bouton de palette à côté du titre ouvre les préréglages de matériau du menu [Peinture](painting.md) : touchez-en un pour copier ses textures sur l'objet. Sur ordinateur, les images importées se synchronisent avec leur fichier d'origine quand vous revenez dans Nomad, et un bouton de synchronisation à côté du titre les recharge.
+Le bouton de palette à côté du titre ouvre les préréglages de matériau du menu [Peinture](painting.md#material-presets) : touchez-en un pour l'appliquer aux objets sélectionnés. Un préréglage enregistré depuis ici contient tout le matériau de l'objet (type de matériau, réglages et textures) : vous pouvez donc le réutiliser sur un autre objet. La texture émissive n'est pas incluse. Sur ordinateur, les images importées se synchronisent avec leur fichier d'origine quand vous revenez dans Nomad, et un bouton de synchronisation à côté du titre les recharge.
 
 Toucher un emplacement de texture ouvre un sélecteur. Une fois qu'une texture est attribuée à un emplacement du matériau, toucher à nouveau l'emplacement ouvre un panneau de texture :
 
@@ -174,7 +174,7 @@ Toucher un emplacement de texture ouvre un sélecteur. Une fois qu'une texture e
 
 ![](/images/material_texture_panel.webp)
 
-Le panneau affiche la taille de l'image et un aperçu de la texture.
+Le panneau affiche la taille de l'image et un aperçu de la texture. Les trois boutons au-dessus de l'aperçu choisissent ce qu'il montre : l'image elle-même, l'image avec la [Transformation](#transform) appliquée, ou une forme 3d avec le matériau. Faites glisser la forme 3d pour la faire tourner.
 
 ### ![](/icons/open.webp) Ouvrir {#open}
 Choisit une autre texture. Sur ordinateur, `Explorer` affiche le fichier image dans votre explorateur de fichiers.
@@ -245,11 +245,11 @@ Quand cette case est cochée, la même dureté s'applique à toutes les projecti
 #### Filtrage {#filtering}
 La méthode de filtrage de la texture : `Auto` par défaut, ou `Au plus proche`, `Linéaire`, `Mipmap`. Au plus proche ne filtre pas du tout : les textures peuvent donc présenter des artefacts crénelés vues de près. Linéaire et Mipmap filtrent mieux : de près, les textures paraissent floues plutôt que crénelées.
 
-#### Recouvrement - X {#tiling-x}
+#### Pavage - X {#tiling-x}
 Si le paramètre Échelle est supérieur à 1, ce qui rend la texture plus petite que les UV de l'objet, détermine comment la texture se répète le long de l'axe X. `Aucun` signifie aucune répétition. `Répéter` fait des copies de la texture. `Miroir` fait des copies de la texture en inversant une copie sur deux, ce qui peut aider à cacher les artefacts de répétition.
 
-#### Recouvrement - Y {#tiling-y}
-Comme Recouvrement - X, mais pour l'axe Y.
+#### Pavage - Y {#tiling-y}
+Comme Pavage - X, mais pour l'axe Y.
 
 ### Transformation {#transform}
 ![](/images/material_transform.webp)
@@ -263,7 +263,7 @@ Le décalage de la texture en X et en Y
 La rotation de la texture
 
 #### Échelle {#scale}
-L'échelle de la texture : plus la valeur est grande, plus la texture est petite sur l'objet. Utilisez les options Recouvrement - X et Recouvrement - Y pour choisir ce qui se passe alors.
+L'échelle de la texture : plus la valeur est grande, plus la texture est petite sur l'objet. Utilisez les options Pavage - X et Pavage - Y pour choisir ce qui se passe alors.
 
 ### Échelle uniforme {#uniform-scale}
 Quand cette option est désactivée, Nomad affiche des réglages séparés pour Échelle X et Échelle Y.

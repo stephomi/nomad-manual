@@ -9,13 +9,7 @@ Den är inspirerad av skulpteringsprogram för datorn som Zbrush och Blender, me
 Om det här är första gången du skulpterar i 3d är det bra att känna till några grunder.
 
 ::: tip Föredrar du video?
-Det finns nu MASSOR av nybörjarvideor på Youtube, här är några riktigt bra länkar:
-
-* [Nomad Sculpt Crash Course av Dave Reed](https://www.youtube.com/watch?v=69m86ICy2Q4)
-* [Nomad Sculpt Beginner tutorial av Small Robot Studio](https://www.youtube.com/watch?v=J644wXoTiww)
-* [Serien NOMAD FOR BEGINNERS av SouthernGFX](https://www.youtube.com/watch?v=bEh0WxRoOmg)
-
-Det är värt att kolla in de här skaparnas kanaler, de lägger ofta upp nya guider.
+Det finns MASSOR av nybörjarvideor på Youtube, se listan i [Resurser från communityn](index.md#community-resources).
 :::
 
 ## Din första skulptur {#your-first-sculpt}
@@ -77,7 +71,7 @@ Med de inställningarna kan du styra kameran helt med pennan:
 
 ## Lägg till färg {#add-color}
 
-I Nomad kan du måla på skulpturens yta. Leta upp verktyget `Måla` i verktygsmenyn till höger och klicka på det. I verktygsfältet till vänster dyker en färgad sfär upp. Klicka på den så öppnas en färgväljare. Välj en färg och måla på din modell.
+I Nomad kan du måla på skulpturens yta. Leta upp verktyget `Måla` i verktygsmenyn till höger och klicka på det. Längst ned i verktygsfältet till vänster dyker en förhandsvisning av den aktuella färgen och det aktuella materialet upp. Tryck på den för att öppna målningsmenyn, skrolla ned till färgväljaren, välj en färg och måla på din modell.
 
 ![](/videos/gettingstarted_10.mp4)
 
@@ -147,9 +141,6 @@ Vill du lära dig mer om att styra detaljnivån på din skulptur? Gå till avsni
 Vill du arbeta med fler objekt? Kombinera enkla objekt och grundformer till en större scen? Gå till avsnittet [Scen](scene.md).
 
 Vill du lära dig *allt* om Nomad? Bra val! Den här manualen täcker hela Nomad, innehåller massor av tips och tricks, och har en bra sökfunktion högst upp. Använd navigeringen till vänster för att lära dig mer.
-
-Om du föredrar video har Holger Schönischka gjort en enorm samling tips och tricks för Nomad på Youtube: https://www.youtube.com/@ProcreateFX/videos
-
 
 ## Få hjälp {#getting-help}
 

@@ -41,49 +41,14 @@
 
 ## コミュニティの情報源 {#community-resources}
 
-<style>
-.video-grid {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-.video-grid iframe {
-  width: 100%;
-  aspect-ratio: 16/9;
-  border: 0;
-}
-</style>
+YouTube には Nomad のチュートリアル動画がたくさんあります。おすすめのリンクを紹介します。
 
-<div class="video-grid">
+* [Dave Reed](https://www.youtube.com/@drugfreedave) - [初心者向けの集中講座](https://www.youtube.com/watch?v=69m86ICy2Q4)、[カワイイ系のキャラクター](https://www.youtube.com/watch?v=Jm18bkWsAW0)
+* [Small Robot Studio](https://www.youtube.com/@SmallRobotStudio) - [初心者のための Nomad](https://www.youtube.com/watch?v=J644wXoTiww)、[対称とミラー](https://www.youtube.com/watch?v=vw3qpp81rF0)
+* [Glen Southern (SouthernGFX)](https://www.youtube.com/@SouthernGFX) - [初心者のための Nomad シリーズ](https://www.youtube.com/watch?v=bEh0WxRoOmg)、[質問への回答](https://www.youtube.com/watch?v=0Mj_yietOKI)
+* [Nebenzu](https://www.youtube.com/@nebenzu) - [3d レタリング講座](https://www.youtube.com/playlist?list=PLCfNFqVeOd4H1nZ3siMScEb7OdJS5lycY)、[テクニック講座](https://www.youtube.com/playlist?list=PLCfNFqVeOd4G8qlp5kvTAOKnPADt5OVnA)
+* [DM Art classes](https://www.youtube.com/@dmartclasses8831) - [初心者ガイド パート 2：プリミティブ、トポロジー、シェーディング](https://www.youtube.com/watch?v=5VO0ZqyopGo)
+* [Holger Schönischka (ProcreateFX)](https://www.youtube.com/@ProcreateFX/videos) - [テクスチャの追加](https://www.youtube.com/watch?v=BPw16T6Ayck)のほか、ヒントやコツの膨大なコレクション
+* [Laurent Briere](https://www.youtube.com/@LaurentBRIERE) - [アルファブラシとフォールオフのカーブ](https://www.youtube.com/watch?v=LMom2pNzJXU)
 
-<div>
-<h3>Dave Reed</h3>
-<iframe src="https://www.youtube.com/embed/Jm18bkWsAW0?si=Hnt3tdsRf_doFdZq" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Glen Southern</h3>
-<iframe src="https://www.youtube.com/embed/0Mj_yietOKI?si=-XhtDM-oZcMRAfnJ" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>ProcreateFX</h3>
-<iframe src="https://www.youtube.com/embed/BPw16T6Ayck?si=q2WlYGp63OpukkuU" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Laurent Briere</h3>
-<iframe src="https://www.youtube.com/embed/LMom2pNzJXU?si=-ucaRBlF97D6cO24" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Small Robot Studio</h3>
-<iframe src="https://www.youtube.com/embed/vw3qpp81rF0?si=xs0Thy6kEGvHVi3q" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>DM Art classes</h3>
-<iframe src="https://www.youtube.com/embed/5VO0ZqyopGo?si=rtOLMvjwjCfPsdb4" allowfullscreen></iframe>
-</div>
-
-</div>
+これらのクリエイターのチャンネルもぜひチェックしてみてください。新しいチュートリアルを頻繁に公開しています。

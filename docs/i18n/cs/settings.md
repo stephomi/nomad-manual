@@ -196,6 +196,15 @@ Nastavuje, ve kterém rohu bude navigátor.
 
 Zobrazuje informace o systémové paměti, celkovém počtu vrcholů ve scéně a počtu vrcholů aktuálního výběru.
 
+### Kurzor XYZ {#stats-cursor}
+Zobrazí souřadnice bodu pod kurzorem v prostoru světa (`Svět`), v prostoru objektu (`Lokální`), nebo v obou (`Obě`).
+
+### ![](/icons/ram.webp) Podrobnosti paměti {#stats-memory}
+Zobrazí po kategoriích, co využívá paměť. Úplný přehled najdete v panelu [Paměť](interface.md#memory).
+
+### Klepnutí otevře Paměť {#stats-memory-tap}
+Klepnutím na statistiky paměti otevřete panel [Paměť](interface.md#memory).
+
 ### Pozice {#stats-position}
 Nastavuje, ve kterém rohu budou statistiky.
 
@@ -218,7 +227,7 @@ Jak na obrazovce vypadají tvary, které kreslíte tvarovými tahy (laso, obdél
 Krytí vnitřku tvaru a čáry kolem něj.
 
 ### Barvy {#shape-colors}
-Barva tvaru pro jednotlivé druhy nástrojů: `Maska`, `Skrýt`, `SkupinaPovrch` a `Oříznout`.
+Barva tvaru pro jednotlivé druhy nástrojů: `Maska`, `Skrýt`, `Skupina ploch` a `Oříznout`.
 
 ## ![](/icons/array.webp) Opakovače {#primitive-repeaters}
 Limity pro kopie vytvářené [opakovači](scene#repeaters) (pole, radiální, křivka, povrch). Udržují Nomad svižný, když se opakovač vymkne z rukou.

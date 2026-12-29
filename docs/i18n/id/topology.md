@@ -148,9 +148,9 @@ Membuat level multiresolusi yang lebih rendah untuk hasil remesh voxel. Jika And
 
 Opsi ini juga berjalan lebih cepat dan memakai lebih sedikit memori pada resolusi tinggi. Tetapi dengan resolusi rendah dan banyak level, Anda akan kehilangan detail.
 
-::: tip Tips: Bangun multiresolusi dan penghalusan stabil
+::: tip Tips: Bangun multiresolusi dan penghalusan seragam
 
-Opsi ini terkadang bisa menimbulkan 'loop' pada geometri yang sulit dihaluskan, sehingga muncul bintil-bintil kecil. Jika ini terjadi, aktifkan 'Pelembutan stabil' di opsi alat Haluskan.
+Opsi ini terkadang bisa menimbulkan 'loop' pada geometri yang sulit dihaluskan, sehingga muncul bintil-bintil kecil. Jika ini terjadi, aktifkan `Penghalusan seragam` di opsi alat [Haluskan](tools.md#smooth).
 
 :::
 
@@ -663,6 +663,6 @@ Hindari DynTopo pada bidang tersebut, karena akan merusak UV-nya dan stempel yan
 :::
 
 ## ![](/icons/dot.webp) Primitif {#primitive}
-Parameter untuk primitif yang dipilih. Sebagian besar juga tersedia dari tombol `…` di toolbar viewport primitif.
+Parameter untuk primitif yang dipilih. Tombol `…` di toolbar viewport primitif membuka versi yang lebih ringkas, berisi opsi yang tidak ada di toolbar maupun di pegangannya.
 
 ![](/images/topology_primitive_screenshot.webp)

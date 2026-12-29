@@ -9,13 +9,7 @@ ZBrush ve Blender gibi masaüstü şekillendirme uygulamalarından ilham alır; 
 3d şekillendirmeyi ilk kez deniyorsanız, bazı temel bilgileri öğrenmenizde fayda var.
 
 ::: tip Video mu tercih edersiniz?
-YouTube'da artık yeni başlayanlar için ÇOK sayıda video eğitimi var, işte birkaç harika bağlantı:
-
-* [Dave Reed'den Nomad Sculpt hızlandırılmış kursu](https://www.youtube.com/watch?v=69m86ICy2Q4)
-* [Small Robot Studio'dan yeni başlayanlar için Nomad Sculpt eğitimi](https://www.youtube.com/watch?v=J644wXoTiww)
-* [SouthernGFX'ten NOMAD FOR BEGINNERS serisi](https://www.youtube.com/watch?v=bEh0WxRoOmg)
-
-Bu içerik üreticilerinin ana kanallarına da göz atmaya değer, sık sık yeni eğitimler paylaşıyorlar.
+YouTube'da yeni başlayanlar için ÇOK sayıda video eğitimi var; listeyi [Topluluk kaynakları](index.md#community-resources) bölümünde bulabilirsiniz.
 :::
 
 ## İlk heykeliniz {#your-first-sculpt}
@@ -77,7 +71,7 @@ Bu ayarlarla kamerayı yalnızca kalemle yönetebilirsiniz:
 
 ## Renk ekleyin {#add-color}
 
-Nomad, heykelinizin yüzeyini boyamanıza olanak tanır. Sağdaki araç menüsünde `Boya` aracını bulun ve tıklayın. Sol araç çubuğunda renkli bir küre belirir. Ona tıkladığınızda bir renk seçici açılır. Bir renk seçin ve modelinizi boyayın.
+Nomad, heykelinizin yüzeyini boyamanıza olanak tanır. Sağdaki araç menüsünde `Boya` aracını bulun ve tıklayın. Sol araç çubuğunun altında geçerli rengin ve malzemenin bir önizlemesi belirir. Boya menüsünü açmak için ona dokunun, renk seçiciye kadar aşağı kaydırın, bir renk seçin ve modelinizi boyayın.
 
 ![](/videos/gettingstarted_10.mp4)
 
@@ -127,9 +121,9 @@ Tüm araç çubuklarının yerleşimini ve sıralamasını aynalayabilirsiniz; b
 * `X-Ray` - Diğer tüm nesneleri x-ray modunda, geçerli nesneyi ise katı olarak gösterir. Uzun basmak veya yukarı kaydırmak, x-ray matcap'ini ve rengini, ayrıca hangi nesnelere uygulanacağını seçmenizi sağlar.
 * `Voksel` - [Voksel yeniden ağ örgülendirme](topology.md#voxel-remesher) işlemindeki voksel yeniden örgüleme düğmesi için bir kısayol. Uzun basmak veya yukarı kaydırmak, çözünürlük gibi voksel yeniden örgüleme seçeneklerini gösterir.
 * `Izgara` - Izgarayı göstermeyi açıp kapatır. Uzun basmak veya yukarı kaydırmak, rengi ve yaslama gibi ızgara seçeneklerini gösterir.
-* `Genel taslak` - Bir tel kafes katmanını açıp kapatır. Uzun basmak veya yukarı kaydırmak, tel kafes seçeneklerini gösterir.
+* `Tel kafes` - Bir tel kafes katmanını açıp kapatır. Uzun basmak veya yukarı kaydırmak, tel kafes seçeneklerini gösterir.
 * `Denetleyici` - Geçerli ağ örgüsü hakkında ek verileri görüntülemeyi açıp kapatır. Varsayılan olarak UV'leri gösterir; uzun basmak veya yukarı kaydırmak, varsa diğer özellikleri incelemenizi ve bunların arka planda mı yoksa ağ örgüsü üzerinde mi gösterileceğini seçmenizi sağlar.
-* `Kayıtları` - Nomad'ın hata ayıklama kayıtlarını içeren bir pencereyi gösterir veya gizler.
+* `Kayıtlar` - Nomad'ın hata ayıklama kayıtlarını içeren bir pencereyi gösterir veya gizler.
 * `Yüz Grubu` - Yüz grubu katmanını açıp kapatır; bkz. [Yüz Grubu](tools.md#facegroup) aracı.
 
 Bu kısayolları [Arayüz](interface.md#add-shortcuts-bottom) menüsünden ekleyebilir, kaldırabilir ve yeniden sıralayabilirsiniz.
@@ -147,9 +141,6 @@ Heykelinizdeki ayrıntı düzeyini kontrol etmeyi mi öğrenmek istiyorsunuz? [T
 Daha fazla nesneyle mi çalışmak istiyorsunuz? Basit nesneleri ve primitifleri daha büyük bir sahnede bir araya getirmek mi? [Sahne](scene.md) bölümüne gidin.
 
 Nomad hakkında *her şeyi* mi öğrenmek istiyorsunuz? İyi seçim! Bu kılavuz Nomad'ın tamamını kapsar, birçok ipucu ve püf noktası içerir ve en üstte harika bir arama işlevi vardır. Daha fazlasını öğrenmek için soldaki gezinme menüsünü kullanın.
-
-Video tercih ediyorsanız, Holger Schönischka YouTube'da Nomad için kocaman bir ipucu ve püf noktası koleksiyonu hazırladı: https://www.youtube.com/@ProcreateFX/videos
-
 
 ## Yardım almak {#getting-help}
 

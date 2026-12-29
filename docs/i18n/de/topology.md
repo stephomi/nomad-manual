@@ -148,9 +148,9 @@ Erstellt beim Voxel Remeshing niedrigere Multiauflösungs-Stufen. Wenn Sie die A
 
 Bei hohen Auflösungen geht es außerdem schneller und braucht weniger Speicher. Bei niedriger Auflösung und vielen Stufen verlieren Sie aber Details.
 
-::: tip Tipp: Multiresolution erstellen und Stabiles Glätten
+::: tip Tipp: Multiresolution erstellen und Gleichmäßiges Glätten
 
-Diese Option kann manchmal „Schleifen“ in der Geometrie erzeugen, die sich nur schwer glätten lassen und kleine Pickel verursachen. Wenn das passiert, aktivieren Sie „Stabiles Glätten“ in den Optionen des Werkzeugs Glätten.
+Diese Option kann manchmal „Schleifen“ in der Geometrie erzeugen, die sich nur schwer glätten lassen und kleine Pickel verursachen. Wenn das passiert, aktivieren Sie `Gleichmäßiges Glätten` in den Optionen des Werkzeugs [Glätten](tools.md#smooth).
 
 :::
 
@@ -663,6 +663,6 @@ Verwenden Sie auf der Ebene kein Dyntopo, es beschädigt ihre UVs, und der Stemp
 :::
 
 ## ![](/icons/dot.webp) Grundformen {#primitive}
-Parameter der ausgewählten Grundform. Die meisten davon erreichen Sie auch über die Schaltfläche `…` der Werkzeugleiste der Grundform im Viewport.
+Parameter der ausgewählten Grundform. Die Schaltfläche `…` der Werkzeugleiste der Grundform im Viewport öffnet eine kürzere Version mit den Optionen, die die Werkzeugleiste und die Griffe nicht bieten.
 
 ![](/images/topology_primitive_screenshot.webp)

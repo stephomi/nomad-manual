@@ -144,9 +144,11 @@ Réponse courte : oui. Réponse longue : pas directement, mais il existe plusieu
 * Après le baking, exporter un OBJ exporte aussi les textures, que vous pouvez ensuite ouvrir dans une application comme Procreate pour peindre directement dessus.
 
 ### Puis-je enregistrer une vidéo en plateau tournant ? {#video}
-Ce n'est pas prévu pour l'instant, mais iOS dispose d'une [fonction d'enregistrement vidéo](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) très simple à utiliser.
+Oui, l'onglet `Plateau tournant` du [menu Fichiers](files.md#turntable) exporte une vidéo MP4 ou un GIF animé de votre scène.
 
-Sous iOS, balayez vers le bas depuis le coin supérieur gauche, puis touchez le bouton d'enregistrement. Un compte à rebours de 3 secondes démarre : balayez le menu pour faire réapparaître Nomad, et utilisez la fonction plateau tournant. Une fois terminé, balayez à nouveau vers le bas depuis le coin supérieur droit, et touchez de nouveau le bouton d'enregistrement. Modifiez ensuite la vidéo depuis la photothèque pour couper le surplus au début et à la fin.
+Pour enregistrer autre chose, par exemple votre séance de sculpture, utilisez l'enregistreur d'écran de votre appareil. iOS dispose d'une [fonction d'enregistrement vidéo](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) très simple à utiliser.
+
+Sous iOS, balayez vers le bas depuis le coin supérieur droit, puis touchez le bouton d'enregistrement. Un compte à rebours de 3 secondes démarre : balayez le menu pour faire réapparaître Nomad. Une fois terminé, balayez à nouveau vers le bas depuis le coin supérieur droit, et touchez de nouveau le bouton d'enregistrement. Modifiez ensuite la vidéo depuis la photothèque pour couper le surplus au début et à la fin.
 
 ### Pouvez-vous ajouter [ma-fonction-préférée] sous forme de bouton principal ? {#interface}
 Oui : la barre d'outils du bas peut maintenant être personnalisée depuis le menu [Interface](interface.md#shortcuts), et vous pouvez aussi créer des barres d'outils flottantes.
@@ -164,7 +166,7 @@ Non, mais c'est prévu. Pour l'instant, vous pouvez hiérarchiser des formes et 
 Vous pouvez utiliser jusqu'à 4 lumières sur mobile, et jusqu'à 6 sur ordinateur. C'est une limite du moteur de rendu en temps réel de Nomad. Vous pouvez la contourner avec des objets émissifs et l'illumination globale du post-traitement, comme le montre [ce tutoriel](https://www.youtube.com/watch?v=QhrUGH7CuUA)
 
 ### Peut-on importer des outils ZBrush ? {#zbrush-import}
-Non, ZBrush utilise un format propriétaire. Vous devriez cependant pouvoir extraire les alphas et les utiliser dans Nomad. 
+Oui, Nomad importe les outils (.ztl) et les projets (.zpr) ZBrush. Il peut aussi importer les alphas et les VDM des pinceaux (.zbp), et les matériaux (.zmt) sous forme de matcaps. Voir [Importer](files.md#import).
 
 ### Pourquoi les couleurs ne correspondent-elles pas à ce que j'ai peint ? Pourquoi est-ce que je n'obtiens pas de blanc au rendu ? {#paint-pbr}
 Imaginez une photo d'une feuille de papier, une photo d'une lampe de bureau et une photo du soleil. Les appareils photo et écrans anciens rendront tout cela simplement « blanc ». Les systèmes plus modernes savent montrer la différence entre le blanc réfléchi par le papier, la lumière émise par une lampe et l'éclat intense du soleil.

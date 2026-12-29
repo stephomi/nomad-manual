@@ -18,12 +18,18 @@ Bảng này hiển thị ngăn xếp lịch sử, gồm số bước, tên thao 
 Chạm vào một mục để quay lại (hoặc tiến tới) trạng thái đó. Nhấn giữ một mục để xóa vĩnh viễn mục đó cùng toàn bộ lịch sử cũ hơn, một cách nhanh để giải phóng bộ nhớ khi bạn đã hài lòng với bản điêu khắc.
 
 ### ![](/icons/speed.webp) Phát lại {#replay}
-Nút phát ở góc dưới bên trái sẽ tua về gốc, rồi làm lại từng thao tác một, một cách thú vị để xem bản điêu khắc của bạn được hình thành. Thanh trượt đặt tốc độ theo số thao tác mỗi giây. Chạm vào nút lần nữa để dừng; hoàn tác/làm lại hoặc chạm vào một mục cũng sẽ dừng nó.
+Nút phát ở góc dưới bên trái sẽ tua về gốc, rồi làm lại từng thao tác một, một cách thú vị để xem bản điêu khắc của bạn được hình thành. Thanh trượt đặt tốc độ theo số thao tác mỗi giây, còn `Làm mượt camera` giúp máy ảnh lướt nhẹ nhàng giữa các góc nhìn thay vì nhảy đến từng góc. Giá trị càng cao thì máy ảnh chuyển động càng êm.
 
 Trước khi bắt đầu, một cửa sổ bật lên cho bạn chọn:
-* `Đảo ngược` - Hoàn tác từ trạng thái hiện tại về gốc, thay vì phát lại từ gốc.
 * `Khôi phục camera` - Máy ảnh đi theo các thao tác được phát lại, kể cả khi [Khôi phục camera](#restore-camera) đang tắt.
-* `Làm mượt camera` - Máy ảnh lướt nhẹ nhàng giữa các góc nhìn thay vì nhảy đến từng góc. Giá trị càng cao thì máy ảnh chuyển động càng êm.
+* `Đảo ngược` - Hoàn tác từ trạng thái hiện tại về gốc, thay vì phát lại từ gốc.
+* `Thu nhỏ UI` - Ẩn giao diện trong lúc phát lại, kể cả các nút điều khiển phát lại. Rất hợp để quay video.
+* `Tay cầm` - Hiện gizmo, các tay cầm và lớp phủ của công cụ trong khung nhìn.
+
+Chạm vào màn hình trong lúc phát lại để tạm dừng. Khi đó bạn có thể:
+* `Tiếp tục` - Phát lại tiếp.
+* `Dừng tại đây` - Giữ trạng thái đang hiển thị trên màn hình. Nếu sau đó bạn thực hiện một chỉnh sửa, mọi thao tác sau thời điểm đó sẽ bị mất.
+* `Đến cuối` - Nhảy đến trạng thái mới nhất.
 
 ::: warning
 Phát lại vẫn đang là tính năng thử nghiệm.

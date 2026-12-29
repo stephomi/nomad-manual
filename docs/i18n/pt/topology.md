@@ -148,9 +148,9 @@ Cria níveis de multirresolução mais baixos para o remalhamento por voxels. Se
 
 Também é mais rápido e usa menos memória em resoluções altas. Mas com uma resolução baixa e muitos níveis, você perde detalhes.
 
-::: tip Dica: Construir multirresolução e suavização estável
+::: tip Dica: Construir multirresolução e suavização uniforme
 
-Às vezes esta opção cria "laços" na geometria que são difíceis de suavizar e formam pequenas espinhas. Se isso acontecer, ative `Suavização estável` nas opções da ferramenta Suavizar.
+Às vezes esta opção cria "laços" na geometria que são difíceis de suavizar e formam pequenas espinhas. Se isso acontecer, ative `Suavização uniforme` nas opções da ferramenta [Suavizar](tools.md#smooth).
 
 :::
 
@@ -662,6 +662,6 @@ Evite a TopoDin no plano: ela degrada as UVs e o carimbo sai distorcido. Esculpi
 :::
 
 ## ![](/icons/dot.webp) Primitiva {#primitive}
-Os parâmetros da primitiva selecionada. A maioria também está disponível pelo botão `…` da barra de ferramentas da primitiva na viewport.
+Os parâmetros da primitiva selecionada. O botão `…` da barra de ferramentas da primitiva na viewport abre uma versão mais curta, com as opções que a barra e as alças não têm.
 
 ![](/images/topology_primitive_screenshot.webp)

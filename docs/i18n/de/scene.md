@@ -213,13 +213,14 @@ Der Schalter `UVs` neben dem Titel Grundformen aktiviert UVs für Grundformen. U
 | Ikosaeder      | ![](/icons/icosahedron.webp)             | -                                                                                                               |
 | UV-Kugel       | ![](/icons/circle.webp)                  | Eine Kugel mit ungleichmäßiger Polygonverteilung, siehe [Warnung unten](#uv-sphere)                             |
 | Ebene          | ![](/icons/rectangle.webp)               | Eine einfache Ebene. Sie ist die einzige Grundform, die nicht geschlossen ist                                   |
-| Text           | ![](/icons/text.webp)                    | 3d-Text mit Schriftart, Stil, Ausrichtung, Tiefe und Biegung. `Buchstaben verschmelzen` verbindet Buchstaben, die sich berühren |
+| Text           | ![](/icons/text.webp)                    | 3d-Text, siehe [Text](#text)                                                                                    |
+| Form           | ![](/icons/star.webp)                    | Eine 2d-Form oder eine SVG-Datei, die in ein 3d-Objekt umgewandelt wird, siehe [Form](#shape)                   |
 | Röhre          | ![](/icons/tube.webp)                    | siehe [Röhre](tools#tube)                                                                                       |
 | Drehbank       | ![](/icons/lathe.webp)                   | siehe [Drehbank](tools#lathe)                                                                                   |
 | Triplanar      | ![](/icons/triplanar.webp)               | siehe [Triplanar](#triplanar)                                                                                   |
 | VDM            | ![](/icons/vdm.webp)                     | Eine Ebene, die zum Modellieren eines Vector-Displacement-Stempels eingerichtet ist: mit UVs und zur Kamera ausgerichtet |
 | Schattenfänger | ![](/icons/material_shadow_catcher.webp) | siehe [Schattenfänger](#shadow-catcher)                                                                         |
-| Kopf           | ![](/icons/face.webp)                    | Ein einfacher Kopf mit einem Layer, um zwischen männlich und weiblich zu überblenden                            |
+| Kopf           | ![](/icons/head.webp)                    | Ein Kopf, den Sie formen und in Pose bringen können, siehe [Kopf](#head)                                        |
 
 ::: tip
 Falls Sie sich fragen, was das Basis-Mesh beim Start von Nomad ist: Auch das ist eine unterteilte Box.
@@ -242,7 +243,8 @@ Sobald eine Grundform erstellt ist, erscheint eine Werkzeugleiste, mit der Sie i
 Je nach Grundform bietet die Werkzeugleiste zusätzliche Optionen:
 
 * `Kugel` Die Kugel wird als unterteilter Würfel aufgebaut, weil das zum Modellieren besser ist, sie ist dadurch aber nicht perfekt rund. Diese Option zwingt die Form näher an eine perfekte Kugel. Das Ikosaeder hat diese Option ebenfalls.
-* `Kappe` Schaltet Abschlusskappen einer Form ein oder aus, z. B. kann ein Zylinder oben, unten, an beiden Enden oder gar keine Kappe haben.
+* `Kappe` Schaltet Abschlusskappen einer Form ein oder aus, z. B. kann ein Zylinder oben, unten, an beiden Enden oder gar keine Kappe haben. Siehe [Kappe und Seite](#cap-and-side).
+* `Seite` Gibt den Wänden eines Zylinders, eines Texts oder einer Form ein eigenes Profil. Siehe [Kappe und Seite](#cap-and-side).
 * `Loch` Erzeugt ein Loch durch die Mitte einer Form. Die Option wechselt zwischen keinem Loch, einem Loch mit einem einzigen Radius und einem Loch mit unterschiedlichem Radius oben und unten.
 * `Radius` Legt fest, ob ein Zylinder einen einzigen Radius oder oben und unten unterschiedliche Radien hat.
 * `Scheibe` Legt fest, ob eine Ebene viereckig oder kreisförmig ist.
@@ -267,8 +269,31 @@ Die meisten Parameter erklären sich von selbst, und einige sind allen Grundform
 * `UVs` Die kleine Schaltfläche UVs oben im Menü schaltet die Erzeugung von UV-Koordinaten ein oder aus.
 * `Abschließen` Die kleine Schaltfläche zum Abschließen wandelt die Grundform in ein normales Objekt um, damit Sie es modellieren und bemalen können.
 * `Max. Faces` Legt eine Obergrenze für die Anzahl der Polygone des Objekts fest, damit Ihr Gerät nicht abstürzt.
-* `Nachträgliche Unterteilung` Wendet die gewählte Anzahl an Unterteilungen aus dem Bereich Multiauflösung des Menüs Topologie an. Zusammen mit einer niedrigen Unterteilung der Topologie lassen sich so geglättete Grundformen mit weichen Ecken erzeugen. Stellen Sie zum Beispiel die Unterteilung der Topologie einer Box auf 2 und die nachträgliche Unterteilung auf 4, erhalten Sie eine Box mit abgerundeten Ecken.
-* `Lineare Unterteilung` Legt fest, wie viele Stufen linearer Unterteilung vor der normalen, glättenden Unterteilung angewendet werden. Damit steuern Sie, wie scharf oder weich die Ecken der unterteilten Oberfläche sind. Stellen Sie z. B. die Unterteilung der Topologie einer Box auf 2 und die nachträgliche Unterteilung auf 4, und ändern Sie dann die lineare Unterteilung zwischen 0 und 4. Die Ecken der Box werden dabei von weich zu scharf.
+* `Nachträgliche Unterteilung` Unterteilt die Grundform, siehe [unten](#post-subdivision).
+
+### Nachträgliche Unterteilung {#post-subdivision}
+
+Wendet die gewählte Anzahl an Unterteilungen aus dem Bereich Multiauflösung des Menüs Topologie an. Zusammen mit einer niedrigen Unterteilung der Topologie lassen sich so geglättete Grundformen mit weichen Ecken erzeugen. Stellen Sie zum Beispiel die Unterteilung der Topologie einer Box auf 2 und die nachträgliche Unterteilung auf 4, erhalten Sie eine Box mit abgerundeten Ecken.
+
+Unter dem Regler hat jede Stufe ihre eigene kleine Schaltfläche. Tippen Sie darauf, um diese Stufe zwischen glatt, `Linear` und `Scharfe Grenze` umzuschalten, oder ziehen Sie über die Schaltflächen, um mehrere Stufen auf einmal einzustellen. Die Schaltflächen darunter wirken auf alle Stufen:
+
+* `Linear` - Unterteilt ohne Glättung, die Form bleibt also gleich. Verwenden Sie es bei den ersten Stufen, um die Ecken schärfer zu halten: Bei der Box oben macht jede Stufe, die Sie auf `Linear` umschalten, die Ecken weniger rund.
+* `Scharfe Grenze` - Hält die Grenzen zwischen [Face-Gruppen](tools.md#facegroup) scharf und glättet den Rest.
+* `Dreiecke behalten` - Teilt Dreiecke in Dreiecke statt in Vierecke auf. Verfügbar, wenn die Grundform Dreiecke hat.
+
+### Kappe und Seite {#cap-and-side}
+
+Das Popup `Kappe` schließt die Enden eines Zylinders, einer Röhre, einer Drehbank, eines Texts oder einer Form:
+
+* `Rundheit` - Rundet die Kante der Kappe ab. Aktivieren Sie die Fasen-Schaltfläche, um stattdessen eine gerade oder eigene Fase zu erhalten, und formen Sie sie mit der Kurve.
+* `Überlappung begrenzen` - Die kleine Schaltfläche neben der Fasengröße stoppt die Fase, bevor ihre Kanten zusammenstoßen. Schalten Sie sie aus, um die volle Fase auch über schmale Stellen hinaus zu erzwingen.
+
+Das Popup `Seite` formt die Wände zwischen den 2 Kappen, bei einem Zylinder, einem Text oder einer Form:
+
+* `Gerade` - Schlichte Wände.
+* `Profil` - Die Wände folgen einer Profilkurve. `Breite` legt fest, wie weit sie reichen, ein negativer Wert geht in die andere Richtung. Die Rundheit der Kappen braucht eine gerade Seite und ist deshalb ausgeschaltet.
+
+Sie können ein Profil speichern und bei anderen Objekten verwenden. Aktivieren Sie `Synchronisieren` für ein Profil, dann aktualisieren Änderungen daran auch die anderen Objekte, die es mit aktivem `Synchronisieren` verwenden.
 
 ### Topologie {#topology}
 
@@ -291,6 +316,89 @@ Mit dem Regler `Gesamtunterteilung` können Sie dann die Anzahl der Polygone erh
 Für das allgemeine Modellieren ist sie zwar ungeeignet, für Augen aber nützlich: Wenn Sie die Kugel so drehen, dass die Pole auf der Pupille liegen, eignet sich die Polygonanordnung von Natur aus gut, um Iris und Pupille zu bemalen und zu modellieren.
 :::
 
+
+### ![](/icons/text.webp) Text {#text}
+Schreiben Sie 3d-Text, legen Sie ihn flach auf einen Punkt oder lassen Sie ihn einer Kurve folgen. Die Werkzeugleiste bietet:
+
+* `Einrasten` - Lässt den Text auf anderen Objekten einrasten. `Anschmiegen` legt fest, wie eng er ihrer Oberfläche folgt; niedrigere Werte ignorieren kleine Unebenheiten und werden flacher, bis der Text starr ist.
+* `Punkt` / `Kurve` - Platziert den Text mit einem einzigen Punkt oder entlang einer Kurve, die Sie bearbeiten können.
+* `Geschl.` und `Kurventyp` - (Nur `Kurve`) Dieselben Optionen wie bei der [Röhre](tools.md#tube-top-toolbar).
+* `Kappe` und `Seite` - Siehe [Kappe und Seite](#cap-and-side).
+* `Radius`, `Tiefe`, `Verdrehen` - Die Größe, die Dicke und die Verdrehung des Texts. Auf einer Kurve können sich `Radius` und `Verdrehen` unterwegs ändern.
+* `Text bearbeiten` - Ändert den Text.
+* `Schriftart` - Wählt eine Schriftart.
+* `Stil` - `Standard`, `Fett`, `Kursiv` oder `Fett Kursiv`.
+* `Neigung` - Neigt die Buchstaben wie bei einer Kursivschrift. Das funktioniert mit jeder Schriftart.
+* `Biegen` / `Starr` - Biegt die Buchstaben entlang der Kurve oder hält jeden Buchstaben gerade. Erhöhen Sie bei `Biegen` den Wert `Fächer`, um die Buchstaben dort fächerförmig aufzuspreizen, wo eine enge Kurve sie zusammendrücken würde.
+* `Ausrichtung` - Richtet den Text links, zentriert oder rechts aus.
+* `Versatz` und `Grundlinie` - Verschiebt den Text entlang der Kurve oder von ihr weg.
+* `Abstand` - Der Abstand zwischen den Buchstaben.
+* `Umbrechen` - Bricht die Wörter bei einer bestimmten `Breite` um, breitere Wörter bleiben ganz. Ein zweiter Regler `Abstand` legt den Zeilenabstand fest.
+
+Im [Menü der Grundform](#primitive-menu) verbindet `Buchstaben verschmelzen` Buchstaben, die sich berühren, zu einem nahtlosen Stück.
+
+### ![](/icons/star.webp) Form {#shape}
+Macht aus einer 2d-Form ein 3d-Objekt: ein Stern, ein Logo, ein Ornament oder alles, was Sie zeichnen oder als SVG-Datei importieren. Die Optionen für Platzierung, Kappe, Seite und Biegung sind dieselben wie bei [Text](#text), dazu kommen:
+
+* Formbibliothek - Wählt eine andere Form. Die Plus-Schaltfläche importiert Ihre eigenen SVG-Dateien, und `Erstellen` speichert die aktuelle Form in der Bibliothek. Drücken Sie lange auf eine Form, um sie zur aktuellen hinzuzufügen, statt diese zu ersetzen.
+* `Bearbeiten` - Öffnet den [Formeditor](#shape-editor).
+
+::: tip
+Zeichnen Sie Ihr Logo oder Muster in einer beliebigen 2d-Vektor-App, exportieren Sie es als SVG und importieren Sie es in Nomad. Sie können Ihre Formen auch mit Werkzeugen wie [Trimmen](tools.md#trim) und [Maske](tools.md#mask) verwenden, siehe [Auswahlsteuerung](tools.md#selection-controls).
+:::
+
+#### Formeditor {#shape-editor}
+Bearbeiten Sie die Kurven der Form auf einer 2d-Zeichenfläche, das 3d-Objekt wird dabei laufend aktualisiert. Tippen Sie auf eine Kurve, um sie auszuwählen, und ziehen Sie dann ihre Punkte. Die Schaltflächen rund um die Zeichenfläche bieten:
+
+* `Kreis` / `Quadrat` / Bibliothek - Fügt der Form eine Kurve hinzu.
+* `Klonen` / `Löschen` - Dupliziert oder löscht die ausgewählte Kurve.
+* `Loch` - Die Kurve schneidet jede Form unter ihr aus, statt gefüllt zu werden.
+* `Überlappungen` - Wie sich die Kurven einer Form füllen, wo sie sich überlappen. Mit `Ausschneiden` bleibt die Überlappung leer, eine Kurve in einer anderen erzeugt also ein Loch. Mit `Füllen` addieren sich die Kurven.
+* `Reihenfolge` - Die Liste der Formen, von vorne nach hinten.
+    * Halten Sie eine Zeile gedrückt und ziehen Sie sie, um sie neu anzuordnen.
+    * Legen Sie eine Kurve auf der oberen Hälfte einer Zeile ab, um sie mit dieser Zeile zu gruppieren.
+    * Tippen Sie auf eine Gruppe, um sie als Ganzes zu verschieben, zu drehen oder zu skalieren.
+* `X` / `Y` - Bearbeitet mit einer Live-Spiegelung.
+* `Mitte` - Zentriert die gesamte Form.
+* `Gizmo` - Zeigt einen Rahmen um die ausgewählte Kurve, um sie zu verschieben, zu drehen und zu skalieren.
+* `Halten` - Ist die Option aktiv, drücken Sie lange auf einen Punkt und ziehen dann, um seine Schärfe zu ändern. Bei einem Bézier-Griff bewegt das den Griff ohne den gegenüberliegenden.
+* `Zusammenführen` - Ist die Option aktiv, verschmilzt ein Punkt, den Sie auf seinen Nachbarn ziehen, mit diesem.
+* `Vereinfachen` - Entfernt Punkte, die nicht gebraucht werden. Erhöhen Sie die `Toleranz`, um mehr zu entfernen, nützlich bei SVG-Dateien mit zu vielen Punkten.
+* `Vertex` / `Raster` - Lässt Punkte an den anderen Punkten oder am Raster einrasten.
+* `Formen verschmelzen` - Verschmilzt sich überlappende Formen zu einem Umriss. Ist die Option aus, bleibt jede Form ein eigenes Stück, Löcher schneiden aber weiterhin jede Form unter ihnen aus.
+* `Im Viewport anzeigen` - Bearbeitet die Kurven auch direkt am 3d-Objekt.
+
+Jede Kurve hat ihren eigenen Typ. `Bézier`-Kurven haben Griffe, siehe [Bézier](stroke.md#bezier).
+
+### ![](/icons/head.webp) Kopf {#head}
+Ein menschlicher Kopf, den Sie formen und in Pose bringen können, bevor Sie ihn weiter modellieren. So beginnen Sie schnell eine Figur oder studieren Proportionen und Gesichtsausdrücke.
+
+Sie können direkt im Viewport am Kopf ziehen. In der Werkzeugleiste legen Sie fest, was das Ziehen bewirkt:
+
+* `Form` - Ziehen Sie an Ohren, Nase, Kiefer, Kinn, Wangen, Brauen, Augen, Lippen, Schädel oder Hals, um die Proportionen zu ändern.
+* `Pose` - Ziehen Sie am Gesicht, um Ausdrücke zu formen, und am Kopf oder Hals, um ihn zu drehen, nicken zu lassen oder zu neigen.
+
+Die anderen Steuerelemente sind:
+
+* `Weiblich` / `Männlich` - Schieben Sie den Regler nach links für einen weiblichen, nach rechts für einen männlichen Kopf.
+* `Zufällig` (`Form`) - Wählt zufällig einen anderen Kopf, passend zur aktuellen Einstellung `Weiblich` / `Männlich`. Die Pose bleibt erhalten.
+* `Zurücksetzen` (`Form`) - Kehrt zum Durchschnittskopf zurück.
+* `Posen` - Ihre Ausdrücke und Kopfhaltungen, siehe [unten](#head-poses).
+* `Zufällig` (`Pose`) - Wählt zufällig einen anderen Ausdruck. Mit `Kopf drehen` dreht, nickt und neigt sich der Kopf dabei auch.
+* `Zurücksetzen` (`Pose`) - Entfernt den Ausdruck und die Kopfdrehung. Der Kopf behält seine Gesichtszüge.
+* `Schieberegler` - Stellen Sie den Kopf mit Reglern ein, in 3 Tabs: `Form`, `Ausdruck` und `Kopf & Augen`.
+* `Symmetrie` - Bearbeitet beide Seiten gleichzeitig. Schalten Sie sie für ungleichmäßige Gesichter aus: Die linke und die rechte Seite haben dann eigene Regler.
+* `Zonen` - Färbt die Teile des Kopfs ein, an denen Sie ziehen können. Halten Sie die Schaltfläche gedrückt, um die `Deckkraft der Zonen` zu ändern sowie die `Deckkraft der Hilfsform`, also der Form, die zeigt, wo Sie ziehen können.
+
+#### Posen {#head-poses}
+Speichern Sie Ausdrücke und Kopfhaltungen und kehren Sie mit einem Tippen zu ihnen zurück. Das Popup enthält anfangs einige gängige Ausdrücke wie `Fröhlich`, `Traurig`, `Wütend`, `Überrascht`, `Verängstigt` und `Angewidert`.
+
+* ![](/icons/plus.webp) - Speichert die aktuelle Pose. In der Liste können Sie Ihre Posen dann aktualisieren, umbenennen, löschen oder neu anordnen.
+* `Stärke` - Skaliert den aktuellen Ausdruck, bis zu 150 %, um ihn zu übertreiben.
+
+::: tip
+Wenn Sie den Kopf abschließen, wird jede gespeicherte Pose zu einem [Layer](layers.md#layers). Modellieren Sie Ihre Figur am neutralen Kopf und überblenden Sie dann die Ausdrücke mit den Layer-Reglern.
+:::
 
 ### ![](/icons/triplanar.webp) Triplanar {#triplanar}
 Das Besondere an dieser Grundform ist, dass Sie ihre Geometrie mit dem [Werkzeug Maske](tools.md#mask) formen.
@@ -344,10 +452,10 @@ Objekte, die Sie zu Unterknoten dieses Knotens machen, werden in einem Raster in
 Erstellt eine Kurve; die Unterknoten dieses Knotens werden entlang der Kurve wiederholt. Ist der Knoten ausgewählt, bietet er diese Einstellungen:
 * `Kurve` - bearbeitet die Kurve: Punkte hinzufügen und Punkte auf der Kurve verschieben.
 * `Einblenden` - blendet die Kurve und ihre Punkte ein oder aus.
-* `Einrasten` - lässt die Kurvenpunkte an anderer Geometrie einrasten.
+* `Einrasten` - lässt die Kurve an anderer Geometrie einrasten, mit denselben Optionen wie bei der [Röhre](tools.md#tube-top-toolbar).
 * `Sym` - bearbeitet die Kurve symmetrisch.
 * `Geschl.` - verbindet Anfang und Ende der Kurve, oder lässt sie offen.
-* `B-Spline` - legt fest, ob die Instanzen der Kurve exakt folgen oder eine B-Spline-Interpolation mit glatteren Ergebnissen verwenden.
+* `Kurventyp` - wie die Kurve durch ihre Punkte verläuft, siehe [Kurventypen](stroke.md#bezier).
 * `Verformen` - biegt jede Kopie entlang der Kurve, sodass die Kopien an ihre Nachbarn anschließen (`Glatt` biegt ihre Seiten so, dass sie ohne Knick aneinanderstoßen).
 * `Ausrichten` - dreht die Kopien so, dass sie der Richtung der Kurve folgen.
 * `Drehpunkt` - der Drehpunkt der Kopien: die Kurve selbst (`Kurve`) oder ihre Unterknoten.
@@ -382,7 +490,7 @@ Die Unterknoten dieses Knotens werden auf die Oberfläche eines Objekts kopiert:
 * Alle - eine Kopie alle N Flächen, Kanten oder Vertices. `Zufällig` wählt sie stattdessen zufällig aus, und `Neu verteilen` zieht eine neue zufällige Auswahl.
 * Abstand - beim Streuen der Mindestabstand zwischen zwei Kopien.
 * Ausrichten - die Kopien stehen auf der Oberfläche und folgen ihrer Normale, statt die Ausrichtung des Originals beizubehalten.
-* Einrasten - projiziert das Original auf den nächstgelegenen Punkt der Oberfläche, die Kopien folgen.
+* Unterknoten zurücksetzen - setzt den ersten Unterknoten wieder auf die Oberfläche, entlang der Normale ausgerichtet. Seine Größe bleibt erhalten, und die anderen Unterknoten folgen.
 * Größe anpassen, Scherung - skaliert und streckt die Kopien passend zur Form jeder Fläche.
 * Verformen - biegt jede Kopie auf ihre Fläche oder entlang ihrer Kante, sodass benachbarte Kopien lückenlos aneinanderstoßen.
 

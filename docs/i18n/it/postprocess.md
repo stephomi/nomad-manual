@@ -67,8 +67,8 @@ Questa opzione richiede la modalità di shading [Illuminato (PBR)](shading.md#pb
 
 L'illuminazione globale simula come la luce rimbalza tra le superfici: per esempio, una parete rossa proietta del rosso su un oggetto bianco vicino. Insieme all'occlusione ambientale e ai riflessi, può aumentare moltissimo il realismo di un render. Come i riflessi, richiede la modalità di shading [Illuminato (PBR)](shading.md#pbr).
 
-`Intensità` - L'intensità dell'illuminazione globale. 
-
+* `Intensità` - L'intensità dell'illuminazione globale.
+* `Rimbalzo sul lato posteriore` - Fa rimbalzare la luce sul retro degli oggetti in primo piano. Disattivalo se i colori del lato illuminato di un oggetto trapelano nella sua ombra.
 
 
 | SSGI disattivato           | SSGI attivato             |
@@ -215,7 +215,8 @@ Un effetto di nitidezza simile a quello di Photoshop o delle app di fotoritocco.
 Simula la pixel art dei videogiochi retrò. Questo effetto sostituisce la [Risoluzione rendering](#resolution-multiplier).
 
 * `Cursore` - dimensione dei pixel
-* `Consenti campionamento fotogrammi` - se compaiono molti pixel neri, prova ad attivarlo. Senza di esso, l'effetto pixel art disattiva il [campionamento dei fotogrammi](#max-frame-sampling).
+* `Livelli di colore` - riduce l'immagine a pochi gradini di colore uniforme, come le tavolozze limitate delle vecchie console. Il valore è il numero di gradini per ciascuno dei canali rosso, verde e blu. Usa la sua casella di spunta per attivarlo.
+* `Dithering` (_solo livelli di colore_) - mescola i pixel vicini secondo un motivo, per nascondere le bande tra 2 gradini di colore. Allo 0% i gradini restano uniformi.
 
 | Pixel disattivato           | Pixel attivato             |
 | :-------------------------: | :------------------------: |

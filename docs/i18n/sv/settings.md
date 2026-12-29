@@ -196,6 +196,15 @@ Ställer in i vilket hörn navigatorn ligger.
 
 Visar information om systemets minne, scenens totala antal vertexar och antalet vertexar i den aktuella markeringen.
 
+### Markör XYZ {#stats-cursor}
+Visar koordinaterna för punkten under markören, i världens rymd (`Värld`), i objektets rymd (`Lokal`) eller `Båda`.
+
+### ![](/icons/ram.webp) Minnesdetaljer {#stats-memory}
+Visar vad som använder minnet, per kategori. Se panelen [Minne](interface.md#memory) för helhetsbilden.
+
+### Tryck öppnar Minne {#stats-memory-tap}
+Tryck på minnesstatistiken för att öppna panelen [Minne](interface.md#memory).
+
 ### Position {#stats-position}
 Ställer in i vilket hörn statistiken visas.
 

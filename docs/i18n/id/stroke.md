@@ -56,28 +56,28 @@ Seret seperti goresan cat biasa.
 ![](/videos/stroke_dot.mp4) 
 
 ### ![](/icons/stroke_roll.webp) Roll alpha {#roll}
-Alpha kuas akan diputar mengikuti arah goresan, berguna untuk membuat jahitan kain. 
+Alpha kuas digulirkan di sepanjang goresan, seperti rol cat bermotif: alpha berulang dari ujung ke ujung dan mengikuti arah goresan. Berguna untuk membuat jahitan kain. 
 ![](/videos/stroke_roll.mp4) 
 
-### ![](/icons/radius.webp) Kunci + jari-jari {#lock-radius}
+### ![](/icons/radius.webp) Jari-jari jangkar {#lock-radius}
 Mengecap goresan kuas dengan **_tinggi_** tetap. Seretan Anda mengatur skala dan rotasi.
 ![](/videos/stroke_lock_radius.mp4) 
 
-### ![](/icons/normal.webp) Kunci + intensitas {#lock-intensity}
+### ![](/icons/normal.webp) Intensitas jangkar {#lock-intensity}
 Mengecap goresan kuas dengan **_jari-jari_** tetap. Seretan Anda mengatur tinggi dan rotasi.
 ![](/videos/stroke_lock_intensity.mp4) 
 
 ::: tip
-Mode `Kunci + jari-jari` dan `Kunci + intensitas` mengabaikan pengaturan [Tekanan](#pressure), karena seretan sudah menentukan ukuran dan kekuatannya.
+Mode `Jari-jari jangkar` dan `Intensitas jangkar` mengabaikan pengaturan [Tekanan](#pressure), karena seretan sudah menentukan ukuran dan kekuatannya.
 :::
 
 ![](/images/stroke_strokemodemove.webp)
 
-Alat `Pindah` dan `Tarik` punya 3 opsi sendiri:
+Alat `Pindah` dan `Tarik` punya 3 opsi sendiri. Pada semuanya, intensitas menentukan seberapa jauh permukaan mengikuti penunjuk Anda: di 100% permukaan tetap berada di bawahnya, di 50% (bawaan untuk `Pindah`) permukaan hanya bergerak setengahnya.
 
 ### ![](/icons/snake.webp) Seret {#drag}
 
-Terus memperbarui apa yang berada di dalam jari-jari kuas selama goresan. Goresan cepat akan meninggalkan permukaan di belakang, sedangkan goresan lambat akan terus menahan materialnya sehingga terbentuk bentuk yang lebih panjang. Ini adalah mode bawaan alat `Tarik`. Bersama `Topologi dinamis`, mode ini bisa dipakai untuk membuat ekstrusi seperti ular. 
+Terus memperbarui apa yang berada di dalam jari-jari kuas selama goresan. Goresan cepat akan meninggalkan permukaan di belakang, sedangkan goresan lambat akan terus menahan materialnya sehingga terbentuk bentuk yang lebih panjang. Ini adalah mode bawaan alat `Tarik`. Bersama `Topologi dinamis`, mode ini bisa dipakai untuk membuat ekstrusi seperti ular (dengan alat `Pindah`, naikkan intensitas ke 100% untuk ini). 
 ![](/videos/stroke_drag.mp4) 
 
 
@@ -86,11 +86,21 @@ Memilih apa yang berada di dalam jari-jari kuas saat goresan dimulai, lalu mempe
 ![](/videos/stroke_grab.mp4) 
 
 
-### ![](/icons/radius.webp) Kunci + jari-jari (seret) {#lock-radius-drag}
-Jari-jari yang Anda atur diabaikan, dan diatur secara dinamis berdasarkan seberapa jauh goresan diseret dari titik awalnya. Jarak kecil = jari-jari kecil, jarak lebih jauh = jari-jari lebih besar. Gunakan penggeser intensitas untuk mengatur bentuk falloff. Berguna untuk membuat bentuk dasar organik yang kenyal.
+### ![](/icons/radius.webp) Jari-jari jangkar (seret) {#lock-radius-drag}
+Jari-jari yang Anda atur diabaikan, dan diatur secara dinamis berdasarkan seberapa jauh goresan diseret dari titik awalnya. Jarak kecil = jari-jari kecil, jarak lebih jauh = jari-jari lebih besar. Berguna untuk membuat bentuk dasar organik yang kenyal.
 ![](/videos/stroke_lockradius_drag.mp4) 
 
 Beberapa alat lain menampilkan jenis goresannya sendiri di sini, misalnya `Santai`, `Haluskan` dan `Smudge` untuk alat penghalus, atau bentuk seperti `Tali` dan `Lengkung` untuk alat berbasis seleksi. Semuanya dijelaskan bersama masing-masing [alat](tools.md).
+
+### ![](/icons/cog.webp) Bilah samping {#side-bar}
+
+Tombol roda gigi pada judul `Goresan` mengatur cara bilah samping kiri menampilkan goresan alat saat ini, untuk alat yang punya beberapa goresan:
+
+* `Tersembunyi` - Tanpa tombol goresan. Pilih goresan dari menu ini.
+* `Satu tombol` - Satu tombol membuka daftar goresan.
+* `Semua goresan` - Satu tombol untuk setiap goresan. Jari-jari dan intensitas dipindahkan ke popup masing-masing goresan.
+
+Setiap alat menyimpan pilihannya sendiri. `Terapkan ke semua alat` memakai tata letak alat saat ini di semua alat, dan popup-nya juga menampilkan alat-alat lain, jadi Anda bisa mengaturnya tanpa berpindah alat.
 
 
 ### Sesuaikan intensitas jarak {#adjust-spacing-intensity}
@@ -198,7 +208,7 @@ Mengaktifkan `Skala Y` memungkinkan Anda meregangkan alpha secara vertikal. Peng
 
 Tekstur alpha akan diputar mengikuti arah goresan. Anda bisa menambahkan offset rotasi, dan jika ikon gembok diaktifkan, tekstur akan tetap terkunci pada rotasi ini relatif terhadap layar.
 
-Tombol pena di sebelahnya memutar alpha saat Anda memutar stylus (barrel roll), dengan goresan `Kunci + jari-jari` dan `Kunci + intensitas` selama rotasinya tidak dikunci. Ini hanya bekerja dengan stylus yang mendukungnya.
+Tombol pena di sebelahnya memutar alpha saat Anda memutar stylus (barrel roll), dengan goresan `Jari-jari jangkar` dan `Intensitas jangkar` selama rotasinya tidak dikunci. Ini hanya bekerja dengan stylus yang mendukungnya.
 
 ### Ubin {#tiling}
 ![](/images/stroke_tiling.webp) 
@@ -249,14 +259,22 @@ Jika dipilih, Anda bisa menggambar kurva falloff sendiri. Editornya bekerja sama
 ### ![](/icons/curve_bevel.webp) Bevel {#bevel}
 Titik-titiknya dihubungkan dengan garis lurus, dengan sudut membulat yang ukurannya bergantung pada ketajaman tiap titik. Praktis untuk kuas berpuncak datar dengan bevel rapi di tepinya.
 
+### ![](/icons/curve_bezier.webp) Bézier {#bezier}
+Setiap titik punya pegangan yang Anda seret untuk membentuk kurva di kedua sisinya, seperti alat pena di aplikasi gambar vektor. Caranya sedikit lebih rumit dibanding jenis lainnya, tetapi memberi Anda kendali penuh.
+
 Editor kurva punya 3 tombol:
 
 | Item     | Ikon                        | Deskripsi                                    |
 | :------: | :-------------------------: | :------------------------------------------: |
-| Maksimalkan | ![](/icons/maximize.webp) | Memperbesar editor kurva                   |
+| Perluas  | ![](/icons/maximize.webp)  | Memperbesar editor kurva                     |
 | Setel ulang | ![](/icons/reset.webp)  | Mengembalikan kurva ke keadaan bawaan        |
 | Simetri  | ![](/icons/symmetric.webp) | Menampilkan kurva sebagai 'ujung kuas' simetris |
 
+### Geser horizontal {#shift}
+Mendorong falloff ke arah tengah atau tepi kuas, tanpa menyentuh titik-titik kurva. Ini cara cepat untuk membuat ujung kuas lebih sempit atau lebih lebar.
+
+### ![](/icons/falloff_dome.webp) Kubah {#dome}
+Tombol di sebelah penggeser `Geser horizontal` membulatkan ujung falloff menjadi kubah, bukan lancip.
 
 ### Pengaruh {#influence}
 
@@ -316,14 +334,14 @@ Pada 0%, hanya verteks atau segitiga terdekat yang diperhitungkan. Nilai-nilai i
 ### Filter Normal Area {#keep-sharp-edges}
 Mengecualikan titik yang normalnya terlalu menyimpang dari normal permukaan.
 
-Ini mengubah cara area bidang dihitung (Pengambilan sampel area), jadi paling berguna untuk alat clay atau alat berbasis flatten, atau jika Anda ingin mewarnai permukaan yang sebagian besar datar tanpa warnanya meluber.
+Ini mengubah cara area bidang dihitung (Pengambilan sampel area), jadi paling berguna untuk alat clay atau alat berbasis flatten.
 
 Sudut `Min` dan `Maks` mengatur peralihan antara titik yang dikecualikan dan titik yang terpengaruh penuh, seperti yang ditunjukkan oleh cakram berwarna kecil di sebelahnya.
 
-![](/videos/filter_keep_sharp_edges.mp4)
-
 ### Filter Normal Falloff {#falloff-normal-filter}
-Seperti [Filter Normal Area](#keep-sharp-edges), filter ini mengecualikan titik yang normalnya terlalu menyimpang dari normal permukaan, tetapi bekerja pada falloff kuas, bukan pada perhitungan bidang. Berguna untuk mengecat lipatan atau tonjolan.
+Seperti [Filter Normal Area](#keep-sharp-edges), filter ini mengecualikan titik yang normalnya terlalu menyimpang dari normal permukaan, tetapi bekerja pada falloff kuas, bukan pada perhitungan bidang. Inilah yang dipakai saat mengecat: warna tetap berada di satu sisi tepi yang tajam alih-alih meluber melewatinya, dan filter ini membantu saat mengecat lipatan atau tonjolan. `Min` dan `Maks` bekerja dengan cara yang sama.
+
+![](/videos/filter_keep_sharp_edges.mp4)
 
 
 ### Filter kedalaman {#depth-masking}
@@ -336,12 +354,12 @@ Ini bisa dipakai untuk mengecat hanya di area yang menonjol, atau hanya di area 
 Grafiknya menggambarkan penampang permukaan; garis horizontal adalah letak permukaan, dan lingkaran menggambarkan jari-jari falloff cat di atas dan di bawah permukaan. `Penggeseran tinggi` adalah persentase di atas atau di bawah permukaan tempat perhitungan penyaringan dimulai. Dengan `Peredupan kedalaman` diaktifkan, `Area atas` dan `Area bawah` memungkinkan Anda mengatur skala falloff di atas dan di bawah titik offset.
 
 #### Contoh: Mengecat di cekungan {#example-paint-in-cavities}
-Untuk mengecat hanya area cekungan, atur penggeseran tinggi ke -100%, lalu sesuaikan penggeser area atas agar menjauh dari garis horizontal. Artinya, klik pertama menetapkan kedalaman 'nol', lalu hanya area di bawah kedalaman ini yang akan terpengaruh.
+Untuk mengecat hanya area cekungan, biarkan penggeseran tinggi di 0%, aktifkan `Peredupan kedalaman` dan turunkan `Area atas` ke sekitar 10%, sehingga hanya yang berada di bawah permukaan yang dicat. Atur [Pengambilan sampel area](#area-sampling) ke 100%: bidangnya lalu berada di atas permukaan alih-alih turun ke setiap alur.
 
 ![](/videos/stroke_depth_cavity.mp4)
 
 #### Contoh: Mengecat di tonjolan {#example-paint-on-bumps}
-Untuk mengecat hanya di area tinggi, atur penggeseran tinggi ke +90%, sehingga bagian bawah lingkaran sedikit memotong garis horizontal. Saat Anda mengklik puncak zona yang 'tinggi', kedalamannya ditetapkan di situ, sehingga semua yang berada di kedalaman itu, ditambah sedikit di bawahnya, dan semua yang lebih tinggi akan dicat. Cekungan yang dalam akan dilewati.
+Untuk mengecat hanya di area tinggi, atur penggeseran tinggi ke sekitar +50%, dengan `Peredupan kedalaman` nonaktif dan [Pengambilan sampel area](#area-sampling) di 100%. Bidangnya mengikuti permukaan secara keseluruhan, sehingga semua yang setinggi bidang itu atau lebih tinggi akan dicat, dan cekungan yang dalam dilewati.
 ![](/videos/stroke_depth_bump.mp4)
 
 
@@ -358,7 +376,7 @@ Secara bawaan, `Gunakan pengaturan global` diaktifkan, artinya semua kuas memaka
 
 Kurva ini mengatur bagaimana jari-jari kuas dipengaruhi oleh tekanan. Bawaannya adalah hubungan linear, jadi jika stylus Anda responsnya halus, perubahan jari-jarinya juga akan terasa halus. Meski begitu, banyak stylus punya respons yang tidak linear, dan Anda bisa mengimbanginya dengan kurva ini. Misalnya, jika jari-jari terasa tidak mencapai nilai maksimumnya pada tekanan tinggi, gunakan prasetel kurva seperti 'out-pow3', dengan lengkungan yang mengarah ke atas, agar jari-jari membesar lebih awal.
 
-Dialog ini mirip dengan tampilan kurva falloff: Anda bisa memakai prasetel dengan mengetuk jendela kurva, atau menggambar kurva sendiri dengan mode `Catmull-Rom`, `B-spline` dan `Bevel`.
+Dialog ini mirip dengan tampilan kurva falloff: Anda bisa memakai prasetel dengan mengetuk jendela kurva, atau menggambar kurva sendiri dengan mode `Catmull-Rom`, `B-spline`, `Bevel` dan `Bézier`.
 
 Jika Anda ingin jari-jari tetap, nonaktifkan bagian ini.
 

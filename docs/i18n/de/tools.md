@@ -23,7 +23,7 @@ Die Werkzeuge von Nomad sind in der Toolbox farbig gekennzeichnet (schalten Sie 
 * <span class=stamp>**Stempelwerkzeuge**</span> (Stempel, VDM)
 * <span class=selection>**Auswahlbasierte Werkzeuge**</span>, bei denen zuerst eine 2d-Maske gezeichnet wird und dann eine Aktion folgt (Trimmen, Teilen, Projizieren)
 * <span class=creation>**Erstellungswerkzeuge**</span> (Röhre, Drehbank, Einfügen)
-* <span class=transform>**Transformationswerkzeuge**</span> (Transformieren, Gizmo, Anordnen, Gitter)
+* <span class=transform>**Transformationswerkzeuge**</span> (Transformieren, Gizmo, Anordnen, Gitter, Biegen, Anschmiegen)
 * <span class=misc>**Sonstige Werkzeuge**</span> (Face-Gruppe, Ausblenden)
 * <span class=view>**Ansichtswerkzeuge**</span> (Ansicht, Messen, Auswählen)
 
@@ -66,9 +66,13 @@ Tippen Sie in der linken Werkzeugleiste auf die Formschaltfläche (sie zeigt die
 * `Kurve` - (nur Projizieren) - Eine frei gezeichnete Kurve für die Projektion
 * `Pfad` - (nur Projizieren) - Eine durch Punkte festgelegte Kurve. Mehr dazu unter [Formbearbeitung](#shape-editing) weiter unten.
 * `Linie` - Ziehen Sie eine Linie, um einen ebenen Schnitt festzulegen. Standardmäßig wird die Aktion sofort auf das Mesh angewendet. Ändern Sie die Option `Bearbeiten`, wenn Sie das nicht möchten (Symbol der Linie gedrückt halten oder darüber wischen).
-* `Band` - Ein Streifen zwischen zwei parallelen Führungslinien, mit einem Verlauf quer darüber. `Erweitern` behält den vollen Wert hinter der äußeren Führungslinie bei, statt am Ende des Bands aufzuhören. `Umkehren` tauscht die Führungslinie, an der der Verlauf beginnt.
+* `Band` - Ein Streifen zwischen zwei parallelen Führungslinien, mit einem Verlauf quer darüber. `Umkehren` tauscht die Führungslinie, an der der Verlauf beginnt, und `Erweitern` legt fest, was jenseits der Führungslinien geschieht:
+    * `Erweitern: Aus` - Endet am Band.
+    * `Erweitern: Eine Seite` - Die äußere Seite erhält den vollen Wert.
+    * `Erweitern: Beide` - Auch die nahe Seite wird fortgesetzt, mit dem Wert vom Anfang des Verlaufs.
 * `Rechteck` -  Ziehen Sie eine diagonale Linie, die die Ecken eines Rechtecks festlegt. Gedrückt halten oder wischen zeigt die Option `Bearbeiten`, `Quadrat` für eine quadratische Form und `Zentriert`, damit der erste Klick die Mitte des Rechtecks wird.
 * `Ellipse` - Ziehen Sie eine diagonale Linie, die die Größe einer Ellipse festlegt. Gedrückt halten oder wischen zeigt die Option `Bearbeiten`, `Kreis` für eine Kreisform und `Zentriert`, damit der erste Klick die Mitte der Ellipse wird.
+* `Form` - Ziehen Sie, um eine Form aus Ihrer Formbibliothek zu platzieren. Die Werkzeugleiste oben im Ansichtsfenster zeigt die aktuelle Form; tippen Sie darauf, um eine andere zu wählen. Es ist dieselbe Bibliothek wie bei der Grundform [Form](scene.md#shape), Sie können also eigene SVG-Dateien importieren.
 * `Umdrehen` - Kehrt die Formmaske um, oder die Richtung des Projizieren-Werkzeugs.
 
 Die meisten Werkzeuge haben die Option `Bearbeiten`, die festlegt, was passiert, wenn Sie die Form fertig gezeichnet haben:
@@ -84,6 +88,17 @@ Polygone und Kurven bearbeiten Sie auf ähnliche Weise:
 * Klicken und ziehen Sie auf Kurven- oder Linienabschnitten, um neue Punkte zu erstellen.
 * Um einen Punkt zu löschen, ziehen Sie ihn auf seinen Nachbarn, bis er rot wird.
 * Das Papierkorbsymbol in der Ecke des Polygon- oder Pfadsymbols löscht die Form.
+
+Solange eine Form darauf wartet, bestätigt zu werden, bietet eine Werkzeugleiste oben im Ansichtsfenster weitere Optionen. Sie hängen von der Form ab:
+
+* Formbibliothek - Ersetzt die Form durch eine aus Ihrer Bibliothek.
+* `Bearbeiten` - Öffnet die Form im [Formeditor](scene.md#shape-editor).
+* Kurventyp - Wie die Kurve durch ihre Punkte verläuft, siehe [Kurventypen](stroke.md#bezier).
+* `Bildschirm` - Heftet die Form an den Bildschirm, sodass Sie die Kamera dahinter bewegen können.
+* `Bewegen` / `Drehen` / `Skalierung` - Was das Ziehen der Form mit 1 oder 2 Fingern ändern darf. Schalten Sie zum Beispiel `Skalierung` aus, um eine Form zu drehen, ohne ihre Größe zu ändern.
+* `Versatz` - Vergrößert oder verkleinert die Form gleichmäßig entlang ihres Umrisses.
+* `Band` - Macht aus dem Umriss einen Streifen dieser Breite. Bei 0 wird die ganze Form gefüllt.
+* `Verbindung` - Die Ecken des Versatzes: Ein negativer Wert schrägt sie ab, 0 hält sie scharf, ein positiver Wert rundet sie ab.
 
 ### Einstellungsmenü {#settings-menu}
 
@@ -101,6 +116,7 @@ Viele Werkzeuge haben zusätzliche Einstellungen im Menü `Werkzeug` oben rechts
 | ![](/icons/tool_inflate.webp) <br> [Aufblähen](#inflate) | ![](/icons/tool_nudge.webp)   <br> [Stupsen](#nudge)     | ![](/icons/tool_stamp.webp)      <br> [Stempel](#stamp)            | [VDM](#vdm)                                                  | ![](/icons/tool_clearLayer.webp) <br> [EbeneEntf](#delete-layer) | ![](/icons/tool_tube.webp)    <br> [Röhre](#tube)       |
 | ![](/icons/tool_lathe.webp)   <br> [Drehbank](#lathe)     | ![](/icons/tool_insert.webp)  <br> [Einfügen](#insert)   | ![](/icons/tool_transform.webp)  <br> [Transformieren](#transform)    | ![](/icons/tool_gizmo.webp)     <br> [Gizmo](#gizmo)         | ![](/icons/tool_faceGroup.webp) <br> [Face-Gruppe](#facegroup) | ![](/icons/tool_hide.webp)    <br> [Ausblenden](#hide)       |
 | ![](/icons/tool_measure.webp) <br> [Messen](#measure) | [Anordnen](#arrange)                                      | ![](/icons/tool_remesh.webp)     <br> [Quad Remesher](#quad-remesher) | ![](/icons/tool_select.webp)    <br> [Auswählen](#select)       | ![](/icons/tool_lattice.webp)   <br> [Gitter](#lattice)     | ![](/icons/tool_view.webp)    <br> [Ansicht](#view)       |
+| ![](/icons/tool_bend.webp)    <br> [Biegen](#bend)       | ![](/icons/tool_conform.webp) <br> [Anschmiegen](#conform) |                                                                   |                                                         |                                                         |                                                                     |
 
 ------
 
@@ -113,6 +129,10 @@ Mit dem Werkzeug Ton bauen Sie Ihre Skulptur nach und nach auf. `Sub` trägt Mat
 Der Standardpinsel. `Sub` trägt Material ab.
 
 ![](/videos/tool_brush.mp4)
+
+#### Einstellungen für Pinsel {#brush-settings}
+
+* `Im Radius bleiben` - Vertices bewegen sich nie über den Pinselradius hinaus, sodass eine hohe Stärke keine Spitzen hinterlassen kann. Schalten Sie die Option aus, um eine stärkere Wirkung zu erzielen.
 
 ### ![](/icons/tool_move.webp) Bewegen {#move}
 Der Bereich unter dem Pinsel haftet am Pinsel und lässt sich elastisch verformen. Die Auswahl bleibt während der Bewegung erhalten: Wenn Sie den Pinsel wegbewegen und dann an den Ausgangspunkt zurückführen, ist keine Verformung zu sehen.
@@ -174,10 +194,10 @@ Der Sub-Modus ist `Entspannen`. Er glättet nur das Drahtgitter und versucht dab
 * `Entspannen` - Glättet die Ränder von Face-Gruppen. Mit einer Stärke über 100 % glätten Sie die Ränder schnell. `Auto` glättet nur, wenn die Vorschau der Face-Gruppen aktiv ist, `Nein` schaltet es aus, `Ja` schaltet es ein. 
 
 ##### Vertex {#vertex}
-* `Volumen bewahren` - Glättet, ohne die Oberfläche schrumpfen zu lassen, sodass wiederholtes Glätten Ihre Formen nicht in sich zusammenfallen lässt. Die Zahnradschaltfläche daneben enthält die dafür verwendeten Werte `Schrumpfen` und `Aufblähen`.
+* `Volumen bewahren` - Glättet, ohne die Oberfläche schrumpfen zu lassen, sodass wiederholtes Glätten Ihre Formen nicht in sich zusammenfallen lässt.
 * `Grenzen bewahren` - Bei Meshes mit offenen Kanten, z. B. einer Ebene, können die Ecken weggeglättet werden. Mit dieser Option bleiben die Vertices am Rand des Meshes an ihrem Platz.
-* `Stabiles Glätten` - Versucht, das Glätten unabhängig von der Topologie zu machen. Das funktioniert am besten bei unterschiedlich dichter Topologie und mit einer hohen Glättungsstärke.
 * `Entspannen` - Dasselbe wie der Sub-Modus Entspannen in der linken Werkzeugleiste.
+* `Gleichmäßiges Glätten` - Passt die Glättung an die lokale Größe der Polygone an, sodass grobe Bereiche nicht schneller geglättet werden als dichte. Das funktioniert am besten bei unterschiedlich dichter Topologie und mit einer hohen Glättungsstärke.
 
 ##### Malen {#painting}
 * `Bildschirmglättung` - Mit dieser Option glätten Sie unabhängig von der Topologie, auch bei sehr vielen Polygonen. `Auto`, `Nein` oder `Ja`.
@@ -199,6 +219,8 @@ Der Sub-Modus ist `Demaskieren` und entfernt die Maske dort, wo sie aufgetragen 
 Anders als in 2d-Malprogrammen lassen sich Masken auch aus Face-Gruppen erstellen, und mit Masken können Sie durch Extrudieren oder Extrahieren neue Geometrie erzeugen. 
 
 ![](/videos/tool_mask1.mp4)
+
+Wenn Sie mit einer Form maskieren, die bearbeitbar bleibt, zeigt die Option `Vorschau` im Form-Popup die Maske auf dem Mesh an, während Sie die Form anpassen. Bestätigen Sie die Form, um die Maske zu behalten.
 
  Oben im Ansichtsfenster erscheint eine Werkzeugleiste mit weiteren Einstellungen. 
 
@@ -277,6 +299,7 @@ Wenn aktiv, wird die extrahierte Form geglättet. Das funktioniert besser bei me
 * `Gerade` - Einfache Wände an den Seiten der extrahierten Form.
 * `Fase` - (nur Extrahieren mit `Hülle`) Eine abgeschrägte Kante vorne. `Fase` legt ihre Breite fest, in % der `Höhe` oder in Welteinheiten (die Schaltfläche daneben schaltet um), `Fasenunterteilungen` unterteilt sie (standardmäßig `Auto`), und mit einer Kurve formen Sie ihr Profil.
 * `Profil` - Formt die Wände mit einer Profilkurve, mit einer `Breite` in % der `Höhe` oder in Welteinheiten.
+* `Ecken` - (`Fase` und `Profil`) Die kleine Schaltfläche neben der Breite hält die Ecken des Umrisses entlang des Rands scharf, statt sie abzurunden.
 * `Maske` - Die Höhe folgt der Maske: Weichgezeichnete Bereiche der Maske erhalten eine geringere Höhe, so entstehen weiche Formen mit wechselnder Höhe.
 * `Wandunterteilungen` - Die Anzahl der Kantenschleifen an den Seiten. Bei `Auto` wählt Nomad die Anzahl der Unterteilungen so, dass quadratische Polygone entstehen, die zu den Polygonen des maskierten Bereichs passen.
 
@@ -295,6 +318,13 @@ Trägt Farbe und Materialeigenschaften auf. Mehr über Materialien erfahren Sie 
 Der Sub-Modus ist `Löschen` und entfernt Farbe.
 
 Neben Pinselstrichen kann Zeichnen auch Formen füllen (`Lasso`, `Rechteck`, `Band`...), siehe [Auswahlsteuerung](#selection-controls).
+
+#### Farbverlauf beim Zeichnen {#paint-gradient}
+Bei Formen kann sich die Farbe über die Form hinweg ändern. Das Strich-Popup enthält:
+
+* `Verlauf` - Eine Kurve, die festlegt, wie die Farbe über die Form hinweg ausläuft. Bei `Band` können Sie die Kurve um die Mitte spiegeln: Bearbeiten Sie eine Hälfte, die andere folgt.
+* `Endmaterial` - Geht in ein zweites Material über, statt auszulaufen. Die Schaltfläche neben dem Titel kopiert Ihr aktuelles Malmaterial hinein.
+* `Erweitern` - Geht über den Umriss hinaus weiter: Die Oberfläche rund um die Form erhält das Endmaterial.
 
 #### Einstellungen für Zeichnen {#paint-settings}
 * `Layer Filter` - Funktioniert wie das Fixieren der Layer-Transparenz in Photoshop oder Procreate. Wenn Sie auf einem Layer malen und die Option aktiv ist, können Sie nur dort etwas ändern, wo schon Farbe ist; unbemalte Bereiche sind geschützt. Die Option ist nur verfügbar, wenn ein Layer ausgewählt ist.
@@ -336,7 +366,7 @@ Planar ist eigentlich dasselbe Werkzeug wie `Abflachen`, aber mit aktivierter Op
 ![](/videos/tool_planar.mp4)
 
 ### ![](/icons/tool_polish.webp) Polieren {#polish}
-Ein weiteres Mitglied der Abflachen-Familie, darauf eingestellt, Oberflächen zu sauberen Ebenen zu polieren. Es ist dasselbe Werkzeug wie `Abflachen`, mit anderen Standardwerten im Menü [Strich](stroke.md): `Spur`, `Normalenfilter (Bereich)` und `Tiefenmaskierung` sind aktiviert.
+Ein weiteres Mitglied der Abflachen-Familie, darauf eingestellt, Oberflächen zu sauberen Ebenen zu polieren. Es ist dasselbe Werkzeug wie `Abflachen`, mit anderen Standardwerten im Menü [Strich](stroke.md): `Spur`, `Normalenfilter (Bereich)` und `Tiefenfilter` sind aktiviert.
 
 Der Sub-Modus ist `Füllen`, wie bei Abflachen.
 
@@ -404,7 +434,7 @@ Bei `Füllen`:
 ### ![](/icons/tool_split.webp) Teilen {#split}
 Ähnlich wie das Werkzeug [Trimmen](#trim): Während Trimmen die Auswahl verwirft, behält Teilen sie als neues Objekt.
 
-Der Sub-Modus ist `Teilen`: Jedes Stück bleibt ein eigenes Objekt, sodass sich überlappende Formen (zum Beispiel mit Symmetrie) in getrennte Teile geschnitten werden, statt zu einem zusammengefügt zu werden.
+Der Sub-Modus ist `Teilen`: Jedes Stück bleibt ein eigenes Objekt, sodass sich überlappende Formen (zum Beispiel mit Symmetrie) in getrennte Teile geschnitten werden, statt zu einem zusammengefügt zu werden. Er ist nur verfügbar, solange die Symmetrie aktiviert ist.
 
 #### Einstellungen für Teilen {#split-settings}
 
@@ -470,7 +500,7 @@ Der Sub-Modus ist `Falte` und schiebt eine Materialfalte entlang des Strichs: ei
 
 Klicken und ziehen Sie, um einen Bereich der Skulptur in der Form des gewählten Alphas anzuheben.
 
-Das ist einfach das Werkzeug [Pinsel](#brush) mit dem Strichtyp `Grab • Dynamischer Radius`. 
+Das ist einfach das Werkzeug [Pinsel](#brush) mit dem [Strichtyp](stroke.md#stroke) `Verankerter Radius`. 
 
 `Sub` drückt den Stempel in die Oberfläche hinein, statt ihn herauszuziehen.
 
@@ -479,8 +509,8 @@ Stempel funktioniert meist am besten mit hochaufgelöster Geometrie. Wenn Sie on
 
 Die beiden Strichmodi eignen sich für unterschiedliche Zwecke. 
 
-* `Grab • Dynamischer Radius` hat eine feste *Höhe*, durch Ziehen ändern Sie Breite und Drehung des Stempels. Gut für Hauttexturen, die überall gleich tief/hoch sein sollen, aber mit unterschiedlichen Drehungen und Größen, damit sich wiederholende Muster nicht auffallen.
-* `Grab • Dynamische Intensität` hat eine feste *Breite*, durch Ziehen ändern Sie Drehung und Höhe des Stempels. Gut für Nieten, die alle gleich groß sein sollen, aber mit unterschiedlichen Drehungen und Höhen. 
+* `Verankerter Radius` hat eine feste *Höhe*, durch Ziehen ändern Sie Breite und Drehung des Stempels. Gut für Hauttexturen, die überall gleich tief/hoch sein sollen, aber mit unterschiedlichen Drehungen und Größen, damit sich wiederholende Muster nicht auffallen.
+* `Verankerte Intensität` hat eine feste *Breite*, durch Ziehen ändern Sie Drehung und Höhe des Stempels. Gut für Nieten, die alle gleich groß sein sollen, aber mit unterschiedlichen Drehungen und Höhen. 
 
 :::
 
@@ -488,7 +518,7 @@ Die beiden Strichmodi eignen sich für unterschiedliche Zwecke.
 
 ### ![](/icons/tool_vdm.webp) VDM {#vdm}
 
-Stempelt eine Vector Displacement Map (VDM). Anders als ein Alpha, das die Oberfläche nur nach oben oder unten verschieben kann, speichert eine VDM eine vollständige 3d-Form und kann daher auch Überhänge stempeln, etwa Ohren, Hörner oder eingerollte Blätter. Sie funktioniert wie [Stempel](#stamp), mit denselben Strichmodi `Grab • Dynamischer Radius` und `Grab • Dynamische Intensität`.
+Stempelt eine Vector Displacement Map (VDM). Anders als ein Alpha, das die Oberfläche nur nach oben oder unten verschieben kann, speichert eine VDM eine vollständige 3d-Form und kann daher auch Überhänge stempeln, etwa Ohren, Hörner oder eingerollte Blätter. Sie funktioniert wie [Stempel](#stamp), mit denselben Strichmodi `Verankerter Radius` und `Verankerte Intensität`.
 
 `Sub` (`Umkehren`) kehrt die Tiefe des Stempels um, um ihn wie eine Gussform in die Oberfläche zu drücken.
 
@@ -503,6 +533,9 @@ Mit der Schaltfläche `Erstellen` in der linken Werkzeugleiste erstellen Sie eig
 Verwenden Sie beim Modellieren einer VDM-Ebene kein Dyntopo: Es beschädigt die UVs der Ebene und verzerrt den Stempel. Halten Sie die Skulptur außerdem vom Rand der Ebene fern, sonst zeigt der Stempel eine harte Kante.
 :::
 
+#### Einstellungen für VDM {#vdm-settings}
+
+* `Überblendung` - Wie weich sich überlappende Stempel auf dem aktiven [Layer](layers.md#layers) ineinander übergehen. 0 % behält eine scharfe Naht, höhere Werte machen den Übergang weicher.
 
 ### ![](/icons/tool_clearLayer.webp) Ebene löschen {#delete-layer}
 Mit diesem Werkzeug setzen Sie Layer stellenweise zurück. Sie brauchen dafür einen aktiven Layer, sonst passiert nichts. Es löscht die modellierten Daten des Layers und, wenn Malen aktiv ist, auch seine Farbe.
@@ -528,6 +561,7 @@ Die linke Werkzeugleiste hat folgende Optionen:
 
 * `Synchronisieren` - Wenn die aktuelle Röhre instanziert ist und sich ihre Unterknoten zwischen den Instanzen unterscheiden, werden sie hiermit wieder synchronisiert.
 * `Einrasten` - Wenn aktiv, rasten die Modi Kurve und Pfad beim Zeichnen auf anderen Objekten ein. Wenn inaktiv, rastet nur der erste Punkt ein, und der Rest der Röhre wird in dieser Tiefe gezeichnet.
+* `Anschmiegen` - Wie eng die Röhre beim Einrasten der Oberfläche folgt. Niedrigere Werte ignorieren kleine Unebenheiten.
 * `Versatz` - Legt die Tiefe des Einrastens fest: Bei 0 % rastet die Mitte des Röhrenquerschnitts auf der Oberfläche ein, positive Werte heben sie von der Oberfläche ab, negative Werte senken sie ab. 100 % entspricht dem Radius der Röhre.
 * `Ansicht` - Kein Zeichenmodus, damit Sie die Kamera frei bewegen können.
 * `Kurve` - Skizzieren Sie eine Röhre frei Hand. Ein kleines Ausklappmenü bietet:
@@ -548,16 +582,28 @@ Wenn eine Röhre ausgewählt ist, erscheint oben im Ansichtsfenster eine Werkzeu
 * `Abschließen` - Wandelt die Röhre in normale Polygone um, damit sie modelliert werden kann.
 * `Bearbeiten` - Zeigt die Kurvenpunkte an, damit Sie sie verschieben können
 * `Spiegeln` - Fügt einen Spiegel-Repeater als übergeordnetes Element dieser Kurve hinzu
-* `Einrasten` - Lässt Kurvenpunkte auf nahen Oberflächen einrasten
+* `Einrasten` - Lässt die Kurve auf nahen Oberflächen einrasten. Das Popup legt fest, was die Kurve zwischen ihren Punkten tut:
+    * `Punkte` - Nur die Kontrollpunkte rasten auf der Oberfläche ein.
+    * `Normal` - Die ganze Kurve bleibt auf der Oberfläche und wird entlang der Oberflächennormale darauf gedrückt.
+    * `Ansicht` - Die ganze Kurve bleibt auf der Oberfläche und wird entlang der Richtung darauf gedrückt, aus der Sie beim Zeichnen geschaut haben.
+    * `Schnitt` - Die Kurve wird zu einem Ring um die Form, geschnitten durch ihre zwei Punkte.
+* `Anschmiegen` - Bei `Einrasten`: Wie eng die Kurve der Oberfläche folgt. Niedrigere Werte ignorieren kleine Unebenheiten.
 * `Geschl.` - Verbindet Anfang und Ende der Kurve zu einer Schleife
-* `B-Spline` - Wechselt zwischen Catmull-Rom- und B-Spline-Interpolation.
+* `Kurventyp` - Wie die Kurve durch ihre Punkte verläuft: `Catmull-Rom`, `B-Spline`, `Fase` oder `Bézier`, siehe [Kurventypen](stroke.md#bezier).
 * `Kappe` - Wechselt zwischen Kappen an beiden Enden der Röhre, nur am Anfang oder Ende, oder keinen Kappen.
 * `Loch` - Gibt der Röhre eine Wandstärke und macht sie so zu einem Rohr. Wechselt zwischen einem Loch an beiden Enden, nur am Ende, oder keinen Löchern. 
 * `Radius` - Wechselt zwischen einem einheitlichen Radius, einem Radius an Anfang und Ende, oder einem Radius pro Kurvenpunkt. Diese bearbeiten Sie mit orangefarbenen Griffen auf der Kurve.
-* `Windung` - Wechselt zwischen keiner Verdrehung, einer einheitlichen Verdrehung, einer Verdrehung an Anfang und Ende, oder einer Verdrehung pro Kurvenpunkt. Diese bearbeiten Sie mit rosafarbenen Griffen auf der Kurve.
+* `Verdrehen` - Wechselt zwischen keiner Verdrehung, einer einheitlichen Verdrehung, einer Verdrehung an Anfang und Ende, oder einer Verdrehung pro Kurvenpunkt. Diese bearbeiten Sie mit rosafarbenen Griffen auf der Kurve.
 * `Profil` - Wechselt zwischen keinem Profil (also einem kreisförmigen Profil), einem einheitlichen Profil, einem Profil an Anfang und Ende, oder einem Profil pro Punkt.
 * `Profil bearbeiten` - Zeigt einen Profileditor an. Er funktioniert ähnlich wie die Werkzeuge der [Formbearbeitung](#shape-editing), kann Profilvorlagen speichern und laden und hat einen Schalter, mit dem Sie das Profil im 3d-Raum bearbeiten.
-* `Spirale` - Blendet ein Menü ein, um der Röhre eine spiralförmige Verdrehung zu geben. Dieses Menü hat Optionen für `Drehwinkel`, `Versatz`, `Skalierung` und `Winkel-Offset`.
+* `Spirale` - Wickelt die Röhre um ihre Kurve, als Feder, Seil oder Zopf. Das Popup enthält:
+    * `Windung` - Wie viele Umdrehungen sie entlang der Kurve macht.
+    * `Drehung` - Dreht die gesamte Spirale um die Kurve.
+    * `Spreizung` - Der Abstand zwischen der Spirale und der Kurve.
+    * `Stränge` - Die Anzahl der Stränge. `Verdichten` passt ihre Größe so an, dass sie aneinander anliegen.
+    * `Seil`, `Band`, `Zopf`, `Schlauch` - Wie die Stränge angeordnet sind: miteinander verdreht, nebeneinander oder zu einem flachen oder runden Zopf geflochten.
+    * `Kern` - (`Seil` und `Schlauch`) Füllt die Mitte mit einer geraden Röhre.
+    * `Tiefe` und `Ausprägung` - (`Zopf` und `Schlauch`) Wie weit und wie scharf die Stränge über- und untereinander verlaufen.
 * `Unterteilung X` - Die Anzahl der Unterteilungen rund um die Röhre; 4 Unterteilungen ergeben zum Beispiel eine quadratische Röhre. 
 * `Konstante Dichte` - Wenn aktiv, bleiben die Polygone quadratisch. Wenn ausgeschaltet, können Sie `Unterteilung Y` entlang der Röhre einstellen.
 * `...` - Menü mit den Einstellungen der Röhre.
@@ -572,8 +618,8 @@ Unter der Werkzeugleiste befindet sich ein Schalter zum Löschen von Kurvenpunkt
 
 #### Einstellungen für Röhre {#tube-settings}
 * `Grundformen` - Schaltflächen zum Ein- und Ausschalten der UVs oder zum Abschließen der Röhre.
-* `Nachträgliche Unterteilung` - Ein Kurzbefehl, um vor dem Abschließen die Multiauflösungsstufe festzulegen.
-* `Lineare Unterteilung` - Ein Kurzbefehl, um vor dem Abschließen die Stufe der linearen Unterteilung festzulegen. 
+* `Falten vermeiden` - Staucht die Innenseite enger Biegungen, damit sich die Röhre nicht über sich selbst faltet.
+* `Nachträgliche Unterteilung` - Ein Kurzbefehl, um vor dem Abschließen die Multiauflösungsstufe festzulegen. Jede Stufe hat dann eine kleine Schaltfläche, die festlegt, wie sie unterteilt wird, siehe [Nachträgliche Unterteilung](scene.md#post-subdivision).
 * `Unterteilung X` - Dasselbe wie Unterteilung X in der Werkzeugleiste.
 * `Unterteilung Y` - Dasselbe wie Unterteilung Y in der Werkzeugleiste.
 * `Kurve (Repeater)` - Wandelt die Röhre in einen [Kurven-Repeater](scene.md#curve) um
@@ -623,15 +669,14 @@ Wenn eine Drehform ausgewählt ist, erscheint oben im Ansichtsfenster eine Werkz
 * `Geschl.` - Verbindet Anfang und Ende der Kurve zu einer Schleife
 * `Kappe` - Wenn Geschl. ausgeschaltet ist, wechselt zwischen Kappen an beiden Enden, nur am Anfang oder Ende, oder keinen Kappen.
 * `Loch` - Gibt der Drehform eine Wandstärke und macht sie so zu einem Rohr. Wechselt zwischen einem Loch an beiden Enden, nur am Ende, oder keinen Löchern. 
-* `B-Spline` - Wechselt zwischen Catmull-Rom- und B-Spline-Interpolation.
+* `Kurventyp` - Wie die Kurve durch ihre Punkte verläuft: `Catmull-Rom`, `B-Spline`, `Fase` oder `Bézier`, siehe [Kurventypen](stroke.md#bezier).
 * `Unterteilung X` - Die Anzahl der Unterteilungen rund um die Drehform; 4 Unterteilungen ergeben zum Beispiel eine Drehform mit quadratischem Querschnitt. 
 * `Konstante Dichte` - Wenn aktiv, bleiben die Polygone quadratisch. Wenn ausgeschaltet, können Sie `Unterteilung Y` entlang der Form einstellen.
 * `...` - Menü mit den Einstellungen der Drehbank.
 
 #### Einstellungen für Drehbank {#lathe-settings}
-* `Grundformen` - Schaltflächen zum Ein- und Ausschalten der UVs oder zum Abschließen der Form.
-* `Nachträgliche Unterteilung` - Ein Kurzbefehl, um vor dem Abschließen die Multiauflösungsstufe festzulegen.
-* `Lineare Unterteilung` - Ein Kurzbefehl, um vor dem Abschließen die Stufe der linearen Unterteilung festzulegen. 
+* `Grundformen` - Schaltflächen zum Ein- und Ausschalten der UVs oder zum Abschließen der Drehform.
+* `Nachträgliche Unterteilung` - Ein Kurzbefehl, um vor dem Abschließen die Multiauflösungsstufe festzulegen. Jede Stufe hat dann eine kleine Schaltfläche, die festlegt, wie sie unterteilt wird, siehe [Nachträgliche Unterteilung](scene.md#post-subdivision).
 * `Unterteilung X` - Dasselbe wie Unterteilung X in der Werkzeugleiste.
 * `Unterteilung Y` - Dasselbe wie Unterteilung Y in der Werkzeugleiste.
 * `Kurve (Repeater)` - Wandelt das Kurvenprofil in einen [Kurven-Repeater](scene.md#curve) um
@@ -639,7 +684,29 @@ Wenn eine Drehform ausgewählt ist, erscheint oben im Ansichtsfenster eine Werkz
 ### ![](/icons/tool_insert.webp) Einfügen {#insert}
 Platziert ein Objekt auf der Oberfläche eines anderen. In der Bedienung ähnelt es dem Werkzeug Stempel, aber für vollständige 3d-Formen.
 
-Wenn Sie in der linken Werkzeugleiste eine Grundform wählen, platziert ein Klicken und Ziehen auf einer beliebigen Oberfläche die Grundform an der Klickstelle, und das Ziehen bestimmt ihre Größe. Sobald Sie mit dem Ziehen fertig sind, wechselt Einfügen in den Modus [Transformieren](#transform).
+Wählen Sie in der Werkzeugleiste oben im Ansichtsfenster, was eingefügt werden soll, und klicken und ziehen Sie dann auf einer beliebigen Oberfläche: Das Objekt landet an der Klickstelle, und das Ziehen bestimmt seine Größe. Während Sie ziehen, übergibt Einfügen an [Transformieren](#transform), dessen Schaltflächen dann in der linken Werkzeugleiste erscheinen.
+
+#### Presets zum Einfügen {#insert-presets}
+
+Die erste Schaltfläche der Werkzeugleiste zeigt, was Sie gleich einfügen. Tippen Sie darauf, um die Presets zu öffnen. Sie enthalten sowohl die [Grundformen](scene.md#primitives) als auch Ihre eigenen Meshes:
+
+* `Als Preset speichern` - Speichert das ausgewählte Objekt, sodass Sie es in jedem Projekt einfügen können.
+* Importieren - Fügt Mesh-Dateien von Ihrem Gerät hinzu. Auch ZBrush-Pinsel (`.zbp`) funktionieren.
+* `Umbenennen` / `Löschen` - Verwaltet Ihre eigenen Presets.
+* `Als Instanzen einfügen` - Alle Kopien desselben gespeicherten Meshes teilen sich ihre Geometrie: Modellieren Sie an einer, ändern sich alle.
+
+::: tip
+Falls Sie von ZBrush kommen: Ein gespeichertes Mesh funktioniert wie ein Pinsel vom Typ Insert Mesh (IMM).
+:::
+
+#### Werkzeugleiste von Einfügen {#insert-toolbar}
+
+* `Klonen` / `Instanz` - Fügt statt eines Presets eine Kopie oder eine Instanz des ausgewählten Objekts ein.
+* `Oberfläche` / `Vertex` - Rastet auf der Oberfläche oder am nächstgelegenen Vertex ein.
+* `Synchronisieren` - Wenn das Zielobjekt instanziert ist, wird das neue Objekt auch allen anderen Instanzen hinzugefügt.
+* `Weiter einfügen` - Bleibt nach jedem Einfügen im Werkzeug, bereit für das nächste Objekt.
+
+#### Klonen und Instanz {#insert-clone}
 
 Im Modus Instanz erstellt das Ziehen eine neue Instanz und schiebt sie über die Oberfläche. Die Größe wird von der ersten Form übernommen. So können Sie viele gleich große Instanzen eines Objekts über andere Oberflächen verteilen.
 
@@ -647,7 +714,7 @@ Sie müssen nicht nur Grundformen einfügen! Wählen Sie *irgendeine* Form im Ou
 
 Hat ein Objekt einen eigenen Drehpunkt, wird dieser als Ankerpunkt verwendet. Siehe Video unten.
 
-Die linke Werkzeugleiste hat außerdem `Ansicht`, um die Kamera zu bewegen, ohne etwas einzufügen, und `Synchronisieren`: Wenn das Zielobjekt instanziert ist, wird das neue Objekt auch allen anderen Instanzen hinzugefügt.
+Die Presets enthalten außerdem `Ansicht`, um die Kamera zu bewegen, ohne etwas einzufügen.
 
 ![](/videos/tool_insert.mp4)
 
@@ -697,7 +764,7 @@ Der Griff im Ansichtsfenster bietet Folgendes:
 
 * `Bewegen` - Ziehen Sie an der Linie mit Pfeil, um entlang X/Y/Z zu verschieben. Ziehen Sie am pfirsichfarbenen Punkt in der Mitte des Gizmos, um frei im Bildschirmraum zu verschieben. Klicken Sie auf die roten, grünen und blauen Quadrate, um in den X/Y/Z-Ebenen zu verschieben.
 * `Drehen` - Ziehen Sie an den roten/grünen/blauen Kreisen, um um X/Y/Z zu drehen. Ziehen Sie an der Kugel innerhalb der Kreise, um frei zu drehen.
-* `Skalierung`- Ziehen Sie an den äußeren roten/grünen/blauen Punkten, um entlang X/Y/Z zu skalieren. Ziehen Sie an den äußeren roten/grünen/blauen Kegeln, um in den X/Y/Z-Ebenen zu skalieren. Ziehen Sie am äußeren pfirsichfarbenen Kreis, um gleichmäßig zu skalieren.
+* `Skalierung`- Ziehen Sie an den äußeren roten/grünen/blauen Würfeln, um entlang X/Y/Z zu skalieren. Ziehen Sie an den abgeflachten roten/grünen/blauen Kugeln, um zwei Achsen auf einmal zu skalieren. Ziehen Sie an der orangefarbenen Ecke, um gleichmäßig zu skalieren. In den [Einstellungen](#gizmo-settings) können Sie diese Ecke verschieben oder durch einen Ring um das Gizmo ersetzen.
 
 ![](/images/tool_gizmo.webp)
 
@@ -758,11 +825,16 @@ Nur aktiv, solange `Drehpunkt` eingeschaltet ist. Legt fest, was passiert, wenn 
 
 ![](/images/tool_gizmo_settings.webp)
 
+* `Schattiert` - Zeichnet die Pfeile, Ringe und Skaliergriffe mit weicher Beleuchtung, wie den Navigator-Würfel
 * `Kompakt` - Ordnet die zusätzlichen Griffe des Gizmos außerhalb oder innerhalb der Rotationskugel an
 * `Widget-Größe` - Die Größe des Gizmos
 * `Stärke` - Die Dicke der Linien des Gizmos
 * `Deckkraft` - Die Deckkraft des Gizmos
-* `Ausblenden bei Interaktion` - Legt fest, ob das Gizmo beim Ziehen vorübergehend ausgeblendet wird
+* `Deckkraft beim Ziehen` - Die Deckkraft der anderen Griffe, während Sie an einem ziehen. Bei 0 % verschwinden sie, sodass Sie Ihr Modell sehen
+* `Zwei-Achsen-Skalierung` - Zeigt die Griffe an, die zwei Achsen auf einmal skalieren. Sind sie ausgeblendet, liegt die Ecke für die gleichmäßige Skalierung näher am Gizmo
+* `Gleichmäßige Skalierung` - Wie der Griff für die gleichmäßige Skalierung aussieht:
+    * `Ecke` - Kleine Eckgriffe, die an einer festen Stelle rund um das Gizmo bleiben. Mit `Position` wählen Sie, welche der 4 Ecken angezeigt werden.
+    * `Ring` - Ein großer Ring um das Gizmo.
 
 -----
 
@@ -828,7 +900,7 @@ Mit Face-Gruppen teilen Sie Ihr Objekt in verschiedenfarbige Flächen ein. Sie k
 * `Gruppe` - Die Schaltfläche zeigt die aktuelle Face-Gruppe. Tippen Sie darauf, um die vorhandenen Face-Gruppen als Farbfelder anzuzeigen und eine auszuwählen. Tippen Sie auf ein Feld, um es umzubenennen, seine Farbe zu ändern oder es zu löschen. `Ungenutzte entfernen` löscht die nicht verwendeten Felder, `Zurücksetzen` entfernt alle. Mit dem Plus-Symbol erstellen Sie neue Felder.
 * `Punkt` - Malen Sie auf das Objekt, um Face-Gruppen festzulegen. Wenn „+ Face-Gruppe“ aktiv ist, erstellt jeder neue Strich automatisch eine neue Face-Gruppe, praktisch, um schnell Bereiche einzuteilen. Ein Tippen füllt den gewählten Bereich. Der Regler legt den Radius des Punkts fest.
 * `Entspannen` - Glättet die Ränder von Face-Gruppen. Sehr nützlich, um saubere Kanten für die Quad-Neuvernetzung zu erhalten oder um Paneele für Hard-Surface-Modelle festzulegen. Die Regler steuern Radius und Stärke des Entspannens.
-* Formen - Erstellt Face-Gruppen mit Formen statt mit einem Pinsel, über `Grab • Dynamischer Radius`, `Lasso`, `Polygon`, `Linie`, `Rechteck` und `Ellipse`. Mehr dazu unter [Auswahlsteuerung](#selection-controls).
+* Formen - Erstellt Face-Gruppen mit Formen statt mit einem Pinsel, über `Verankerter Radius`, `Lasso`, `Polygon`, `Linie`, `Rechteck`, `Ellipse` und `Form`. Mehr dazu unter [Auswahlsteuerung](#selection-controls).
 * `Wählen` - Der Sub-Modus. Wenn aktiv, wird das Feld an der Stelle gewählt, an der der Strich beginnt, und für den Rest des Strichs verwendet. Sehr praktisch zum Aufräumen von Face-Gruppen: Wenn eine Face-Gruppe zu weit reicht, aktivieren Sie `Wählen`, beginnen einen Strich dort, wo die Face-Gruppe richtig ist, und ziehen bis zum Rand, um das richtige Feld neu zuzuweisen.
 
 #### Obere Werkzeugleiste von Face-Gruppe {#facegroup-top-toolbar}
@@ -846,7 +918,10 @@ Eine Werkzeugleiste oben im Ansichtsfenster hat weitere Einstellungen:
 
 #### Einstellungen für Face-Gruppe {#facegroup-settings}
 
-Das Menü `Werkzeug` extrahiert Face-Gruppen in neue Objekte, mit denselben Optionen wie `Extrahieren` in den [Einstellungen für Maske](#mask-settings). Mit der Schaltfläche `Face-Gruppe` oben wählen Sie, welche Gruppen extrahiert werden, und es gibt zusätzlich einen Regler `Abstand`: Er verschiebt jeden Rand entlang der Oberfläche nach innen, ein negativer Wert verschiebt ihn nach außen, sodass sich die Teile überlappen. Verwenden Sie für benachbarte Paneele die Hälfte des gewünschten Abstands.
+Das Menü `Werkzeug` extrahiert Face-Gruppen in neue Objekte, mit denselben Optionen wie `Extrahieren` in den [Einstellungen für Maske](#mask-settings). Mit der Schaltfläche `Face-Gruppe` oben wählen Sie, welche Gruppen extrahiert werden, und es gibt 2 zusätzliche Optionen:
+
+* `Trennen` - Erstellt für jede ausgewählte Face-Gruppe ein eigenes Objekt. Ist die Option aus, bleiben die ausgewählten Face-Gruppen in einem Objekt vereint.
+* `Abstand` - Verschiebt jeden Rand entlang der Oberfläche nach innen, ein negativer Wert verschiebt ihn nach außen, sodass sich die Teile überlappen. Verwenden Sie für benachbarte Paneele die Hälfte des gewünschten Abstands.
 
 ### ![](/icons/tool_hide.webp) Ausblenden {#hide}
 Blendet Teile des Objekts aus oder isoliert sie. 
@@ -983,6 +1058,7 @@ Eine Werkzeugleiste oben im Ansichtsfenster hat:
 * `Abschließen` - Wendet die Verformung auf das Objekt an und entfernt den Käfig.
 * `Zurücksetzen` - Entfernt den Käfig und seine Verformung.
 * `Deckkraft` - Die Deckkraft, mit der der Käfig angezeigt wird.
+* `Verdeckt` - Die Deckkraft, mit der die Teile des Käfigs hinter dem Objekt angezeigt werden.
 * `Spiegelseite` - Bei Symmetrie wechselt diese Option, welche Spiegelseite des Käfigs angezeigt wird und ausgewählt werden kann, mit einer eigenen `Deckkraft` für die verborgene Seite.
 * `Gitterpunkte` - Welche Punkte des Käfigs sich bewegen lassen: das ganze Raster, die Oberfläche und der Mittelpunkt, oder nur die Oberfläche.
 * `Steifigkeit` - Wie steif die Verformung ist, von weich (0 %) bis starr und linear (100 %).
@@ -992,6 +1068,70 @@ Eine Werkzeugleiste oben im Ansichtsfenster hat:
 
 #### Einstellungen für Gitter {#lattice-settings}
 * `Rollgeschwindigkeit` - Dieselben Rolloptionen wie beim Werkzeug [Bewegen](#move-settings), verwendet beim Ziehen von Käfigpunkten.
+
+### ![](/icons/tool_bend.webp) Biegen {#bend}
+Biegt ein Objekt entlang einer Kurve. Das Objekt erstreckt sich zwischen den 2 Enden der Kurve und folgt ihr, wenn Sie ihre Punkte verschieben. Ideal für Schwänze, Tentakel, Hörner oder um ein gerades Ornament zu krümmen. Es funktioniert auch bei Grundformen, und die Biegung bleibt live, bis Sie sie abschließen.
+
+Eine typische Biegung läuft so ab:
+
+* Wählen Sie ein Objekt aus und nehmen Sie das Werkzeug Biegen. Entlang des Objekts erscheint eine Kurve.
+* Platzieren Sie die Kurve bei ausgeschaltetem `Aktivieren` dort, wo sie zum Objekt passt. Das Objekt bewegt sich noch nicht.
+* Schalten Sie `Aktivieren` ein und verschieben Sie dann die Punkte der Kurve, um das Objekt zu biegen.
+* Tippen Sie auf `Abschließen`, wenn Ihnen das Ergebnis gefällt.
+
+#### Werkzeugleiste von Biegen {#bend-toolbar}
+
+* `Aktivieren` - Biegt das Objekt mit der Kurve. Ist die Option aus, bewegt sich die Kurve, ohne das Objekt zu biegen, sodass Sie sie zuerst platzieren können.
+* `Einrasten` - Lässt die Kurve auf anderen Objekten einrasten, mit denselben Optionen `Einrasten` und `Anschmiegen` wie bei der [Röhre](#tube-top-toolbar).
+* `Kurventyp` - Wie die Kurve durch ihre Punkte verläuft, siehe [Kurventypen](stroke.md#bezier).
+
+Solange `Aktivieren` aus ist:
+
+* `Zurücksetzen` - Setzt die Kurve an ihre Standardposition zurück.
+* `Auto-Einpassen` - Legt die Kurve durch die Mitte des Objekts.
+* `An Oberfläche` - Legt die Kurve am Objekt entlang, sodass sie seiner Oberfläche folgt.
+* `Mitte` - Die Punkte, die Sie ziehen, landen in der Mitte des Objekts unter dem Zeiger statt auf seiner Oberfläche.
+
+Solange `Aktivieren` ein ist:
+
+* `Abschließen` - Wendet die Biegung auf das Objekt an und entfernt die Kurve.
+* `Zurücksetzen` - Entfernt die Biegung.
+* ![](/icons/eye_open.webp) - Blendet die Biegung ein oder aus, um sie mit dem Original zu vergleichen.
+* `Kurve spiegeln` - Vertauscht die 2 Enden der Kurve. Ihre Form ändert sich dabei nicht.
+* `Radius` - Skaliert das Objekt entlang der Kurve: ein Wert für die ganze Kurve, einer für jedes Ende oder einer pro Punkt.
+* `Verdrehen` - Verdreht das Objekt entlang der Kurve, mit denselben Möglichkeiten.
+* `Glätte` - Wie sanft die Form der Kurve folgt. Niedrigere Werte folgen jedem Querschnitt genau und ergeben schärfere Verjüngungen und Einschnürungen, höhere Werte gehen weicher ineinander über.
+
+Die letzten 2 Schaltflächen werden bei Grundformen nicht angezeigt:
+
+* `Maske` - Die maskierten Teile werden nicht gebogen.
+* `Ausblenden` - Die ausgeblendeten Teile werden nicht gebogen.
+
+### ![](/icons/tool_conform.webp) Anschmiegen {#conform}
+Ziehen Sie ein Objekt gegen andere, und es legt sich um sie herum, statt sie zu durchdringen. Damit passen Sie einer Figur Kleidung, Gurte, eine Rüstung oder einen Verband an. Es funktioniert auch bei Ebenen und anderen offenen Oberflächen. Wenn ein [Layer](layers.md#layers) ausgewählt ist, landet das Ergebnis in diesem Layer.
+
+In der linken Werkzeugleiste wählen Sie, wie Sie das Objekt bewegen:
+
+* `Transformieren` - Ziehen Sie direkt am Objekt, wie mit dem Werkzeug [Transformieren](#transform). Der Griff darum hat einen runden Punkt zum Drehen und einen quadratischen zum Skalieren.
+* `Elastisch` - Zieht einen Teil des Objekts mit einem elastischen Falloff, wie das Werkzeug [Elastisch](#elastic).
+* `Gizmo` - Bewegt, dreht und skaliert das Objekt mit dem Gizmo.
+* `Falloff` - Ebenfalls das Gizmo, aber seine Wirkung lässt mit der Entfernung nach.
+
+#### Werkzeugleiste von Anschmiegen {#conform-toolbar}
+
+* `Abschließen` - Beendet den Vorgang und behält die aktuelle Form.
+* `Einrasten` - (nur `Transformieren`) Das Objekt folgt der Oberfläche unter Ihrem Finger und dreht sich mit ihr.
+* `Umhüllen` - Zieht das Mesh auf die nahen Oberflächen. Tippen Sie erneut, um es näher heranzuziehen.
+* `Anziehen` - Zieht die nahen Teile des Meshes beim Ziehen zu anderen Oberflächen hin. Bei 0 % kollidiert das Mesh nur, ohne zu haften.
+* `Steifigkeit` - Wie stark sich das Objekt der Verformung widersetzt. Erhöhen Sie den Wert für harte Teile wie eine Rüstung, verringern Sie ihn für Stoff.
+* `Detail` - Wie fein sich das Objekt verformen kann. Höhere Werte folgen kleineren Formen, sind aber langsamer.
+* `Eigenkollision` - Verhindert, dass das Objekt sich selbst durchdringt.
+* `Maske` - Die maskierten Teile werden nicht verformt.
+* `Ausblenden` - Die ausgeblendeten Teile werden ignoriert.
+
+::: tip
+Die Einstellungen gelten für Ihr nächstes Ziehen. Schmiegt sich das Objekt nicht eng genug an, erhöhen Sie `Anziehen` und `Detail`, verringern `Steifigkeit` und ziehen dann erneut oder tippen auf `Umhüllen`.
+:::
 
 ### ![](/icons/tool_view.webp) Ansicht {#view}
 Dieses „Werkzeug“ tut nichts Besonderes: Es ist einfach eine Möglichkeit, das Modell zu betrachten, ohne Ihre Szene zu verändern.

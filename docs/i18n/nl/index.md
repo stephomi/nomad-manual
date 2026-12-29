@@ -41,49 +41,14 @@ Lees eerst de gids [Aan de slag](gettingstarted.md).
 
 ## Bronnen uit de community {#community-resources}
 
-<style>
-.video-grid {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-.video-grid iframe {
-  width: 100%;
-  aspect-ratio: 16/9;
-  border: 0;
-}
-</style>
+Op YouTube staan HEEL veel videotutorials over Nomad. Hier een paar goede links:
 
-<div class="video-grid">
+* [Dave Reed](https://www.youtube.com/@drugfreedave) - [Spoedcursus voor beginners](https://www.youtube.com/watch?v=69m86ICy2Q4), [Personage in kawaii-stijl](https://www.youtube.com/watch?v=Jm18bkWsAW0)
+* [Small Robot Studio](https://www.youtube.com/@SmallRobotStudio) - [Nomad voor beginners](https://www.youtube.com/watch?v=J644wXoTiww), [Symmetrie en spiegelen](https://www.youtube.com/watch?v=vw3qpp81rF0)
+* [Glen Southern (SouthernGFX)](https://www.youtube.com/@SouthernGFX) - [Serie Nomad voor beginners](https://www.youtube.com/watch?v=bEh0WxRoOmg), [Antwoorden op je vragen](https://www.youtube.com/watch?v=0Mj_yietOKI)
+* [Nebenzu](https://www.youtube.com/@nebenzu) - [Cursus 3d-letters](https://www.youtube.com/playlist?list=PLCfNFqVeOd4H1nZ3siMScEb7OdJS5lycY), [Cursus technieken](https://www.youtube.com/playlist?list=PLCfNFqVeOd4G8qlp5kvTAOKnPADt5OVnA)
+* [DM Art classes](https://www.youtube.com/@dmartclasses8831) - [Gids voor beginners, deel 2: primitieven, topologie, shading](https://www.youtube.com/watch?v=5VO0ZqyopGo)
+* [Holger Schönischka (ProcreateFX)](https://www.youtube.com/@ProcreateFX/videos) - [Texturen toevoegen](https://www.youtube.com/watch?v=BPw16T6Ayck), en een enorme verzameling tips en trucs
+* [Laurent Briere](https://www.youtube.com/@LaurentBRIERE) - [Alpha-penselen en de afnamecurve](https://www.youtube.com/watch?v=LMom2pNzJXU)
 
-<div>
-<h3>Dave Reed</h3>
-<iframe src="https://www.youtube.com/embed/Jm18bkWsAW0?si=Hnt3tdsRf_doFdZq" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Glen Southern</h3>
-<iframe src="https://www.youtube.com/embed/0Mj_yietOKI?si=-XhtDM-oZcMRAfnJ" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>ProcreateFX</h3>
-<iframe src="https://www.youtube.com/embed/BPw16T6Ayck?si=q2WlYGp63OpukkuU" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Laurent Briere</h3>
-<iframe src="https://www.youtube.com/embed/LMom2pNzJXU?si=-ucaRBlF97D6cO24" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Small Robot Studio</h3>
-<iframe src="https://www.youtube.com/embed/vw3qpp81rF0?si=xs0Thy6kEGvHVi3q" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>DM Art classes</h3>
-<iframe src="https://www.youtube.com/embed/5VO0ZqyopGo?si=rtOLMvjwjCfPsdb4" allowfullscreen></iframe>
-</div>
-
-</div>
+Het loont om ook de kanalen van deze makers te bekijken: ze plaatsen regelmatig nieuwe tutorials.

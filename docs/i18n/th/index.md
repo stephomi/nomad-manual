@@ -41,49 +41,14 @@
 
 ## แหล่งเรียนรู้จากชุมชน {#community-resources}
 
-<style>
-.video-grid {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-.video-grid iframe {
-  width: 100%;
-  aspect-ratio: 16/9;
-  border: 0;
-}
-</style>
+บน Youtube มีวิดีโอสอน Nomad เยอะมาก นี่คือลิงก์ดี ๆ บางส่วน:
 
-<div class="video-grid">
+* [Dave Reed](https://www.youtube.com/@drugfreedave) - [คอร์สเร่งรัดสำหรับมือใหม่](https://www.youtube.com/watch?v=69m86ICy2Q4), [ตัวละครสไตล์คาวาอี้](https://www.youtube.com/watch?v=Jm18bkWsAW0)
+* [Small Robot Studio](https://www.youtube.com/@SmallRobotStudio) - [Nomad สำหรับมือใหม่](https://www.youtube.com/watch?v=J644wXoTiww), [สมมาตรและมิเรอร์](https://www.youtube.com/watch?v=vw3qpp81rF0)
+* [Glen Southern (SouthernGFX)](https://www.youtube.com/@SouthernGFX) - [ซีรีส์ Nomad สำหรับมือใหม่](https://www.youtube.com/watch?v=bEh0WxRoOmg), [ตอบคำถามของคุณ](https://www.youtube.com/watch?v=0Mj_yietOKI)
+* [Nebenzu](https://www.youtube.com/@nebenzu) - [คอร์สทำตัวอักษร 3d](https://www.youtube.com/playlist?list=PLCfNFqVeOd4H1nZ3siMScEb7OdJS5lycY), [คอร์สเทคนิค](https://www.youtube.com/playlist?list=PLCfNFqVeOd4G8qlp5kvTAOKnPADt5OVnA)
+* [DM Art classes](https://www.youtube.com/@dmartclasses8831) - [คู่มือมือใหม่ ตอนที่ 2: รูปทรงพื้นฐาน โทโพโลยี การแรเงา](https://www.youtube.com/watch?v=5VO0ZqyopGo)
+* [Holger Schönischka (ProcreateFX)](https://www.youtube.com/@ProcreateFX/videos) - [เพิ่มเท็กซ์เจอร์](https://www.youtube.com/watch?v=BPw16T6Ayck) และคลังเคล็ดลับอีกมากมาย
+* [Laurent Briere](https://www.youtube.com/@LaurentBRIERE) - [แปรงอัลฟ่าและเส้นโค้งการลดทอน](https://www.youtube.com/watch?v=LMom2pNzJXU)
 
-<div>
-<h3>Dave Reed</h3>
-<iframe src="https://www.youtube.com/embed/Jm18bkWsAW0?si=Hnt3tdsRf_doFdZq" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Glen Southern</h3>
-<iframe src="https://www.youtube.com/embed/0Mj_yietOKI?si=-XhtDM-oZcMRAfnJ" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>ProcreateFX</h3>
-<iframe src="https://www.youtube.com/embed/BPw16T6Ayck?si=q2WlYGp63OpukkuU" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Laurent Briere</h3>
-<iframe src="https://www.youtube.com/embed/LMom2pNzJXU?si=-ucaRBlF97D6cO24" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Small Robot Studio</h3>
-<iframe src="https://www.youtube.com/embed/vw3qpp81rF0?si=xs0Thy6kEGvHVi3q" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>DM Art classes</h3>
-<iframe src="https://www.youtube.com/embed/5VO0ZqyopGo?si=rtOLMvjwjCfPsdb4" allowfullscreen></iframe>
-</div>
-
-</div>
+ลองเข้าไปดูช่องของผู้สร้างเหล่านี้ด้วย พวกเขาลงวิดีโอสอนใหม่ ๆ อยู่เป็นประจำ

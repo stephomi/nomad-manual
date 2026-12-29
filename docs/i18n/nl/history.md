@@ -18,12 +18,18 @@ Dit paneel toont de geschiedenis: het nummer van elke stap, de naam van de bewer
 Tik op een regel om terug (of vooruit) te springen naar die toestand. Houd een regel lang ingedrukt om hem en alle oudere geschiedenis definitief te verwijderen: een snelle manier om geheugen vrij te maken zodra je tevreden bent met je sculpt.
 
 ### ![](/icons/speed.webp) Afspelen {#replay}
-De afspeelknop linksonder spoelt terug naar het begin en voert de bewerkingen dan een voor een opnieuw uit: een leuke manier om je sculpt te zien ontstaan. De schuifregelaar stelt de snelheid in, in bewerkingen per seconde. Tik nogmaals op de knop om te stoppen; ongedaan maken, opnieuw uitvoeren of een tik op een regel stopt het afspelen ook.
+De afspeelknop linksonder spoelt terug naar het begin en voert de bewerkingen dan een voor een opnieuw uit: een leuke manier om je sculpt te zien ontstaan. De schuifregelaar stelt de snelheid in, in bewerkingen per seconde, en met `Camera-afvlakking` glijdt de camera soepel van het ene gezichtspunt naar het andere in plaats van te verspringen. Hogere waarden geven een rustigere camera.
 
 Voordat het begint, kies je in een pop-up:
-* `Omgekeerd` - Maakt de bewerkingen ongedaan vanaf de huidige toestand terug naar het begin, in plaats van ze vanaf het begin af te spelen.
 * `Camera herstellen` - De camera volgt de afgespeelde bewerkingen, ook als [Camera herstellen](#restore-camera) uit staat.
-* `Camera-afvlakking` - De camera glijdt soepel van het ene gezichtspunt naar het andere in plaats van te verspringen. Hogere waarden geven een rustigere camera.
+* `Omgekeerd` - Maakt de bewerkingen ongedaan vanaf de huidige toestand terug naar het begin, in plaats van ze vanaf het begin af te spelen.
+* `Interface verkleinen` - Verbergt de interface tijdens het afspelen, ook de afspeelknoppen. Ideaal om een video op te nemen.
+* `Handvatten` - Toont de gizmo, de grepen en de hulpweergaven van de gereedschappen in de viewport.
+
+Tik tijdens het afspelen op het scherm om te pauzeren. Daarna kun je kiezen:
+* `Hervatten` - Gaat verder met afspelen.
+* `Hier stoppen` - Behoudt de toestand die je op het scherm ziet. Bewerk je daarna iets, dan gaan alle bewerkingen na dat punt verloren.
+* `Naar het einde` - Springt naar de meest recente toestand.
 
 ::: warning
 Afspelen is experimenteel.

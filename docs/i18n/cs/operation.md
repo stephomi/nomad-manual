@@ -24,14 +24,18 @@ Tlačítka nahoře omezují, kde se operace projeví:
 
 ## Vyhlazení {#smoothing}
 
-* `Zachovat objem` - Vyhlazuje, aniž by se povrch zmenšoval. Tlačítko s ozubeným kolem obsahuje hodnoty `Zmenšit` a `Zvětšit`, které k tomu používá.
+Tlačítka nahoře mění chování posuvníků pod nimi:
+
 * `Zachovat hranice` - Vrcholy na hranici sítě (okraj díry) zůstanou na místě.
-* `Stabilní vyhlazení` - Snaží se, aby vyhlazení nezáviselo na topologii. Nejlépe funguje, když se hustota polygonů hodně mění.
+* `Ostrá hranice` - Hranice mezi [skupinami ploch](tools.md#facegroup) se posouvají jen samy po sobě, takže si každá skupina zachová obrys.
+* `Rovnoměrné` - Přizpůsobí vyhlazení místní velikosti polygonů, takže se hrubé oblasti nevyhlazují rychleji než husté. Použijte ho, když se hustota polygonů hodně mění.
+* `Zachovat rohy` - Se zapnutou volbou `Ostrá hranice` zůstanou hranice pevné tam, kde se lomí víc než o tento úhel, takže rohy zůstanou ostré, zatímco strany se vyhladí. Zapnete ho zaškrtávacím políčkem.
+
+Pak táhněte za posuvník:
+
 * `Hladit` - Vyhladí povrch. Tažením doleva ho místo toho `Zaostřit`.
-* ![](/icons/group.webp) `Hladit` - Vyhladí hranice mezi [skupinami tváří](tools.md#facegroup) a narovná zubaté obrysy skupin. Tažením doleva je zaostříte.
+* `Zachovat objem` - Vyhlazuje, aniž by se povrch zmenšoval. Tažením doleva ho místo toho `Zaostřit`.
 * `Uvolnit` - Vyrovná polygony a zachová tvar.
-* ![](/icons/group.webp) `Uvolnit` - Uvolní polygony podél hranic skupin tváří.
-* `Zachovat rohy` - S `Hladit` a `Uvolnit` pro skupiny tváří zůstanou hranice pevné tam, kde se lomí víc než o tento úhel, takže rohy zůstanou ostré, zatímco strany se vyhladí. Zapnete ho zaškrtávacím políčkem.
 
 ## Leštění {#polish}
 
@@ -39,7 +43,9 @@ Zploští povrch do čistých plošek, stejně jako nástroj [Leštění](tools.
 
 ## Zvětšit {#inflate}
 
-Vytlačí povrch ven podél normál, nebo dovnitř, když táhnete doleva. `Normální (Uvolnit)` zároveň uvolňuje polygony, aby se nenatahovaly; vypnete ho zaškrtávacím políčkem.
+* `Zvětšit` - Vytlačí povrch ven podél normál, nebo dovnitř, když táhnete doleva.
+* `Balón` - Nafoukne objekt kulatěji a měkčeji, jako byste do něj foukali vzduch. Tažením doleva ho smrštíte: tenké části, například paže, se smršťují pomaleji než velké objemy, takže vydrží déle. Vyžaduje zapnuté `Uvolnit (Normála)`.
+* `Uvolnit (Normála)` - Vyhladí směr, kterým se povrch pohybuje, takže se drobné detaily nerozletí do všech stran. Zvyšte ho pro rovnoměrnější výsledek, nebo ho vypněte zaškrtávacím políčkem.
 
 ## Úpravy barev {#color-adjustments}
 

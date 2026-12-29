@@ -144,9 +144,11 @@ Short answer: Yes. Long answer: Not directly, but there are several ways to comb
 * After baking, exporting an obj will also export textures, which can be taken to an app like Procreate to paint directly on textures.
 
 ### Can I record a turntable video? {#video}
-Not planned for now, iOS has a [video recording feature](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) that is very easy to use.
+Yes, the `Turntable` tab of the [Files menu](files.md#turntable) exports an MP4 video or an animated GIF of your scene.
 
-Under iOS, this is done by swiping down from the top left, and tapping the record button. It will give you a 3 second countdown, swipe the menu away to reveal Nomad, and use the turntable feature. When complete, swipe down again from the top right, and tap the record button again. Edit the movie from the photo library to remove excess footage at the start and end of the video.
+To record something else, such as your sculpting session, use the screen recorder of your device. iOS has a [video recording feature](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) that is very easy to use.
+
+Under iOS, this is done by swiping down from the top right, and tapping the record button. It will give you a 3 second countdown, swipe the menu away to reveal Nomad. When complete, swipe down again from the top right, and tap the record button again. Edit the movie from the photo library to remove excess footage at the start and end of the video.
 
 ### Can you add [insert-favorite-feature] as a top-level button? {#interface}
 Yes, the lower toolbar can now be customised from the [interface](interface.md#shortcuts) menu, and floating toolbars can now be created.
@@ -164,7 +166,7 @@ No, but it is planned. For now you can parent shapes together and alter pivot po
 You can use up to 4 lights on mobile, and up to 6 on desktop. This is a limitation of the realtime render engine within Nomad. It is possible to fake this using emissive objects and global illumination in post process, as shown in [this tutorial](https://www.youtube.com/watch?v=QhrUGH7CuUA)
 
 ### Can we import Zbrush tools? {#zbrush-import}
-No, Zbrush uses a proprietary format. You should be able to extract the alpha maps and use them in Nomad. 
+Yes, Nomad imports ZBrush tools (.ztl) and projects (.zpr). It can also import the alphas and VDM of brushes (.zbp), and materials (.zmt) as matcaps. See [Import](files.md#import).
 
 ### Why don't the colors match what I painted? Why can't I get white in the render? {#paint-pbr}
 Imagine taking a photo of a piece of paper, vs a photo of a desk lamp, vs a photo of the sun. Older cameras and screens will just make them all ‘white’. More modern systems can show a difference between reflected white of paper vs emitted light of a lamp, vs the super bright of the sun.

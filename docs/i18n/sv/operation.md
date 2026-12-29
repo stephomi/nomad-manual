@@ -24,14 +24,18 @@ Knapparna högst upp begränsar var operationerna verkar:
 
 ## Utjämning {#smoothing}
 
-* `Bevara volymen` - Jämnar ut utan att ytan krymper. Kugghjulsknappen innehåller värdena för `Krymp` och `Blås upp` som används för det.
+Knapparna högst upp ändrar hur reglagen under dem beter sig:
+
 * `Bevara kanter` - Vertexar på nätets kant (kanten runt ett hål) står stilla.
-* `Stabil utjämning` - Försöker göra utjämningen oberoende av topologin. Fungerar bäst när polygontätheten varierar mycket.
+* `Skarp gräns` - Gränserna mellan [ytgrupper](tools.md#facegroup) glider bara längs sig själva, så att varje grupp behåller sin kontur.
+* `Enhetlig` - Skalar utjämningen efter polygonernas lokala storlek, så att glesa områden inte jämnas ut snabbare än täta. Använd det när polygontätheten varierar mycket.
+* `Bevara hörn` - Med `Skarp gräns` på hålls gränserna fast där de svänger mer än den här vinkeln, så hörnen förblir skarpa medan sidorna jämnas ut. Slå på det med dess kryssruta.
+
+Dra sedan i ett reglage:
+
 * `Jämna ut` - Jämnar ut ytan. Dra åt vänster för att `Skärpa` den i stället.
-* ![](/icons/group.webp) `Jämna ut` - Jämnar ut gränserna mellan [ytgrupper](tools.md#facegroup) och rätar ut taggiga gruppkonturer. Dra åt vänster för att skärpa dem.
+* `Bevara volymen` - Jämnar ut utan att ytan krymper. Dra åt vänster för att `Skärpa` den i stället.
 * `Slappna av` - Jämnar ut polygonerna men behåller formen.
-* ![](/icons/group.webp) `Slappna av` - Slappnar av polygonerna längs ytgruppernas gränser.
-* `Bevara hörn` - Med ytgruppernas `Jämna ut` och `Slappna av` hålls gränserna fast där de svänger mer än den här vinkeln, så hörnen förblir skarpa medan sidorna jämnas ut. Slå på det med dess kryssruta.
 
 ## Polera {#polish}
 
@@ -39,7 +43,9 @@ Plattar ut ytan till rena fasetter, som verktyget [Polera](tools.md#polish). `Vi
 
 ## Blås upp {#inflate}
 
-Trycker ytan utåt längs dess normaler, eller inåt när du drar åt vänster. `Normal (Relax)` slappnar av polygonerna samtidigt så att de inte sträcks ut; stäng av det med dess kryssruta.
+* `Blås upp` - Trycker ytan utåt längs dess normaler, eller inåt när du drar åt vänster.
+* `Ballong` - Blåser upp på ett rundare och mjukare sätt, som om du blåste in luft i objektet. Dra åt vänster för att krympa det: tunna delar som armar krymper långsammare än stora volymer, så de klarar sig längre. Det kräver att `Normal (Relax)` är på.
+* `Normal (Relax)` - Jämnar ut riktningen som ytan rör sig i, så att små detaljer inte exploderar åt alla håll. Höj värdet för ett jämnare resultat, eller stäng av det med dess kryssruta.
 
 ## Färgjusteringar {#color-adjustments}
 

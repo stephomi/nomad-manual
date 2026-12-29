@@ -173,7 +173,7 @@ Zeigt ein Hilfs-Icon in der Ecke der Szene an; nützlich, um schnell zwischen de
 Wählen Sie für den Navigator zwischen einer Kugel, einem Würfel oder einem Achsenkreuz.
 
 ### Ausrichtung einschränken {#restrict-alignment}
-Richtet die Einrast-Ansichten an den Weltachsen aus. Ist die Option aktiviert, sind nur die 6 Hauptansichten möglich. Bei `Auto` gilt diese Einschränkung nur, wenn sich die Kamera im Modus `Orbit` befindet.
+Richtet die Einrast-Ansichten an den Weltachsen aus. Ist die Option aktiviert, sind nur die 6 Hauptansichten möglich. Bei `Auto` gilt diese Einschränkung nur, wenn sich die Kamera im Modus `Drehscheibe` befindet.
 
 ### Größe {#size}
 Legt die Größe des Navigators fest.
@@ -185,7 +185,7 @@ Aktiviert ein Tippverhalten: Ist die Ansicht eingerastet, dreht ein Tippen auf d
 Fügt an den Kanten und Ecken zusätzliche Einrast-Ansichten hinzu (die bernsteinfarbenen Zonen). Nicht verfügbar mit dem Achsenkreuz.
 
 ### Ziehen mit Drehscheibe {#turntable-drag}
-Ziehen am Navigator dreht die Ansicht, ohne die Kamera zu rollen, und hält bei jeder Einrast-Ansicht an. Deaktivieren Sie die Option, um den Navigator stattdessen mit der Rotation `Trackball` zu ziehen. In beiden Fällen bleibt das Ziehen waagerecht oder senkrecht. Bei einer Kamera im Modus `Orbit` wird der Navigator immer auf diese Weise gezogen.
+Ziehen am Navigator dreht die Ansicht, ohne die Kamera zu rollen, und hält bei jeder Einrast-Ansicht an. Deaktivieren Sie die Option, um den Navigator stattdessen mit der Rotation `Trackball` zu ziehen. In beiden Fällen bleibt das Ziehen waagerecht oder senkrecht. Bei einer Kamera im Modus `Drehscheibe` wird der Navigator immer auf diese Weise gezogen.
 
 ### Position {#snap-position}
 Legt fest, in welcher Ecke sich der Navigator befindet.
@@ -195,6 +195,15 @@ Legt fest, in welcher Ecke sich der Navigator befindet.
 ![](/images/settings_stats.webp)
 
 Zeigt Informationen über Ihren Arbeitsspeicher, die Gesamtzahl der Vertices in der Szene und die Vertex-Anzahl der aktuellen Auswahl an.
+
+### Cursor XYZ {#stats-cursor}
+Zeigt die Koordinaten des Punkts unter dem Cursor an, im Raum der `Welt`, im Raum des Objekts (`Lokal`) oder `Beide`.
+
+### ![](/icons/ram.webp) Speicherdetails {#stats-memory}
+Zeigt nach Kategorien, was den Speicher belegt. Das vollständige Bild finden Sie im Panel [Speicher](interface.md#memory).
+
+### Tippen öffnet Speicher {#stats-memory-tap}
+Tippen Sie auf die Speicherstatistik, um das Panel [Speicher](interface.md#memory) zu öffnen.
 
 ### Position {#stats-position}
 Legt fest, in welcher Ecke die Statistik angezeigt wird.

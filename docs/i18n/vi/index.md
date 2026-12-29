@@ -41,49 +41,14 @@ Hãy đọc hướng dẫn [Bắt đầu](gettingstarted.md).
 
 ## Tài nguyên cộng đồng {#community-resources}
 
-<style>
-.video-grid {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-.video-grid iframe {
-  width: 100%;
-  aspect-ratio: 16/9;
-  border: 0;
-}
-</style>
+YouTube có RẤT nhiều video hướng dẫn về Nomad, đây là vài đường dẫn hay:
 
-<div class="video-grid">
+* [Dave Reed](https://www.youtube.com/@drugfreedave) - [Khóa học cấp tốc cho người mới](https://www.youtube.com/watch?v=69m86ICy2Q4), [Nhân vật phong cách kawaii](https://www.youtube.com/watch?v=Jm18bkWsAW0)
+* [Small Robot Studio](https://www.youtube.com/@SmallRobotStudio) - [Nomad cho người mới bắt đầu](https://www.youtube.com/watch?v=J644wXoTiww), [Đối xứng và phản chiếu](https://www.youtube.com/watch?v=vw3qpp81rF0)
+* [Glen Southern (SouthernGFX)](https://www.youtube.com/@SouthernGFX) - [Loạt video Nomad cho người mới bắt đầu](https://www.youtube.com/watch?v=bEh0WxRoOmg), [Giải đáp câu hỏi của bạn](https://www.youtube.com/watch?v=0Mj_yietOKI)
+* [Nebenzu](https://www.youtube.com/@nebenzu) - [Khóa học chữ 3d](https://www.youtube.com/playlist?list=PLCfNFqVeOd4H1nZ3siMScEb7OdJS5lycY), [Khóa học kỹ thuật](https://www.youtube.com/playlist?list=PLCfNFqVeOd4G8qlp5kvTAOKnPADt5OVnA)
+* [DM Art classes](https://www.youtube.com/@dmartclasses8831) - [Hướng dẫn cho người mới, phần 2: hình cơ bản, tô pô, tô bóng](https://www.youtube.com/watch?v=5VO0ZqyopGo)
+* [Holger Schönischka (ProcreateFX)](https://www.youtube.com/@ProcreateFX/videos) - [Thêm kết cấu](https://www.youtube.com/watch?v=BPw16T6Ayck), và một bộ sưu tập khổng lồ các mẹo
+* [Laurent Briere](https://www.youtube.com/@LaurentBRIERE) - [Cọ alpha và đường cong độ suy giảm](https://www.youtube.com/watch?v=LMom2pNzJXU)
 
-<div>
-<h3>Dave Reed</h3>
-<iframe src="https://www.youtube.com/embed/Jm18bkWsAW0?si=Hnt3tdsRf_doFdZq" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Glen Southern</h3>
-<iframe src="https://www.youtube.com/embed/0Mj_yietOKI?si=-XhtDM-oZcMRAfnJ" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>ProcreateFX</h3>
-<iframe src="https://www.youtube.com/embed/BPw16T6Ayck?si=q2WlYGp63OpukkuU" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Laurent Briere</h3>
-<iframe src="https://www.youtube.com/embed/LMom2pNzJXU?si=-ucaRBlF97D6cO24" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Small Robot Studio</h3>
-<iframe src="https://www.youtube.com/embed/vw3qpp81rF0?si=xs0Thy6kEGvHVi3q" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>DM Art classes</h3>
-<iframe src="https://www.youtube.com/embed/5VO0ZqyopGo?si=rtOLMvjwjCfPsdb4" allowfullscreen></iframe>
-</div>
-
-</div>
+Bạn nên ghé kênh của những tác giả này, họ thường xuyên đăng hướng dẫn mới.

@@ -18,12 +18,18 @@ Panel ini menampilkan tumpukan riwayat: nomor langkah, nama operasi, objek yang 
 Ketuk sebuah entri untuk melompat mundur (atau maju) ke keadaan itu. Tekan lama sebuah entri untuk menghapusnya secara permanen beserta semua riwayat yang lebih lama, cara cepat untuk mengosongkan memori setelah Anda puas dengan pahatan Anda.
 
 ### ![](/icons/speed.webp) Putar ulang {#replay}
-Tombol putar di kiri bawah memutar mundur ke awal, lalu mengulangi operasi satu per satu, cara yang seru untuk menyaksikan pahatan Anda terbentuk. Penggesernya mengatur kecepatan dalam operasi per detik. Ketuk tombolnya lagi untuk berhenti; urungkan/ulangi atau mengetuk sebuah entri juga akan menghentikannya.
+Tombol putar di kiri bawah memutar mundur ke awal, lalu mengulangi operasi satu per satu, cara yang seru untuk menyaksikan pahatan Anda terbentuk. Penggesernya mengatur kecepatan dalam operasi per detik, dan `Penghalusan kamera` membuat kamera meluncur mulus di antara sudut pandang alih-alih melompat ke setiap sudut pandang. Nilai yang lebih tinggi membuat kamera lebih tenang.
 
 Sebelum dimulai, sebuah popup memungkinkan Anda memilih:
-* `Balikkan` - Mengurungkan dari keadaan saat ini kembali ke awal, alih-alih memutar ulang dari awal.
 * `Kembalikan kamera` - Kamera mengikuti operasi yang diputar ulang, bahkan saat [Kembalikan kamera](#restore-camera) dimatikan.
-* `Penghalusan kamera` - Kamera meluncur mulus di antara sudut pandang alih-alih melompat ke setiap sudut pandang. Nilai yang lebih tinggi membuat kamera lebih tenang.
+* `Balikkan` - Mengurungkan dari keadaan saat ini kembali ke awal, alih-alih memutar ulang dari awal.
+* `Minimalkan UI` - Menyembunyikan antarmuka selama putar ulang, termasuk kontrol putar ulangnya. Cocok untuk merekam video.
+* `Pegangan` - Menampilkan gizmo, pegangan, dan overlay alat di viewport.
+
+Ketuk layar selama putar ulang untuk menjedanya. Setelah itu Anda bisa memilih:
+* `Lanjutkan` - Melanjutkan putar ulang.
+* `Berhenti di sini` - Mempertahankan keadaan yang sedang tampil di layar. Jika Anda mengubah sesuatu setelah itu, semua operasi sesudah titik tersebut akan hilang.
+* `Ke akhir` - Melompat ke keadaan terbaru.
 
 ::: warning
 Putar ulang masih bersifat eksperimental.

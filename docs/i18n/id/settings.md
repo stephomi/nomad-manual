@@ -196,6 +196,15 @@ Menentukan di pojok mana navigator berada.
 
 Menampilkan informasi tentang memori sistem, jumlah total verteks di adegan, dan jumlah verteks seleksi saat ini.
 
+### Kursor XYZ {#stats-cursor}
+Menampilkan koordinat titik di bawah kursor, dalam ruang `Dunia`, dalam ruang objek (`Lokal`), atau `Keduanya`.
+
+### ![](/icons/ram.webp) Detail memori {#stats-memory}
+Menampilkan apa yang memakai memori, per kategori. Lihat panel [Memori](interface.md#memory) untuk gambaran lengkapnya.
+
+### Ketuk membuka Memori {#stats-memory-tap}
+Ketuk statistik memori untuk membuka panel [Memori](interface.md#memory).
+
 ### Posisi {#stats-position}
 Menentukan di pojok mana statistik berada.
 

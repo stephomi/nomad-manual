@@ -9,13 +9,7 @@ ZBrush나 Blender 같은 데스크톱 스컬프팅 앱에서 영감을 받았으
 3d 스컬프팅이 처음이라면 몇 가지 기본을 알아 두면 좋습니다.
 
 ::: tip 영상이 더 좋으신가요?
-이제 YouTube에는 초보자를 위한 튜토리얼 영상이 아주 많습니다. 추천할 만한 링크를 소개합니다.
-
-* [Nomad Sculpt Crash Course - Dave Reed](https://www.youtube.com/watch?v=69m86ICy2Q4)
-* [Nomad Sculpt 초보자 튜토리얼 - Small Robot Studio](https://www.youtube.com/watch?v=J644wXoTiww)
-* [NOMAD FOR BEGINNERS 시리즈 - SouthernGFX](https://www.youtube.com/watch?v=bEh0WxRoOmg)
-
-이 크리에이터들은 새 튜토리얼을 자주 올리니, 채널도 둘러볼 만합니다.
+YouTube에는 초보자를 위한 튜토리얼 영상이 아주 많습니다. [커뮤니티 자료](index.md#community-resources)의 목록을 참고하세요.
 :::
 
 ## 첫 번째 스컬프트 {#your-first-sculpt}
@@ -77,7 +71,7 @@ Nomad를 처음 실행하면 화면에 구가 보입니다. 스타일러스로 �
 
 ## 색 입히기 {#add-color}
 
-Nomad에서는 스컬프트 표면에 페인트를 칠할 수 있습니다. 오른쪽 도구 메뉴에서 `페인트` 도구를 찾아 클릭하세요. 왼쪽 툴바에 색이 칠해진 구가 나타납니다. 이것을 클릭하면 색상 선택기가 열립니다. 색을 고른 다음 모델에 칠해 보세요.
+Nomad에서는 스컬프트 표면에 페인트를 칠할 수 있습니다. 오른쪽 도구 메뉴에서 `페인트` 도구를 찾아 클릭하세요. 왼쪽 툴바 아래쪽에 현재 색상과 머티리얼의 미리보기가 나타납니다. 이것을 탭해서 페인트 메뉴를 열고, 색상 선택기까지 아래로 스크롤해서 색을 고른 다음 모델에 칠해 보세요.
 
 ![](/videos/gettingstarted_10.mp4)
 
@@ -147,9 +141,6 @@ Nomad의 도구로는 아주 다양한 일을 할 수 있습니다. 이동, 주�
 더 많은 오브젝트로 작업하고 싶으신가요? 간단한 오브젝트와 기본 도형을 조합해 더 큰 씬을 만들고 싶으신가요? [씬](scene.md) 섹션으로 가세요.
 
 Nomad의 *모든 것*을 배우고 싶으신가요? 좋은 선택입니다! 이 매뉴얼은 Nomad 전체를 다루며, 많은 팁과 요령이 담겨 있고, 위쪽에 편리한 검색 기능도 있습니다. 왼쪽 탐색 메뉴를 사용해 더 알아보세요.
-
-영상이 더 좋다면, Holger Schönischka가 YouTube에 Nomad 팁과 요령을 방대하게 모아 두었습니다: https://www.youtube.com/@ProcreateFX/videos
-
 
 ## 도움 받기 {#getting-help}
 

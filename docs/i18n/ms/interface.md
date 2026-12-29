@@ -217,31 +217,29 @@ Tahan penuding tanpa bergerak di hujung sapuan untuk melekapkannya menjadi garis
 ### ![](/icons/stylus.webp) Gunakan sampel input tambahan {#use-extra-input-samples}
 Gunakan sampel input tambahan yang dilaporkan oleh peranti. Nyahaktifkannya jika sapuan anda bergerigi atau tekanan tidak berfungsi dengan betul. Pilihan ini tidak dipaparkan pada iOS.
 
-### ![](/icons/tool_mask.webp) Topeng {#mask}
+### Pada latar belakang {#smooth}
+Pilih alat yang terlibat: `Lancar`, `Topeng`, `Sembunyi` dan `Kumpulan muka`. Tahan pintasan atau butang alat itu, dan seret dari latar belakang untuk melukis laso. `Lancar` melukisnya dengan alat [Pilih](tools.md#select).
 
-![](/images/interface_gesture_mask.webp)
+Apabila dimatikan, seretan memulakan [strok udara](#allow-air-stroke) jika dibenarkan; jika tidak, ia menggerakkan kamera. Setiap [pengikatan kekunci](#context-menu) boleh mengatasi tetapan ini.
 
-`Pintasan Satu Ketukan` - Dayakan pintasan satu ketukan berikut tanpa perlu menahan butang topeng. Gerak isyarat berikut menjadi tersedia:
+### Pintasan Satu Ketukan {#mask}
+Gunakan pintasan `Topeng` dan `Sembunyi` dengan satu ketukan, tanpa perlu menahan butangnya.
+
+Dengan alat Topeng:
 * ketuk pada latar belakang untuk menyongsangkan topeng
 * ketuk pada kawasan bertopeng untuk mengaburkan topeng
 * ketuk pada kawasan tidak bertopeng untuk menajamkan topeng
 
-#### Tekan lama {#toggle-mask-selmask}
-![](/images/interface_gesture_togglemask.webp)
+#### ![](/icons/tool_hide.webp) Sembunyi {#hide}
+Dengan alat Sembunyi:
+* ketuk pada latar belakang untuk menyongsangkan muka yang tersembunyi
+* ketuk pada mesh untuk menyembunyikan bahagian yang diketuk
 
-Tekan lama dengan alat Topeng bertukar antara berus topeng dan laso (SelMask):
-* `Tekan lama - Ukir` - Tekan lama, kemudian teruskan menyeret: sapuan dilukis dengan mod yang satu lagi, dan mod sebelumnya kembali di hujung sapuan.
-* `Tekan lama - Tukar` - Tekan lama dan lepaskan tanpa bergerak untuk bertukar antara kedua-duanya.
+### Tekan lama + seret {#toggle-mask-selmask}
+Pilih alat yang terlibat: `Lancar`, `Topeng` dan `Sembunyi`. Tekan lama, kemudian teruskan menyeret: `Topeng` dan `Sembunyi` bertukar antara berus dan laso, `Lancar` bertukar kepada alat [Pilih](tools.md#select). Alat sebelumnya kembali di hujung sapuan.
 
-### ![](/icons/tool_smooth.webp) Lancar {#smooth}
-`Tekan lama - Laso` - Tekan lama dengan alat Lancar bertukar kepada alat Pilih sepanjang sapuan pemilihan.
-
-### ![](/icons/tool_hide.webp) Sembunyi {#hide}
-![](/images/interface_gesture_hide.webp)
-
-`Pintasan Satu Ketukan` akan mendayakan pintasan berikut dengan alat sembunyi:
-* Ketuk pada kumpulan muka untuk menyembunyikannya
-* Ketuk pada ruang kosong untuk menyongsangkan poligon yang tersembunyi
+### Tekan lama + lepas {#long-press-release}
+Pilih alat yang terlibat: `Topeng` dan `Sembunyi`. Tekan lama dan lepaskan tanpa bergerak untuk bertukar antara berus dan laso, dan kekal di situ.
 
 ### ![](/icons/finger3.webp) Tiga jari {#three-fingers}
 ![](/images/interface_gesture_threefingers.webp)
@@ -269,6 +267,8 @@ Pada Mac, `Dua jari` menentukan apa yang dilakukan oleh dua jari pada pad jejak.
 * `Mati` - Tatal dua jari mengezum, seperti roda tetikus. Jari tidak dibaca secara berasingan.
 * `Anjak` - Dua jari menganjak pandangan, dan mengangkat salah satunya akan mengorbit. Sama seperti pada tablet.
 * `Orbit` - Dua jari mengorbit pandangan, dan mengangkat salah satunya akan menganjak.
+
+`Penyunting lengkung` menentukan apa yang dilakukan oleh tatal dua jari dalam penyunting lengkung dan penyunting bentuk: `Zum` seperti roda tetikus, atau `Anjak`.
 
 ### Kebolehcapaian {#accessibility}
 
@@ -380,13 +380,7 @@ Apabila didayakan, anda boleh menetapkan bilangan bingkai sesaat yang akan diren
 Pilihan antara muka lain yang dahulu terletak di sini kini berada dalam tab [Antara Muka](#interface).
 
 ### ![](/icons/turntable.webp) Meja putar {#gif-turntable}
-Nomad boleh mengeksport GIF animasi meja putar. Perhatikan bahawa disebabkan had format GIF, kualitinya rendah. Rakaman skrin biasanya kaedah yang lebih baik.
-
-* `Jangka masa` - tempoh meja putar dalam saat
-* `Sampel Bingkai Maksimum` - Banyak kesan render berkualiti tinggi Nomad terhasil daripada menggabungkan beberapa bingkai. Peluncur ini menetapkan bilangan bingkai yang digabungkan, dan kotak semaknya menghidupkan atau mematikannya.
-* `Pusat putaran` - apa yang menjadi pusat putaran kamera: `Kekalkan semasa` mengekalkan pangsi semasa, `(0, 0, 0)` menggunakan pusat dunia, `Adegan` pusat adegan.
-* `Latar belakang lut sinar` - Gunakan pilihan lut sinar untuk GIF. Perhatikan bahawa GIF hanya menyokong ketelusan 1 bit, jadi tepinya boleh kelihatan sangat bergerigi.
-* `Export (GIF)` - mulakan proses eksport GIF.
+Eksport meja putar telah berpindah ke tabnya sendiri dalam menu Fail, lihat [Meja putar](files.md#turntable).
 
 ### ![](/icons/postprocess.webp) Pemprosesan Pasca {#post-process}
 * `Penapisan` - Pilihan nyahpepijat
@@ -406,7 +400,17 @@ Nomad boleh mengeksport GIF animasi meja putar. Perhatikan bahawa disebabkan had
 * `Log` - Paparkan tetingkap log
 * `Log events` - Tulis peristiwa penuding anda (jari, stilus, tetikus) ke tetingkap log, untuk menyiasat masalah input.
 * `FPS` - tambah pembilang bingkai sesaat pada statistik ruang pandang.
+* `Memori` - buka panel [Memori](#memory).
 * `Popup ulasan aplikasi` - Pilihan nyahpepijat, pada iOS dan Android.
+
+### ![](/icons/ram.webp) Memori {#memory}
+Panel yang menunjukkan apa yang menggunakan memori peranti anda: adegan, sejarah, tekstur, render... Ia tempat yang baik untuk diperiksa apabila Nomad memberi amaran tentang memori yang rendah. Anda juga boleh membukanya dengan mengetuk [statistik](settings.md#stats-memory-tap) memori dalam ruang pandang.
+
+* `Garis masa` - Bagaimana memori berubah dari semasa ke semasa. Ketuk graf untuk melihat saat yang lebih awal.
+* `Pecahan` - Peta memori, di mana blok yang lebih besar menggunakan lebih banyak memori. Tuding pada satu blok untuk melihat butirannya.
+* `Jeda` - Hentikan kemas kini, untuk melihat dengan lebih teliti.
+* `Tunjuk butiran dalam statistik` - Turut menunjukkan kategori dalam [statistik](settings.md#stats-memory) ruang pandang.
+* `Tunjuk FPS` - Tunjukkan bilangan bingkai sesaat.
 
 ### ![](/icons/image.webp) Ikon tersuai {#custom-icons}
 Gantikan ikon Nomad dengan fail PNG anda sendiri.

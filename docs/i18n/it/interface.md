@@ -124,7 +124,7 @@ La scheda Scorciatoie sceglie quali pulsanti rapidi compaiono attorno al viewpor
 ### Barra laterale {#side-bar}
 I pulsanti rapidi degli strumenti in fondo alla barra laterale sinistra: `Leviga`, `Maschera`, `Nascondi`, `Gruppo di facce` e `Gizmo`. Trascinali per cambiarne l'ordine.
 
-### Aggiungi scorciatoie (in basso)... {#add-shortcuts-bottom}
+### Barra inferiore {#add-shortcuts-bottom}
 ![](/images/interface_shortcuts.webp)
 
 Tocca una scorciatoia per aggiungerla alla barra inferiore, o per toglierla. Queste sono attive per impostazione predefinita:
@@ -156,7 +156,7 @@ Mostra o nasconde l'intera barra inferiore.
 
 `Ripristina` riporta la barra inferiore alle impostazioni predefinite.
 
-### Aggiungi scorciatoie (finestra)... {#add-shortcuts-window}
+### Finestre fluttuanti {#add-shortcuts-window}
 ![](/images/interface_add_shortcuts_window.webp)
 
 Toccando il + aggiungi una barra degli strumenti mobile. Non sarà visibile finché non tocchi il pulsante dei collegamenti e ci aggiungi qualche scorciatoia; a quel punto puoi renderla visibile.
@@ -217,31 +217,29 @@ Tieni fermo il puntatore alla fine di un tratto per trasformarlo in una linea dr
 ### ![](/icons/stylus.webp) Utilizza campioni di input aggiuntivi {#use-extra-input-samples}
 Usa i campioni di input aggiuntivi forniti dal dispositivo. Disattivalo se i tuoi tratti sono seghettati o se la pressione si comporta in modo strano. Questa opzione non compare su iOS.
 
-### ![](/icons/tool_mask.webp) Maschera {#mask}
+### Sullo sfondo {#smooth}
+Scegli gli strumenti a cui si applica: `Leviga`, `Maschera`, `Nascondi` e `Gruppo di facce`. Tieni premuta la scorciatoia o il pulsante dello strumento, e trascina partendo dallo sfondo per disegnare un lazo. `Leviga` lo disegna con lo strumento [Seleziona](tools.md#select).
 
-![](/images/interface_gesture_mask.webp)
+Quando è disattivato, il trascinamento inizia un [tratto nel vuoto](#allow-air-stroke) se è consentito, altrimenti muove la fotocamera. Ogni [collegamento](#context-menu) può sostituire questa impostazione.
 
-`Scorciatoie con un tocco` - Attiva le seguenti scorciatoie con un solo tocco, senza dover tenere premuto il pulsante della maschera. Permette questi gesti:
+### Scorciatoie con un tocco {#mask}
+Usa le scorciatoie di `Maschera` e `Nascondi` con un solo tocco, senza dover tenere premuto il loro pulsante.
+
+Con lo strumento Maschera:
 * tocca lo sfondo per invertire la maschera
 * tocca un'area mascherata per sfumare la maschera
 * tocca un'area non mascherata per rendere più netta la maschera
 
-#### Pressione lunga {#toggle-mask-selmask}
-![](/images/interface_gesture_togglemask.webp)
+#### ![](/icons/tool_hide.webp) Nascondi {#hide}
+Con lo strumento Nascondi:
+* tocca lo sfondo per invertire le facce nascoste
+* tocca la mesh per nascondere la parte toccata
 
-Una pressione lunga con lo strumento Maschera alterna tra il pennello maschera e il lazo (SelMasch.):
-* `Pressione lunga - Scolpire` - Tieni premuto, poi continua a trascinare: il tratto viene disegnato con l'altra modalità, e quella precedente torna alla fine del tratto.
-* `Pressione lunga - Attiva/Disattiva` - Tieni premuto e rilascia senza muoverti per passare da una all'altra.
+### Pressione lunga + trascina {#toggle-mask-selmask}
+Scegli gli strumenti a cui si applica: `Leviga`, `Maschera` e `Nascondi`. Tieni premuto, poi continua a trascinare: `Maschera` e `Nascondi` alternano tra il pennello e il lazo, `Leviga` passa allo strumento [Seleziona](tools.md#select). Quello precedente torna alla fine del tratto.
 
-### ![](/icons/tool_smooth.webp) Leviga {#smooth}
-`Pressione lunga - Lazo` - Una pressione lunga con lo strumento Leviga passa allo strumento Seleziona per la durata del tratto di selezione.
-
-### ![](/icons/tool_hide.webp) Nascondi {#hide}
-![](/images/interface_gesture_hide.webp)
-
-`Scorciatoie con un tocco` attiva queste scorciatoie con lo strumento Nascondi:
-* Tocca un gruppo di facce per nasconderlo
-* Tocca uno spazio vuoto per invertire i poligoni nascosti
+### Pressione lunga + rilascia {#long-press-release}
+Scegli gli strumenti a cui si applica: `Maschera` e `Nascondi`. Tieni premuto e rilascia senza muoverti per passare dal pennello al lazo o viceversa, e restarci.
 
 ### ![](/icons/finger3.webp) Tre dita {#three-fingers}
 ![](/images/interface_gesture_threefingers.webp)
@@ -269,6 +267,8 @@ Su Mac, `Due dita` sceglie cosa fanno due dita sul trackpad. Pizzicare fa sempre
 * `Disattivato` - Lo scorrimento a due dita fa zoom, come la rotella del mouse. Le dita non vengono lette singolarmente.
 * `Panoramica` - Due dita spostano la vista, e sollevandone una la fai orbitare. Come su un tablet.
 * `Orbita` - Due dita fanno orbitare la vista, e sollevandone una la sposti.
+
+`Editor di curve` sceglie cosa fa lo scorrimento a due dita negli editor di curve e di forme: `Zoom` come la rotella del mouse, o `Panoramica`.
 
 ### Accessibilità {#accessibility}
 
@@ -342,7 +342,7 @@ In fondo al menu Collegamenti c'è un menu ingranaggio con le opzioni avanzate:
 * `Rollio lineare` - Ruota la vista con un trascinamento orizzontale, verticale o diagonale invece di girare attorno al pivot.
 * `SpaceMouse` - Attiva il supporto per lo SpaceMouse di 3Dconnexion. Su alcuni sistemi compaiono opzioni aggiuntive: cosa muove (`Oggetto`, `Fotocamera`, `In prima persona`, `Drone`), `Aggiorna pivot automaticamente` per spostare il pivot sulla superficie sotto il cursore quando inizia a muoversi, e le sue velocità di `Traslazione`, `Zoom` e `Rotazione`.
 * `Zone morte (drift)` - Per i controller `Gamepad`, `Joystick` e `Pulsante`. Alza questi valori se la fotocamera si muove mentre non tocchi il controller.
-* `Raggio strumento` - Come un trascinamento con il collegamento del raggio ridimensiona il pennello (`Cerchio`, `Centrato` o `dx`), poi quanto aggiungono (in pixel) o moltiplicano i collegamenti del raggio a ogni pressione.
+* `Raggio strumento` - Come un trascinamento con il collegamento del raggio ridimensiona il pennello (`Cerchio`, `Centro` o `dx`), poi quanto aggiungono (in pixel) o moltiplicano i collegamenti del raggio a ogni pressione.
 * `Intensità strumento` - Quanto aggiungono o moltiplicano i collegamenti dell'intensità a ogni pressione.
 * `Fotocamera - Velocità` - La velocità di `Traslazione` e di `Rotazione` dei collegamenti che spostano e ruotano la vista.
 * `Ripristina collegamenti` - riporta tutti i collegamenti ai valori predefiniti.
@@ -380,13 +380,7 @@ Quando è attivo, puoi impostare i fotogrammi al secondo che Nomad renderizza.
 Le altre opzioni dell'interfaccia che prima si trovavano qui ora sono nella scheda [Interfaccia](#interface).
 
 ### ![](/icons/turntable.webp) Piattaforma girevole {#gif-turntable}
-Nomad può esportare una GIF animata della piattaforma girevole. Nota che, per i limiti del formato GIF, la qualità è bassa. Di solito una registrazione dello schermo è un metodo migliore.
-
-* `Durata` - quanti secondi dura la rotazione
-* `Campionamento fotogrammi max` - Molti degli effetti di rendering di alta qualità di Nomad nascono dalla combinazione di più fotogrammi. Questo cursore imposta quanti fotogrammi combinare, e la sua casella di spunta lo attiva o disattiva.
-* `Centro di rotazione` - attorno a cosa ruota la fotocamera: `Mantieni attuale` mantiene il pivot attuale, `(0, 0, 0)` usa il centro del mondo, `Scena` il centro della scena.
-* `Sfondo trasparente` - Usa l'opzione di trasparenza per le GIF. Nota che le GIF supportano solo la trasparenza a 1 bit, quindi i bordi possono risultare molto seghettati.
-* `Esporta (GIF)` - avvia l'esportazione della GIF.
+L'esportazione della piattaforma girevole ora ha una scheda propria nel menu File, vedi [Piattaforma girevole](files.md#turntable).
 
 ### ![](/icons/postprocess.webp) Post processing {#post-process}
 * `Filtraggio` - Opzione di debug
@@ -406,7 +400,17 @@ Nomad può esportare una GIF animata della piattaforma girevole. Nota che, per i
 * `Log` - Apre una finestra con i log
 * `Registra eventi` - Scrive nella finestra dei log gli eventi del puntatore (dito, stilo, mouse), per indagare sui problemi di input.
 * `FPS` - aggiunge un contatore dei fotogrammi al secondo alle statistiche del viewport.
+* `Memoria` - apre il pannello [Memoria](#memory).
 * `Finestra recensione app` - Opzione di debug, su iOS e Android.
+
+### ![](/icons/ram.webp) Memoria {#memory}
+Un pannello che mostra cosa usa la memoria del tuo dispositivo: la scena, la cronologia, le texture, il render... È il posto giusto dove guardare quando Nomad ti avvisa che la memoria sta finendo. Puoi aprirlo anche toccando le [statistiche](settings.md#stats-memory-tap) della memoria nel viewport.
+
+* `Linea temporale` - Come è cambiata la memoria nel tempo. Tocca il grafico per guardare un momento precedente.
+* `Ripartizione` - Una mappa della memoria, dove i blocchi più grandi ne usano di più. Passa sopra un blocco per vederne i dettagli.
+* `Pausa` - Ferma gli aggiornamenti, per guardare più da vicino.
+* `Mostra dettagli nelle statistiche` - Mostra le categorie anche nelle [statistiche](settings.md#stats-memory) del viewport.
+* `Mostra FPS` - Mostra i fotogrammi al secondo.
 
 ### ![](/icons/image.webp) Icone personalizzate {#custom-icons}
 Sostituisci le icone di Nomad con i tuoi file png.

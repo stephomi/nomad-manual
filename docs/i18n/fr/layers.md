@@ -33,31 +33,54 @@ Si vous utilisez les calques comme blendshapes ou morph targets, le [menu Scène
 
 Le titre affiche le nom de l'objet sélectionné. Les calques ne sont pas disponibles sur les primitives : validez d'abord la primitive.
 
-Touchez `Ajouter un calque` pour créer un nouveau calque. `Fusionner les calques` fusionne tous les calques dans le maillage de base ; le nombre à côté de son icône indique combien il y a de calques.
-
-Chaque calque a un nom, un curseur qui règle sa force (son facteur), et des boutons d'options. Touchez un calque pour en faire le calque actif : la sculpture et la peinture vont dans ce calque. Touchez `Base` pour retravailler le maillage de base.
-
-### ![](/icons/sort_right.webp) Déplier la liste {#ui-expand-list}
-
-Par défaut, la liste des calques n'affiche que la visibilité, le mode de fusion et la force de chaque calque, et seul le calque actif est déplié avec toutes ses commandes. La flèche à gauche du titre déplie toutes les commandes de chaque calque.
-
-![](/images/layers_expand.webp)
+Chaque calque tient sur une seule ligne : son nom, un curseur qui règle sa force (son facteur), et quelques boutons. Touchez un calque pour en faire le calque actif : la sculpture et la peinture vont dans ce calque. Touchez `Base` pour retravailler le maillage de base.
 
 ### Options {#options}
 
+Les icônes en haut du menu agissent sur le calque actif. Elles restent en place quand vous faites défiler une longue liste :
+
+| Action       | Icône                           | Description                                         |
+| :----------: | :-----------------------------: | :-------------------------------------------------  |
+| Ajouter      | ![](/icons/plus.webp)          | Crée un nouveau calque. Si le calque actif est dans un [groupe](#groups), le nouveau va dans le même groupe |
+| Supprimer    | ![](/icons/trash.webp)         | Supprime le calque                                  |
+| Cloner       | ![](/icons/clone.webp)         | Duplique le calque                                  |
+| Renommer     | ![](/icons/pencil.webp)        | Modifie le nom du calque                            |
+| Groupe       | ![](/icons/folder.webp)        | Place le calque dans un nouveau [groupe](#groups)   |
+| Dégrouper    | ![](/icons/folder_remove.webp) | Retire le groupe du calque actif. Ses calques sont conservés |
+| Fusionner vers le bas | ![](/icons/merge_down.webp) | Fusionne le calque avec le calque du dessous (ou le maillage de base) |
+| Fusionner les calques | ![](/icons/merge.webp) | Fusionne tous les calques dans le maillage de base  |
+
+Chaque ligne de calque a ses propres boutons :
+
 | Action       | Icône                        | Description                                         |
 | :----------: | :--------------------------: | :-------------------------------------------------  |
-| Visible      | ![](/icons/eye_open.webp)   | Affiche ou masque le calque                         |
 | Mode de fusion | ![](/icons/opacity.webp)  | Le mode de fusion, comme dans Photoshop. Les 4 icônes indiquent les modes pour la couleur, la rugosité, la métallité et l'opacité. |
-| Renommer     | ![](/icons/pencil.webp)     | Modifie le nom du calque                            |
-| Supprimer    | ![](/icons/trash.webp)      | Supprime le calque                                  |
-| Dupliquer    | ![](/icons/clone.webp)      | Duplique le calque                                  |
-| Fusionner vers le bas | ![](/icons/merge_down.webp) | Fusionne le calque avec le calque du dessous (ou le maillage de base) |
+| Visible      | ![](/icons/eye_open.webp)   | Affiche ou masque le calque                         |
 | Plus         | ![](/icons/more.webp)       | Options [Plus...](#more)                            |
 
-Quand un calque n'est pas déplié, `Renommer`, `Supprimer`, `Dupliquer` et `Fusionner vers le bas` se trouvent dans son menu [Plus...](#more).
-
 Pour déplacer un calque ailleurs dans la pile, appuyez longuement sur son nom, puis faites-le glisser.
+
+### ![](/icons/sort_right.webp) Rechercher et replier {#ui-expand-list}
+
+Le titre a 2 boutons pour les longues listes : la loupe filtre les calques par nom, et la flèche replie ou déplie tous les [groupes](#groups) d'un coup.
+
+### ![](/icons/folder.webp) Groupes {#groups}
+
+Placez des calques dans un groupe pour les masquer ou les estomper ensemble. Sélectionnez un calque et touchez `Groupe` pour en créer un, puis appuyez longuement sur les autres calques et faites-les glisser à l'intérieur.
+
+La ligne du groupe fonctionne comme celle d'un calque : elle a un nom, un œil pour afficher ou masquer tout son contenu, et un curseur. Le curseur multiplie la force de ses calques : un calque à 100 % dans un groupe à 50 % s'affiche donc à la moitié de sa force. Touchez la flèche à côté du groupe pour le replier.
+
+Le bouton corbeille de la ligne du groupe supprime le groupe et tous ses calques. Pour garder les calques, utilisez plutôt `Dégrouper`.
+
+### ![](/icons/link.webp) Exclusif {#exclusive}
+
+Le bouton de liaison de la ligne du groupe apparaît quand le groupe a au moins 2 calques. Une fois activé, les calques du groupe se partagent 100 % : en augmenter un baisse les autres, si bien qu'ensemble ils ne dépassent jamais 100 %. Une ligne relie les curseurs liés.
+
+::: tip
+`Exclusif` est fait pour passer d'une pose ou d'une expression du visage à une autre. Sculptez un sourire et une moue sur 2 calques, groupez-les, et vous pouvez aller de l'un à l'autre sans jamais additionner les 2.
+
+La [primitive Tête](scene.md#head) peut créer ce genre de calques pour vous, un par pose enregistrée.
+:::
 
 ### Base {#base}
 
@@ -69,7 +92,7 @@ Le bouton à 3 points de la ligne `Base` déplace la peinture du maillage de bas
 
 ### ![](/icons/more.webp) Plus... {#more}
 
-Le bouton « Plus... » affiche des options supplémentaires pour le calque actuel, dans deux onglets : les réglages (icône de roue dentée) et l'extraction (icône de cube).
+Le bouton « Plus... » affiche des options supplémentaires pour le calque, dans deux onglets : les réglages (icône de roue dentée) et l'extraction (icône de cube). L'onglet des réglages contient aussi les boutons `Renommer`, `Supprimer`, `Cloner` et `Fusionner vers le bas`, pour les utiliser sur un calque sans le sélectionner d'abord.
 
 ![](/images/layers_more.webp) 
 
@@ -84,7 +107,7 @@ Le décalage permet de transformer un calque de bosses en un calque de creux, ou
 ![](/videos/layer_happysad.mp4)
 
 
-Un calque symétrique peut être cloné puis séparé en formes gauche et droite avec SupprCalque :
+Un calque symétrique peut être cloné puis séparé en formes gauche et droite avec l'outil [`SupprCalque`](tools.md#delete-layer) :
 ![](/videos/layer_leftright.mp4)
 
 Des calques au facteur de décalage négatif peuvent être appliqués dans des calques vides pour créer de nouvelles formes positives.
@@ -141,6 +164,8 @@ Le plus/moins à côté de cette valeur règle la direction de l'extrusion :
 
 Cette section est visible quand la fermeture est `Coque`. 
 
+Choisissez la forme des parois : `Droit`, `Biseau` pour un bord incliné, ou `Profil` pour les dessiner avec une courbe. Ces options fonctionnent comme les [Côtés](tools.md#edge-loop-side) de l'extraction du masque.
+
 `Divisions de la paroi` règle le nombre de divisions le long des côtés de la coque. Avec son interrupteur `Auto` activé, Nomad calcule le nombre de boucles d'arêtes pour obtenir des polygones carrés.
 
 #### Lissage {#smoothness}
@@ -157,7 +182,7 @@ Le bouton `Avancé` en bas du menu apparaît dès que l'objet a des calques.
 
 #### Garder les détails des calques du haut {#keep-top-layers-details}
 
-Garantit que les petits détails des calques supérieurs restent visibles quand vous faites de grands changements sur les calques inférieurs. Pendant que vous sculptez, la déformation provenant des calques du haut est ignorée, mais leurs détails restent visibles. Cela ne fonctionne bien que si ces calques du haut contiennent des détails relativement petits.
+Garantit que les petits détails des calques supérieurs restent visibles quand vous faites de grands changements sur les calques inférieurs. Pendant que vous sculptez, la déformation provenant des calques du haut est ignorée, mais leurs détails restent visibles. Cela ne fonctionne bien que si ces calques du haut contiennent des détails relativement petits. Une confirmation vous est demandée avant l'activation.
 
 Par défaut, si vous sculptez de petites rides sur un calque, puis faites de grands changements sur le calque de base, les rides sont perdues. Activer cette option permet à ces petits détails de toujours flotter au-dessus des grands changements du dessous. Dans la vidéo suivante, voyez comment les rides disparaissent par défaut, mais restent visibles quand « Garder les détails des calques du haut » est activé :
 

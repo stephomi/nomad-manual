@@ -18,12 +18,18 @@ Dieses Panel zeigt den Verlauf an: die Anzahl der Schritte, den Namen der Aktion
 Tippen Sie auf einen Eintrag, um zu diesem Zustand zurück- (oder vor-)zuspringen. Halten Sie einen Eintrag gedrückt, um ihn und den gesamten älteren Verlauf endgültig zu löschen. So geben Sie schnell Speicher frei, wenn Sie mit Ihrer Skulptur zufrieden sind.
 
 ### ![](/icons/speed.webp) Wiedergeben {#replay}
-Die Wiedergabetaste unten links springt zum Anfang zurück und wiederholt dann die Aktionen eine nach der anderen. So können Sie zusehen, wie Ihre Skulptur entsteht. Der Regler legt die Geschwindigkeit in Aktionen pro Sekunde fest. Tippen Sie erneut auf die Taste, um anzuhalten. Auch Rückgängig/Wiederherstellen oder ein Tippen auf einen Eintrag beendet die Wiedergabe.
+Die Wiedergabetaste unten links springt zum Anfang zurück und wiederholt dann die Aktionen eine nach der anderen. So können Sie zusehen, wie Ihre Skulptur entsteht. Der Regler legt die Geschwindigkeit in Aktionen pro Sekunde fest, und mit `Kameraglättung` gleitet die Kamera sanft zwischen den Ansichten, statt zu jeder zu springen. Höhere Werte ergeben eine ruhigere Kamera.
 
 Vor dem Start können Sie in einem Popup wählen:
-* `Umkehren` - Macht die Schritte vom aktuellen Zustand bis zum Anfang rückgängig, statt sie ab dem Anfang abzuspielen.
 * `Kamera wiederherstellen` - Die Kamera folgt den wiedergegebenen Aktionen, auch wenn [Kamera wiederherstellen](#restore-camera) ausgeschaltet ist.
-* `Kameraglättung` - Die Kamera gleitet sanft zwischen den Ansichten, statt zu jeder zu springen. Höhere Werte ergeben eine ruhigere Kamera.
+* `Umkehren` - Macht die Schritte vom aktuellen Zustand bis zum Anfang rückgängig, statt sie ab dem Anfang abzuspielen.
+* `Menüs ausblenden` - Blendet die Oberfläche während der Wiedergabe aus, auch die Wiedergabesteuerung. Ideal, um ein Video aufzunehmen.
+* `Griffe` - Zeigt das Gizmo, die Griffe und die Werkzeug-Überlagerungen im Viewport an.
+
+Tippen Sie während der Wiedergabe auf den Bildschirm, um sie zu pausieren. Dann haben Sie diese Möglichkeiten:
+* `Fortsetzen` - Setzt die Wiedergabe fort.
+* `Hier anhalten` - Behält den Zustand bei, der auf dem Bildschirm zu sehen ist. Bearbeiten Sie danach etwas, gehen alle Aktionen nach diesem Punkt verloren.
+* `Zum Ende` - Springt zum neuesten Zustand.
 
 ::: warning
 Die Wiedergabe ist experimentell.

@@ -140,7 +140,7 @@ Do you want to learn more about controlling detail on your sculpt? Head to the [
 
 Do you want to work with more objects? Combine simple objects and primitives into a bigger scene? Head to the [Scene](scene.md) section.
 
-Do you want to want to learn *everything* about Nomad? Good choice! This manual covers all of Nomad, includes lots of tips and tricks, and has a great search function at the top. Use the navigation on the left to learn more.
+Do you want to learn *everything* about Nomad? Good choice! This manual covers all of Nomad, includes lots of tips and tricks, and has a great search function at the top. Use the navigation on the left to learn more.
 
 ## Getting help {#getting-help}
 

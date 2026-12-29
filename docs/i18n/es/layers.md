@@ -33,31 +33,54 @@ Si usas las capas como blendshapes/morph targets, el [menú de escena](scene.md#
 
 El título muestra el nombre del objeto seleccionado. Las capas no están disponibles en los primitivos, así que primero valida el primitivo.
 
-Pulsa `Añadir capa` para crear una capa nueva. `Combinar capas` fusiona todas las capas en la malla base; el número junto a su icono indica cuántas capas hay.
-
-Cada capa tiene un nombre, un regulador para controlar su fuerza (factor) y botones de opciones. Toca una capa para que sea la activa: lo que esculpas y pintes irá a esa capa. Toca `Base` para volver a trabajar en la malla base.
-
-### ![](/icons/sort_right.webp) Desplegar la lista {#ui-expand-list}
-
-Por defecto, la lista de capas solo muestra la visibilidad, el modo de mezcla y la fuerza de cada capa, y la capa activa se despliega con todos sus controles. La flecha a la izquierda del título despliega todos los controles de todas las capas.
-
-![](/images/layers_expand.webp)
+Cada capa es una sola fila: su nombre, un regulador para controlar su fuerza (factor) y unos pocos botones. Toca una capa para que sea la activa: lo que esculpas y pintes irá a esa capa. Toca `Base` para volver a trabajar en la malla base.
 
 ### Opciones {#options}
 
+Los iconos de la parte superior del menú actúan sobre la capa activa. Se quedan en su sitio cuando te desplazas por una lista larga:
+
+| Acción       | Icono                           | Descripción                                         |
+| :----------: | :-----------------------------: | :-------------------------------------------------  |
+| Añadir       | ![](/icons/plus.webp)          | Crea una capa nueva. Si la capa activa está en un [grupo](#groups), la nueva va al mismo grupo |
+| Eliminar     | ![](/icons/trash.webp)         | Elimina la capa                                     |
+| Clonar       | ![](/icons/clone.webp)         | Duplica la capa                                     |
+| Renombrar    | ![](/icons/pencil.webp)        | Edita el nombre de la capa                          |
+| Grupo        | ![](/icons/folder.webp)        | Mete la capa en un [grupo](#groups) nuevo           |
+| Desagrupar   | ![](/icons/folder_remove.webp) | Quita el grupo de la capa activa. Sus capas se conservan |
+| Fusionar hacia abajo | ![](/icons/merge_down.webp) | Fusiona la capa con la capa inferior (o con la malla base) |
+| Combinar capas | ![](/icons/merge.webp)       | Fusiona todas las capas en la malla base            |
+
+Cada fila de capa tiene sus propios botones:
+
 | Acción       | Icono                        | Descripción                                         |
 | :----------: | :--------------------------: | :-------------------------------------------------  |
-| Visible      | ![](/icons/eye_open.webp)   | Muestra u oculta la capa                            |
 | Mezcla       | ![](/icons/opacity.webp)    | El modo de fusión al estilo de Photoshop. Los 4 iconos muestran los modos de color, rugosidad, metalicidad y opacidad. |
-| Editar nombre | ![](/icons/pencil.webp)    | Edita el nombre de la capa                          |
-| Eliminar     | ![](/icons/trash.webp)      | Elimina la capa                                     |
-| Duplicar     | ![](/icons/clone.webp)      | Duplica la capa                                     |
-| Fusionar hacia abajo | ![](/icons/merge_down.webp) | Fusiona la capa con la capa inferior (o con la malla base) |
+| Visible      | ![](/icons/eye_open.webp)   | Muestra u oculta la capa                            |
 | Más          | ![](/icons/more.webp)       | Opciones de [Más...](#more)                         |
 
-Cuando una capa no está desplegada, `Editar nombre`, `Eliminar`, `Duplicar` y `Fusionar hacia abajo` están en su menú [Más...](#more).
-
 Para mover una capa a otro lugar de la pila, mantén pulsado su nombre y arrástrala.
+
+### ![](/icons/sort_right.webp) Buscar y plegar {#ui-expand-list}
+
+El título tiene 2 botones para las listas largas: la lupa filtra las capas por nombre, y la flecha pliega o despliega todos los [grupos](#groups) a la vez.
+
+### ![](/icons/folder.webp) Grupos {#groups}
+
+Mete capas en un grupo para ocultarlas o atenuarlas juntas. Selecciona una capa y toca `Grupo` para crear uno; después, mantén pulsadas las demás capas y arrástralas dentro.
+
+La fila del grupo funciona como la de una capa: tiene un nombre, un ojo para mostrar u ocultar todo su contenido y un regulador. El regulador multiplica la fuerza de sus capas, así que una capa al 100 % en un grupo al 50 % se muestra a la mitad de su fuerza. Toca la flecha junto al grupo para plegarlo.
+
+El botón de la papelera de la fila del grupo elimina el grupo y todas sus capas. Para conservar las capas, usa `Desagrupar`.
+
+### ![](/icons/link.webp) Exclusivo {#exclusive}
+
+El botón de enlace de la fila del grupo aparece cuando el grupo tiene al menos 2 capas. Si está activado, las capas del grupo se reparten el 100 %: al subir una bajan las demás, así que juntas nunca pasan del 100 %. Una línea une los reguladores enlazados.
+
+::: tip
+`Exclusivo` está pensado para mezclar poses o expresiones faciales. Esculpe una sonrisa y un ceño fruncido en 2 capas, agrúpalas y podrás pasar de una a otra sin que nunca se sumen las 2.
+
+La [primitiva Cabeza](scene.md#head) puede crear este tipo de capas por ti, una por cada pose guardada.
+:::
 
 ### Base {#base}
 
@@ -69,7 +92,7 @@ El botón de 3 puntos de la fila `Base` lleva la pintura de la malla base a una 
 
 ### ![](/icons/more.webp) Más... {#more}
 
-El botón 'Más...' muestra opciones adicionales para la capa actual, en dos pestañas: los ajustes (icono del engranaje) y la extracción (icono del cubo).
+El botón 'Más...' muestra opciones adicionales para la capa, en dos pestañas: los ajustes (icono del engranaje) y la extracción (icono del cubo). La pestaña de ajustes también tiene los botones `Renombrar`, `Eliminar`, `Clonar` y `Fusionar hacia abajo`, para que puedas usarlos en una capa sin seleccionarla antes.
 
 ![](/images/layers_more.webp) 
 
@@ -84,7 +107,7 @@ El desplazamiento sirve para convertir una capa de bultos en una capa de huecos,
 ![](/videos/layer_happysad.mp4)
 
 
-Una capa simétrica se puede clonar y luego dividir en formas izquierda/derecha con Eli. capa:
+Una capa simétrica se puede clonar y luego dividir en formas izquierda/derecha con la herramienta [`Eli. capa`](tools.md#delete-layer):
 ![](/videos/layer_leftright.mp4)
 
 Las capas con factores de desplazamiento negativos se pueden hornear en capas vacías para crear nuevas formas positivas.
@@ -141,6 +164,8 @@ El más/menos junto a este valor define la dirección de la extrusión:
 
 Esta sección se ve cuando la acción de cierre es `Carcasa`.
 
+Elige la forma de las paredes: `Recto`, `Bisel` para un borde inclinado, o `Perfil` para dibujarlas con una curva. Funcionan como los [Lados](tools.md#edge-loop-side) de la extracción de máscara.
+
 `Divisiones de pared` define el número de divisiones a lo largo de los lados de la carcasa. Con su interruptor `Auto` activado, Nomad calcula el número de bucles de aristas para crear polígonos cuadrados.
 
 #### Suavidad {#smoothness}
@@ -157,7 +182,7 @@ El botón `Avanzado` de la parte inferior del menú aparece en cuanto el objeto 
 
 #### Conservar detalles de capas superiores {#keep-top-layers-details}
 
-Hace que los detalles pequeños de las capas superiores sigan visibles cuando haces cambios grandes en las capas inferiores. Mientras esculpes, la deformación que viene de las capas superiores se ignora, pero sus detalles siguen visibles. Solo funciona bien si esas capas superiores contienen detalles relativamente pequeños.
+Hace que los detalles pequeños de las capas superiores sigan visibles cuando haces cambios grandes en las capas inferiores. Mientras esculpes, la deformación que viene de las capas superiores se ignora, pero sus detalles siguen visibles. Solo funciona bien si esas capas superiores contienen detalles relativamente pequeños. Al activarlo, primero se pide una confirmación.
 
 Por defecto, si esculpes arrugas pequeñas en una capa y luego haces cambios grandes en la capa base, las arrugas se pierden. Al activar esta opción, esos pequeños detalles flotan siempre por encima de los cambios grandes de debajo. En el siguiente vídeo, fíjate en cómo el detalle de las arrugas desaparece por defecto, pero sigue visible cuando 'Conservar detalles de capas superiores' está activado:
 

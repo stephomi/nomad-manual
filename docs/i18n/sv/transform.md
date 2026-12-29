@@ -45,7 +45,7 @@ Objektets position, rotation (i grader) och skala, på X, Y och Z. De två knapp
 
 En rad `Skevhet` visas också när objektet är skevt, till exempel efter en olikformig skalning av en roterad förälder.
 
-### Jamförd skala {#uniform-scale}
+### Enhetlig skala {#uniform-scale}
 
 När den är aktiverad är skalan ett enda värde, samma på alla tre axlarna. Avaktivera den för att skala X, Y och Z var för sig.
 

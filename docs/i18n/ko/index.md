@@ -41,49 +41,14 @@
 
 ## 커뮤니티 자료 {#community-resources}
 
-<style>
-.video-grid {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-.video-grid iframe {
-  width: 100%;
-  aspect-ratio: 16/9;
-  border: 0;
-}
-</style>
+YouTube에는 Nomad 튜토리얼 영상이 아주 많습니다. 추천할 만한 링크를 소개합니다.
 
-<div class="video-grid">
+* [Dave Reed](https://www.youtube.com/@drugfreedave) - [초보자를 위한 속성 강좌](https://www.youtube.com/watch?v=69m86ICy2Q4), [카와이 스타일 캐릭터](https://www.youtube.com/watch?v=Jm18bkWsAW0)
+* [Small Robot Studio](https://www.youtube.com/@SmallRobotStudio) - [초보자를 위한 Nomad](https://www.youtube.com/watch?v=J644wXoTiww), [대칭과 미러링](https://www.youtube.com/watch?v=vw3qpp81rF0)
+* [Glen Southern (SouthernGFX)](https://www.youtube.com/@SouthernGFX) - [초보자를 위한 Nomad 시리즈](https://www.youtube.com/watch?v=bEh0WxRoOmg), [질문에 대한 답변](https://www.youtube.com/watch?v=0Mj_yietOKI)
+* [Nebenzu](https://www.youtube.com/@nebenzu) - [3d 레터링 강좌](https://www.youtube.com/playlist?list=PLCfNFqVeOd4H1nZ3siMScEb7OdJS5lycY), [테크닉 강좌](https://www.youtube.com/playlist?list=PLCfNFqVeOd4G8qlp5kvTAOKnPADt5OVnA)
+* [DM Art classes](https://www.youtube.com/@dmartclasses8831) - [초보자 가이드 2부: 프리미티브, 토폴로지, 셰이딩](https://www.youtube.com/watch?v=5VO0ZqyopGo)
+* [Holger Schönischka (ProcreateFX)](https://www.youtube.com/@ProcreateFX/videos) - [텍스처 추가하기](https://www.youtube.com/watch?v=BPw16T6Ayck), 그리고 방대한 팁과 요령 모음
+* [Laurent Briere](https://www.youtube.com/@LaurentBRIERE) - [알파 브러시와 폴오프 곡선](https://www.youtube.com/watch?v=LMom2pNzJXU)
 
-<div>
-<h3>Dave Reed</h3>
-<iframe src="https://www.youtube.com/embed/Jm18bkWsAW0?si=Hnt3tdsRf_doFdZq" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Glen Southern</h3>
-<iframe src="https://www.youtube.com/embed/0Mj_yietOKI?si=-XhtDM-oZcMRAfnJ" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>ProcreateFX</h3>
-<iframe src="https://www.youtube.com/embed/BPw16T6Ayck?si=q2WlYGp63OpukkuU" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Laurent Briere</h3>
-<iframe src="https://www.youtube.com/embed/LMom2pNzJXU?si=-ucaRBlF97D6cO24" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Small Robot Studio</h3>
-<iframe src="https://www.youtube.com/embed/vw3qpp81rF0?si=xs0Thy6kEGvHVi3q" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>DM Art classes</h3>
-<iframe src="https://www.youtube.com/embed/5VO0ZqyopGo?si=rtOLMvjwjCfPsdb4" allowfullscreen></iframe>
-</div>
-
-</div>
+이 크리에이터들은 새 튜토리얼을 자주 올리니, 채널도 둘러볼 만합니다.

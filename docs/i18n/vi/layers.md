@@ -33,31 +33,54 @@ Nếu bạn dùng lớp làm blendshape/morph target, [menu Cảnh](scene.md#obj
 
 Tiêu đề hiển thị tên của đối tượng được chọn. Lớp không khả dụng cho các hình cơ bản, vì vậy hãy hoàn tất hình cơ bản trước.
 
-Nhấn `Thêm lớp` để tạo một lớp mới. `Gộp các lớp` gộp mọi lớp vào lưới gốc; con số cạnh biểu tượng của nó cho biết có bao nhiêu lớp.
-
-Mỗi lớp có một tên, một thanh trượt điều khiển độ mạnh/hệ số, và các nút tùy chọn. Chạm vào một lớp để biến nó thành lớp đang hoạt động: mọi thao tác điêu khắc và vẽ sẽ đi vào lớp đó. Chạm vào `Nền tảng` để quay lại làm việc trên lưới gốc.
-
-### ![](/icons/sort_right.webp) Mở rộng danh sách {#ui-expand-list}
-
-Theo mặc định, danh sách lớp chỉ hiển thị chế độ hiển thị, chế độ hòa trộn và độ mạnh của mỗi lớp, còn lớp đang hoạt động được mở rộng với đầy đủ điều khiển. Mũi tên bên trái tiêu đề sẽ mở rộng đầy đủ điều khiển cho mọi lớp.
-
-![](/images/layers_expand.webp)
+Mỗi lớp là một hàng duy nhất: tên, một thanh trượt điều khiển độ mạnh/hệ số, và vài nút. Chạm vào một lớp để biến nó thành lớp đang hoạt động: mọi thao tác điêu khắc và vẽ sẽ đi vào lớp đó. Chạm vào `Nền tảng` để quay lại làm việc trên lưới gốc.
 
 ### Tùy chọn {#options}
 
+Các biểu tượng ở đầu menu tác động lên lớp đang hoạt động. Chúng đứng yên khi bạn cuộn một danh sách dài:
+
+| Thao tác     | Biểu tượng                      | Mô tả                                               |
+| :----------: | :-----------------------------: | :-------------------------------------------------  |
+| Thêm         | ![](/icons/plus.webp)          | Tạo một lớp mới. Nếu lớp đang hoạt động nằm trong một [nhóm](#groups), lớp mới sẽ vào cùng nhóm đó |
+| Xóa          | ![](/icons/trash.webp)         | Xóa lớp                                             |
+| Nhân bản     | ![](/icons/clone.webp)         | Nhân đôi lớp                                        |
+| Đổi tên      | ![](/icons/pencil.webp)        | Sửa tên lớp                                         |
+| Nhóm lại     | ![](/icons/folder.webp)        | Đưa lớp vào một [nhóm](#groups) mới                 |
+| Bỏ nhóm      | ![](/icons/folder_remove.webp) | Gỡ nhóm của lớp đang hoạt động. Các lớp trong đó được giữ lại |
+| Ghép dưới    | ![](/icons/merge_down.webp)    | Ghép lớp với lớp bên dưới (hoặc lưới gốc)           |
+| Gộp các lớp  | ![](/icons/merge.webp)         | Gộp mọi lớp vào lưới gốc                            |
+
+Mỗi hàng lớp có các nút riêng:
+
 | Thao tác     | Biểu tượng                   | Mô tả                                               |
 | :----------: | :--------------------------: | :-------------------------------------------------  |
-| Có thể thấy  | ![](/icons/eye_open.webp)   | Hiện/ẩn lớp                                         |
 | Chế độ hòa trộn | ![](/icons/opacity.webp) | Chế độ hòa trộn kiểu Photoshop. 4 biểu tượng hiển thị chế độ cho Màu sắc, Độ nhám, Độ kim loại, Độ mờ đục. |
-| Đổi tên      | ![](/icons/pencil.webp)     | Sửa tên lớp                                         |
-| Xóa          | ![](/icons/trash.webp)      | Xóa lớp                                             |
-| Nhân bản     | ![](/icons/clone.webp)      | Nhân đôi lớp                                        |
-| Ghép dưới    | ![](/icons/merge_down.webp) | Ghép lớp với lớp bên dưới (hoặc lưới gốc)           |
+| Có thể thấy  | ![](/icons/eye_open.webp)   | Hiện/ẩn lớp                                         |
 | Thêm         | ![](/icons/more.webp)       | Tùy chọn [Thêm...](#more)                           |
 
-Khi một lớp không được mở rộng, `Đổi tên`, `Xóa`, `Nhân bản` và `Ghép dưới` nằm trong menu [Thêm...](#more) của nó.
-
 Để chuyển một lớp sang vị trí khác trong ngăn xếp lớp, nhấn giữ trên tên của nó rồi kéo.
+
+### ![](/icons/sort_right.webp) Tìm kiếm và thu gọn {#ui-expand-list}
+
+Tiêu đề có 2 nút dành cho danh sách dài: kính lúp lọc các lớp theo tên, còn mũi tên thu gọn hoặc mở ra tất cả các [nhóm](#groups) cùng lúc.
+
+### ![](/icons/folder.webp) Nhóm {#groups}
+
+Đưa các lớp vào một nhóm để ẩn hoặc làm mờ dần chúng cùng nhau. Chọn một lớp rồi chạm vào `Nhóm lại` để tạo nhóm, sau đó nhấn giữ các lớp khác và kéo chúng vào trong.
+
+Hàng của nhóm hoạt động giống hàng của lớp: nó có một tên, một biểu tượng con mắt để hiện hoặc ẩn mọi thứ bên trong, và một thanh trượt. Thanh trượt được nhân với độ mạnh của các lớp trong nhóm, nên một lớp ở 100% trong một nhóm ở 50% sẽ hiển thị ở một nửa độ mạnh. Chạm vào mũi tên cạnh nhóm để thu gọn nó.
+
+Nút thùng rác trên hàng của nhóm xóa nhóm cùng tất cả các lớp của nó. Để giữ lại các lớp, hãy dùng `Bỏ nhóm`.
+
+### ![](/icons/link.webp) Loại trừ {#exclusive}
+
+Nút liên kết trên hàng của nhóm xuất hiện khi nhóm có ít nhất 2 lớp. Khi bật, các lớp trong nhóm chia nhau 100%: tăng một lớp sẽ giảm các lớp khác, nên tổng của chúng không bao giờ vượt quá 100%. Một đường kẻ nối các thanh trượt được liên kết với nhau.
+
+::: tip
+`Loại trừ` được tạo ra để chuyển giữa các tư thế hoặc biểu cảm khuôn mặt. Điêu khắc một nụ cười và một cái cau mày trên 2 lớp, nhóm chúng lại, và bạn có thể chuyển từ cái này sang cái kia mà không bao giờ cộng chồng cả 2 lên nhau.
+
+[Hình cơ bản Đầu](scene.md#head) có thể tạo sẵn các lớp như vậy cho bạn, mỗi tư thế đã lưu một lớp.
+:::
 
 ### Nền tảng {#base}
 
@@ -69,7 +92,7 @@ Nút 3 chấm của hàng `Nền tảng` chuyển phần vẽ của lưới gố
 
 ### ![](/icons/more.webp) Thêm... {#more}
 
-Nút 'Thêm...' hiển thị các tùy chọn bổ sung cho lớp hiện tại, trong hai thẻ: cài đặt (biểu tượng bánh răng) và chiết xuất (biểu tượng khối lập phương).
+Nút 'Thêm...' hiển thị các tùy chọn bổ sung cho lớp, trong hai thẻ: cài đặt (biểu tượng bánh răng) và chiết xuất (biểu tượng khối lập phương). Thẻ cài đặt cũng có các nút `Đổi tên`, `Xóa`, `Nhân bản` và `Ghép dưới`, nên bạn có thể dùng chúng trên một lớp mà không cần chọn nó trước.
 
 ![](/images/layers_more.webp) 
 
@@ -84,7 +107,7 @@ Các điều khiển này cho phép bạn điều chỉnh lượng điêu khắc
 ![](/videos/layer_happysad.mp4)
 
 
-Một lớp đối xứng có thể được nhân bản rồi tách thành hai hình trái/phải bằng Xóa Lớp:
+Một lớp đối xứng có thể được nhân bản rồi tách thành hai hình trái/phải bằng công cụ [Xóa Lớp](tools.md#delete-layer):
 ![](/videos/layer_leftright.mp4)
 
 Các lớp có hệ số độ lệch âm có thể được bake xuống các lớp trống để tạo ra những hình khối dương mới.
@@ -141,6 +164,8 @@ Dấu cộng/trừ cạnh giá trị này đặt hướng của phần đùn:
 
 Phần này hiển thị khi hành động đóng là `Lớp vỏ`.
 
+Chọn hình dạng của thành bên: `Thẳng`, `Vát` cho mép nghiêng, hoặc `Biên dạng` để vẽ chúng bằng một đường cong. Chúng hoạt động giống phần [Mặt bên](tools.md#edge-loop-side) của tính năng chiết xuất từ mặt nạ.
+
 `Phân đoạn thành` đặt số phân đoạn dọc theo các thành bên của lớp vỏ. Khi bật nút `Tự động` của nó, Nomad sẽ tự tính số vòng cạnh cần tạo để có các đa giác vuông vức.
 
 #### Sự mượt mà {#smoothness}
@@ -157,7 +182,7 @@ Nút `Nâng cao` ở cuối menu xuất hiện khi đối tượng đã có lớ
 
 #### Giữ chi tiết các lớp trên cùng {#keep-top-layers-details}
 
-Đảm bảo các chi tiết nhỏ trên những lớp phía trên vẫn hiển thị khi bạn thực hiện những thay đổi lớn ở các lớp bên dưới. Trong khi điêu khắc, biến dạng đến từ các lớp trên cùng sẽ bị bỏ qua, nhưng chi tiết của chúng vẫn hiển thị. Tùy chọn này chỉ hoạt động tốt nếu các lớp trên cùng chứa những chi tiết tương đối nhỏ.
+Đảm bảo các chi tiết nhỏ trên những lớp phía trên vẫn hiển thị khi bạn thực hiện những thay đổi lớn ở các lớp bên dưới. Trong khi điêu khắc, biến dạng đến từ các lớp trên cùng sẽ bị bỏ qua, nhưng chi tiết của chúng vẫn hiển thị. Tùy chọn này chỉ hoạt động tốt nếu các lớp trên cùng chứa những chi tiết tương đối nhỏ. Khi bật, bạn sẽ được yêu cầu xác nhận trước.
 
 Theo mặc định, nếu bạn điêu khắc những nếp nhăn nhỏ trên một lớp, rồi thay đổi lớn ở lớp nền, các nếp nhăn sẽ bị mất. Bật tùy chọn này cho phép những chi tiết nhỏ đó luôn nằm trên các thay đổi lớn bên dưới. Trong video sau, hãy xem nếp nhăn bị xóa mất theo mặc định, nhưng vẫn hiển thị khi bật 'Giữ chi tiết các lớp trên cùng':
 

@@ -134,10 +134,10 @@ Nomad est conçu pour les tablettes, mais fonctionne bien aussi sur téléphone.
 
 ## Déformateur de gonflement ou de pointe {#inflate-or-peak-deformer}
 
-Beaucoup d'applications 3d proposent un déformateur de gonflement, qui pousse tous les sommets le long de leur normale d'une quantité réglable. Nomad n'a pas encore de déformateurs, mais vous pouvez imiter ce comportement avec le pinceau Gonfler :
+Beaucoup d'applications 3d proposent un déformateur de gonflement, qui pousse tous les sommets le long de leur normale d'une quantité réglable. Dans Nomad, utilisez les curseurs `Gonfler` ou `Ballon` du [menu Opération](./operation.md#inflate). Vous pouvez aussi le faire avec le pinceau Gonfler, qui permet de viser une zone précise :
 
 * Sélectionnez le pinceau Gonfler
-* Dans le [menu Trait](./stroke.md#stroke), passez le type de trait sur `Saisie + rayon`
+* Dans le [menu Trait](./stroke.md#stroke), passez le type de trait sur `Rayon ancré`
 * Rendez le rayon du pinceau plus grand que votre sculpture ; si besoin, éloignez la caméra de la sculpture.
 * Touchez puis faites glisser un trait sur la surface de votre objet : quand le rayon est plus grand que l'objet, toute la forme est gonflée uniformément d'une quantité fixe.
 * Réglez l'intensité du pinceau pour contrôler le gonflement
@@ -154,7 +154,7 @@ Le remaillage voxel est idéal pour obtenir des polygones régulièrement espac�
 
 ![](/videos/tip_pimples_before.mp4)
 
-Pour corriger en sculptant, essayez l'option `Lissage stable` dans les réglages de Lisser. Elle s'accommode de la topologie irrégulière du remaillage voxel, et donne un résultat propre.
+Pour corriger en sculptant, essayez l'option `Lissage uniforme` dans les réglages de Lisser. Elle s'accommode de la topologie irrégulière du remaillage voxel, et donne un résultat propre.
 
 ![](/videos/tip_pimples_stable_smooth.mp4)
 

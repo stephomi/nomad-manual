@@ -144,9 +144,11 @@ Kurz gesagt: Ja. Ausführlich: Nicht direkt, aber es gibt mehrere Wege, die herv
 * Nach dem Backen werden beim Export als OBJ auch die Texturen exportiert, die Sie dann in eine App wie Procreate übernehmen können, um direkt auf die Texturen zu malen.
 
 ### Kann ich ein Drehscheiben-Video aufnehmen? {#video}
-Vorerst nicht geplant. iOS hat eine [Bildschirmaufnahme-Funktion](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados), die sehr einfach zu bedienen ist.
+Ja, der Tab `Drehscheibe` im [Menü Dateien](files.md#turntable) exportiert ein MP4-Video oder ein animiertes GIF Ihrer Szene.
 
-Unter iOS wischen Sie dazu von oben links nach unten und tippen auf den Aufnahme-Button. Es folgt ein 3-Sekunden-Countdown: Wischen Sie das Menü weg, damit Nomad zu sehen ist, und nutzen Sie die Drehscheiben-Funktion. Wenn Sie fertig sind, wischen Sie wieder von oben rechts nach unten und tippen erneut auf den Aufnahme-Button. Kürzen Sie den Film anschließend in der Fotomediathek, um überflüssiges Material am Anfang und Ende zu entfernen.
+Möchten Sie etwas anderes aufnehmen, zum Beispiel Ihre Sculpting-Sitzung, verwenden Sie die Bildschirmaufnahme Ihres Geräts. iOS hat eine [Bildschirmaufnahme-Funktion](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados), die sehr einfach zu bedienen ist.
+
+Unter iOS wischen Sie dazu von oben rechts nach unten und tippen auf den Aufnahme-Button. Es folgt ein 3-Sekunden-Countdown: Wischen Sie das Menü weg, damit Nomad zu sehen ist. Wenn Sie fertig sind, wischen Sie wieder von oben rechts nach unten und tippen erneut auf den Aufnahme-Button. Kürzen Sie den Film anschließend in der Fotomediathek, um überflüssiges Material am Anfang und Ende zu entfernen.
 
 ### Können Sie [Lieblingsfunktion einfügen] als eigenen Button hinzufügen? {#interface}
 Ja, die untere Werkzeugleiste lässt sich jetzt im Menü [Oberfläche](interface.md#shortcuts) anpassen, und es lassen sich schwebende Werkzeugleisten erstellen.
@@ -164,7 +166,7 @@ Nein, aber es ist geplant. Vorerst können Sie Formen einander unterordnen und D
 Sie können auf Mobilgeräten bis zu 4 Lichter verwenden und auf dem Desktop bis zu 6. Das ist eine Einschränkung der Echtzeit-Render-Engine von Nomad. Mit leuchtenden Objekten und globaler Illumination in der Nachbearbeitung lässt sich das vortäuschen, wie [dieses Tutorial](https://www.youtube.com/watch?v=QhrUGH7CuUA) zeigt
 
 ### Kann man ZBrush-Werkzeuge importieren? {#zbrush-import}
-Nein, ZBrush verwendet ein proprietäres Format. Die Alpha-Maps sollten Sie aber extrahieren und in Nomad verwenden können. 
+Ja, Nomad importiert ZBrush-Werkzeuge (.ztl) und -Projekte (.zpr). Außerdem kann es die Alphas und VDMs von Pinseln (.zbp) sowie Materialien (.zmt) als MatCaps importieren. Siehe [Importieren](files.md#import).
 
 ### Warum stimmen die Farben nicht mit dem überein, was ich gemalt habe? Warum bekomme ich kein Weiß im Rendering? {#paint-pbr}
 Stellen Sie sich vor, Sie fotografieren ein Blatt Papier, eine Schreibtischlampe und die Sonne. Ältere Kameras und Bildschirme machen alles einfach „weiß“. Modernere Systeme können einen Unterschied zeigen zwischen dem reflektierten Weiß des Papiers, dem ausgestrahlten Licht einer Lampe und der extremen Helligkeit der Sonne.

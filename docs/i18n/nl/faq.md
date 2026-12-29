@@ -144,9 +144,11 @@ Kort antwoord: ja. Lang antwoord: niet direct, maar er zijn verschillende manier
 * Exporteer je na het bakken een OBJ, dan worden ook de texturen geëxporteerd. Die kun je meenemen naar een app als Procreate om direct op de texturen te schilderen.
 
 ### Kan ik een draaitafelvideo opnemen? {#video}
-Dat staat voorlopig niet op de planning, maar iOS heeft een [functie voor schermopname](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) die heel makkelijk te gebruiken is.
+Ja, met het tabblad `Draaitafel` van het [menu Bestanden](files.md#turntable) exporteer je een MP4-video of een geanimeerde GIF van je scène.
 
-Op iOS veeg je daarvoor omlaag vanaf de linkerbovenhoek en tik je op de opnameknop. Je krijgt een aftelling van 3 seconden: veeg het menu weg om Nomad te zien en gebruik de draaitafelfunctie. Als het klaar is, veeg je weer omlaag vanaf rechtsboven en tik je nog eens op de opnameknop. Bewerk de video in de fotobibliotheek om het overbodige stuk aan het begin en eind weg te knippen.
+Wil je iets anders opnemen, zoals je sculptsessie, gebruik dan de schermopname van je apparaat. iOS heeft een [functie voor schermopname](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) die heel makkelijk te gebruiken is.
+
+Op iOS veeg je daarvoor omlaag vanaf de rechterbovenhoek en tik je op de opnameknop. Je krijgt een aftelling van 3 seconden: veeg het menu weg om Nomad te zien. Als het klaar is, veeg je weer omlaag vanaf rechtsboven en tik je nog eens op de opnameknop. Bewerk de video in de fotobibliotheek om het overbodige stuk aan het begin en eind weg te knippen.
 
 ### Kun je [favoriete-functie] als knop op het hoogste niveau toevoegen? {#interface}
 Ja, de onderste werkbalk kun je nu aanpassen in het menu [Interface](interface.md#shortcuts), en je kunt nu ook zwevende werkbalken maken.
@@ -164,7 +166,7 @@ Nee, maar het staat op de planning. Voorlopig kun je vormen aan elkaar koppelen 
 Je kunt maximaal 4 lichten gebruiken op mobiel, en maximaal 6 op desktop. Dat is een beperking van de realtime render-engine van Nomad. Je kunt meer lichten nabootsen met lichtgevende objecten en globale verlichting in de nabewerking, zoals in [deze tutorial](https://www.youtube.com/watch?v=QhrUGH7CuUA)
 
 ### Kunnen we ZBrush-tools importeren? {#zbrush-import}
-Nee, Zbrush gebruikt een eigen, gesloten formaat. Je zou wel de alpha maps moeten kunnen exporteren en die in Nomad gebruiken.
+Ja, Nomad importeert ZBrush-tools (.ztl) en -projecten (.zpr). Ook de alpha's en VDM's van penselen (.zbp) kun je importeren, en materialen (.zmt) als matcaps. Zie [Importeren](files.md#import).
 
 ### Waarom kloppen de kleuren niet met wat ik heb geschilderd? Waarom krijg ik geen wit in de render? {#paint-pbr}
 Stel je voor dat je een foto maakt van een vel papier, van een bureaulamp en van de zon. Oudere camera's en schermen maken die allemaal gewoon 'wit'. Modernere systemen kunnen laten zien dat er verschil is tussen het teruggekaatste wit van papier, het uitgestraalde licht van een lamp en het felle licht van de zon.

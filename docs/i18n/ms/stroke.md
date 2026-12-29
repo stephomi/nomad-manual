@@ -56,28 +56,28 @@ Seret seperti sapuan cat biasa.
 ![](/videos/stroke_dot.mp4) 
 
 ### ![](/icons/stroke_roll.webp) Gulung alfa {#roll}
-Alfa berus akan diputar mengikut arah sapuan, berguna untuk membuat jahitan pada kain.
+Alfa berus digulung di sepanjang sapuan, seperti penggelek cat bercorak: ia berulang dari hujung ke hujung dan mengikut arah sapuan. Berguna untuk membuat jahitan pada kain.
 ![](/videos/stroke_roll.mp4) 
 
-### ![](/icons/radius.webp) Kunci + jejari {#lock-radius}
+### ![](/icons/radius.webp) Jejari sauh {#lock-radius}
 Mengecap sapuan berus dengan **_ketinggian_** tetap. Seretan akan menetapkan skala dan putaran.
 ![](/videos/stroke_lock_radius.mp4) 
 
-### ![](/icons/normal.webp) Kunci + intensiti {#lock-intensity}
+### ![](/icons/normal.webp) Intensiti sauh {#lock-intensity}
 Mengecap sapuan berus dengan **_jejari_** tetap. Seretan akan menetapkan ketinggian dan putaran.
 ![](/videos/stroke_lock_intensity.mp4) 
 
 ::: tip
-Mod `Kunci + jejari` dan `Kunci + intensiti` mengabaikan tetapan [Tekanan](#pressure), kerana seretan itu sendiri sudah menetapkan saiz dan kekuatan.
+Mod `Jejari sauh` dan `Intensiti sauh` mengabaikan tetapan [Tekanan](#pressure), kerana seretan itu sendiri sudah menetapkan saiz dan kekuatan.
 :::
 
 ![](/images/stroke_strokemodemove.webp)
 
-Alat `Alih` dan `Seret` mempunyai 3 pilihan tersendiri:
+Alat `Alih` dan `Seret` mempunyai 3 pilihan tersendiri. Dengan kesemuanya, intensiti menetapkan sejauh mana permukaan mengikut penuding anda: pada 100% ia kekal di bawahnya, pada 50% (nilai lalai untuk `Alih`) ia bergerak separuh jauhnya.
 
 ### ![](/icons/snake.webp) Seret {#drag}
 
-Sentiasa mengemas kini apa yang berada di dalam jejari berus sepanjang sapuan. Sapuan yang laju akan meninggalkan permukaan di belakang, manakala sapuan yang perlahan akan terus memegang bahan, menghasilkan bentuk yang lebih panjang. Ini ialah mod lalai untuk alat `Seret`. Dengan `Topologi dinamik`, mod ini boleh digunakan untuk membuat penyemperitan berbentuk seperti ular.
+Sentiasa mengemas kini apa yang berada di dalam jejari berus sepanjang sapuan. Sapuan yang laju akan meninggalkan permukaan di belakang, manakala sapuan yang perlahan akan terus memegang bahan, menghasilkan bentuk yang lebih panjang. Ini ialah mod lalai untuk alat `Seret`. Dengan `Topologi dinamik`, mod ini boleh digunakan untuk membuat penyemperitan berbentuk seperti ular (dengan alat `Alih`, naikkan intensiti kepada 100% untuk ini).
 ![](/videos/stroke_drag.mp4) 
 
 
@@ -86,11 +86,21 @@ Memilih apa yang berada di dalam jejari berus ketika sapuan bermula, dan mengeka
 ![](/videos/stroke_grab.mp4) 
 
 
-### ![](/icons/radius.webp) Kunci + jejari (seret) {#lock-radius-drag}
-Jejari yang anda tetapkan diabaikan, dan sebaliknya ditetapkan secara dinamik berdasarkan sejauh mana sapuan diseret dari titik permulaan. Jarak kecil = jejari kecil, jarak lebih jauh = jejari lebih besar. Gunakan gelangsar intensiti untuk mengawal bentuk pengurangan. Berguna untuk membentuk bentuk organik yang kenyal seperti getah.
+### ![](/icons/radius.webp) Jejari sauh (seret) {#lock-radius-drag}
+Jejari yang anda tetapkan diabaikan, dan sebaliknya ditetapkan secara dinamik berdasarkan sejauh mana sapuan diseret dari titik permulaan. Jarak kecil = jejari kecil, jarak lebih jauh = jejari lebih besar. Berguna untuk membentuk bentuk organik yang kenyal seperti getah.
 ![](/videos/stroke_lockradius_drag.mp4) 
 
 Sesetengah alat lain menyenaraikan jenis sapuan mereka sendiri di sini, contohnya `Santai`, `Lancar` dan `Smudge` untuk alat pelicin, atau bentuk seperti `Laso` dan `Lengkung` untuk alat berasaskan pemilihan. Semuanya diterangkan bersama setiap [alat](tools.md).
+
+### ![](/icons/cog.webp) Bar sisi {#side-bar}
+
+Butang gear pada tajuk `Sapuan` menetapkan cara bar sisi kiri memaparkan sapuan bagi alat semasa, untuk alat yang mempunyai beberapa sapuan:
+
+* `Tersembunyi` - Tiada butang sapuan. Pilih sapuan daripada menu ini.
+* `Satu butang` - Satu butang tunggal membuka senarai sapuan.
+* `Semua sapuan` - Satu butang bagi setiap sapuan. Jejari dan intensiti berpindah ke dalam tetingkap timbul setiap sapuan.
+
+Setiap alat mengekalkan pilihannya sendiri. `Guna pada semua alat` menggunakan susun atur alat semasa di mana-mana sahaja, dan tetingkap timbul itu juga menyenaraikan alat-alat lain, jadi anda boleh menetapkannya tanpa bertukar alat.
 
 
 ### Sesuaikan intensiti jarak {#adjust-spacing-intensity}
@@ -199,7 +209,7 @@ Mendayakan `Penskalaan Y` membolehkan anda meregangkan alfa secara menegak. Gela
 
 Tekstur alfa akan diputar mengikut arah sapuan. Anda boleh menambah ofset putaran, dan jika ikon kunci didayakan, tekstur akan kekal terkunci pada putaran ini berbanding skrin.
 
-Butang pen di sebelahnya memutar alfa apabila anda memusingkan stylus anda (barrel roll), dengan sapuan `Kunci + jejari` dan `Kunci + intensiti` semasa putaran tidak dikunci. Ia hanya berfungsi dengan perkakasan stylus yang menyokongnya.
+Butang pen di sebelahnya memutar alfa apabila anda memusingkan stylus anda (barrel roll), dengan sapuan `Jejari sauh` dan `Intensiti sauh` semasa putaran tidak dikunci. Ia hanya berfungsi dengan perkakasan stylus yang menyokongnya.
 
 ### Jubinan {#tiling}
 ![](/images/stroke_tiling.webp) 
@@ -250,14 +260,22 @@ Apabila dipilih, anda boleh melukis lengkung pengurangan anda sendiri. Penyuntin
 ### ![](/icons/curve_bevel.webp) Serong {#bevel}
 Titik-titik disambungkan dengan garisan lurus, dengan sudut yang dibulatkan mengikut ketajaman setiap titik. Berguna untuk berus berpermukaan rata dengan serong yang kemas di tepinya.
 
+### ![](/icons/curve_bezier.webp) Bézier {#bezier}
+Setiap titik mempunyai pemegang yang anda seret untuk membentuk lengkung pada kedua-dua sisinya, seperti alat pen dalam aplikasi lukisan vektor. Ia memerlukan lebih sedikit usaha berbanding jenis lain, tetapi memberikan anda kawalan penuh.
+
 Penyunting lengkung mempunyai 3 butang:
 
 | Item     | Ikon                        | Penerangan                                   |
 | :------: | :-------------------------: | :------------------------------------------: |
-| Maksimumkan | ![](/icons/maximize.webp) | Membesarkan penyunting lengkung             |
+| Kembangkan | ![](/icons/maximize.webp) | Membesarkan penyunting lengkung             |
 | Tetapkan semula | ![](/icons/reset.webp) | Mengembalikan lengkung kepada keadaan lalai |
 | Simetri  | ![](/icons/symmetric.webp) | Memaparkan lengkung sebagai 'hujung berus' yang simetri |
 
+### Anjak mendatar {#shift}
+Menolak pengurangan ke arah pusat atau tepi berus, tanpa menyentuh titik-titik lengkung. Ini cara pantas untuk menjadikan hujung berus lebih sempit atau lebih lebar.
+
+### ![](/icons/falloff_dome.webp) Kubah {#dome}
+Butang di sebelah gelangsar `Anjak mendatar` membulatkan hujung pengurangan menjadi kubah dan bukannya runcing.
 
 ### Pengaruh {#influence}
 
@@ -317,14 +335,14 @@ Pada 0%, hanya verteks atau segi tiga yang paling hampir diambil kira. Nilai-nil
 ### Penapis Normal Kawasan {#keep-sharp-edges}
 Mengecualikan titik yang normalnya terlalu menyimpang daripada normal permukaan.
 
-Ia akan mengubah cara kawasan satah dikira (Pensampelan kawasan), jadi ia paling berguna untuk alat tanah liat atau alat berasaskan perataan, atau jika anda mahu mewarna permukaan yang kebanyakannya rata tanpa warna melimpah keluar.
+Ia akan mengubah cara kawasan satah dikira (Pensampelan kawasan), jadi ia paling berguna untuk alat tanah liat atau alat berasaskan perataan.
 
 Sudut `Min` dan `Maks` mengawal peralihan antara titik yang dikecualikan dan titik yang terjejas sepenuhnya, seperti yang ditunjukkan oleh cakera berwarna kecil di sebelahnya.
 
-![](/videos/filter_keep_sharp_edges.mp4)
-
 ### Penapis Lenyap Normal {#falloff-normal-filter}
-Seperti [Penapis Normal Kawasan](#keep-sharp-edges), ia mengecualikan titik yang normalnya terlalu menyimpang daripada normal permukaan, tetapi ia bertindak pada pengurangan berus dan bukannya pada pengiraan satah. Ia berguna untuk mewarna lekuk atau benjolan.
+Seperti [Penapis Normal Kawasan](#keep-sharp-edges), ia mengecualikan titik yang normalnya terlalu menyimpang daripada normal permukaan, tetapi ia bertindak pada pengurangan berus dan bukannya pada pengiraan satah. Inilah yang patut digunakan semasa mewarna: warna kekal pada satu sisi tepi yang tajam dan tidak melimpah melepasinya, dan ia membantu semasa mewarna lekuk atau benjolan. `Min` dan `Maks` berfungsi dengan cara yang sama.
+
+![](/videos/filter_keep_sharp_edges.mp4)
 
 
 ### Penapis kedalaman {#depth-masking}
@@ -337,12 +355,12 @@ Ini boleh digunakan untuk mewarna hanya pada kawasan yang berbonggol, atau hanya
 Graf ini mewakili keratan rentas permukaan; garisan mendatar ialah kedudukan permukaan, dan bulatan mewakili jejari pengurangan cat secara relatif di atas dan di bawah permukaan. `Offset tinggi` ialah peratusan di atas atau di bawah permukaan untuk memulakan pengiraan penopengan. Dengan `Penurunan kedalaman` didayakan, `Kawasan atas` dan `Kawasan bawah` membolehkan anda menskalakan pengurangan di atas dan di bawah titik ofset.
 
 #### Contoh: Mewarna dalam rongga {#example-paint-in-cavities}
-Untuk mewarna hanya kawasan rongga, tetapkan ofset tinggi kepada -100%, dan laraskan gelangsar kawasan atas supaya ia menjauhi garisan mendatar. Ini bermakna klik pertama menetapkan kedalaman 'sifar', dan kemudian hanya kawasan di bawah kedalaman ini yang akan terjejas.
+Untuk mewarna hanya kawasan rongga, biarkan ofset tinggi pada 0%, dayakan `Penurunan kedalaman` dan turunkan `Kawasan atas` kepada kira-kira 10%, supaya hanya bahagian di bawah permukaan yang diwarnakan. Tetapkan [Pensampelan kawasan](#area-sampling) kepada 100%: satah kemudian terletak di bahagian atas permukaan dan tidak jatuh ke dalam setiap alur.
 
 ![](/videos/stroke_depth_cavity.mp4)
 
 #### Contoh: Mewarna pada bonggol {#example-paint-on-bumps}
-Untuk mewarna hanya kawasan yang tinggi, tetapkan ofset tinggi kepada +90%, supaya bahagian bawah bulatan bersilang sedikit dengan garisan mendatar. Apabila anda mengklik di bahagian atas zon yang 'tinggi', ini akan menetapkan kedalaman, supaya apa sahaja pada kedalaman itu, ditambah sedikit di bawahnya, dan apa sahaja yang lebih tinggi daripadanya, akan diwarnakan. Rongga yang dalam akan dilangkau.
+Untuk mewarna hanya kawasan yang tinggi, tetapkan ofset tinggi kepada kira-kira +50%, dengan `Penurunan kedalaman` dimatikan dan [Pensampelan kawasan](#area-sampling) pada 100%. Satah mengikut keseluruhan permukaan, jadi apa sahaja pada ketinggiannya atau lebih tinggi akan diwarnakan, dan rongga yang dalam dilangkau.
 ![](/videos/stroke_depth_bump.mp4)
 
 
@@ -359,7 +377,7 @@ Secara lalai, `Gunakan tetapan global` didayakan, bermakna semua berus berkongsi
 
 Lengkung ini mengawal cara jejari berus dipengaruhi oleh tekanan. Tetapan lalainya ialah hubungan linear, jadi jika stylus anda mempunyai tindak balas yang lancar, perubahan jejari juga sepatutnya terasa lancar. Walau bagaimanapun, banyak stylus mempunyai tindak balas yang tidak linear, yang boleh anda imbangi dengan lengkung ini. Contohnya, jika jejari tidak terasa mencapai nilai maksimumnya pada tekanan tinggi, gunakan pra-tetap lengkung seperti 'out-pow3', dengan lengkungan yang menghala ke atas, supaya jejari meningkat lebih awal.
 
-Dialog ini serupa dengan paparan lengkung pengurangan: anda boleh menggunakan pra-tetap dengan mengetik pada tetingkap lengkung, atau melukis lengkung anda sendiri dengan mod `Catmull-Rom`, `B-spline` dan `Serong`.
+Dialog ini serupa dengan paparan lengkung pengurangan: anda boleh menggunakan pra-tetap dengan mengetik pada tetingkap lengkung, atau melukis lengkung anda sendiri dengan mod `Catmull-Rom`, `B-spline`, `Serong` dan `Bézier`.
 
 Jika anda mahukan jejari yang tetap, nyahdayakan bahagian ini.
 

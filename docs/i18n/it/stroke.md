@@ -56,28 +56,28 @@ Trascina come in un normale tratto di pittura.
 ![](/videos/stroke_dot.mp4) 
 
 ### ![](/icons/stroke_roll.webp) Rotolamento {#roll}
-L'alfa del pennello ruota per seguire la direzione del tratto, utile per creare le cuciture di un tessuto.
+L'alfa del pennello si srotola lungo il tratto, come un rullo da pittura con motivo: si ripete da un capo all'altro e segue la direzione del tratto. Utile per creare le cuciture di un tessuto.
 ![](/videos/stroke_roll.mp4) 
 
-### ![](/icons/radius.webp) Blocco + raggio {#lock-radius}
+### ![](/icons/radius.webp) Raggio ancorato {#lock-radius}
 Applica un'impronta del pennello con **_altezza_** fissa. Trascinando imposti la scala e la rotazione.
 ![](/videos/stroke_lock_radius.mp4) 
 
-### ![](/icons/normal.webp) Blocco + intensità {#lock-intensity}
+### ![](/icons/normal.webp) Intensità ancorata {#lock-intensity}
 Applica un'impronta del pennello con **_raggio_** fisso. Trascinando imposti l'altezza e la rotazione.
 ![](/videos/stroke_lock_intensity.mp4) 
 
 ::: tip
-Le modalità `Blocco + raggio` e `Blocco + intensità` ignorano le impostazioni di [Pressione](#pressure), perché è già il trascinamento a impostare la dimensione e la forza.
+Le modalità `Raggio ancorato` e `Intensità ancorata` ignorano le impostazioni di [Pressione](#pressure), perché è già il trascinamento a impostare la dimensione e la forza.
 :::
 
 ![](/images/stroke_strokemodemove.webp)
 
-Gli strumenti `Sposta` e `Trascina` hanno 3 opzioni proprie:
+Gli strumenti `Sposta` e `Trascina` hanno 3 opzioni proprie. Con tutte, l'intensità stabilisce quanto la superficie segue il puntatore: al 100% gli resta sotto, al 50% (il valore predefinito di `Sposta`) percorre metà della distanza.
 
 ### ![](/icons/snake.webp) Trascina {#drag}
 
-Aggiorna di continuo ciò che si trova nel raggio del pennello durante il tratto. Un tratto veloce lascia indietro la superficie, mentre un tratto lento trattiene il materiale, creando forme più lunghe. È la modalità predefinita dello strumento `Trascina`. Con la `Topologia dinamica` puoi usarla per creare estrusioni a forma di serpente.
+Aggiorna di continuo ciò che si trova nel raggio del pennello durante il tratto. Un tratto veloce lascia indietro la superficie, mentre un tratto lento trattiene il materiale, creando forme più lunghe. È la modalità predefinita dello strumento `Trascina`. Con la `Topologia dinamica` puoi usarla per creare estrusioni a forma di serpente (con lo strumento `Sposta`, porta per questo l'intensità al 100%).
 ![](/videos/stroke_drag.mp4) 
 
 
@@ -86,11 +86,21 @@ Seleziona ciò che si trova nel raggio del pennello all'inizio del tratto e mant
 ![](/videos/stroke_grab.mp4) 
 
 
-### ![](/icons/radius.webp) Blocco + raggio (trascinamento) {#lock-radius-drag}
-Il raggio scelto viene ignorato e si imposta dinamicamente in base a quanto trascini il tratto lontano dal punto di partenza: piccola distanza = raggio piccolo, distanza maggiore = raggio più grande. Usa il cursore dell'intensità per controllare la forma del decadimento. Utile per abbozzare forme organiche e gommose.
+### ![](/icons/radius.webp) Raggio ancorato (trascinamento) {#lock-radius-drag}
+Il raggio scelto viene ignorato e si imposta dinamicamente in base a quanto trascini il tratto lontano dal punto di partenza: piccola distanza = raggio piccolo, distanza maggiore = raggio più grande. Utile per abbozzare forme organiche e gommose.
 ![](/videos/stroke_lockradius_drag.mp4) 
 
 Alcuni altri strumenti elencano qui i propri tipi di tratto, per esempio `Rilassa`, `Leviga` e `Sfumino` per gli strumenti di levigatura, o forme come `Lazo` e `Curva` per gli strumenti basati su una selezione. Sono descritti con ciascuno [strumento](tools.md).
+
+### ![](/icons/cog.webp) Barra laterale {#side-bar}
+
+Il pulsante a ingranaggio del titolo `Tratto` imposta come la barra laterale sinistra mostra i tratti dello strumento corrente, per gli strumenti che ne hanno più di uno:
+
+* `Nascosta` - Nessun pulsante per il tratto. Scegli il tratto da questo menu.
+* `Un pulsante` - Un solo pulsante apre l'elenco dei tratti.
+* `Tutti i tratti` - Un pulsante per ogni tratto. Raggio e intensità si spostano nel popup di ciascun tratto.
+
+Ogni strumento mantiene la propria scelta. `Applica a tutti gli strumenti` usa ovunque la disposizione dello strumento corrente, e il popup elenca anche gli altri strumenti, così puoi impostarli senza cambiare strumento.
 
 
 ### Regola l'intensità della spaziatura {#adjust-spacing-intensity}
@@ -198,7 +208,7 @@ Attivando `Ridimensionamento Y` puoi allungare l'alfa in verticale. Il primo cur
 
 La texture alfa ruota per seguire la direzione del tratto. Puoi aggiungere uno scostamento di rotazione e, se l'icona del lucchetto è attiva, la texture resta bloccata su questa rotazione rispetto allo schermo.
 
-Il pulsante a forma di penna accanto fa ruotare l'alfa quando ruoti lo stilo su se stesso (barrel roll), con i tratti `Blocco + raggio` e `Blocco + intensità` e la rotazione sbloccata. Funziona solo con gli stili che lo supportano.
+Il pulsante a forma di penna accanto fa ruotare l'alfa quando ruoti lo stilo su se stesso (barrel roll), con i tratti `Raggio ancorato` e `Intensità ancorata` e la rotazione sbloccata. Funziona solo con gli stili che lo supportano.
 
 ### Tiling {#tiling}
 ![](/images/stroke_tiling.webp) 
@@ -249,14 +259,22 @@ Con questa opzione puoi disegnare le tue curve di decadimento. L'editor funziona
 ### ![](/icons/curve_bevel.webp) Smusso {#bevel}
 I punti sono uniti da linee rette, con angoli arrotondati la cui dimensione dipende dalla nitidezza di ciascun punto. Comodo per pennelli con la cima piatta e un bordo smussato pulito.
 
+### ![](/icons/curve_bezier.webp) Bézier {#bezier}
+Ogni punto ha delle maniglie da trascinare per dare forma alla curva su entrambi i lati, come lo strumento penna di un'app di disegno vettoriale. Richiede un po' più di lavoro degli altri tipi, ma ti dà il pieno controllo.
+
 L'editor della curva ha 3 pulsanti:
 
 | Elemento | Icona                       | Descrizione                                  |
 | :------: | :-------------------------: | :------------------------------------------: |
-| Ingrandisci | ![](/icons/maximize.webp) | Espande l'editor della curva                |
+| Espandi  | ![](/icons/maximize.webp)  | Espande l'editor della curva                 |
 | Ripristina | ![](/icons/reset.webp)   | Riporta la curva allo stato predefinito      |
 | Simmetria | ![](/icons/symmetric.webp) | Mostra la curva come una "punta di pennello" simmetrica |
 
+### Spostamento {#shift}
+Spinge il decadimento verso il centro o verso il bordo del pennello, senza toccare i punti della curva. È un modo rapido per rendere più stretta o più larga la punta del pennello.
+
+### ![](/icons/falloff_dome.webp) Cupola {#dome}
+Il pulsante accanto al cursore `Spostamento` arrotonda la cima del decadimento in una cupola, invece di una punta.
 
 ### Influenza {#influence}
 
@@ -316,14 +334,14 @@ Allo 0%, viene considerato solo il vertice o il triangolo più vicino. Questi va
 ### Filtro normale area {#keep-sharp-edges}
 Esclude i punti le cui normali si discostano troppo dalla normale della superficie.
 
-Cambia il modo in cui viene calcolato il piano dell'area (Campionamento area), quindi è utile soprattutto per gli strumenti argilla o basati sull'appiattimento, o se vuoi colorare una superficie quasi piatta senza sbordare.
+Cambia il modo in cui viene calcolato il piano dell'area (Campionamento area), quindi è utile soprattutto per gli strumenti argilla o basati sull'appiattimento.
 
 Gli angoli `Min` e `Max` controllano la sfumatura tra i punti esclusi e quelli pienamente interessati, come mostra il piccolo disco colorato accanto.
 
-![](/videos/filter_keep_sharp_edges.mp4)
-
 ### Filtro normale falloff {#falloff-normal-filter}
-Come il [Filtro normale area](#keep-sharp-edges), esclude i punti le cui normali si discostano troppo dalla normale della superficie, ma agisce sul decadimento del pennello invece che sul calcolo del piano. È utile per dipingere solchi o rilievi.
+Come il [Filtro normale area](#keep-sharp-edges), esclude i punti le cui normali si discostano troppo dalla normale della superficie, ma agisce sul decadimento del pennello invece che sul calcolo del piano. È quello da usare per dipingere: il colore resta su un solo lato di uno spigolo vivo invece di sbordare, e aiuta a dipingere solchi o rilievi. `Min` e `Max` funzionano allo stesso modo.
+
+![](/videos/filter_keep_sharp_edges.mp4)
 
 
 ### Filtro profondità {#depth-masking}
@@ -336,12 +354,12 @@ Puoi usarlo per dipingere solo sulle zone in rilievo, o solo nelle cavità.
 Il grafico rappresenta una sezione della superficie: la linea orizzontale è la superficie, e il cerchio rappresenta il raggio di decadimento della pittura sopra e sotto la superficie. `Compensazione altezza` è una percentuale sopra o sotto la superficie da cui parte il calcolo della maschera. Con `Attenuazione della profondità` attiva, `Area superiore` e `Area inferiore` ti permettono di ridimensionare il decadimento sopra e sotto il punto di partenza.
 
 #### Esempio: dipingere nelle cavità {#example-paint-in-cavities}
-Per dipingere solo nelle cavità, imposta la compensazione dell'altezza a -100% e regola il cursore dell'area superiore in modo che si stacchi dalla linea orizzontale. Così il primo tocco imposta la profondità "zero", e solo le zone più profonde vengono interessate.
+Per dipingere solo nelle cavità, lascia la compensazione dell'altezza allo 0%, attiva `Attenuazione della profondità` e abbassa `Area superiore` a circa il 10%, così viene dipinto solo ciò che sta sotto la superficie. Imposta [Campionamento area](#area-sampling) al 100%: il piano poggia allora sulla parte alta della superficie, invece di scendere in ogni solco.
 
 ![](/videos/stroke_depth_cavity.mp4)
 
 #### Esempio: dipingere sui rilievi {#example-paint-on-bumps}
-Per dipingere solo nelle zone alte, imposta la compensazione dell'altezza a +90%, così la parte bassa del cerchio interseca di poco la linea orizzontale. Quando tocchi la cima di una zona "alta", ne imposti la profondità: tutto ciò che è a quella profondità, un po' più in basso o più in alto viene dipinto. Le cavità profonde vengono saltate.
+Per dipingere solo nelle zone alte, imposta la compensazione dell'altezza a circa +50%, con `Attenuazione della profondità` disattivata e [Campionamento area](#area-sampling) al 100%. Il piano segue la superficie nel suo insieme, quindi tutto ciò che si trova alla sua altezza o più in alto viene dipinto, e le cavità profonde vengono saltate.
 ![](/videos/stroke_depth_bump.mp4)
 
 
@@ -358,7 +376,7 @@ Di base `Usa le impostazioni globali` è attivo, quindi tutti i pennelli condivi
 
 Questa curva controlla come la pressione agisce sul raggio del pennello. Di base la relazione è lineare, quindi se il tuo stilo ha una risposta regolare, anche la variazione del raggio sarà regolare. Detto questo, molti stili hanno una risposta non lineare, che puoi compensare con questa curva. Per esempio, se il raggio non sembra raggiungere il suo massimo alle pressioni alte, usa un preset come 'out-pow3', con una curvatura rivolta verso l'alto, per aumentare il raggio prima.
 
-Questa finestra è simile alla curva di decadimento: puoi usare un preset toccando la finestra della curva, oppure disegnare le tue curve con le modalità `Catmull-Rom`, `B-spline` e `Smusso`.
+Questa finestra è simile alla curva di decadimento: puoi usare un preset toccando la finestra della curva, oppure disegnare le tue curve con le modalità `Catmull-Rom`, `B-spline`, `Smusso` e `Bézier`.
 
 Se vuoi un raggio costante, disattiva questa sezione.
 

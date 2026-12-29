@@ -27,7 +27,7 @@ Menu Topologia ma kilka kart, ułożonych w dwóch rzędach:
 | [Uprość](#decimation)                 | ![](/icons/decimate.webp)      | Zmniejsza liczbę ścian, zachowując kształt                    |
 | [Przebudowa na czworokąty](#quad-remesh) | ![](/icons/quad.webp)       | Odbudowuje obiekt z czystym układem czworokątów                 |
 | [Rozwijanie UV](#uv-unwrap)           | ![](/icons/uv.webp)         | Tworzy UV do teksturowania                                       |
-| [Zastosuj](#bake)                     | ![](/icons/bake.webp)       | Wypala detale i malowanie do tekstur, wierzchołków lub stempli VDM |
+| [Wypal](#bake)                     | ![](/icons/bake.webp)       | Wypala detale i malowanie do tekstur, wierzchołków lub stempli VDM |
 
 
 ## Statystyki wielokątów {#polygon-stats}
@@ -39,7 +39,7 @@ U góry każdej karty widać liczbę wielokątów zaznaczonego obiektu, a gdy w 
 Stuknij tę sekcję, aby zobaczyć listę wszystkich obiektów sceny z ich dokładnymi liczbami, w tym liczbą grup powierzchni.
 
 ## ![](/icons/cog.webp) Menu z kołem zębatym {#gear-menu}
-Niektóre sekcje, na przykład te w kartach [Przebudowa na czworokąty](#quad-remesh) i [Zastosuj](#bake), mają dodatkowe opcje. Otwierasz je ikoną koła zębatego obok tytułu sekcji.
+Niektóre sekcje, na przykład te w kartach [Przebudowa na czworokąty](#quad-remesh) i [Wypal](#bake), mają dodatkowe opcje. Otwierasz je ikoną koła zębatego obok tytułu sekcji.
 
 ## ![](/icons/multires.webp) Wielokrotna rozdzielczość {#multiresolution}
 
@@ -148,9 +148,9 @@ Tworzy niższe poziomy wielokrotnej rozdzielczości dla remeshu wokselowego. Je�
 
 Przy wysokich rozdzielczościach działa też szybciej i zużywa mniej pamięci. Ale przy niskiej rozdzielczości i wielu poziomach stracisz detale.
 
-::: tip Wskazówka: wielokrotna rozdzielczość i stabilne wygładzanie
+::: tip Wskazówka: wielokrotna rozdzielczość i równomierne wygładzanie
 
-Ta opcja czasem tworzy w geometrii „pętle”, które trudno wygładzić i które dają małe pryszcze. Jeśli tak się stanie, włącz „Stabilne wygładzanie” w opcjach narzędzia Gładkie. 
+Ta opcja czasem tworzy w geometrii „pętle”, które trudno wygładzić i które dają małe pryszcze. Jeśli tak się stanie, włącz `Równomierne wygładzanie` w opcjach narzędzia [Gładkie](tools.md#smooth). 
 
 :::
 
@@ -514,10 +514,10 @@ BFF może tworzyć nakładające się UV, jeśli siatka ma uchwyty (jak otwór w
 ### ![](/icons/preview.webp) Pokaż UV po rozpakowaniu {#show-uv-after-unwrap}
 Po rozwinięciu otwiera widok inspekcji UV, żebyś od razu mógł sprawdzić wynik.
 
-### ![](/icons/bake.webp) Zastosuj: Tekstura → Tekstura {#unwrap-bake-texture}
+### ![](/icons/bake.webp) Wypal: Tekstura → Tekstura {#unwrap-bake-texture}
 Dostępne tylko wtedy, gdy materiał obiektu ma tekstury. Gdy ponownie rozwiniesz UV, tekstury zostaną przeniesione na nowe UV, więc nadal będą pasować. Rozdzielczość domyślnie ma wartość `Auto`, czyli odpowiada największej teksturze, ale możesz ją ustawić samodzielnie.
 
-## ![](/icons/bake.webp) Zastosuj {#bake}
+## ![](/icons/bake.webp) Wypal {#bake}
 Ta karta przenosi (wypala) detale i malowanie między obiektami oraz między wierzchołkami a teksturami.
 
 `Od wysokiej rozdzielczości` używa innych obiektów jako źródła; liczba w nawiasie mówi, ilu. Nomad wybiera je tak:
@@ -526,7 +526,7 @@ Ta karta przenosi (wypala) detale i malowanie między obiektami oraz między wie
 - jeśli zaznaczony jest tylko jeden obiekt, Nomad używa zamiast tego wszystkich widocznych obiektów
 - jeśli wszystkie inne obiekty są ukryte (na przykład przez Solo), używana jest cała scena
 
-### ![](/icons/bake.webp) Zastosuj → Tekstura {#bake-texture}
+### ![](/icons/bake.webp) Wypal → Tekstura {#bake-texture}
 ![](/images/topology_bake_menu.webp)
 
 Wypalanie tekstur tworzy tekstury, rzutując inne widoczne obiekty sceny na UV zaznaczonego obiektu. Obiekt musi mieć UV.
@@ -593,7 +593,7 @@ Można to traktować jako odwrotność wypalania: wypalanie przenosi właściwo�
  z powrotem do wierzchołków.
 
 ::: tip
-Przy `Zastosuj → Tekstura` i `Rzutowanie → Wierzchołek` brane są pod uwagę zarówno kolory wierzchołków, jak i tekstury materiału.
+Przy `Wypal → Tekstura` i `Rzutowanie → Wierzchołek` brane są pod uwagę zarówno kolory wierzchołków, jak i tekstury materiału.
 :::
 
 #### Od samego siebie {#vertex-from-itself}
@@ -607,7 +607,7 @@ Nomad nie pozwala bezpośrednio malować i edytować tekstur, ale bardzo podobny
 1. Podziel go na tyle, by dało się po nim malować
 1. Użyj `Rzutowanie → Wierzchołek` w trybie `Od samego siebie`: tekstura zamienia się w wartości wierzchołków
 1. Maluj, wygładzaj, rozmazuj, stempluj, rób wszystkie potrzebne zmiany
-1. Użyj `Zastosuj → Tekstura` w trybie `Od samego siebie`. Zmiany wracają do tekstur.
+1. Użyj `Wypal → Tekstura` w trybie `Od samego siebie`. Zmiany wracają do tekstur.
 :::
 
 #### Od wysokiej rozdzielczości {#vertex-from-high-res}
@@ -648,7 +648,7 @@ Tylko dla `Mieszanka adaptacyjna`. Wyższe wartości przesuwają mieszankę w st
 ##### Przesunięcie promienia {#ray-vertex-offset}
 Określa, skąd na zaznaczonym obiekcie zaczynają się obliczenia. Niewielkie odsunięcie od powierzchni eliminuje niektóre artefakty. Jeśli obiekty źródłowe są bardzo daleko od wypalanego obiektu, może trzeba będzie je zwiększyć. Nie jest używane przez `Najbliższy`.
 
-### ![](/icons/bake.webp) Zastosuj → VDM {#bake-vdm}
+### ![](/icons/bake.webp) Wypal → VDM {#bake-vdm}
 Tworzy stempel VDM (wektorowej mapy przemieszczeń) z zaznaczonego obiektu i dodaje go do biblioteki VDM. Nomad zapyta o nazwę.
 
 Typowy przebieg pracy:
@@ -663,6 +663,6 @@ Nie używaj DynTopo na płaszczyźnie: psuje jej UV i stempel wychodzi zniekszta
 :::
 
 ## ![](/icons/dot.webp) Prymityw {#primitive}
-Parametry zaznaczonego prymitywu. Większość z nich jest też dostępna pod przyciskiem `…` na pasku narzędzi prymitywu w widoku.
+Parametry zaznaczonego prymitywu. Przycisk `…` na pasku narzędzi prymitywu w widoku otwiera krótszą wersję, z opcjami, których nie ma na pasku ani w uchwytach.
 
 ![](/images/topology_primitive_screenshot.webp)

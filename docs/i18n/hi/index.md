@@ -41,49 +41,14 @@
 
 ## समुदाय के संसाधन {#community-resources}
 
-<style>
-.video-grid {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-.video-grid iframe {
-  width: 100%;
-  aspect-ratio: 16/9;
-  border: 0;
-}
-</style>
+YouTube पर Nomad के ढेर सारे वीडियो ट्यूटोरियल हैं, यहाँ कुछ बढ़िया लिंक हैं:
 
-<div class="video-grid">
+* [Dave Reed](https://www.youtube.com/@drugfreedave) - [शुरुआती लोगों के लिए क्रैश कोर्स](https://www.youtube.com/watch?v=69m86ICy2Q4), [कवाई स्टाइल का कैरेक्टर](https://www.youtube.com/watch?v=Jm18bkWsAW0)
+* [Small Robot Studio](https://www.youtube.com/@SmallRobotStudio) - [शुरुआती लोगों के लिए Nomad](https://www.youtube.com/watch?v=J644wXoTiww), [सममिति और मिररिंग](https://www.youtube.com/watch?v=vw3qpp81rF0)
+* [Glen Southern (SouthernGFX)](https://www.youtube.com/@SouthernGFX) - [शुरुआती लोगों के लिए Nomad सीरीज़](https://www.youtube.com/watch?v=bEh0WxRoOmg), [आपके सवालों के जवाब](https://www.youtube.com/watch?v=0Mj_yietOKI)
+* [Nebenzu](https://www.youtube.com/@nebenzu) - [3d लेटरिंग कोर्स](https://www.youtube.com/playlist?list=PLCfNFqVeOd4H1nZ3siMScEb7OdJS5lycY), [तकनीकों का कोर्स](https://www.youtube.com/playlist?list=PLCfNFqVeOd4G8qlp5kvTAOKnPADt5OVnA)
+* [DM Art classes](https://www.youtube.com/@dmartclasses8831) - [शुरुआती गाइड, भाग 2: प्रिमिटिव, टोपोलॉजी, छायांकन](https://www.youtube.com/watch?v=5VO0ZqyopGo)
+* [Holger Schönischka (ProcreateFX)](https://www.youtube.com/@ProcreateFX/videos) - [टेक्सचर जोड़ें](https://www.youtube.com/watch?v=BPw16T6Ayck), और टिप्स और ट्रिक्स का एक बहुत बड़ा संग्रह
+* [Laurent Briere](https://www.youtube.com/@LaurentBRIERE) - [अल्फ़ा ब्रश और फ़ॉलऑफ़ कर्व](https://www.youtube.com/watch?v=LMom2pNzJXU)
 
-<div>
-<h3>Dave Reed</h3>
-<iframe src="https://www.youtube.com/embed/Jm18bkWsAW0?si=Hnt3tdsRf_doFdZq" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Glen Southern</h3>
-<iframe src="https://www.youtube.com/embed/0Mj_yietOKI?si=-XhtDM-oZcMRAfnJ" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>ProcreateFX</h3>
-<iframe src="https://www.youtube.com/embed/BPw16T6Ayck?si=q2WlYGp63OpukkuU" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Laurent Briere</h3>
-<iframe src="https://www.youtube.com/embed/LMom2pNzJXU?si=-ucaRBlF97D6cO24" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>Small Robot Studio</h3>
-<iframe src="https://www.youtube.com/embed/vw3qpp81rF0?si=xs0Thy6kEGvHVi3q" allowfullscreen></iframe>
-</div>
-
-<div>
-<h3>DM Art classes</h3>
-<iframe src="https://www.youtube.com/embed/5VO0ZqyopGo?si=rtOLMvjwjCfPsdb4" allowfullscreen></iframe>
-</div>
-
-</div>
+इन क्रिएटर्स के चैनल देखना फ़ायदेमंद है, वे अक्सर नए ट्यूटोरियल डालते हैं।

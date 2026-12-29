@@ -51,7 +51,7 @@ Menggunakan pengurang hingar pada imej sebaik sahaja semua bingkai dikumpulkan. 
 Mengklik imej di bawah tajuk `Pemprosesan Pasca` akan memaparkan koleksi pratetap pemprosesan pasca. Gunakan `Baru` untuk mencipta pratetap daripada tetapan semasa anda. Pratetap terbina dalam hanya boleh diklon: untuk mentakrifkan pratetap anda sendiri, pilih satu, klik `Klona`, dan buat perubahan. Apabila pratetap mempunyai perubahan yang belum disimpan, ia memaparkan `Perubahan belum disimpan!`; untuk menyimpan, klik imej pratetap, klik sekali lagi di dalam pelayar pratetap, dan pilih `Simpan`.
 
 ## Bar pintasan {#shortcut-bar}
-Apabila pemprosesan pasca didayakan, bar di bahagian bawah menu menyenaraikan setiap kesan (`SSR`, `SSGI`, `SSAO`, `DoF`, `Pemekaran`...). Ketuk salah satu untuk melompat ke bahagiannya. Kesan yang dimatikan dikelabukan, jadi bar ini juga merupakan ringkasan pantas tentang apa yang dilakukan oleh pratetap semasa.
+Apabila pemprosesan pasca didayakan, bar di bahagian bawah menu menyenaraikan setiap kesan (`SSR`, `SSGI`, `SSAO`, `DoF`, `Bloom`...). Ketuk salah satu untuk melompat ke bahagiannya. Kesan yang dimatikan dikelabukan, jadi bar ini juga merupakan ringkasan pantas tentang apa yang dilakukan oleh pratetap semasa.
 
 ## ![](/icons/postprocess_ssr.webp) Pantulan (SSR) {#reflection-ssr}
 Dengan pilihan ini, objek boleh memantulkan objek lain dalam adegan, selagi objek tersebut kelihatan pada skrin.
@@ -67,8 +67,8 @@ Pilihan ini memerlukan mod shading [Cerah (PBR)](shading.md#pbr).
 
 Pencahayaan global menyimulasikan cara cahaya melantun antara permukaan; contohnya, dinding merah akan memancarkan warna merah ke atas objek putih yang berdekatan. Ini boleh meningkatkan realisme pemaparan dengan sangat ketara apabila digunakan bersama oklusi ambien dan pantulan. Seperti pantulan, ia memerlukan mod shading [Cerah (PBR)](shading.md#pbr).
 
-`Kekuatan` - Keamatan pencahayaan global. 
-
+* `Kekuatan` - Keamatan pencahayaan global.
+* `Lantunan sisi belakang` - Membenarkan cahaya melantun dari bahagian belakang objek di latar hadapan. Matikannya jika warna dari sisi objek yang diterangi meresap menembusi bayangnya.
 
 
 | SSGI mati                  | SSGI hidup                |
@@ -112,15 +112,15 @@ Ketuk sahaja pada model anda untuk mengubah titik fokus.
 | ![](/images/dof_off.webp) | ![](/images/dof_near.webp) | ![](/images/dof_far.webp) |
 
 
-## ![](/icons/sun.webp) Pemekaran {#bloom}
-Pemekaran akan membuatkan kawasan terang dalam adegan anda bercahaya.
+## ![](/icons/sun.webp) Bloom {#bloom}
+Bloom akan membuatkan kawasan terang dalam adegan anda bercahaya.
 
 * `Keamatan` - kekuatan kesan.
 * `Radius` - Sebaran kesan.
 * `Ambang` - Seberapa terang piksel dalam adegan sebelum ia mula mekar. Pada 0 semuanya mekar; menetapkannya tinggi hanya membenarkan piksel paling terang untuk mekar.
-* `Tona` - warna yang boleh ditambah pada pemekaran untuk kesan kreatif.
+* `Tona` - warna yang boleh ditambah pada bloom untuk kesan kreatif.
 
-| Pemekaran mati               | Pemekaran dengan radius 0   | Pemekaran dengan radius 1   |
+| Bloom mati               | Bloom dengan radius 0   | Bloom dengan radius 1   |
 | :--------------------------: | :-------------------------: | :-------------------------: |
 | ![](/images/bloom_off.webp) | ![](/images/bloom_r0.webp) | ![](/images/bloom_r1.webp) |
 
@@ -215,7 +215,8 @@ Kesan penajaman yang serupa dengan yang terdapat dalam Photoshop atau aplikasi p
 Menyimulasikan seni piksel permainan retro. Kesan ini mengatasi [Resolusi Render](#resolution-multiplier).
 
 * `Peluncur` - saiz piksel
-* `Benarkan pensampelan bingkai` - jika anda mendapat banyak piksel hitam, cuba hidupkan pilihan ini. Tanpanya, kesan seni piksel mematikan [pensampelan bingkai](#max-frame-sampling).
+* `Tahap warna` - mengurangkan imej kepada beberapa langkah warna rata, seperti palet terhad pada konsol lama. Nilainya ialah bilangan langkah bagi setiap saluran merah, hijau dan biru. Gunakan kotak semaknya untuk menghidupkannya.
+* `Dithering` (_tahap warna sahaja_) - mencampurkan piksel berjiran dalam satu corak untuk menyembunyikan jalur antara 2 langkah warna. Pada 0%, langkah-langkah itu kekal rata.
 
 | Piksel mati                 | Piksel hidup               |
 | :-------------------------: | :------------------------: |

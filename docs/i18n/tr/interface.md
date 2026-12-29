@@ -4,7 +4,7 @@ Bu menü, Nomad'ın arayüzünü özelleştirmek için birçok seçenek içerir.
 
 ![](/images/interface_overview2.webp)
 
-Nomad oldukça derinlemesine özelleştirilebilir; bu menü 5 sekmeye ayrılmıştır: Arayüz, Kısayollar, Hareket, Atamalar, Ayıkla.
+Nomad oldukça derinlemesine özelleştirilebilir; bu menü 5 sekmeye ayrılmıştır: Arayüz, Kısayollar, Hareket, Atamalar, Hata ayıklama.
 
 ![](/images/interface_menu.webp)
 
@@ -134,7 +134,7 @@ Bir kısayolu alt çubuğa eklemek veya çıkarmak için ona dokunun. Şunlar va
 * `X-Ray` - Diğer tüm nesneleri geçici olarak yarı saydam yapar, yalnızca seçili nesne opak kalır. Varsayılan malzemeleri geri getirmek için tekrar basın.
 * `Voksel` - Mevcut nesneyi en son kullanılan voksel çözünürlüğüyle yeniden örgüler. Uzun dokunma veya yukarı kaydırma, bir çözünürlük kaydırıcısı ve keskin kenarlar düğmesi açar.
 * `Izgara` - Görünüm ızgarasını açıp kapatır. Uzun dokunma veya yukarı kaydırma, ızgaranın rengini ve opaklığını değiştirmenizi sağlar.
-* `Genel taslak` - Tel kafes katmanını açıp kapatır. Uzun dokunma veya yukarı kaydırma, tel kafesin rengini ve opaklığını değiştirmenizi sağlar.
+* `Tel kafes` - Tel kafes katmanını açıp kapatır. Uzun dokunma veya yukarı kaydırma, tel kafesin rengini ve opaklığını değiştirmenizi sağlar.
 * `Denetle` - ağınızın UV'ler, pişirilmiş dokular ve diğer özelliklerini Nomad'ın arka planına bindirilmiş olarak görmenizi sağlar.
 * `Yüz Grubu` - Yüz grubu katmanını açıp kapatır, daha fazla bilgi [Araçlar->Yüz Grubu](tools.md#facegroup) bölümünde
 
@@ -217,31 +217,29 @@ Bir darbenin sonunda imleci hareketsiz tutarak darbeyi düz bir çizgiye veya yu
 ### ![](/icons/stylus.webp) Ekstra giriş örnekleri kullanın {#use-extra-input-samples}
 Cihazın bildirdiği ek giriş örneklerini kullanır. Darbeleriniz tırtıklı çıkıyorsa veya basınç hatalı davranıyorsa kapatın. Bu seçenek iOS'ta gösterilmez.
 
-### ![](/icons/tool_mask.webp) Maske {#mask}
+### Arka Planda {#smooth}
+Hangi araçlara uygulanacağını seçin: `Pürüzsüzleştir`, `Maske`, `Gizle` ve `Yüz Grubu`. Aracın kısayolunu ya da düğmesini basılı tutun ve bir lasso çizmek için arka plandan sürükleyin. `Pürüzsüzleştir` onu [Seç](tools.md#select) aracıyla çizer.
 
-![](/images/interface_gesture_mask.webp)
+Kapalıyken, izin veriliyorsa sürükleme bir [yüzey dışı vuruş](#allow-air-stroke) başlatır, aksi halde kamerayı hareket ettirir. Her [tuş ataması](#context-menu) bu ayarı geçersiz kılabilir.
 
-`Tek dokunmalı` - Maske düğmesini basılı tutmanıza gerek kalmadan aşağıdaki tek dokunuşluk kısayolları etkinleştirir. Şu hareketleri kullanmanızı sağlar:
+### Tek dokunuş kısayolları {#mask}
+`Maske` ve `Gizle` kısayollarını, düğmelerini basılı tutmanıza gerek kalmadan tek dokunuşla kullanın.
+
+Maske aracıyla:
 * maskeyi tersine çevirmek için arka plana dokunun
 * maskeyi bulanıklaştırmak için maskelenmiş bir alana dokunun
 * maskeyi keskinleştirmek için maskelenmemiş bir alana dokunun
 
-#### Uzun basılı tut {#toggle-mask-selmask}
-![](/images/interface_gesture_togglemask.webp)
+#### ![](/icons/tool_hide.webp) Gizle {#hide}
+Gizle aracıyla:
+* gizli yüzleri tersine çevirmek için arka plana dokunun
+* dokunulan parçayı gizlemek için ağ örgüsüne dokunun
 
-Maske aracıyla uzun basmak, maske fırçası ile kement (SelMask) arasında geçiş yapar:
-* `Uzun basılı tut - Şekillendir` - Uzun basın, sonra sürüklemeye devam edin: darbe diğer modla çizilir ve darbe bitince önceki mod geri gelir.
-* `Uzun basılı tut - Değiştir` - İkisi arasında geçiş yapmak için uzun basın ve hareket ettirmeden bırakın.
+### Uzun bas + sürükle {#toggle-mask-selmask}
+Hangi araçlara uygulanacağını seçin: `Pürüzsüzleştir`, `Maske` ve `Gizle`. Uzun basın, sonra sürüklemeye devam edin: `Maske` ve `Gizle` fırça ile lasso arasında geçiş yapar, `Pürüzsüzleştir` ise [Seç](tools.md#select) aracına geçer. Darbe bitince önceki araç geri gelir.
 
-### ![](/icons/tool_smooth.webp) Pürüzsüzleştir {#smooth}
-`Uzun basılı tut - Lasso` - Pürüzsüzleştir aracıyla uzun basmak, seçim darbesi boyunca Seç aracına geçer.
-
-### ![](/icons/tool_hide.webp) Gizle {#hide}
-![](/images/interface_gesture_hide.webp)
-
-`Tek dokunmalı`, gizle aracıyla şu kısayolları etkinleştirir:
-* Bir yüz grubunu gizlemek için ona dokunun
-* Gizli poligonları tersine çevirmek için boş alana dokunun
+### Uzun bas + bırak {#long-press-release}
+Hangi araçlara uygulanacağını seçin: `Maske` ve `Gizle`. Fırça ile lasso arasında geçiş yapmak ve orada kalmak için uzun basın ve hareket ettirmeden bırakın.
 
 ### ![](/icons/finger3.webp) Üç parmak {#three-fingers}
 ![](/images/interface_gesture_threefingers.webp)
@@ -269,6 +267,8 @@ Mac'te `İki parmak`, izleme dörtgenindeki iki parmağın ne yapacağını seç
 * `Kapalı` - İki parmakla kaydırma, fare tekerleği gibi yakınlaştırır. Parmaklar tek tek okunmaz.
 * `Kaydır` - İki parmak görünümü kaydırır, birini kaldırmak yörüngede döndürür. Tablettekiyle aynıdır.
 * `Yörünge` - İki parmak görünümü yörüngede döndürür, birini kaldırmak kaydırır.
+
+`Eğri düzenleyici`, eğri ve şekil düzenleyicilerinde iki parmakla kaydırmanın ne yapacağını seçer: fare tekerleği gibi `Yakınlaştır` ya da `Kaydır`.
 
 ### Erişilebilirlik {#accessibility}
 
@@ -306,7 +306,7 @@ Her atamanın sonundaki ![](/icons/more.webp) simgesi bir bağlam menüsü açar
 
 ![](/images/interface_bindings_context.webp)
 
-* `Klonlama` - Atamayı klonlar; örneğin bir işleve ikinci bir kısayol vermek için.
+* `Klonla` - Atamayı klonlar; örneğin bir işleve ikinci bir kısayol vermek için.
 * `Sıfırla` - Atamayı sıfırlar
 * `Sil` - Atamayı siler. Yalnızca işlevin birden fazla ataması varsa mümkündür.
 
@@ -342,7 +342,7 @@ Atamalar menüsünün altında gelişmiş seçenekler için bir dişli menüsü 
 * `Doğrusal yuvarlanma` - Pivot etrafında hareket etmek yerine görünümü yatay, dikey veya çapraz bir sürüklemeyle yuvarlar.
 * `SpaceMouse` - 3Dconnexion SpaceMouse desteğini etkinleştirir. Bazı sistemlerde ek seçenekler belirir: neyi hareket ettireceği (`Nesne`, `Kamera`, `Birinci Kişi`, `Drone`), hareket etmeye başladığında pivotu imlecin altındaki yüzeye taşımak için `Ekseni otomatik güncelle` ve `Yatay Kayma`, `Yakınlaştırma` ve `Döndürme` hızları.
 * `Ölü bölgeler (drift)` - `Gamepad`, `Joystick` ve `Düğme` kumandaları için. Kumandaya dokunulmadığı hâlde kamera hareket ediyorsa bu değerleri artırın.
-* `Araç Yarıçapı` - Yarıçap atamasıyla sürüklemenin fırçayı nasıl yeniden boyutlandıracağı (`Daire`, `Ortalanmış` veya `dx`), ardından yarıçap atamalarının her basışta ne kadar ekleyeceği (piksel olarak) veya çarpacağı.
+* `Araç Yarıçapı` - Yarıçap atamasıyla sürüklemenin fırçayı nasıl yeniden boyutlandıracağı (`Daire`, `Merkez` veya `dx`), ardından yarıçap atamalarının her basışta ne kadar ekleyeceği (piksel olarak) veya çarpacağı.
 * `Araç yoğunluğu` - Yoğunluk atamalarının her basışta ne kadar ekleyeceği veya çarpacağı.
 * `Kamera - Hız` - Görünümü kaydıran ve döndüren atamaların `Yatay Kayma` ve `Döndürme` hızı.
 * `Atamaları sıfırla` - tüm atamaları varsayılanlarına döndürür.
@@ -358,7 +358,7 @@ Android'de klavye desteği biraz deneyseldir.
 ![](/images/shortcuts.webp)
 
 
-## ![](/icons/bug.webp) Ayıkla {#debug}
+## ![](/icons/bug.webp) Hata ayıklama {#debug}
 Bu menüde bazı deneysel ve hata ayıklama seçenekleri bulunur. Bu seçeneklerin çoğu varsayılan değerlerinde bırakılmalı ve yalnızca Nomad desteğiyle iletişime geçtikten sonra değiştirilmelidir. Üstteki simgeler her bölüme atlamanızı sağlar.
 
 ![](/images/interface_debug.webp)
@@ -380,13 +380,7 @@ Açıkken Nomad'ın saniyede kaç kare render edeceğini ayarlayabilirsiniz.
 Eskiden burada olan diğer arayüz seçenekleri artık [Arayüz](#interface) sekmesinde.
 
 ### ![](/icons/turntable.webp) Döner platform {#gif-turntable}
-Nomad animasyonlu bir gif döner platform videosu dışa aktarabilir. Gif biçiminin sınırlamaları nedeniyle kalitenin düşük olduğunu unutmayın. Ekran kaydı genellikle daha iyi bir yöntemdir.
-
-* `Süre` - döner platform animasyonunun saniye cinsinden uzunluğu
-* `Maks. kare örnekleme` - Nomad'ın yüksek kaliteli render efektlerinin çoğu, birkaç kareyi birleştirmekten gelir. Bu kaydırıcı kaç karenin birleştirileceğini belirler, onay kutusu ise bunu açıp kapatır.
-* `Dönüş merkezi` - kameranın etrafında döneceği nokta: `Mevcut olanı koru` mevcut pivotu korur, `(0, 0, 0)` dünyanın merkezini, `Sahne` sahnenin merkezini kullanır.
-* `Şeffaf arkaplan` - Gif'ler için şeffaflık seçeneğini kullanır. Gif'lerin yalnızca 1 bitlik şeffaflığı desteklediğini, bu yüzden kenarların çok tırtıklı olabileceğini unutmayın.
-* `Dışa Aktar (GIF)` - gif dışa aktarma işlemini başlatır.
+Döner platform dışa aktarımı, Dosyalar menüsünde kendi sekmesine taşındı; bkz. [Döner platform](files.md#turntable).
 
 ### ![](/icons/postprocess.webp) Süreç sonrası işlemler {#post-process}
 * `Filtreleme` - Hata ayıklama seçeneği
@@ -402,11 +396,21 @@ Nomad animasyonlu bir gif döner platform videosu dışa aktarabilir. Gif biçim
 * `nom: çoklu çözünürlüğü sıkıştır` - Çoklu çözünürlük kullanan projelerin ve Nomad dışa aktarımlarının boyutunu küçültür. Bu dosyalar Nomad'ın eski sürümleriyle açılamaz. Bu seçenek ileride kaldırılıp varsayılan olarak etkinleştirilebilir.
 * `Dörtgen köşegenini çevir (dokununca)` -  Hata ayıklama seçeneği
 
-### ![](/icons/bug.webp) Ayıkla {#dev}
-* `Kayıtları` - Bir kayıt penceresi açar
+### ![](/icons/bug.webp) Hata ayıklama {#dev}
+* `Kayıtlar` - Bir kayıt penceresi açar
 * `Olayları kaydet` - İşaretçi olaylarınızı (parmak, kalem, fare) kayıt penceresine yazar; giriş sorunlarını incelemek için.
 * `FPS` - görünüm istatistiklerine saniyedeki kare sayacı ekler.
+* `Bellek` - [Bellek](#memory) panelini açar.
 * `Uygulama değerlendirme penceresi` - Hata ayıklama seçeneği, iOS ve Android'de.
+
+### ![](/icons/ram.webp) Bellek {#memory}
+Cihazınızın belleğini neyin kullandığını gösteren bir panel: sahne, geçmiş, dokular, işleme... Nomad belleğin azaldığı konusunda uyardığında bakılacak iyi bir yerdir. Görünüm alanındaki bellek [istatistiklerine](settings.md#stats-memory-tap) dokunarak da açabilirsiniz.
+
+* `Zaman çizelgesi` - Belleğin zaman içinde nasıl değiştiği. Daha önceki bir ana bakmak için grafiğe dokunun.
+* `Döküm` - Daha büyük blokların daha çok bellek kullandığı bir bellek haritası. Ayrıntılarını görmek için imleci bir bloğun üzerine getirin.
+* `Duraklat` - Daha yakından bakmak için güncellemeleri durdurur.
+* `Ayrıntıları istatistiklerde göster` - Kategorileri görünüm alanındaki [istatistiklerde](settings.md#stats-memory) de gösterir.
+* `FPS göster` - Saniyedeki kare sayısını gösterir.
 
 ### ![](/icons/image.webp) Özel simgeler {#custom-icons}
 Nomad'ın simgelerini kendi png dosyalarınızla değiştirin.

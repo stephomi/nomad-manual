@@ -239,7 +239,7 @@ Målningsfärgen multipliceras med matcap-bilden, vilket betyder att om du har e
 
 Många föredrar det här läget när de skulpterar, eftersom det låter dem fokusera på själva formen och geometrin.
 
-Om du trycker på sfären öppnas en bildbläddrare. Du kan också lägga till din egen matcap: i stort sett vilket foto, vilken rendering eller till och med målning av en sfär som helst kan användas, så länge den är tätt beskuren till en kvadrat. Det finns många matcap-bibliotek på nätet, ett användbart är [nidorx matcap-bibliotek](https://github.com/nidorx/matcaps).
+Om du trycker på sfären öppnas en bildbläddrare. Du kan också lägga till din egen matcap: i stort sett vilket foto, vilken rendering eller till och med målning av en sfär som helst kan användas, så länge den är tätt beskuren till en kvadrat. ZBrush-material (.zmt) fungerar också. Det finns många matcap-bibliotek på nätet, ett användbart är [nidorx matcap-bibliotek](https://github.com/nidorx/matcaps).
 
 ### Använd global MatCap {#matcap-global}
 

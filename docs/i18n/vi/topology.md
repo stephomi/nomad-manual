@@ -148,9 +148,9 @@ Tạo các cấp đa phân giải thấp hơn cho kết quả remesh voxel. Nế
 
 Ở độ phân giải cao, nó còn chạy nhanh hơn và tốn ít bộ nhớ hơn. Nhưng với độ phân giải thấp và nhiều cấp, bạn sẽ mất chi tiết.
 
-::: tip Mẹo: Tạo dựng đa độ phân giải và làm mịn ổn định
+::: tip Mẹo: Tạo dựng đa độ phân giải và làm mịn đồng nhất
 
-Tùy chọn này đôi khi tạo ra các "vòng" trong hình khối, khó làm mịn và gây ra những nốt sần nhỏ. Nếu gặp trường hợp này, hãy bật 'Làm mịn ổn định' trong tùy chọn của công cụ Làm mịn.
+Tùy chọn này đôi khi tạo ra các "vòng" trong hình khối, khó làm mịn và gây ra những nốt sần nhỏ. Nếu gặp trường hợp này, hãy bật `Làm mịn đồng nhất` trong tùy chọn của công cụ [Làm mịn](tools.md#smooth).
 
 :::
 
@@ -663,6 +663,6 @@ Tránh dùng DynTopo trên mặt phẳng, nó làm hỏng UV và dấu sẽ bị
 :::
 
 ## ![](/icons/dot.webp) Hình cơ bản {#primitive}
-Thông số của hình cơ bản đang chọn. Phần lớn chúng cũng có trong nút `…` trên thanh công cụ của hình cơ bản trong khung nhìn.
+Thông số của hình cơ bản đang chọn. Nút `…` trên thanh công cụ của hình cơ bản trong khung nhìn mở một phiên bản ngắn hơn, với những tùy chọn mà thanh công cụ và các tay cầm không có.
 
 ![](/images/topology_primitive_screenshot.webp)

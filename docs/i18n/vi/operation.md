@@ -24,14 +24,18 @@ Các nút ở trên cùng giới hạn nơi các thao tác được áp dụng:
 
 ## Làm mịn {#smoothing}
 
-* `Bảo toàn thể tích` - Làm mịn mà không làm bề mặt co lại. Nút bánh răng chứa các lượng `Thu nhỏ` và `Bơm phồng` được dùng cho nó.
-* `Bảo vệ đường viền` - Các đỉnh nằm trên biên của lưới (mép của một lỗ) được giữ yên.
-* `Làm mịn ổn định` - Cố gắng làm cho việc làm mịn không phụ thuộc vào tô pô. Nó hoạt động tốt nhất khi mật độ đa giác thay đổi nhiều.
+Các nút ở trên cùng thay đổi cách hoạt động của những thanh trượt bên dưới:
+
+* `Giữ đường viền` - Các đỉnh nằm trên biên của lưới (mép của một lỗ) được giữ yên.
+* `Biên sắc nét` - Đường biên giữa các [nhóm mặt](tools.md#facegroup) chỉ trượt dọc theo chính nó, nên mỗi nhóm giữ được đường viền của mình.
+* `Đồng nhất` - Điều chỉnh mức làm mịn theo kích thước đa giác tại chỗ, nên các vùng thưa không được làm mịn nhanh hơn các vùng dày. Hãy dùng nó khi mật độ đa giác thay đổi nhiều.
+* `Giữ góc` - Khi bật `Biên sắc nét`, các đường biên được giữ cố định ở những chỗ chúng gấp khúc lớn hơn góc này, nhờ vậy các góc vẫn sắc nét trong khi các cạnh được làm mịn. Dùng ô đánh dấu của nó để bật.
+
+Sau đó kéo một thanh trượt:
+
 * `Làm mịn` - Làm mịn bề mặt. Kéo sang trái để `Làm sắc` thay vào đó.
-* ![](/icons/group.webp) `Làm mịn` - Làm mịn đường biên giữa các [nhóm mặt](tools.md#facegroup), làm thẳng những đường viền nhóm bị răng cưa. Kéo sang trái để làm sắc chúng.
+* `Giữ thể tích` - Làm mịn mà không làm bề mặt co lại. Kéo sang trái để `Làm sắc` thay vào đó.
 * `Thư giãn` - Làm các đa giác đều đặn hơn, giữ nguyên hình dạng.
-* ![](/icons/group.webp) `Thư giãn` - Thư giãn các đa giác dọc theo đường biên của nhóm mặt.
-* `Giữ góc` - Với `Làm mịn` và `Thư giãn` theo nhóm mặt, các đường biên được giữ cố định ở những chỗ chúng gấp khúc lớn hơn góc này, nhờ vậy các góc vẫn sắc nét trong khi các cạnh được làm mịn. Dùng ô đánh dấu của nó để bật.
 
 ## Đánh bóng {#polish}
 
@@ -39,7 +43,9 @@ Làm phẳng bề mặt thành các mặt vát gọn gàng, giống công cụ [
 
 ## Bơm phồng {#inflate}
 
-Đẩy bề mặt ra ngoài theo pháp tuyến, hoặc vào trong khi bạn kéo sang trái. `Pháp tuyến (Thư giãn)` đồng thời thư giãn các đa giác để chúng không bị kéo giãn; dùng ô đánh dấu của nó để tắt.
+* `Bơm phồng` - Đẩy bề mặt ra ngoài theo pháp tuyến, hoặc vào trong khi bạn kéo sang trái.
+* `Bóng bay` - Bơm phồng tròn trịa và mềm mại hơn, như thể bạn thổi hơi vào đối tượng. Kéo sang trái để thu nhỏ nó: những phần mảnh như cánh tay co lại chậm hơn các khối lớn, nên chúng tồn tại lâu hơn. Nó cần bật `Pháp tuyến (Thư giãn)`.
+* `Pháp tuyến (Thư giãn)` - Làm mịn hướng di chuyển của bề mặt, để các chi tiết nhỏ không bung ra tứ phía. Tăng lên để có kết quả đều hơn, hoặc dùng ô đánh dấu của nó để tắt.
 
 ## Chỉnh màu {#color-adjustments}
 

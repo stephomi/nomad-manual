@@ -217,31 +217,29 @@ Halten Sie den Zeiger am Ende eines Strichs still, damit der Strich zu einer ger
 ### ![](/icons/stylus.webp) Zusätzliche Eingabe-Samples verwenden {#use-extra-input-samples}
 Verwendet die zusätzlichen Eingabewerte, die das Gerät meldet. Deaktivieren Sie die Option, wenn Ihre Striche zackig sind oder der Druck nicht richtig funktioniert. Unter iOS wird diese Option nicht angezeigt.
 
-### ![](/icons/tool_mask.webp) Maske {#mask}
+### Auf Hintergrund {#smooth}
+Wählen Sie die Werkzeuge aus, für die das gilt: `Glätten`, `Maske`, `Ausblenden` und `Face-Gruppe`. Halten Sie den Shortcut oder die Schaltfläche des Werkzeugs gedrückt und ziehen Sie vom Hintergrund aus, um ein Lasso zu zeichnen. `Glätten` zeichnet es mit dem Werkzeug [Auswählen](tools.md#select).
 
-![](/images/interface_gesture_mask.webp)
+Ist die Option aus, beginnt das Ziehen einen [Strich außerhalb des Meshes](#allow-air-stroke), sofern das erlaubt ist, andernfalls bewegt es die Kamera. Jede [Tastenbelegung](#context-menu) kann diese Einstellung überschreiben.
 
-`Shortcuts mit einem Tippen` - Aktiviert die folgenden Shortcuts mit einem einzigen Tippen, ohne dass Sie die Masken-Schaltfläche gedrückt halten müssen. Damit sind diese Gesten möglich:
+### Shortcuts mit einem Tippen {#mask}
+Nutzen Sie die Shortcuts von `Maske` und `Ausblenden` mit einem einzigen Tippen, ohne ihre Schaltfläche gedrückt halten zu müssen.
+
+Mit dem Werkzeug Maske:
 * auf den Hintergrund tippen, um die Maske umzukehren
 * auf einen maskierten Bereich tippen, um die Maske weichzuzeichnen
 * auf einen nicht maskierten Bereich tippen, um die Maske zu schärfen
 
-#### Lange drücken {#toggle-mask-selmask}
-![](/images/interface_gesture_togglemask.webp)
+#### ![](/icons/tool_hide.webp) Ausblenden {#hide}
+Mit dem Werkzeug Ausblenden:
+* auf den Hintergrund tippen, um die ausgeblendeten Flächen umzukehren
+* auf das Mesh tippen, um den angetippten Teil auszublenden
 
-Lange drücken mit dem Werkzeug Maske wechselt zwischen dem Maskenpinsel und dem Lasso (SelMask):
-* `Lange drücken - Bearbeiten` - Lange drücken und dann weiterziehen: Der Strich wird im anderen Modus gezeichnet, und am Ende des Strichs kehrt der vorherige Modus zurück.
-* `Lange drücken - Umschalten` - Lange drücken und loslassen, ohne sich zu bewegen, um zwischen beiden zu wechseln.
+### Lange drücken + ziehen {#toggle-mask-selmask}
+Wählen Sie die Werkzeuge aus, für die das gilt: `Glätten`, `Maske` und `Ausblenden`. Lange drücken und dann weiterziehen: `Maske` und `Ausblenden` wechseln zwischen dem Pinsel und dem Lasso, `Glätten` wechselt zum Werkzeug [Auswählen](tools.md#select). Am Ende des Strichs kehrt das vorherige zurück.
 
-### ![](/icons/tool_smooth.webp) Glätten {#smooth}
-`Lange drücken - Lasso` - Lange drücken mit dem Werkzeug Glätten wechselt für die Dauer des Auswahlstrichs zum Werkzeug Auswählen.
-
-### ![](/icons/tool_hide.webp) Ausblenden {#hide}
-![](/images/interface_gesture_hide.webp)
-
-`Shortcuts mit einem Tippen` aktiviert diese Shortcuts für das Werkzeug Ausblenden:
-* Tippen Sie auf eine Face-Gruppe, um sie auszublenden
-* Tippen Sie in einen leeren Bereich, um die ausgeblendeten Polygone umzukehren
+### Lange drücken + loslassen {#long-press-release}
+Wählen Sie die Werkzeuge aus, für die das gilt: `Maske` und `Ausblenden`. Lange drücken und loslassen, ohne sich zu bewegen, wechselt dauerhaft zwischen dem Pinsel und dem Lasso.
 
 ### ![](/icons/finger3.webp) Drei Finger {#three-fingers}
 ![](/images/interface_gesture_threefingers.webp)
@@ -269,6 +267,8 @@ Auf einem Mac legt `Zwei Finger` fest, was zwei Finger auf dem Touchpad tun. Auf
 * `Aus` - Scrollen mit zwei Fingern zoomt, wie das Mausrad. Die Finger werden nicht einzeln erfasst.
 * `Schwenken` - Zwei Finger schwenken die Ansicht, und wenn Sie einen davon anheben, kreist sie. Wie auf einem Tablet.
 * `Orbit` - Zwei Finger kreisen um die Ansicht, und wenn Sie einen davon anheben, schwenkt sie.
+
+`Kurveneditor` legt fest, was das Scrollen mit zwei Fingern im Kurven- und im Formeditor bewirkt: `Zoomen` wie das Mausrad oder `Schwenken`.
 
 ### Barrierefreiheit {#accessibility}
 
@@ -342,7 +342,7 @@ Unten im Menü Tastenbelegung befindet sich ein Zahnradmenü mit erweiterten Opt
 * `Lineares Rollen` - Rollt die Ansicht durch waagerechtes, senkrechtes oder diagonales Ziehen, statt um den Drehpunkt herum zu bewegen.
 * `SpaceMouse` - Aktiviert die Unterstützung für die SpaceMouse von 3Dconnexion. Auf manchen Systemen erscheinen weitere Optionen: was sie bewegt (`Objekt`, `Kamera`, `Erste Person`, `Drohne`), `Drehpunkt automatisch aktualisieren`, um den Drehpunkt auf die Oberfläche unter dem Cursor zu setzen, wenn die Bewegung beginnt, sowie ihre Geschwindigkeiten für `Schwenken (Pan)`, `Zoomen` und `Rotation`.
 * `Totzonen (Drift)` - Für die Controller `Gamepad`, `Joystick` und `Taste`. Erhöhen Sie diese Werte, wenn sich die Kamera bewegt, obwohl Sie den Controller nicht berühren.
-* `Werkzeugradius` - Wie Ziehen mit der Radius-Belegung die Pinselgröße ändert (`Kreis`, `Zentriert` oder `dx`), und dann, wie viel die Radius-Belegungen bei jedem Drücken hinzufügen (in Pixeln) oder multiplizieren.
+* `Werkzeugradius` - Wie Ziehen mit der Radius-Belegung die Pinselgröße ändert (`Kreis`, `Mitte` oder `dx`), und dann, wie viel die Radius-Belegungen bei jedem Drücken hinzufügen (in Pixeln) oder multiplizieren.
 * `Werkzeugintensität` - Wie viel die Intensitäts-Belegungen bei jedem Drücken hinzufügen oder multiplizieren.
 * `Kamera - Geschwindigkeit` - Die Geschwindigkeit für `Schwenken (Pan)` und `Rotation` der Belegungen, die die Ansicht schwenken und drehen.
 * `Tastenbelegung zurücksetzen` - setzt alle Belegungen auf ihre Standardwerte zurück.
@@ -380,13 +380,7 @@ Ist sie aktiviert, können Sie die Bildrate festlegen, mit der Nomad rendert.
 Die anderen Optionen zur Oberfläche, die früher hier waren, befinden sich jetzt im Tab [Oberfläche](#interface).
 
 ### ![](/icons/turntable.webp) Drehscheibe {#gif-turntable}
-Nomad kann eine animierte GIF-Drehscheibe exportieren. Wegen der Grenzen des GIF-Formats ist die Qualität allerdings gering. Eine Bildschirmaufnahme ist meist die bessere Methode.
-
-* `Dauer` - wie lange die Drehscheibe in Sekunden dauert
-* `Max. Frame Sampling` - Viele der hochwertigen Rendereffekte von Nomad entstehen durch das Kombinieren mehrerer Frames. Dieser Regler legt fest, wie viele Frames kombiniert werden, und sein Kontrollkästchen schaltet das ein oder aus.
-* `Rotationszentrum` - worum sich die Kamera dreht: `Aktuelle beibehalten` behält den aktuellen Drehpunkt, `(0, 0, 0)` verwendet den Mittelpunkt der Welt, `Szene` den Mittelpunkt der Szene.
-* `Transparenter Hintergrund` - Verwendet die Transparenzoption für GIFs. GIFs unterstützen nur 1-Bit-Transparenz, die Kanten können also stark gezackt sein.
-* `Exportieren (GIF)` - startet den GIF-Export.
+Der Drehscheiben-Export hat jetzt einen eigenen Tab im Menü Dateien, siehe [Drehscheibe](files.md#turntable).
 
 ### ![](/icons/postprocess.webp) Nachbearbeitung {#post-process}
 * `Filterung` - Debug-Option
@@ -406,7 +400,17 @@ Nomad kann eine animierte GIF-Drehscheibe exportieren. Wegen der Grenzen des GIF
 * `Logs` - Öffnet ein Log-Fenster
 * `Log events` - Schreibt Ihre Zeigerereignisse (Finger, Stift, Maus) in das Log-Fenster, um Probleme mit der Eingabe zu untersuchen.
 * `FPS` - fügt den Statistiken im Viewport einen Bildraten-Zähler hinzu.
+* `Speicher` - öffnet das Panel [Speicher](#memory).
 * `App-Bewertungsfenster` - Debug-Option, unter iOS und Android.
+
+### ![](/icons/ram.webp) Speicher {#memory}
+Ein Panel, das zeigt, was den Speicher Ihres Geräts belegt: die Szene, der Verlauf, die Texturen, das Rendern... Hier sollten Sie nachsehen, wenn Nomad vor knappem Speicher warnt. Sie können es auch öffnen, indem Sie im Viewport auf die [Speicherstatistik](settings.md#stats-memory-tap) tippen.
+
+* `Zeitverlauf` - Wie sich der Speicher im Laufe der Zeit verändert hat. Tippen Sie auf das Diagramm, um einen früheren Zeitpunkt zu betrachten.
+* `Aufschlüsselung` - Eine Karte des Speichers, in der größere Blöcke mehr belegen. Fahren Sie mit dem Zeiger über einen Block, um seine Details zu sehen.
+* `Pause` - Hält die Aktualisierung an, damit Sie genauer hinsehen können.
+* `Details in Statistik anzeigen` - Zeigt die Kategorien auch in der [Statistik](settings.md#stats-memory) im Viewport an.
+* `FPS anzeigen` - Zeigt die Bilder pro Sekunde an.
 
 ### ![](/icons/image.webp) Eigene Icons {#custom-icons}
 Ersetzen Sie die Icons von Nomad durch eigene PNG-Dateien.

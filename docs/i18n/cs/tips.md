@@ -134,10 +134,10 @@ Nomad je navržený pro tablety, ale dobře funguje i na telefonech. Sochání n
 
 ## Deformátor nafouknutí nebo zašpičatění {#inflate-or-peak-deformer}
 
-Mnoho 3d aplikací nabízí deformátor nafouknutí, který posune všechny vrcholy podél jejich normály o nastavitelnou vzdálenost. Nomad zatím deformátory nemá, ale toto chování můžete napodobit štětcem zvětšit:
+Mnoho 3d aplikací nabízí deformátor nafouknutí, který posune všechny vrcholy podél jejich normály o nastavitelnou vzdálenost. V Nomadu k tomu použijte posuvníky `Zvětšit` nebo `Balón` v [nabídce Operace](./operation.md#inflate). Jde to i štětcem zvětšit, kterým můžete zacílit na jednu oblast:
 
 * Vyberte štětec zvětšit
-* V [nabídce Tah](./stroke.md#stroke) změňte způsob tahu na `Zámek + poloměr`
+* V [nabídce Tah](./stroke.md#stroke) změňte způsob tahu na `Ukotvený poloměr`
 * Nastavte poloměr štětce větší, než je vaše socha, a v případě potřeby kameru od sochy oddalte.
 * Klepněte na povrch objektu a táhněte tah. Když je poloměr větší než objekt, celý tvar se rovnoměrně nafoukne o pevnou hodnotu.
 * Intenzitou štětce řídíte míru nafouknutí
@@ -154,7 +154,7 @@ Voxelové přesíťování skvěle vytváří rovnoměrně rozložené polygony,
 
 ![](/videos/tip_pimples_before.mp4)
 
-Pokud to chcete opravit sochařsky, vyzkoušejte v nastavení hlazení volbu `Stabilní vyhlazení`. Ta si poradí s nerovnoměrným rozložením topologie po voxelovém přesíťování a dá čisté výsledky.
+Pokud to chcete opravit sochařsky, vyzkoušejte v nastavení hlazení volbu `Rovnoměrné vyhlazení`. Ta si poradí s nerovnoměrným rozložením topologie po voxelovém přesíťování a dá čisté výsledky.
 
 ![](/videos/tip_pimples_stable_smooth.mp4)
 

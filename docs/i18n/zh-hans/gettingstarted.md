@@ -9,13 +9,7 @@ Nomad 是一款 3d 雕刻应用，可以在多种设备上运行，在配有压�
 如果这是您第一次接触 3d 雕刻，先了解一些基础知识会很有帮助。
 
 ::: tip 更喜欢看视频？
-现在 YouTube 上有大量面向新手的视频教程，这里推荐几个很棒的：
-
-* [Nomad Sculpt Crash Course（Dave Reed）](https://www.youtube.com/watch?v=69m86ICy2Q4)
-* [Nomad Sculpt Beginner tutorial（Small Robot Studio）](https://www.youtube.com/watch?v=J644wXoTiww)
-* [NOMAD FOR BEGINNERS 系列（SouthernGFX）](https://www.youtube.com/watch?v=bEh0WxRoOmg)
-
-值得去这些创作者的主频道看看，他们经常发布新教程。
+YouTube 上有大量面向新手的视频教程，列表请见[社区资源](index.md#community-resources)。
 :::
 
 ## 您的第一个雕刻 {#your-first-sculpt}
@@ -77,7 +71,7 @@ Nomad 是一款 3d 雕刻应用，可以在多种设备上运行，在配有压�
 
 ## 添加颜色 {#add-color}
 
-Nomad 可以在雕刻作品的表面上绘画。在右侧的工具菜单中找到 `绘画` 工具并点击它。左侧工具栏上会出现一个彩色小球。点击它会弹出颜色选择器。选好颜色，就可以在模型上绘画了。
+Nomad 可以在雕刻作品的表面上绘画。在右侧的工具菜单中找到 `绘画` 工具并点击它。左侧工具栏底部会出现当前颜色和材质的预览。点击它打开绘画菜单，向下滚动到颜色选择器，选好颜色，就可以在模型上绘画了。
 
 ![](/videos/gettingstarted_10.mp4)
 
@@ -147,9 +141,6 @@ Nomad 的工具能做的事情非常多，既有移动、折痕、膨胀这类�
 想处理更多物体？把简单物体和基本体组合成更大的场景？请前往[场景](scene.md)部分。
 
 想了解 Nomad 的*一切*？好选择！这本手册涵盖了 Nomad 的全部内容，包含大量技巧和窍门，顶部还有很好用的搜索功能。使用左侧的导航来了解更多吧。
-
-如果您更喜欢看视频，Holger Schönischka 在 YouTube 上制作了大量 Nomad 技巧合集：https://www.youtube.com/@ProcreateFX/videos
-
 
 ## 获取帮助 {#getting-help}
 

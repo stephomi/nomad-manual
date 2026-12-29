@@ -54,7 +54,7 @@ Quando ativada, a escala é um único valor, igual nos três eixos. Desative par
 O tamanho e o centro da caixa delimitadora da seleção, em unidades do mundo. Com vários objetos selecionados, ela abrange todos.
 
 * `Tamanho` - A largura, a altura e a profundidade. Com o botão de corrente ativado, mudar um tamanho escala os outros dois na mesma proporção, mantendo as proporções.
-* `Centralizado` - O centro da caixa delimitadora. O botão de alvo move a seleção para que o centro dela fique na origem do mundo.
+* `Centro` - O centro da caixa delimitadora. O botão de alvo move a seleção para que o centro dela fique na origem do mundo.
 
 ::: tip
 `Tamanho` é o jeito mais rápido de dar a um objeto um tamanho real, por exemplo antes de uma impressão 3d: defina a altura desejada e a corrente mantém as proporções.

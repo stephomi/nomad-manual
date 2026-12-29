@@ -134,10 +134,10 @@ Nomad is designed to work on tablets, but works well on phones as well. Sculptin
 
 ## Inflate or peak deformer {#inflate-or-peak-deformer}
 
-Many 3d apps feature an inflate deformer, that will push all vertices along their normal by a controllable amount. While Nomad currently lacks deformers, it is possibe to emulate this behavior wtih the inflate brush:
+Many 3d apps feature an inflate deformer, that will push all vertices along their normal by a controllable amount. In Nomad, use the `Inflate` or `Balloon` sliders of the [Operation menu](./operation.md#inflate). It is also possible to do it with the inflate brush, which lets you aim at one area:
 
 * Select the inflate brush
-* From the [Stroke menu](./stroke.md#stroke) change the stroke method to `Lock + radius`
+* From the [Stroke menu](./stroke.md#stroke) change the stroke method to `Anchor radius`
 * Make the brush radius larger than your sculpt, zoom the camera back away from the sculpt if needed.
 * Click then drag a stroke on the surface of your object; when the radius is bigger than the object, the entire shape will be inflated evenly by a fixed amount.
 * Adjust the brush intensity to control the amount of inflation
@@ -154,7 +154,7 @@ Voxel remesh is great for making evenly spaced polygons, but sometimes creates t
 
 ![](/videos/tip_pimples_before.mp4)
 
-To fix via sculpting, try the `Stable smoothing` option in the smooth settings. This can handle the uneven topology layout of the voxel remesh, and get clean results.
+To fix via sculpting, try the `Uniform smoothing` option in the smooth settings. This can handle the uneven topology layout of the voxel remesh, and get clean results.
 
 ![](/videos/tip_pimples_stable_smooth.mp4)
 

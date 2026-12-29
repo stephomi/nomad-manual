@@ -134,10 +134,10 @@ Nomad is gemaakt voor tablets, maar werkt ook goed op telefoons. Met een paar aa
 
 ## Opblaas- of piekdeformer {#inflate-or-peak-deformer}
 
-Veel 3d-apps hebben een opblaasdeformer, die alle vertices over een instelbare afstand langs hun normaal naar buiten duwt. Nomad heeft op dit moment geen deformers, maar je kunt dit gedrag nabootsen met het opblaaspenseel:
+Veel 3d-apps hebben een opblaasdeformer, die alle vertices over een instelbare afstand langs hun normaal naar buiten duwt. In Nomad gebruik je daarvoor de schuifregelaars `Opblazen` of `Ballon` in het [menu Operatie](./operation.md#inflate). Het kan ook met het opblaaspenseel, waarmee je je op één gebied kunt richten:
 
 * Kies het opblaaspenseel
-* Zet in het [menu Streek](./stroke.md#stroke) de streekmethode op `Vergrendelen + straal`
+* Zet in het [menu Streek](./stroke.md#stroke) de streekmethode op `Verankerde straal`
 * Maak de penseelstraal groter dan je sculpt; zoom zo nodig met de camera uit.
 * Tik en sleep een streek over het oppervlak van je object; als de straal groter is dan het object, wordt de hele vorm gelijkmatig een vaste afstand opgeblazen.
 * Stel de intensiteit van het penseel bij om te bepalen hoeveel er wordt opgeblazen
@@ -154,7 +154,7 @@ Een voxel-remesh is ideaal voor gelijkmatig verdeelde polygonen, maar maakt soms
 
 ![](/videos/tip_pimples_before.mp4)
 
-Om het met sculpten op te lossen, probeer je de optie `Stabiel gladstrijken` in de instellingen van de gladstrijktool. Die kan overweg met de ongelijke topologie van de voxel-remesh en geeft een strak resultaat.
+Om het met sculpten op te lossen, probeer je de optie `Uniform gladstrijken` in de instellingen van de gladstrijktool. Die kan overweg met de ongelijke topologie van de voxel-remesh en geeft een strak resultaat.
 
 ![](/videos/tip_pimples_stable_smooth.mp4)
 

@@ -1,20 +1,23 @@
 # ![](/icons/open.webp) Soubory {#files}
 
-V nabídce soubory ukládáte a načítáte projekty Nomadu, importujete a exportujete 3d modely, exportujete vykreslené obrázky a propojujete Nomad s jinými aplikacemi. Má tři karty: `Soubory`, `Render` a `Propojení`.
+V nabídce soubory ukládáte a načítáte projekty Nomadu, importujete a exportujete 3d modely, exportujete vykreslené obrázky a propojujete Nomad s jinými aplikacemi. Má čtyři karty: `Soubory`, `Render`, `Otočný stůl` a `Propojení`.
 
 ![](/images/file_menu.webp)
 
-## Projekt {#project}
+## Aktuální projekt {#project}
 ![](/images/file_project.webp)
 
 Náhled nahoře ukazuje aktuální projekt a vedle něj velikost jeho souboru, automatické uložení a uloženou historii. Klepnutím na náhled otevřete malý prohlížeč vašich projektů. Klepnutím na projekt pak otevřete nabídku, kde ho můžete otevřít, přidat, přepsat, naklonovat, přejmenovat nebo smazat.
 
 Pokud má projekt změny, které ještě nejsou uložené, zobrazí se pod náhledem `Neuložené změny!`.
 
-### Dosah {#scope}
-Na počítači si zvolíte, kam se vaše projekty ukládají:
-* `Interní` - výchozí volba, stejně jako na mobilu. Projekty se ukládají jen do hlavní složky Nomadu.
-* `Původní soubor` - když otevřete projekt mimo složku Nomadu, uložení přepíše původní soubor. U těchto externích projektů nefunguje automatické ukládání.
+### Nové projekty {#scope}
+Na počítači a na iOS si zvolíte, kam se ukládají vaše nové projekty. Nomad se na to zeptá i při prvním uložení a tady to můžete později změnit:
+* `Nomad` - Projekty se ukládají do složky Nomadu a zobrazují se v nabídce Soubory.
+* `Počítač` - (Jen na počítači) Funguje jako většina počítačových aplikací: `Uložit` otevře průzkumník souborů a projekt otevřený z počítače se ukládá zpět do stejného souboru.
+* `Aplikace Soubory` - (iOS) `Uložit` se zeptá, kam nový projekt umístit, například na iCloud Drive nebo OneDrive. Projekt otevřený z aplikace Soubory se ukládá zpět do stejného souboru.
+
+U posledních 2 možností se po klepnutí na náhled místo prohlížeče projektů zobrazí `Nedávné soubory`. Tlačítkem v seznamu přepínáte mezi těmito soubory a projekty uvnitř Nomadu.
 
 ### ![](/icons/nomad.webp) Přednastavení {#preset}
 Přístup ke sbírce ukázek a součástí postav. Jednu vyberte a dalším výběrem zvolte, zda ji chcete `Otevřít`, nebo `Přidat do scény`. V tomto prohlížeči si také můžete stáhnout bezplatné modely z Poly Haven.
@@ -46,7 +49,15 @@ Otevře prohlížeč projektů. Obsah vybraného projektu se sloučí s aktuáln
 Otevře prohlížeč projektů. Všechny vybrané projekty se smažou ze systému souborů.
 
 ### ![](/icons/new_file.webp) Nový {#new}
-Založí nový projekt. Pokud máte neuložené změny, budete požádáni o potvrzení. V potvrzení můžete nastavení `Pozadí`, `Prostředí`, `MatCap` a `Rentgen` zvolit `Ponechat`, nebo `Vynulovat`, a také zvolit, zda nový projekt použije `Uložit historii`.
+Založí nový projekt. Pokud máte neuložené změny, budete požádáni o potvrzení. V potvrzení najdete také:
+
+* `Šablona` - Z čeho nová scéna vychází. Klepnutím na náhled vyberete `Nomad`, tedy výchozí scénu, nebo jednu z vlastních šablon. Dalším klepnutím na vlastní šablonu ji přejmenujete nebo smažete.
+* `Uložit jako šablonu` - Udělá z aktuální scény šablonu. Nové scény začínají jako její kopie: objekty, světla, kamera, pozadí a postproces.
+* `Uložit historii` - Zda si nový projekt při uložení zachová historii úprav.
+
+::: tip
+Pokud vždy začínáte přidáním stejné základní sítě, světel nebo pozadí, připravte si scénu jednou a uložte ji jako šablonu.
+:::
 
 ### ![](/icons/autosave.webp) Automatické ukládání... {#auto-save}
 Nabídka s volbami automatického ukládání. Zapněte `Automatické ukládání`, pokud chcete projekt v pravidelných intervalech ukládat do samostatného souboru. Odznak na tlačítku ukazuje, zda je zapnuté.
@@ -69,7 +80,9 @@ Pokud pro projekt existuje soubor automatického uložení, načte se automatick
 Když má projekt automatické i ruční uložení, toto tlačítko otevře starší z nich (`Otevřít zastaralé automatické uložení` nebo `Otevřít zastaralé ruční uložení`) a zobrazí jeho datum. Hodí se, když poslední uložení není to, které jste chtěli.
 
 ### ![](/icons/storage.webp) Nedávno smazané... {#recently-deleted}
-Nomad uchovává data projektů, které opustily složku projektů, a soubory nahrazené importem ještě několik dní, než je definitivně smaže. Soubory, jejichž import selhal, zůstanou, dokud je nesmažete. Tento seznam je ukazuje s jejich velikostí a datem, takže je můžete smazat jednotlivě, nebo tlačítkem `Smazat vše`.
+Nomad uchovává data projektů, které opustily složku projektů, a soubory nahrazené importem ještě 30 dní, než je definitivně smaže. Soubory, jejichž import selhal, zůstanou, dokud je nesmažete. Tento seznam je ukazuje s jejich velikostí a datem.
+
+Klepnutím na soubor ho znovu importujete, nebo načtete jeho náhled, pokud žádný nemá. `Načíst všechny náhledy` to udělá pro celý seznam. Na počítači `Prozkoumat` ukáže soubor ve správci souborů. Soubory můžete smazat jednotlivě, nebo tlačítkem `Smazat vše`.
 
 ## Importovat {#import}
 
@@ -88,10 +101,14 @@ Nomad umí importovat tyto formáty:
 - glTF (.glb, .gltf)
 - OBJ (.obj)
 - STL (.stl)
+- 3MF (.3mf)
 - PLY (.ply)
 - FBX (.fbx)
-- ZBrush (.ztl, .zpr)
+- ZBrush (.ztl, .zpr, .zbp)
 - USD (.usd, .usdz, .usda, .usdc), na platformách, které ho podporují
+- SVG (.svg), jako [Tvar](scene.md#shape)
+
+Materiály ze ZBrush (.zmt) se importují jako `MatCap` a alfy a VDM ze štětců ZBrush (.zbp) můžete přidat do knihoven svých štětců. Všechny formáty vypíše tlačítko nápovědy vedle názvu `Importovat`.
 
 ### ![](/icons/cog.webp) Nastavení {#advanced}
 Tlačítko `Nastavení...` vedle náhledu projektu zobrazí hlavní volby importu. Tato nastavení se neukládají a okno importu ukazuje volby, které platí pro importované soubory.
@@ -142,6 +159,10 @@ Nastaví, jak se barvy ze souboru interpretují: `Auto`, `Lineární` nebo `sRGB
 #### ![](/icons/image.webp) Formát {#normal-format-fbx}
 Formát normálových map v texturách: `Auto`, `OpenGL (+Y)` nebo `DirectX (-Y)`.
 
+### ZBrush {#zbrush}
+#### Dynamické dělení {#zbrush-dynamic-subdivision}
+Převede Dynamic Subdivision ze ZBrush na úrovně [multirezoluce](topology.md#multiresolution). Vypněte ho, pokud chcete importovat jen sítě s nízkým počtem polygonů a ušetřit paměť.
+
 ### USD {#usd}
 #### ![](/icons/paint.webp) Barevný prostor {#color-space-usd}
 Nastaví, jak se barvy ze souboru interpretují: `Auto`, `Lineární` nebo `sRGB`.
@@ -178,7 +199,7 @@ Různé formáty souborů podporují různé funkce, takže dostupné volby se m
 Klepnutím exportujete geometrii se zvoleným nastavením. Tlačítko ukazuje zvolený formát a odhad velikosti souboru. Na Androidu je vedle něj tlačítko `Sdílet`, které soubor pošle rovnou do jiné aplikace.
 
 ### Formát souboru {#file-format}
-Zvolte formát exportu: `NOMAD`, `glTF`, `OBJ`, `FBX`, `PLY`, `STL` nebo `USD`. NOMAD je vlastní formát Nomadu, v jiném softwaru se nenačte, takže slouží hlavně k opětovnému importu do Nomadu.
+Zvolte formát exportu: `NOMAD`, `glTF`, `OBJ`, `FBX`, `PLY`, `STL`, `3MF` nebo `USD`. NOMAD je vlastní formát Nomadu, v jiném softwaru se nenačte, takže slouží hlavně k opětovnému importu do Nomadu.
 
 ### Zahrnout {#allvisibleselected}
 Zvolte, které objekty se exportují: `Vše`, `Viditelné` nebo `Vybrané`. Číslo vedle každé volby ukazuje, kolik objektů se exportuje.
@@ -225,7 +246,7 @@ Nomad exportuje také barvy, drsnost a kovovost jednotlivých vrstev, ale jiný 
 ### Malování vrstev {#layer-painting}
 Exportuje malování ve vrstvách, které jiný software obvykle ignoruje.
 
-### Skupina tváří {#face-group}
+### Skupina ploch {#face-group}
 Exportuje skupiny ploch. Jejich export může někdy jinému softwaru působit potíže.
 
 ### Zapsat objekty {#write-objects}
@@ -245,6 +266,20 @@ Jen pro FBX. `Binární` je menší, ale nemusí fungovat v každé aplikaci, `A
 
 ### Komprimováno {#compressed}
 Jen pro FBX. Zmenší velikost souboru za cenu pomalejšího exportu a importu.
+
+### 3MF {#3mf}
+3MF je ten správný formát pro 3d tisk. Na rozdíl od STL z něj slicery přečtou skutečnou velikost i barvy modelu. Vrstvy se ztratí.
+
+* `Jednotka` - Skutečná velikost jedné jednotky Nomadu: milimetry, centimetry, metry nebo palce. Slicery podle ní určí velikost modelu.
+* `Barvy` - Co udělat s barvami vrcholů:
+    * `Žádné` - Bez barev.
+    * `Vrcholy` - Zachová malbu tak, jak je. Bambu Studio ji přečte a filamenty vybere samo.
+    * `Filamenty` - Zredukuje malbu na několik plných barev, pro OrcaSlicer, PrusaSlicer a Bambu Studio. `Počet` určuje, kolik barev nejvýše zůstane, a nejpoužívanější barva se stane filamentem 1.
+* `Sloučit vše` - Ze všeho se stane jediný objekt. Slicer pak nechá části na místě, místo aby každou zvlášť položil na podložku.
+
+::: tip
+S volbou `Filamenty` malujte plnými barvami s tvrdými okraji: měkké okraje a přechody mezi 2 barvami nedostanou vlastní barvu.
+:::
 
 ### Přednastavení {#usd-preset}
 Jen pro USD. Zvolte aplikaci, pro kterou exportujete: `OpenUSD`, `Apple`, `Procreate` nebo `Zbrush`. Některé volby jsou dostupné jen u některých přednastavení.
@@ -290,7 +325,7 @@ Tlačítko `Náhled` vedle názvu nabídky zprůhlední rozhraní, abyste lépe 
 Zarámuje scénu nebo výběr tak, aby se vešly do velikosti renderu. Dalším klepnutím přepnete mezi oběma možnostmi.
 
 ### ![](/icons/map.webp) Výšková mapa {#heightmap}
-Vykreslí scénu jako výškovou mapu ve stupních šedi z pohledu kamery, kde jsou nejbližší části nejsvětlejší. Zapnutím se přepne velikost na `Čtverec` a zarámuje se výběr. Malý posuvník v zobrazení umožňuje upravit `Ostření` přechodu.
+Vykreslí scénu jako výškovou mapu ve stupních šedi z pohledu kamery, kde jsou nejbližší části nejsvětlejší. Zapnutím se přepne na čtvercový poměr stran `1∶1` a zarámuje se výběr. Malý posuvník v zobrazení umožňuje upravit `Ostření` přechodu.
 
 Když je `Výšková mapa` zapnutá, objeví se vedle tlačítka exportu tlačítko `Uložit jako alfu`, které render uloží jako novou alfu štětce místo exportu souboru.
 
@@ -300,16 +335,31 @@ Přidá renderu alfa kanál, což se hodí pro kombinování renderu s jinými o
 ### ![](/icons/sliders.webp) Zobrazit rozhraní {#show-interface}
 Zahrne do renderu rozhraní Nomadu.
 
-### Konečná velikost {#final-size}
-Rozlišení renderu: `Obrazovka`, `720`, `1080`, `4096`, `Čtverec` nebo `Vlastní`.
+### Poměr stran {#final-size}
+Tvar obrázku: poměr stran vaší obrazovky, `1∶1`, `4∶3`, `3∶2`, `16∶9` nebo vlastní (`x∶x`). Tlačítko vedle nich prohodí šířku a výšku, takže přejdete z orientace na šířku na orientaci na výšku.
 
-Když je nabídka Soubory aktivní, zobrazí se v zobrazení přerušovaný rámeček, který ukazuje oblast renderu, pokud neodpovídá rozlišení obrazovky.
+Dokud je nabídka otevřená, ukazuje rámeček v zobrazení, co se vykreslí, pokud to neodpovídá obrazovce.
+
+### Rozlišení {#render-resolution}
+Velikost delší strany obrázku v pixelech, až 8192. Tlačítko vedle posuvníku nabídne běžné velikosti pro zvolený poměr stran.
 
 ### Šířka / Výška {#render-ratio}
-S volbou `Vlastní` nastavíte šířku a výšku obrázku. Tlačítko řetězu mezi oběma posuvníky zachová poměr stran, když jeden z nich změníte. S volbou `Čtverec` lze nastavit jen šířku.
+S vlastním poměrem stran nastavíte šířku a výšku obrázku. Oříznout ho můžete i přímo v zobrazení: tažením za rohy a strany rámečku změníte jeho velikost, tažením za úchyt uprostřed ho posunete.
 
 ### ![](/icons/export.webp) Exportovat → PNG {#export-png}
-Klepnutím na toto tlačítko spustíte vykreslování. Po dokončení zvolíte, jak obrázek uložit nebo sdílet. U velmi velkých rozměrů se nejprve zobrazí potvrzení: projekt si předtím uložte, pro případ, že zařízení dojde paměť.
+Klepnutím na toto tlačítko, které ukazuje velikost obrázku, spustíte vykreslování. Po dokončení zvolíte, jak obrázek uložit nebo sdílet. U velmi velkých rozměrů se nejprve zobrazí potvrzení a Nomad vás upozorní, když se obrázek nemusí vejít do zbývající paměti zařízení: projekt si předtím uložte, pro případ, že zařízení dojde paměť.
+
+## ![](/icons/turntable.webp) Otočný stůl {#turntable}
+
+Exportuje animaci kamery, která se otáčí kolem vaší scény, připravenou ke sdílení.
+
+* `Exportovat` - Spustí export. Tlačítko ukazuje formát a velikost.
+* `Formát` - `MP4` pro video, nebo `GIF` pro animovaný obrázek. MP4 vypadá mnohem lépe, GIF je omezený na málo barev.
+* `Rozlišení` - Velikost delší strany v pixelech. Tlačítko vedle posuvníku nabídne běžné velikosti.
+* `Průhledné pozadí` - Jen pro GIF. Pixel je buď průhledný, nebo neprůhledný, takže okraje mohou vypadat zubatě.
+* `Doba trvání` - Jak dlouho trvá celá otáčka, od 1 do 4 sekund.
+* `Maximální vzorkování rámců` - Mnoho vysoce kvalitních efektů vykreslování Nomadu vzniká skládáním několika snímků dohromady. Tento posuvník nastaví, kolik snímků se složí, a jeho zaškrtávací pole ho zapíná nebo vypíná. Vyšší hodnoty vypadají lépe, ale export trvá déle.
+* `Střed otáčení` - Kolem čeho se kamera otáčí: `Zachovat aktuální` ponechá aktuální otočný bod, `(0, 0, 0)` použije střed světa, `Scéna` střed scény.
 
 ## ![](/icons/network.webp) Propojení {#link}
 
@@ -324,6 +374,15 @@ Jen na počítači. Výměna sítí se ZBrush na tomto počítači. `Odeslat` je
 * `Připojit se` - vyhledá zařízení v okolí; pak se klepnutím na jméno hostitele připojíte.
 
 Chcete-li propojit dva Nomady, zvolte na jednom zařízení `Hostitel` a na ostatních `Připojit se`. Při propojení s Blenderem má být hostitelem Nomad: tlačítko nápovědy vedle názvu `Propojení` ukazuje, jak nainstalovat rozšíření Nomad Blender Link.
+
+### Spárovaná zařízení {#paired-devices}
+Tlačítko s klíčem vypíše zařízení a aplikace, které jste povolili. Když některé ze seznamu odeberete, Nomad se při jeho dalším připojení znovu zeptá.
+
+### Povolit aplikace AI {#allow-ai-apps}
+Jen na počítači. Umožní aplikacím AI na tomto počítači ovládat Nomad přes MCP, protokol, který podporuje mnoho asistentů AI. Není potřeba žádné přihlášení ani klíč, ale než aplikace převezme ovládání, Nomad se vás jednou zeptá.
+
+* `MCP` - Zkopírujte adresu a přidejte ji do své aplikace AI jako HTTP server MCP.
+* `Kopírovat pokyny k nastavení` - Zkopíruje zprávu, kterou můžete poslat své aplikaci AI, aby si připojení nastavila sama.
 
 ### ![](/icons/network.webp) Síťový port {#network-port}
 Síťový port, který propojení používá. Měňte ho jen tehdy, když ho už používá jiná aplikace.

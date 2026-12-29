@@ -69,7 +69,7 @@ Puoi usare il pulsante `Pittura lucida` per ridipingere il modello con rugosità
 
 Entrano in gioco 2 rugosità diverse: una determina quanto è sfocato il riflesso sulla superficie, l'altra l'interno (la rifrazione).  
 Però, dato che Nomad ha un solo canale di rugosità dipinta, la rugosità interna ed esterna condividono lo stesso valore.  
-Per avere valori diversi (per esempio un lecca-lecca con la superficie nitida ma l'interno sfocato), usa i cursori `Superficie` e `Interna` sotto `Ignora rugosità` per sostituire la rugosità dipinta.
+Per avere valori diversi (per esempio un lecca-lecca con la superficie nitida ma l'interno sfocato), usa i cursori `Superficie` e `Interna` per sostituire la rugosità dipinta. Si trovano sotto un'intestazione `Lucentezza | Rugosità`: i valori bassi sono lucidi, quelli alti ruvidi.
 
 ![](/videos/refraction.mp4)
 
@@ -87,7 +87,7 @@ Rende l'oggetto semitrasparente scartando alcuni pixel in modo casuale.
 
 Rende l'oggetto invisibile, e gli fa ricevere solo le ombre delle luci. Utile per combinare i render di Nomad con altre immagini, di solito su un piano. Il campione di colore imposta il colore dell'ombra.
 
-Nella scena deve esserci una luce che proietta ombre, altrimenti il raccoglitore di ombre non fa nulla. I pulsanti `Metallicità → 0%` e `Metallicità → 100%` ridipingono l'oggetto: se è completamente metallico, il raccoglitore di ombre può anche riflettere la scena quando il post processing [Riflessione (SSR)](postprocess.md#reflection-ssr) è attivo.
+Richiede la modalità di shading PBR, e nella scena deve esserci una luce che proietta ombre, altrimenti il raccoglitore di ombre non fa nulla. I pulsanti `Metallicità → 0%` e `Metallicità → 100%` ridipingono l'oggetto: se è completamente metallico, il raccoglitore di ombre può anche riflettere la scena quando il post processing [Riflessione (SSR)](postprocess.md#reflection-ssr) è attivo.
 
 ::: tip
 
@@ -166,7 +166,7 @@ Il cursore di ogni riga imposta con quanta forza viene applicata la sua texture,
 
 `Spostamento` imposta quanto la mappa di spostamento spinge la superficie. Il suo pulsante `Applica` sposta i vertici secondo lo spostamento, poi rimuove la mappa. Il risultato va nel livello attivo.
 
-Il pulsante con la tavolozza accanto al titolo apre i preset di materiali del menu [Pittura](painting.md): toccane uno per copiarne le texture sull'oggetto. Sul computer, le immagini importate si sincronizzano con il loro file originale quando torni in Nomad, e un pulsante di sincronizzazione accanto al titolo le ricarica.
+Il pulsante con la tavolozza accanto al titolo apre i preset di materiali del menu [Pittura](painting.md#material-presets): toccane uno per applicarlo agli oggetti selezionati. Un preset salvato da qui contiene l'intero materiale dell'oggetto (tipo di materiale, impostazioni e texture), così puoi riutilizzarlo su un altro oggetto. La texture emissiva non è inclusa. Sul computer, le immagini importate si sincronizzano con il loro file originale quando torni in Nomad, e un pulsante di sincronizzazione accanto al titolo le ricarica.
 
 Toccando uno slot texture si apre un selettore. Dopo aver assegnato una texture a uno slot del materiale, toccandolo di nuovo si apre il pannello della texture:
 
@@ -174,7 +174,7 @@ Toccando uno slot texture si apre un selettore. Dopo aver assegnato una texture 
 
 ![](/images/material_texture_panel.webp)
 
-Il pannello mostra le dimensioni dell'immagine e un'anteprima della texture.
+Il pannello mostra le dimensioni dell'immagine e un'anteprima della texture. I tre pulsanti sopra l'anteprima scelgono cosa mostra: l'immagine stessa, l'immagine con [Trasforma](#transform) applicato, o una forma 3d con il materiale. Trascina la forma 3d per ruotarla.
 
 ### ![](/icons/open.webp) Apri {#open}
 Seleziona un'altra texture. Sul computer, `Esplora` mostra il file immagine nel tuo gestore di file.

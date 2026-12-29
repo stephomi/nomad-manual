@@ -134,10 +134,10 @@ Nomad direka untuk berfungsi pada tablet, tetapi juga berfungsi dengan baik pada
 
 ## Pengubah bentuk kembung atau puncak {#inflate-or-peak-deformer}
 
-Banyak aplikasi 3d mempunyai pengubah bentuk kembung, yang akan menolak semua verteks mengikut normalnya dengan jumlah yang boleh dikawal. Walaupun Nomad pada masa ini tidak mempunyai pengubah bentuk, tingkah laku ini boleh ditiru dengan berus kembung:
+Banyak aplikasi 3d mempunyai pengubah bentuk kembung, yang akan menolak semua verteks mengikut normalnya dengan jumlah yang boleh dikawal. Dalam Nomad, gunakan peluncur `Kembang` atau `Belon` dalam [menu Operasi](./operation.md#inflate). Ini juga boleh dilakukan dengan berus kembung, yang membolehkan anda menyasarkan satu kawasan:
 
 * Pilih berus kembung
-* Daripada [menu Sapuan](./stroke.md#stroke), tukar kaedah sapuan kepada `Kunci + jejari`
+* Daripada [menu Sapuan](./stroke.md#stroke), tukar kaedah sapuan kepada `Jejari sauh`
 * Jadikan jejari berus lebih besar daripada ukiran anda; zum keluar kamera menjauhi ukiran jika perlu.
 * Klik kemudian seret satu sapuan pada permukaan objek anda; apabila jejari lebih besar daripada objek, keseluruhan bentuk akan dikembungkan secara sekata dengan jumlah yang tetap.
 * Laraskan intensiti berus untuk mengawal jumlah kembungan
@@ -154,7 +154,7 @@ Remesh voxel sangat bagus untuk menghasilkan poligon yang dijarakkan sekata, tet
 
 ![](/videos/tip_pimples_before.mp4)
 
-Untuk membaikinya melalui pengukiran, cuba pilihan `Melicinkan stabil` dalam tetapan pelicin. Pilihan ini boleh mengendalikan susun atur topologi remesh voxel yang tidak sekata, dan memberikan hasil yang bersih.
+Untuk membaikinya melalui pengukiran, cuba pilihan `Pelicinan seragam` dalam tetapan pelicin. Pilihan ini boleh mengendalikan susun atur topologi remesh voxel yang tidak sekata, dan memberikan hasil yang bersih.
 
 ![](/videos/tip_pimples_stable_smooth.mp4)
 
@@ -185,7 +185,7 @@ Watak boleh mendapat manfaat dengan menukar bahannya kepada bawah permukaan (sub
 
 ![](/images/tips_lighting_sss.webp)
 
-Kemudian bereksperimenlah dengan tetapan pemprosesan pasca yang lain! Pencahayaan Global dan Oklusi Ambien membantu menghasilkan pencahayaan yang lebih realistik. Kelengkungan dan Tajamkan boleh membantu menonjolkan lebih banyak butiran dalam ukiran. Aberasi Kromatik, Kedalaman Medan, Bijian, Pemekaran dan Vinyet membantu menyimulasikan kesan kamera. Ambil perhatian bahawa apabila lebih banyak ciri didayakan, nilai pencahayaan dan pemprosesan pasca yang lain perlu dilaraskan untuk mengimbanginya.
+Kemudian bereksperimenlah dengan tetapan pemprosesan pasca yang lain! Pencahayaan Global dan Oklusi Ambien membantu menghasilkan pencahayaan yang lebih realistik. Kelengkungan dan Tajamkan boleh membantu menonjolkan lebih banyak butiran dalam ukiran. Aberasi Kromatik, Kedalaman Medan, Bijian, Bloom dan Vinyet membantu menyimulasikan kesan kamera. Ambil perhatian bahawa apabila lebih banyak ciri didayakan, nilai pencahayaan dan pemprosesan pasca yang lain perlu dilaraskan untuk mengimbanginya.
 
 Berikut ialah render dengan set penuh pelarasan pemprosesan pasca:
 ![](/images/tips_lighting_final.webp)

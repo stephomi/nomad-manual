@@ -1,20 +1,23 @@
 # ![](/icons/open.webp) File {#files}
 
-Menu File memungkinkan Anda menyimpan dan memuat proyek Nomad, mengimpor dan mengekspor model 3d, mengekspor gambar hasil render, dan menghubungkan Nomad dengan aplikasi lain. Menu ini punya tiga tab: `File`, `Render` dan `Tautan`.
+Menu File memungkinkan Anda menyimpan dan memuat proyek Nomad, mengimpor dan mengekspor model 3d, mengekspor gambar hasil render, dan menghubungkan Nomad dengan aplikasi lain. Menu ini punya empat tab: `File`, `Render`, `Piringan Putar` dan `Tautan`.
 
 ![](/images/file_menu.webp)
 
-## Proyek {#project}
+## Proyek saat ini {#project}
 ![](/images/file_project.webp)
 
 Gambar mini di bagian atas menampilkan proyek saat ini, dengan ukuran filenya, simpan otomatis dan riwayat tersimpan di sebelahnya. Ketuk gambar mini untuk membuka penjelajah mini berisi proyek-proyek Anda, lalu ketuk sebuah proyek untuk memunculkan menu untuk membuka, menambahkan, menimpa, mengklon, mengganti nama, atau menghapusnya.
 
 Jika proyek punya perubahan yang belum disimpan, `Perubahan yang tidak disimpan!` ditampilkan di bawah gambar mini.
 
-### Ruang Lingkup {#scope}
-Di desktop, pilih tempat proyek Anda disimpan:
-* `Internal` - Pilihan bawaan, sama seperti di perangkat seluler. Proyek hanya disimpan di dalam folder utama Nomad.
-* `Di Tempat` - Saat Anda membuka proyek dari luar folder Nomad, menyimpan akan menimpa file aslinya. Simpan Otomatis tidak bekerja untuk proyek eksternal ini.
+### Proyek baru {#scope}
+Di desktop dan iOS, pilih tempat proyek baru Anda disimpan. Nomad juga menanyakannya saat Anda menyimpan untuk pertama kali, dan Anda bisa mengubahnya di sini nanti:
+* `Nomad` - Proyek disimpan di folder Nomad dan ditampilkan di menu File.
+* `Komputer` - (Desktop) Cara kerjanya seperti kebanyakan aplikasi desktop: `Simpan` membuka penjelajah file, dan proyek yang dibuka dari komputer Anda disimpan kembali ke file yang sama.
+* `App File` - (iOS) `Simpan` menanyakan tempat untuk menaruh proyek baru, misalnya di iCloud Drive atau OneDrive. Proyek yang dibuka dari app File disimpan kembali ke file yang sama.
+
+Dengan 2 pilihan terakhir, mengetuk gambar mini menampilkan `File terbaru` Anda, bukan penjelajah proyek. Sebuah tombol di daftar itu beralih antara file-file ini dan proyek di dalam Nomad.
 
 ### ![](/icons/nomad.webp) Prasetel {#preset}
 Akses kumpulan demo dan komponen karakter. Pilih salah satu, lalu pilih lagi untuk memilih `Buka` atau `Tambahkan ke adegan`. Anda juga bisa mengunduh model gratis dari Poly Haven melalui penjelajah ini.
@@ -46,7 +49,15 @@ Menampilkan penjelajah proyek; saat sebuah proyek dipilih, isinya akan digabungk
 Menampilkan penjelajah proyek; proyek yang dipilih akan dihapus dari sistem file.
 
 ### ![](/icons/new_file.webp) Baru {#new}
-Memulai proyek baru. Jika ada perubahan yang belum disimpan, Anda akan diminta konfirmasi. Konfirmasi ini memungkinkan Anda memilih `Pertahankan` atau `Setel ulang` untuk pengaturan `Latar belakang`, `Lingkungan`, `MatCap` dan `X-Ray`, serta memilih apakah proyek baru memakai `Simpan riwayat`.
+Memulai proyek baru. Jika ada perubahan yang belum disimpan, Anda akan diminta konfirmasi. Konfirmasi ini juga berisi:
+
+* `Templat` - Titik awal adegan baru. Ketuk gambar mini untuk memilih `Nomad`, yaitu adegan bawaan, atau salah satu templat Anda sendiri. Ketuk lagi templat milik Anda untuk mengganti nama atau menghapusnya.
+* `Simpan sebagai templat` - Mengubah adegan saat ini menjadi templat. Adegan baru dimulai dari salinannya: objek, cahaya, kamera, latar belakang dan pemrosesan pasca.
+* `Simpan riwayat` - Apakah proyek baru mempertahankan riwayat urungkan saat Anda menyimpannya.
+
+::: tip
+Jika Anda selalu memulai dengan menambahkan mesh dasar, cahaya, atau latar belakang yang sama, siapkan adegannya sekali lalu simpan sebagai templat.
+:::
 
 ### ![](/icons/autosave.webp) Simpan Otomatis... {#auto-save}
 Menu untuk mengatur opsi simpan otomatis. Aktifkan `Simpan Otomatis` untuk menyimpan proyek Anda ke file terpisah secara berkala. Lencana pada tombol menunjukkan apakah fitur ini menyala.
@@ -69,7 +80,9 @@ Jika ada file simpan otomatis untuk sebuah proyek, file itu akan dimuat secara o
 Jika sebuah proyek punya simpan otomatis sekaligus simpan manual, tombol ini membuka yang lebih lama dari keduanya (`Buka auto simpan yang usang` atau `Buka simpan manual yang usang`), beserta tanggalnya. Praktis jika simpanan terbaru bukan yang Anda inginkan.
 
 ### ![](/icons/storage.webp) Baru dihapus... {#recently-deleted}
-Nomad menyimpan data proyek yang telah keluar dari folder proyek, serta file yang tergantikan oleh impor, selama beberapa hari sebelum menghapusnya secara permanen. File yang gagal diimpor tetap ada sampai Anda menghapusnya. Daftar ini menampilkannya beserta ukuran dan tanggalnya, jadi Anda bisa menghapusnya satu per satu atau dengan `Hapus semua`.
+Nomad menyimpan data proyek yang telah keluar dari folder proyek, serta file yang tergantikan oleh impor, selama 30 hari sebelum menghapusnya secara permanen. File yang gagal diimpor tetap ada sampai Anda menghapusnya. Daftar ini menampilkannya beserta ukuran dan tanggalnya.
+
+Ketuk sebuah file untuk mengimpornya lagi, atau untuk memuat pratinjaunya jika belum ada. `Muat semua pratinjau` melakukannya untuk seluruh daftar. Di desktop, `Jelajahi` menampilkan file di penjelajah file Anda. Anda bisa menghapus file satu per satu atau dengan `Hapus semua`.
 
 ## Impor {#import}
 
@@ -88,10 +101,14 @@ Nomad bisa mengimpor format berikut:
 - glTF (.glb, .gltf)
 - OBJ (.obj)
 - STL (.stl)
+- 3MF (.3mf)
 - PLY (.ply)
 - FBX (.fbx)
-- ZBrush (.ztl, .zpr)
+- ZBrush (.ztl, .zpr, .zbp)
 - USD (.usd, .usdz, .usda, .usdc), di platform yang mendukungnya
+- SVG (.svg), sebagai [Bentuk](scene.md#shape)
+
+Material ZBrush (.zmt) diimpor sebagai `MatCap`, sedangkan alpha dan VDM dari kuas ZBrush (.zbp) bisa masuk ke pustaka kuas Anda. Tombol bantuan di sebelah judul `Impor` menampilkan daftar semua format.
 
 ### ![](/icons/cog.webp) Pengaturan {#advanced}
 Tombol `Pengaturan...` di sebelah gambar mini proyek menampilkan opsi impor utama. Pengaturan ini tidak disimpan, dan jendela impor menampilkan opsi yang berlaku untuk file yang sedang Anda impor.
@@ -142,6 +159,10 @@ Mengatur cara mode warna dari file dibaca: `Otomatis`, `Linear`, atau `sRGB`.
 #### ![](/icons/image.webp) Format {#normal-format-fbx}
 Format normal map pada tekstur: `Otomatis`, `OpenGL (+Y)` atau `DirectX (-Y)`.
 
+### ZBrush {#zbrush}
+#### Subdivisi dinamis {#zbrush-dynamic-subdivision}
+Mengubah Dynamic Subdivision ZBrush menjadi level [multiresolusi](topology.md#multiresolution). Nonaktifkan untuk hanya mengimpor mesh low-poly dan menghemat memori.
+
 ### USD {#usd}
 #### ![](/icons/paint.webp) Ruang Warna {#color-space-usd}
 Mengatur cara mode warna dari file dibaca: `Otomatis`, `Linear`, atau `sRGB`.
@@ -178,7 +199,7 @@ Setiap format file mendukung fitur yang berbeda, jadi opsi yang tersedia akan be
 Klik ini untuk mengekspor geometri dengan pengaturan yang dipilih. Tombol ini menampilkan format yang dipilih dan perkiraan ukuran file. Di Android, tombol `Bagikan` di sebelahnya mengirim file langsung ke aplikasi lain.
 
 ### Format file {#file-format}
-Pilih format ekspor: `NOMAD`, `glTF`, `OBJ`, `FBX`, `PLY`, `STL` atau `USD`. NOMAD adalah format milik Nomad sendiri dan tidak bisa dimuat di perangkat lunak lain, jadi format ini terutama untuk diimpor kembali ke Nomad.
+Pilih format ekspor: `NOMAD`, `glTF`, `OBJ`, `FBX`, `PLY`, `STL`, `3MF` atau `USD`. NOMAD adalah format milik Nomad sendiri dan tidak bisa dimuat di perangkat lunak lain, jadi format ini terutama untuk diimpor kembali ke Nomad.
 
 ### Termasuk {#allvisibleselected}
 Pilih objek mana yang akan diekspor: `Semua`, `Terlihat` atau `Dipilih`. Angka di sebelah setiap opsi menunjukkan berapa banyak objek yang akan diekspor.
@@ -246,6 +267,20 @@ Khusus FBX. `Biner` lebih kecil tetapi mungkin tidak bekerja di semua aplikasi, 
 ### Terkompresi {#compressed}
 Khusus FBX. Memperkecil ukuran file, dengan konsekuensi ekspor dan impor yang lebih lambat.
 
+### 3MF {#3mf}
+3MF adalah format yang sebaiknya dipilih untuk cetak 3d. Berbeda dengan STL, slicer membaca ukuran asli dan warna model Anda. Lapisan akan hilang.
+
+* `Satuan` - Ukuran asli dari satu satuan Nomad: milimeter, sentimeter, meter, atau inci. Slicer memakainya untuk mengatur skala model.
+* `Warna` - Apa yang dilakukan dengan warna verteks:
+    * `Tidak ada` - Tanpa warna.
+    * `Vertex` - Mempertahankan cat apa adanya. Bambu Studio membacanya dan memilih filamennya sendiri.
+    * `Filamen` - Mengurangi cat menjadi beberapa warna datar, untuk OrcaSlicer, PrusaSlicer, dan Bambu Studio. `Jumlah` mengatur jumlah maksimum warna yang dipertahankan, dan warna yang paling banyak dipakai menjadi filamen 1.
+* `Gabung semua` - Semuanya menjadi satu objek. Dengan begitu slicer mempertahankan posisi setiap bagian, alih-alih menjatuhkannya satu per satu ke alas cetak.
+
+::: tip
+Dengan `Filamen`, catlah dengan warna datar dan tepi yang tegas: tepi yang lembut dan gradien antara 2 warna tidak mendapat warna tersendiri.
+:::
+
 ### Prasetel {#usd-preset}
 Khusus USD. Pilih aplikasi tujuan ekspor Anda: `OpenUSD`, `Apple`, `Procreate` atau `Zbrush`. Beberapa opsi hanya tersedia untuk prasetel tertentu.
 
@@ -290,7 +325,7 @@ Tombol `Pratinjau` di sebelah judul menu membuat antarmuka tembus pandang, untuk
 Membingkai adegan atau seleksi agar pas dengan ukuran render. Ketuk lagi untuk beralih di antara keduanya.
 
 ### ![](/icons/map.webp) Peta Tinggi {#heightmap}
-Merender adegan sebagai peta ketinggian skala abu-abu dilihat dari kamera, dengan bagian terdekat paling terang. Mengaktifkannya beralih ke ukuran `Persegi` dan membingkai seleksi. Sebuah bilah kecil di viewport memungkinkan Anda mengatur `Fokus` gradiennya.
+Merender adegan sebagai peta ketinggian skala abu-abu dilihat dari kamera, dengan bagian terdekat paling terang. Mengaktifkannya beralih ke rasio persegi `1∶1` dan membingkai seleksi. Sebuah bilah kecil di viewport memungkinkan Anda mengatur `Fokus` gradiennya.
 
 Saat `Peta Tinggi` aktif, tombol `Simpan sebagai alfa` muncul di sebelah tombol ekspor, untuk menyimpan render sebagai alpha kuas baru alih-alih mengekspor file.
 
@@ -300,16 +335,31 @@ Mengaktifkan kanal alpha untuk render, berguna untuk menggabungkan render dengan
 ### ![](/icons/sliders.webp) Tampilkan antarmuka {#show-interface}
 Menyertakan UI Nomad di dalam render.
 
-### Ukuran akhir {#final-size}
-Resolusi yang dipakai untuk render: `Layar`, `720`, `1080`, `4096`, `Persegi` atau `Kustom`.
+### Rasio {#final-size}
+Bentuk gambar: rasio layar Anda, `1∶1`, `4∶3`, `3∶2`, `16∶9`, atau kustom (`x∶x`). Tombol di sebelahnya menukar lebar dan tinggi, untuk beralih dari lanskap ke potret.
 
-Saat menu File aktif, garis putus-putus akan digambar di viewport untuk menandai area render jika tidak sama dengan resolusi layar.
+Selama menu terbuka, sebuah bingkai digambar di viewport untuk menunjukkan apa yang akan dirender, jika tidak sama dengan layar.
+
+### Resolusi {#render-resolution}
+Ukuran sisi panjang gambar, dalam piksel, hingga 8192. Tombol di sebelah penggeser menampilkan daftar ukuran umum untuk rasio yang Anda pilih.
 
 ### Lebar / Tinggi {#render-ratio}
-Dengan `Kustom`, atur lebar dan tinggi gambar. Tombol tautan di antara kedua penggeser menjaga rasionya saat Anda mengubah salah satunya. Dengan `Persegi`, hanya lebarnya yang bisa diatur.
+Dengan rasio kustom, atur lebar dan tinggi gambar. Anda juga bisa memotong langsung di viewport: seret sudut dan sisi bingkai untuk mengubah ukurannya, dan kenop di tengahnya untuk memindahkannya.
 
 ### ![](/icons/export.webp) Ekspor → PNG {#export-png}
-Klik tombol ini untuk memulai proses render. Setelah selesai, Anda bisa memilih cara menyimpan atau membagikan gambarnya. Ukuran yang sangat besar akan meminta konfirmasi terlebih dahulu: simpan proyek Anda sebelumnya, untuk berjaga-jaga jika memori perangkat Anda habis.
+Klik tombol ini untuk memulai proses render; tombolnya menampilkan ukuran gambar. Setelah selesai, Anda bisa memilih cara menyimpan atau membagikannya. Ukuran yang sangat besar akan meminta konfirmasi terlebih dahulu, dan Nomad memperingatkan Anda jika ukurannya mungkin tidak muat di sisa memori perangkat Anda: simpan proyek Anda sebelumnya, untuk berjaga-jaga jika memori perangkat Anda habis.
+
+## ![](/icons/turntable.webp) Piringan Putar {#turntable}
+
+Mengekspor animasi kamera yang berputar mengelilingi adegan Anda, siap dibagikan.
+
+* `Ekspor` - Memulai ekspor. Tombolnya menampilkan format dan ukuran.
+* `Format` - `MP4` untuk video, atau `GIF` untuk gambar animasi. MP4 terlihat jauh lebih bagus, sedangkan GIF terbatas pada sedikit warna.
+* `Resolusi` - Ukuran sisi panjang, dalam piksel. Tombol di sebelah penggeser menampilkan daftar ukuran umum.
+* `Latar belakang transparan` - Khusus GIF. Sebuah piksel hanya bisa transparan atau buram, jadi tepinya bisa terlihat bergerigi.
+* `Durasi` - Lamanya satu putaran penuh, dari 1 hingga 4 detik.
+* `Sampel frame maksimum` - Banyak efek render berkualitas tinggi di Nomad berasal dari penggabungan beberapa frame. Penggeser ini mengatur berapa banyak frame yang digabungkan, dan kotak centangnya menyalakan atau mematikannya. Nilai yang lebih tinggi terlihat lebih bagus, tetapi ekspornya lebih lama.
+* `Pusat rotasi` - Titik yang menjadi pusat putaran kamera: `Pertahankan saat ini` mempertahankan poros saat ini, `(0, 0, 0)` memakai pusat dunia, `Adegan` memakai pusat adegan.
 
 ## ![](/icons/network.webp) Tautan {#link}
 
@@ -324,6 +374,15 @@ Khusus desktop. Bertukar mesh dengan ZBrush di komputer ini. `Kirim` mengimporny
 * `Gabung` - Mencari perangkat di sekitar, lalu ketuk nama host untuk bergabung.
 
 Untuk menghubungkan dua Nomad, pilih `Host` di satu perangkat dan `Gabung` di perangkat lainnya. Untuk terhubung dengan Blender, Nomad harus menjadi host: tombol bantuan di sebelah judul `Tautan` menunjukkan cara memasang ekstensi Nomad Blender Link.
+
+### Perangkat yang dipasangkan {#paired-devices}
+Tombol kunci menampilkan daftar perangkat dan aplikasi yang telah Anda terima. Hapus salah satunya dari daftar, dan Nomad akan bertanya lagi saat perangkat atau aplikasi itu terhubung berikutnya.
+
+### Izinkan aplikasi AI {#allow-ai-apps}
+Khusus desktop. Mengizinkan aplikasi AI di komputer ini mengontrol Nomad melalui MCP, protokol yang didukung banyak asisten AI. Tidak perlu masuk akun atau kunci, tetapi Nomad bertanya sekali kepada Anda sebelum sebuah aplikasi mengambil kendali.
+
+* `MCP` - Salin alamatnya, lalu tambahkan ke aplikasi AI Anda sebagai server MCP HTTP.
+* `Salin prompt penyiapan` - Menyalin pesan yang bisa Anda kirim ke aplikasi AI Anda, agar aplikasi itu menyiapkan koneksinya sendiri.
 
 ### ![](/icons/network.webp) Port jaringan {#network-port}
 Port jaringan yang dipakai oleh tautan. Ubah hanya jika aplikasi lain sudah memakainya.

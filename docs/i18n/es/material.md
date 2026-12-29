@@ -69,7 +69,7 @@ Puedes usar el botón `Pintar brillo` para repintar el modelo con una rugosidad 
 
 Intervienen 2 rugosidades distintas: la que decide lo borroso que es el reflejo en la superficie y la que decide el interior (la refracción).  
 Sin embargo, como Nomad solo tiene un canal de rugosidad pintada, la rugosidad interior y la exterior comparten el mismo valor.  
-Para tener valores distintos (por ejemplo, una piruleta con la superficie nítida pero el interior borroso), usa los reguladores `Superficie` e `Interior` de `Anular rugosidad` para sustituir la rugosidad pintada.
+Para tener valores distintos (por ejemplo, una piruleta con la superficie nítida pero el interior borroso), usa los reguladores `Superficie` e `Interior` para sustituir la rugosidad pintada. Están bajo un encabezado `Brillo | Rugosidad`: los valores bajos son brillantes, los altos rugosos.
 
 ![](/videos/refraction.mp4)
 
@@ -87,7 +87,7 @@ Vuelve el objeto semitransparente descartando algunos píxeles de forma aleatori
 
 Vuelve el objeto invisible y hace que solo reciba las sombras de las luces. Es útil para combinar renders de Nomad con otras imágenes, normalmente sobre un plano. La muestra de color define el color de la sombra.
 
-Tiene que haber en la escena una luz que proyecte sombras; si no, el capturador de sombras no hace nada. Los botones `Metalicidad → 0%` y `Metalicidad → 100%` repintan el objeto: si es totalmente metálico, el capturador de sombras también puede reflejar la escena cuando el posprocesado [Reflexión (SSR)](postprocess.md#reflection-ssr) está activado.
+Requiere el modo de sombreado PBR, y tiene que haber en la escena una luz que proyecte sombras; si no, el capturador de sombras no hace nada. Los botones `Metalicidad → 0%` y `Metalicidad → 100%` repintan el objeto: si es totalmente metálico, el capturador de sombras también puede reflejar la escena cuando el posprocesado [Reflexión (SSR)](postprocess.md#reflection-ssr) está activado.
 
 ::: tip
 
@@ -166,7 +166,7 @@ El regulador de cada fila define con cuánta fuerza se aplica su textura, desde 
 
 `Desplazamiento` define cuánto empuja la superficie el mapa de desplazamiento. Su botón `Aplicar` mueve los vértices según el desplazamiento y luego elimina el mapa. El resultado va a la capa activa.
 
-El botón de la paleta junto al título abre los materiales preestablecidos del menú de [pintura](painting.md): toca uno para copiar sus texturas en el objeto. En escritorio, las imágenes importadas se sincronizan con su archivo original cuando vuelves a Nomad, y un botón de sincronización junto al título las recarga.
+El botón de la paleta junto al título abre los materiales preestablecidos del menú de [pintura](painting.md#material-presets): toca uno para aplicarlo a los objetos seleccionados. Un preajuste guardado desde aquí contiene todo el material del objeto (tipo de material, ajustes y texturas), así que puedes reutilizarlo en otro objeto. La textura emisiva no se incluye. En escritorio, las imágenes importadas se sincronizan con su archivo original cuando vuelves a Nomad, y un botón de sincronización junto al título las recarga.
 
 Al pulsar una ranura de textura se abre un selector. Cuando ya hay una textura asignada a una ranura del material, al pulsar de nuevo se abre un panel de textura:
 
@@ -174,7 +174,7 @@ Al pulsar una ranura de textura se abre un selector. Cuando ya hay una textura a
 
 ![](/images/material_texture_panel.webp)
 
-El panel muestra el tamaño de la imagen y una vista previa de la textura.
+El panel muestra el tamaño de la imagen y una vista previa de la textura. Los tres botones sobre la vista previa eligen qué muestra: la propia imagen, la imagen con la [Transformación](#transform) aplicada, o una forma 3d con el material. Arrastra la forma 3d para girarla.
 
 ### ![](/icons/open.webp) Abrir {#open}
 Selecciona otra textura. En escritorio, `Explorar` muestra el archivo de imagen en tu explorador de archivos.

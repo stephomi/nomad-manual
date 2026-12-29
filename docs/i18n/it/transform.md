@@ -54,7 +54,7 @@ Quando è attiva, la scala è un unico valore, uguale sui tre assi. Disattivala 
 Le dimensioni e il centro del riquadro di delimitazione della selezione, in unità del mondo. Con più oggetti selezionati, li comprende tutti.
 
 * `Dimensioni` - Larghezza, altezza e profondità. Con il pulsante di collegamento attivo, cambiare una dimensione scala le altre due della stessa quantità, mantenendo le proporzioni.
-* `Centrato` - Il centro del riquadro di delimitazione. Il pulsante con il mirino sposta la selezione in modo che il suo centro sia nell'origine del mondo.
+* `Centro` - Il centro del riquadro di delimitazione. Il pulsante con il mirino sposta la selezione in modo che il suo centro sia nell'origine del mondo.
 
 ::: tip
 `Dimensioni` è il modo più rapido per dare a un oggetto una misura reale, per esempio prima di una stampa 3d: imposta l'altezza che vuoi e il collegamento mantiene le proporzioni.

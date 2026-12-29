@@ -9,13 +9,7 @@ Inspiruje się programami do rzeźbienia na komputery, takimi jak ZBrush i Blend
 Jeśli rzeźbisz w 3d po raz pierwszy, warto poznać kilka podstaw.
 
 ::: tip Wolisz wideo?
-Na YouTube jest teraz NAPRAWDĘ dużo poradników wideo dla początkujących, oto kilka świetnych:
-
-* [Szybki kurs Nomad Sculpt (Nomad Sculpt Crash Course), Dave Reed](https://www.youtube.com/watch?v=69m86ICy2Q4)
-* [Poradnik Nomad Sculpt dla początkujących, Small Robot Studio](https://www.youtube.com/watch?v=J644wXoTiww)
-* [Seria NOMAD FOR BEGINNERS, SouthernGFX](https://www.youtube.com/watch?v=bEh0WxRoOmg)
-
-Warto zajrzeć na główne kanały tych twórców, bo często publikują nowe poradniki.
+Na YouTube jest NAPRAWDĘ dużo poradników wideo dla początkujących, zobacz listę w sekcji [Materiały od społeczności](index.md#community-resources).
 :::
 
 ## Twoja pierwsza rzeźba {#your-first-sculpt}
@@ -77,7 +71,7 @@ Przy tych ustawieniach możesz sterować kamerą wyłącznie piórem:
 
 ## Dodaj kolor {#add-color}
 
-Nomad pozwala malować powierzchnię rzeźby. W menu narzędzi po prawej znajdź narzędzie `Farba` i kliknij je. Na lewym pasku narzędzi pojawi się kolorowa kula. Kliknij ją, aby otworzyć selektor kolorów. Wybierz kolor i maluj po modelu.
+Nomad pozwala malować powierzchnię rzeźby. W menu narzędzi po prawej znajdź narzędzie `Farba` i kliknij je. Na dole lewego paska narzędzi pojawi się podgląd bieżącego koloru i materiału. Stuknij go, aby otworzyć menu malowania, przewiń w dół do selektora kolorów, wybierz kolor i maluj po modelu.
 
 ![](/videos/gettingstarted_10.mp4)
 
@@ -147,9 +141,6 @@ Chcesz dowiedzieć się więcej o kontrolowaniu szczegółowości rzeźby? Przej
 Chcesz pracować z większą liczbą obiektów? Łączyć proste obiekty i prymitywy w większą scenę? Przejdź do sekcji [Scena](scene.md).
 
 Chcesz poznać *wszystko* o Nomad? Dobry wybór! Ten podręcznik opisuje cały program Nomad, zawiera mnóstwo wskazówek i trików, a u góry ma świetną wyszukiwarkę. Korzystaj z nawigacji po lewej, aby dowiedzieć się więcej.
-
-Jeśli wolisz wideo, Holger Schönischka przygotował na YouTube ogromną kolekcję wskazówek i trików do Nomad: https://www.youtube.com/@ProcreateFX/videos
-
 
 ## Gdzie szukać pomocy {#getting-help}
 

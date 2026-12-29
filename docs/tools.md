@@ -23,7 +23,7 @@ Nomad's tools are colour coded in the toolbox (turn `Colored tools` off in the [
 * <span class=stamp>**Stamp tools**</span> (Stamp, VDM)
 * <span class=selection>**Selection based tools**</span> where a 2d mask is drawn first, then an operation happens (Trim, Split, Project)
 * <span class=creation>**Creation tools**</span> (Tube, Lathe, Insert)
-* <span class=transform>**Transform tools**</span> (Transform, Gizmo, Arrange, Lattice)
+* <span class=transform>**Transform tools**</span> (Transform, Gizmo, Arrange, Lattice, Bend, Conform)
 * <span class=misc>**Misc tools**</span> (Face Group, Hide)
 * <span class=view>**View tools**</span> (View, Measure, Select)
 
@@ -66,9 +66,13 @@ Tap the shape button in the left toolbar (it shows the current shape, `Lasso` by
 * `Curve` - (Project only) - A freehand curve for the projection
 * `Path` - (Project only) - A curve defined by points. See [Shape editing](#shape-editing) below for more info.
 * `Line` - Drag a line to define a planar segment. By default it will operate on the mesh immediately, change the `Edit` option if you don't want this (long press or swipe on the line icon)
-* `Band` - A strip between two parallel guides, with a gradient across it. `Extend` keeps the full value past the far guide instead of stopping at the band, `Flip` swaps which guide the gradient starts from.
+* `Band` - A strip between two parallel guides, with a gradient across it. `Flip` swaps which guide the gradient starts from, and `Extend` sets what happens past the guides:
+    * `Extend: Off` - Stop at the band.
+    * `Extend: One side` - The far side gets the full value.
+    * `Extend: Both` - The near side also continues, with the value at the start of the gradient.
 * `Rect` -  Drag a diagonal line, this will define the corners of a rectangle shape. Long press or swipe to reveal the `Edit` option, `Square` to force a square shape, and `Centered` for the first click to be the center of the rectangle.
 * `Ellipse` - Drag a diagonal line, this will define the size of an ellipse. Long press or swipe to reveal the `Edit` option, `Circle` to force a circle shape, and `Centered` for the first click to be the center of the ellipse.
+* `Shape` - Drag to place a shape from your shape library. The toolbar at the top of the viewport shows the current shape, tap it to pick another one. It's the same library as the [Shape](scene.md#shape) primitive, so you can import your own SVG files.
 * `Flip` - invert the shape mask, or the direction of the project tool.
 
 Most tools have an `Edit` option that decides what happens when you finish drawing the shape:
@@ -84,6 +88,17 @@ Polygon editing and curve editing behave in similar ways:
 * Click and drag on the curve or line sections to create new points.
 * To delete a point, drag a point into its neighbor until it turns red.
 * The trash icon in the corner of the polygon or path icon will delete the shape.
+
+While a shape is waiting to be validated, a toolbar at the top of the viewport has more options. They depend on the shape:
+
+* Shape library - Replace the shape with one from your library.
+* `Edit...` - Open the shape in the [shape editor](scene.md#shape-editor).
+* Curve type - How the curve goes through its points, see [curve types](stroke.md#bezier).
+* `Screen` - Pin the shape to the screen, so you can move the camera behind it.
+* `Move` / `Rotate` / `Scale` - What dragging the shape with 1 or 2 fingers is allowed to change. For example, turn `Scale` off to rotate a shape without changing its size.
+* `Offset` - Expand or shrink the shape evenly along its outline.
+* `Band` - Turn the outline into a strip of this width. At 0, the whole shape is filled.
+* `Join` - The corners of the offset: a negative value bevels them, 0 keeps them sharp, a positive value rounds them.
 
 ### Settings menu {#settings-menu}
 
@@ -101,6 +116,7 @@ Many tools have extra settings that are found in the `Tool` menu, in the top rig
 | ![](/icons/tool_inflate.webp) <br> [Inflate](#inflate) | ![](/icons/tool_nudge.webp)   <br> [Nudge](#nudge)     | ![](/icons/tool_stamp.webp)      <br> [Stamp](#stamp)            | [VDM](#vdm)                                                  | ![](/icons/tool_clearLayer.webp) <br> [Del Layer](#delete-layer) | ![](/icons/tool_tube.webp)    <br> [Tube](#tube)       |
 | ![](/icons/tool_lathe.webp)   <br> [Lathe](#lathe)     | ![](/icons/tool_insert.webp)  <br> [Insert](#insert)   | ![](/icons/tool_transform.webp)  <br> [Transform](#transform)    | ![](/icons/tool_gizmo.webp)     <br> [Gizmo](#gizmo)         | ![](/icons/tool_faceGroup.webp) <br> [FaceGroup](#facegroup) | ![](/icons/tool_hide.webp)    <br> [Hide](#hide)       |
 | ![](/icons/tool_measure.webp) <br> [Measure](#measure) | [Arrange](#arrange)                                      | ![](/icons/tool_remesh.webp)     <br> [Quad Remesher](#quad-remesher) | ![](/icons/tool_select.webp)    <br> [Select](#select)       | ![](/icons/tool_lattice.webp)   <br> [Lattice](#lattice)     | ![](/icons/tool_view.webp)    <br> [View](#view)       |
+| ![](/icons/tool_bend.webp)    <br> [Bend](#bend)       | ![](/icons/tool_conform.webp) <br> [Conform](#conform) |                                                                   |                                                         |                                                         |                                                                     |
 
 ------
 
@@ -113,6 +129,10 @@ The Clay tool is useful for building up your sculpture. `Sub` will remove materi
 The standard brush. `Sub` will remove material.
 
 ![](/videos/tool_brush.mp4)
+
+#### Brush settings {#brush-settings}
+
+* `Stay inside radius` - Vertices never move past the brush radius, so a high intensity can't leave spikes behind. Turn it off for a stronger effect.
 
 ### ![](/icons/tool_move.webp) Move {#move}
 The area under the brush will stick to the brush, allowing for elastic deformation. The selection is maintained during the move, so if you move the brush away, then move it back where you started, you will see no deformation.
@@ -174,10 +194,10 @@ The sub mode is `Relax`, which only smooths the wireframe but tries to retain th
 * `Relax` - Will smooth the borders of facegroups. Use intensity greater than 100% to quickly smooth borders. `Auto` will smooth only if facegroup preview is enabled, `No` will disable, `Yes` will enable. 
 
 ##### Vertex {#vertex}
-* `Preserve volume` - Smooths without shrinking the surface, so repeated smoothing doesn't deflate your shapes. The cog button next to it holds the `Shrink` and `Inflate` amounts used for this.
+* `Preserve volume` - Smooths without shrinking the surface, so repeated smoothing doesn't deflate your shapes.
 * `Preserve boundary` - For meshes with open edges, eg a plane, it is possible to smooth out the corners. Enabling this option will keep the vertices on the boundary of the mesh still.
-* `Stable smoothing` - Tries to make the smoothing topology independent. This works best with varying topology density and with a high smoothing intensity value.
 * `Relax` - the same as the relax alternate mode in the left hand toolbar.
+* `Uniform smoothing` - Scales the smoothing by the local size of the polygons, so coarse areas don't smooth faster than dense ones. This works best with varying topology density and with a high smoothing intensity value.
 
 ##### Painting {#painting}
 * `Screen smoothing` - Use this option to get topology independent smoothing, even at high poly counts. `Auto`, `No` or `Yes`.
@@ -199,6 +219,8 @@ Similar to selections in 2d painting programs, masks can be painted with a brush
 Unlike 2d painting programs, they can also be made via facegroups, and masks can be used to create new geometry via extrusion/extraction style operations. 
 
 ![](/videos/tool_mask1.mp4)
+
+When you mask with a shape that stays editable, the `Preview` option of the shape popup shows the mask on the mesh while you adjust the shape. Validate it to keep the mask.
 
  A toolbar will appear at the top of the viewport with extra controls. 
 
@@ -277,6 +299,7 @@ When active, will smooth the extracted shape, it works better with higher polygo
 * `Straight` - Plain walls on the sides of the extracted shape.
 * `Bevel` - (Extract with `Shell` only) A sloped rim on the front edge. `Bevel` sets its width, in % of `Height` or in world units (the button next to it switches), `Bevel divisions` subdivides it (`Auto` by default), and a curve lets you shape its profile.
 * `Profile` - Shape the walls with a profile curve, with a `Width` in % of `Height` or in world units.
+* `Corners` - (`Bevel` and `Profile`) The small button next to the width keeps the corners of the outline sharp along the rim, instead of rounding them.
 * `Mask` - The height follows the mask: blurred parts of the mask get a lower height, allowing for soft and varying height shapes.
 * `Wall divisions` - The number of edge loops on the sides. With `Auto`, Nomad picks the number of divisions that make square polygons matching the polygons of the masked area.
 
@@ -295,6 +318,13 @@ Apply color and material properties. To learn more about material you can visit 
 The sub mode is `Erase` and will remove paint.
 
 Besides the brush strokes, Paint can also fill shapes (`Lasso`, `Rect`, `Band`...), see [Selection controls](#selection-controls).
+
+#### Paint gradient {#paint-gradient}
+With shapes, the paint can change across the shape. The stroke popup has:
+
+* `Gradient` - A curve that sets how the paint fades across the shape. With `Band`, you can mirror the curve around the middle: edit one half, the other half follows.
+* `End material` - Blend to a second material, instead of fading out. The button next to the title copies your current paint material into it.
+* `Extend` - Keep going past the outline: the surface around the shape gets the end material.
 
 #### Paint settings {#paint-settings}
 * `Layer filtering` - This functions like the layer alpha lock in photoshop or procreate. If you're painting on a layer, when this is enabled, you can only modify where paint already exists; unpainted areas will be protected. It is only available when a layer is selected.
@@ -315,7 +345,7 @@ The sub mode is `Fill` and will define a plane set by the highest point, and ten
 #### Flatten settings {#flatten-settings}
 
 * `Lock plane direction` - Use the plane direction calculated at the first click. By default this is disabled.
-* `Lock plane origin`- Use the first click as the center of the plane. By default this is disabled, and it can only be enabled together with `Lock plane direction`.
+* `Lock plane origin` - Use the first click as the center of the plane. By default this is disabled, and it can only be enabled together with `Lock plane direction`.
 
 When either or both of these are disabled, the flatten can be gradually deepened or the plane angle altered by using long strokes that move over different depths and curvatures. This in conjunction with the area sampling options of the brush menu can offer very precise control.
 
@@ -380,7 +410,7 @@ The settings are grouped under `Hole filling`:
 * `Stroke painting` - If paint is enabled in the paint menu, the patched region will be filled with the currently selected color.
 * `Boolean` - fill the hole of the trim using a quad poly region. The filled region will be flat.
 * `Legacy` - fill the hole of the trim with a triangulated region. The filled region will be flat.
-* `Fill` - fill the hole with a triangulated region. The filled region will a curved surface, like the film of a soap bubble.
+* `Fill` - fill the hole with a triangulated region. The filled region will be a curved surface, like the film of a soap bubble.
 * `None` - do not fill the hole.
 
 With `Boolean`, the `Detail` section has:
@@ -438,7 +468,7 @@ Create a layer, and use this tool. The maximum height is now set from the layer,
 #### Layer Settings {#layer-settings}
 
 * `Use layer data` - When active, and when a layer is selected, use the layer data to set the maximum height. A warning reminds you when no layer is selected.
-* `Inflate`- When active adjust the direction that layer works to get smoother results.
+* `Inflate` - When active adjust the direction that layer works to get smoother results.
 * `Relax (Normal)` - With `Inflate` enabled, the amount of smoothing applied to the normals.
 
 ![](/videos/tool_layer.mp4)
@@ -470,7 +500,7 @@ The sub mode is `Fold`, and will push a fold of material along the stroke: a bul
 
 Click and drag to raise an area of the sculpt in the shape of the selected Alpha.
 
-This is simply the [Brush tool](#brush) with a stroke type set to `Lock + radius`. 
+This is simply the [Brush tool](#brush) with a [stroke type](stroke.md#stroke) set to `Anchor radius`. 
 
 `Sub` will push the stamp in rather than pull it out from the surface.
 
@@ -479,8 +509,8 @@ Stamp usually works best with high resolution geometry. If you search online for
 
 The two stroke modes are useful for different things. 
 
-* `Lock + radius` has a set *height*, dragging adjusts the width and rotation of the stamp. Good for skin textures where they need to be of the same depth/height, but different rotations and scales to hide repeating patterns.
-* `Lock + intensity` has a set *width*, dragging adjust the rotatin and height of the stamp. Good for rivets, where they all have to be the same size, but different rotations and heights. 
+* `Anchor radius` has a set *height*, dragging adjusts the width and rotation of the stamp. Good for skin textures where they need to be of the same depth/height, but different rotations and scales to hide repeating patterns.
+* `Anchor intensity` has a set *width*, dragging adjusts the rotation and height of the stamp. Good for rivets, where they all have to be the same size, but different rotations and heights. 
 
 :::
 
@@ -488,7 +518,7 @@ The two stroke modes are useful for different things.
 
 ### ![](/icons/tool_vdm.webp) VDM {#vdm}
 
-Stamp a vector displacement map (VDM). Unlike an alpha, which can only push the surface up or down, a VDM stores a full 3d shape, so it can stamp overhangs like ears, horns or curled leaves. It works like [Stamp](#stamp), with the same `Lock + radius` and `Lock + intensity` stroke modes.
+Stamp a vector displacement map (VDM). Unlike an alpha, which can only push the surface up or down, a VDM stores a full 3d shape, so it can stamp overhangs like ears, horns or curled leaves. It works like [Stamp](#stamp), with the same `Anchor radius` and `Anchor intensity` stroke modes.
 
 `Sub` (`Invert`) will flip the depth of the stamp, to press it into the surface like a mold.
 
@@ -503,6 +533,9 @@ The `Create` button in the left toolbar lets you make your own stamps:
 Avoid DynTopo when sculpting a VDM plane, it damages the plane's UVs and distorts the stamp. Keep the sculpt away from the border of the plane too, or the stamp will show a hard edge.
 :::
 
+#### VDM settings {#vdm-settings}
+
+* `Blend` - How smoothly overlapping stamps merge on the active [layer](layers.md#layers). 0% keeps a sharp seam, higher values soften the transition.
 
 ### ![](/icons/tool_clearLayer.webp) Delete Layer {#delete-layer}
 This tool can reset layers locally, you need an active layer otherwise nothing will happen. It erases the sculpted data of the layer, and its paint too when painting is enabled.
@@ -528,6 +561,7 @@ The left toolbar has the following options:
 
 * `Sync` - If the current tube is instanced, and there are child nodes of the tube that differ between the instances, this will resync them.
 * `Snap` - When active, the curve and path modes will snap onto other objects as you draw. When inactive, the first point will snap, then the rest of the tube will be drawn at that depth.
+* `Conform` - How closely the tube follows the surface when it snaps. Lower values ignore small bumps.
 * `Offset` - Set the depth of the snap; 0% will have the middle of the tube cross section snap to the surface, positive values will lift it from the surface, negative values will lower it. 100% is equal to the tube's radius.
 * `View` - No drawing mode, so you can move the camera freely.
 * `Curve` - Freeform sketch a tube. It has a small flyout menu:
@@ -543,21 +577,33 @@ The left toolbar has the following options:
 
 ##### Tube top toolbar {#tube-top-toolbar}
 ![](/images/tool_tube_toolbar.webp)
-Whe a tube is selected, a toolbar will appear at the top of the viewport with extra controls. Click the title of the toolbar to collapse/expand the toolbar, and click the arrow in the top right to move the toolbar to the top or bottom of the viewport.
+When a tube is selected, a toolbar will appear at the top of the viewport with extra controls. Click the title of the toolbar to collapse/expand the toolbar, and click the arrow in the top right to move the toolbar to the top or bottom of the viewport.
 
 * `Validate` - bake the tube into regular polygons so it can be sculpted.
 * `Edit` - display the curve points so they can be manipulated
 * `Mirror` - add a mirror repeater as a parent of this curve
-* `Snap` - snap curve points to nearby surfaces
+* `Snap` - snap the curve to nearby surfaces. The popup sets what the curve does between its points:
+    * `Points` - Only the control points snap to the surface.
+    * `Normal` - The whole curve stays on the surface, pushed onto it along the surface normal.
+    * `View` - The whole curve stays on the surface, pushed onto it along the direction you were looking from when you drew it.
+    * `Cross` - The curve becomes a ring around the shape, cut through its two points.
+* `Conform` - With `Snap`, how closely the curve follows the surface. Lower values ignore small bumps.
 * `Closed` - Join the start and end of the curve to form a loop
-* `B-spline` - Toggle between Catmull-rom and B-spline interpolation.
+* `Curve type` - How the curve goes through its points: `Catmull-Rom`, `B-spline`, `Bevel` or `Bézier`, see [curve types](stroke.md#bezier).
 * `Cap` - Cycle between caps on both ends of the tube, or the start or end, or no caps.
 * `Hole` - Add thickness to the tube, converting it into a pipe. Cycle between having a hole at both ends, at only the end, or no holes. 
 * `Radius` - Cycle between a uniform radius, a radius at the start and end, or a radius per curve point. These are edited with orange handles on the curve.
 * `Rotate` - Cycle between no twist, a uniform twist, a twist at the start and end, or a twist per curve point. These are edited with pink handles on the curve.
-* `Profile` - Cycle between no profile (so a circle profile), a uniform profile, a profile at the start end end, or a profile per point.
+* `Profile` - Cycle between no profile (so a circle profile), a uniform profile, a profile at the start and end, or a profile per point.
 * `Profile edit` - Display a profile editor. This functions similar to the [Shape editing](#shape-editing) tools, can save and load profile presets, and has a toggle to allow you to edit the profile in 3d space.
-* `Spiral` - Toggle a menu to add a spiral twist to the tube. This menu has options for `Twist Angle`, `Offset`, `Scale`, and `Angle offset`.
+* `Spiral` - Wind the tube around its curve, as a spring, a rope or a braid. The popup has:
+    * `Twist` - How many turns it makes along the curve.
+    * `Spin` - Rotate the whole spiral around the curve.
+    * `Spread` - The distance between the spiral and the curve.
+    * `Strands` - The number of strands. `Pack` sizes them so they fit against each other.
+    * `Rope`, `Ribbon`, `Braid`, `Sleeve` - How the strands are laid out: twisted together, side by side, or woven into a flat or a round braid.
+    * `Core` - (`Rope` and `Sleeve`) Fill the middle with a straight tube.
+    * `Depth` and `Hardness` - (`Braid` and `Sleeve`) How far and how sharply the strands go over and under each other.
 * `X Divisions` - the number of divisions around the tube, 4 divisions will make a square tube for example. 
 * `Constant density` - when active, will keep the polygons square. when disabled, will allow you to set `Y divisions` along the length of the tube.
 * `...` - Tube settings menu.
@@ -572,8 +618,8 @@ Below the toolbar is a curve point delete toggle. When you drag a curve point ne
 
 #### Tube settings {#tube-settings}
 * `Primitive` - buttons to allow you to enable/disable UV's, or to validate the tube.
-* `Post subdivision` - a shortcut to set the multiresolution level before validating.
-* `Linear subdivision` - shortcut to set the linear subdivision level before validating. 
+* `Avoid folds` - Squash the inner side of tight bends, so the tube doesn't fold over itself.
+* `Post subdivision` - a shortcut to set the multiresolution level before validating. Each level then has a small button that sets how it is subdivided, see [Post subdivision](scene.md#post-subdivision).
 * `Division X` - same as X Divisions in the toolbar.
 * `Division Y` - same as Y Divisions in the toolbar.
 * `Curve (Repeater)` - convert the tube into a [Curve Repeater](scene.md#curve)
@@ -597,7 +643,7 @@ This tool is great for shapes like vases, wineglasses.
 The left toolbar has the following options:
 
 * `Sync` - If the current lathe is instanced, and there are child nodes of the lathe that differ between the instances, this will resync them.
-* `Fixed` - When enabled, the center of the lathe is fixed and displayed on screen. This center line has edit points that can be adjusted. When disabled, the center of the lathe will dynmaically update to match to the start and end of the drawn curve.
+* `Fixed` - When enabled, the center of the lathe is fixed and displayed on screen. This center line has edit points that can be adjusted. When disabled, the center of the lathe will dynamically update to match to the start and end of the drawn curve.
 * `View` - No drawing mode, so you can move the camera freely.
 * `Curve` - Draw the lathe profile in one stroke. It has a small flyout menu:
     * `Edit` - What happens when you lift the pencil, see [Selection controls](#selection-controls): create the lathe at once, keep the curve editable with a green circle next to it to create the lathe, or `Hold` at the end of the stroke to keep editing.
@@ -612,7 +658,7 @@ The left toolbar has the following options:
 #### Lathe top toolbar {#lathe-top-toolbar}
 ![](/images/tool_lathe_top_toolbar.webp)
 
-Whe a lathe is selected, a toolbar will appear at the top of the viewport with extra controls. Click the title of the toolbar to collapse/expand the toolbar, and click the arrow in the top right to move the toolbar to the top or bottom of the viewport.
+When a lathe is selected, a toolbar will appear at the top of the viewport with extra controls. Click the title of the toolbar to collapse/expand the toolbar, and click the arrow in the top right to move the toolbar to the top or bottom of the viewport.
 
 * `Validate` - bake the lathe into regular polygons so it can be sculpted.
 * `Edit` - display the curve points so they can be manipulated
@@ -623,15 +669,14 @@ Whe a lathe is selected, a toolbar will appear at the top of the viewport with e
 * `Closed` - Join the start and end of the curve to form a loop
 * `Cap` - If Closed is disabled, cycle between caps on both ends of the tube, or the start or end, or no caps.
 * `Hole` - Add thickness to the lathe, converting it into a pipe. Cycle between having a hole at both ends, at only the end, or no holes. 
-* `B-spline` - Toggle between Catmull-rom and B-spline interpolation.
-* `X Divisions` - the number of divisions around the tulathebe, 4 divisions will make a square profile lathe for example. 
+* `Curve type` - How the curve goes through its points: `Catmull-Rom`, `B-spline`, `Bevel` or `Bézier`, see [curve types](stroke.md#bezier).
+* `X Divisions` - the number of divisions around the lathe, 4 divisions will make a square profile lathe for example. 
 * `Constant density` - when active, will keep the polygons square. when disabled, will allow you to set `Y divisions` along the length of the tube.
 * `...` - Lathe settings menu.
 
 #### Lathe settings {#lathe-settings}
-* `Primitive` - buttons to allow you to enable/disable UV's, or to validate the tube.
-* `Post subdivision` - a shortcut to set the multiresolution level before validating.
-* `Linear subdivision` - shortcut to set the linear subdivision level before validating. 
+* `Primitive` - buttons to allow you to enable/disable UV's, or to validate the lathe.
+* `Post subdivision` - a shortcut to set the multiresolution level before validating. Each level then has a small button that sets how it is subdivided, see [Post subdivision](scene.md#post-subdivision).
 * `Division X` - same as X Divisions in the toolbar.
 * `Division Y` - same as Y Divisions in the toolbar.
 * `Curve (Repeater)` - convert the curve profile into a [Curve Repeater](scene.md#curve)
@@ -639,7 +684,29 @@ Whe a lathe is selected, a toolbar will appear at the top of the viewport with e
 ### ![](/icons/tool_insert.webp) Insert {#insert}
 Place an object on the surface of another. In use it is similar to the stamp tool, but for full 3d shapes.
 
-If you select a primitive from the left toolbar, a click-drag on any surface will place a primitive where you click, the drag will set the size. While you drag, Insert hands over to [Transform](#transform), so its buttons show in the left toolbar. When you release, you're back in Insert, ready to place the next one.
+Pick what to insert from the toolbar at the top of the viewport, then click-drag on any surface: the object lands where you click, the drag will set the size. While you drag, Insert hands over to [Transform](#transform), so its buttons show in the left toolbar.
+
+#### Insert presets {#insert-presets}
+
+The first button of the toolbar shows what you're about to insert. Tap it to open the presets, which hold both the [primitives](scene.md#primitives) and your own meshes:
+
+* `Save as preset` - Save the selected object, so you can insert it in any project.
+* Import - Add mesh files from your device. ZBrush `.zbp` brushes work too.
+* `Rename` / `Delete` - Manage your own presets.
+* `Insert as instances` - Drops of the same saved mesh share their geometry: sculpting one changes them all.
+
+::: tip
+If you come from ZBrush, a saved mesh works like an Insert Mesh (IMM) brush.
+:::
+
+#### Insert toolbar {#insert-toolbar}
+
+* `Clone` / `Instance` - Insert a copy or an instance of the selected object, instead of a preset.
+* `Surface` / `Vertex` - Snap onto the surface, or onto the nearest vertex.
+* `Sync` - When the target object is instanced, the new object is added on all the other instances too.
+* `Keep inserting` - Stay in Insert after each drop, ready to place the next one.
+
+#### Clone and instance {#insert-clone}
 
 In Instance mode, dragging will create and slide a new instance over the surface. The size will be duplicated from the first shape, in this way you can place many same-sized instances of an object over other surfaces.
 
@@ -647,7 +714,7 @@ You don't have to just insert primitives! Select *any* shape in the outliner, if
 
 If an object has a custom pivot, then it will be used as an anchor point. See video below.
 
-The left toolbar also has `View`, to move the camera without inserting anything, and `Sync`: when the target object is instanced, the new object is added on all the other instances too.
+The presets also have `View`, to move the camera without inserting anything.
 
 ![](/videos/tool_insert.mp4)
 
@@ -697,7 +764,7 @@ The viewport handle has the following features:
 
 * `Move` - Drag on the line+arrow to move on X/Y/Z. Drag on the peach dot in the middle of the gizmo to translate freely in screen-space. Click on the red, green, blue squares to translate on the X/Y/Z planes.
 * `Rotate` - Drag on the red/green/blue circles to rotate on X/Y/Z. Drag the sphere within the circles to free rotate.
-* `Scale`- Drag on the outer red/green/blue dots to scale on X/Y/Z. Drag on the outer red/green/blue cones to scale on the X/Y/Z planes. Drag on the outer peach circle to uniform scale.
+* `Scale` - Drag on the outer red/green/blue cubes to scale on X/Y/Z. Drag on the red/green/blue flattened balls to scale two axes at once. Drag on the orange corner to scale uniformly. In the [settings](#gizmo-settings) you can move this corner, or replace it with a ring around the gizmo.
 
 ![](/images/tool_gizmo.webp)
 
@@ -758,11 +825,16 @@ Only active while `Pivot` is on, it sets what happens when you tap once on the m
 
 ![](/images/tool_gizmo_settings.webp)
 
+* `Shaded` - draw the arrows, rings and scale handles with soft lighting, like the navigator cube
 * `Compact` - toggle the gizmo layout to put the extra handles outside or inside the rotation sphere
 * `Widget size` - the size of the gizmo
 * `Thickness` - the size of the lines on the gizmo
 * `Opacity` - the opacity of the gizmo
-* `Hide on interaction` - toggle if the gizmo should be temporarily hidden when being dragged
+* `Opacity while dragging` - the opacity of the other handles while you drag one. At 0% they disappear, so you can see your model
+* `Two-axis scale` - show the handles that scale two axes at once. When hidden, the uniform scale corner sits closer to the gizmo
+* `Uniform scale` - how the uniform scale handle looks:
+    * `Corner` - Small corner handles that stay at a fixed place around the gizmo. `Position` picks which of the 4 corners are shown.
+    * `Ring` - A large ring around the gizmo.
 
 -----
 
@@ -825,9 +897,9 @@ Facegroups let you organise your object into differently colored faces. You can 
 #### Facegroup left toolbar {#facegroup-left-toolbar}
 
 * `Group` - The button shows the current facegroup. Tap it to display the available facegroups as patches and pick one. Tap on a patch to rename or change its color, or delete it. `Remove unused` deletes the unused patches, `Reset` removes them all. The plus icon lets you create new patches.
-* `Dot` - Paint on the object to define facegroups. When '+ Face Group' is enabled, every new stroke will automatically create a new facegroup, useful for quickly defining regions. A tap will flood fill the selected regon. The slider sets the radius of the dot.
+* `Dot` - Paint on the object to define facegroups. When '+ Face Group' is enabled, every new stroke will automatically create a new facegroup, useful for quickly defining regions. A tap will flood fill the selected region. The slider sets the radius of the dot.
 * `Relax` - Smooth the borders of facegroups. Very useful for defining clean edges for quad remeshing, or for defining panels for hard surface modelling. The sliders control the radius and intensity of the relax operation.
-* Shapes - Create facegroups with shapes instead of a brush, via `Lock + radius`, `Lasso`, `Polygon`, `Line`, `Rect` and `Ellipse`. See [Selection controls](#selection-controls) for more info.
+* Shapes - Create facegroups with shapes instead of a brush, via `Anchor radius`, `Lasso`, `Polygon`, `Line`, `Rect`, `Ellipse` and `Shape`. See [Selection controls](#selection-controls) for more info.
 * `Pick` - The sub mode. When enabled, will select the patch where the stroke starts, and apply that patch for the rest of the stroke. Very useful for tidying up facegroup regions; if a facegroup has extended too far, enable `Pick`, start a stroke from where the facegroup patch is correct, and drag up to the border to reassign the correct patch.
 
 #### Facegroup top toolbar {#facegroup-top-toolbar}
@@ -845,7 +917,10 @@ A toolbar at the top of the viewport has extra controls:
 
 #### Facegroup settings {#facegroup-settings}
 
-The `Tool` menu extracts facegroups into new objects, with the same options as the [Mask settings](#mask-settings) `Extract`. The `Face Group` button at the top picks which groups are extracted, and there is an extra `Gap` slider: it moves each border inward along the surface, a negative value moves it outward to overlap. For neighboring panels, use half the desired gap.
+The `Tool` menu extracts facegroups into new objects, with the same options as the [Mask settings](#mask-settings) `Extract`. The `Face Group` button at the top picks which groups are extracted, and there are 2 extra options:
+
+* `Separate` - Create a separate object for each selected face group. When off, the selected face groups stay merged into one object.
+* `Gap` - Move each border inward along the surface, a negative value moves it outward to overlap. For neighboring panels, use half the desired gap.
 
 ### ![](/icons/tool_hide.webp) Hide {#hide}
 Hide or isolate parts of the object. 
@@ -982,6 +1057,7 @@ A toolbar at the top of the viewport has:
 * `Validate` - Apply the deformation to the object and remove the cage.
 * `Reset` - Remove the cage and its deformation.
 * `Opacity` - The display opacity of the cage.
+* `Occluded` - The display opacity of the parts of the cage that are behind the object.
 * `Mirror side` - With symmetry, cycle which mirror side of the cage is shown and can be picked, with its own `Opacity` for the hidden side.
 * `Grid points` - Which points of the cage can be moved: the full grid, the surface and the center point, or the surface only.
 * `Rigidity` - How stiff the deformation is, from smooth (0%) to rigid and linear (100%).
@@ -991,6 +1067,70 @@ A toolbar at the top of the viewport has:
 
 #### Lattice settings {#lattice-settings}
 * `Roll speed` - The same roll options as the [Move](#move-settings) tool, used when dragging cage points.
+
+### ![](/icons/tool_bend.webp) Bend {#bend}
+Bend an object along a curve. The object stretches between the 2 ends of the curve, and follows it as you move its points. Great for tails, tentacles, horns, or to curve a straight ornament. It works on primitives too, and the bend stays live until you validate it.
+
+A typical bend goes like this:
+
+* Select an object and pick the Bend tool. A curve appears along the object.
+* With `Activate` off, place the curve where it fits the object. The object doesn't move yet.
+* Turn `Activate` on, then move the points of the curve to bend the object.
+* `Validate` when you like the result.
+
+#### Bend toolbar {#bend-toolbar}
+
+* `Activate` - Bend the object with the curve. While off, the curve moves without bending the object, so you can place it first.
+* `Snap` - Snap the curve onto other objects, with the same `Snap` and `Conform` options as the [Tube](#tube-top-toolbar).
+* `Curve type` - How the curve goes through its points, see [curve types](stroke.md#bezier).
+
+While `Activate` is off:
+
+* `Reset` - Put the curve back to its default place.
+* `Auto fit` - Lay the curve along the middle of the object.
+* `Surface fit` - Lay the curve along the object, following its surface.
+* `Medial` - The points you drag land in the middle of the object under the pointer, instead of on its surface.
+
+While `Activate` is on:
+
+* `Validate` - Apply the bend to the object and remove the curve.
+* `Reset` - Remove the bend.
+* ![](/icons/eye_open.webp) - Show or hide the bend, to compare with the original.
+* `Flip curve` - Swap the 2 ends of the curve. It doesn't change the shape.
+* `Radius` - Scale the object along the curve: one value for the whole curve, one for each end, or one per point.
+* `Rotate` - Twist the object along the curve, with the same choices.
+* `Smoothness` - How smoothly the shape follows the curve. Lower values follow each slice tightly for sharper tapers and pinches, higher values blend more softly.
+
+The last 2 buttons don't show for primitives:
+
+* `Mask` - The masked parts don't bend.
+* `Hide` - The hidden parts don't bend.
+
+### ![](/icons/tool_conform.webp) Conform {#conform}
+Drag an object against others and it wraps around them, instead of going through them. Use it to fit clothes, straps, armor or a bandage on a character. It works on planes and other open surfaces too. When a [layer](layers.md#layers) is selected, the result goes into that layer.
+
+The left toolbar picks how you move the object:
+
+* `Transform` - Drag the object directly, like the [Transform](#transform) tool. The handle around it has a round dot to rotate, and a square one to scale.
+* `Elastic` - Pull a part of the object with an elastic falloff, like the [Elastic](#elastic) tool.
+* `Gizmo` - Move, rotate and scale the object with the gizmo.
+* `Falloff` - The gizmo again, but its effect fades with the distance.
+
+#### Conform toolbar {#conform-toolbar}
+
+* `Validate` - Finish, and keep the current shape.
+* `Snap` - (`Transform` only) The object follows the surface under your finger, and turns with it.
+* `Wrap` - Pull the mesh onto the nearby surfaces. Tap again to pull closer.
+* `Attract` - Pull the nearby parts of the mesh toward other surfaces while you drag. At 0%, the mesh only collides, without sticking.
+* `Rigidity` - How much the object resists the deformation. Raise it for hard parts like armor, lower it for cloth.
+* `Detail` - How finely the object can deform. Higher values follow smaller shapes, but are slower.
+* `Self collide` - Stop the object from going through itself.
+* `Mask` - The masked parts don't deform.
+* `Hide` - The hidden parts are ignored.
+
+::: tip
+The settings apply to your next drag. If the object doesn't wrap tightly enough, raise `Attract` and `Detail`, lower `Rigidity`, then drag again or tap `Wrap`.
+:::
 
 ### ![](/icons/tool_view.webp) View {#view}
 This "tool" does nothing in particular, this is simply a way to view the model without modifying your scene.

@@ -196,6 +196,15 @@ Set which corner the navigator will be in.
 
 Display information about your system memory, total scene vertex count, and the current selection vertex count.
 
+### Cursor XYZ {#stats-cursor}
+Show the coordinates of the point under the cursor, in the space of the `World`, in the space of the object (`Local`), or `Both`.
+
+### ![](/icons/ram.webp) Memory details {#stats-memory}
+Show what uses the memory, by category. See the [Memory](interface.md#memory) panel for the full picture.
+
+### Tap opens Memory {#stats-memory-tap}
+Tap the memory stats to open the [Memory](interface.md#memory) panel.
+
 ### Position {#stats-position}
 Set which corner the stats will be in.
 

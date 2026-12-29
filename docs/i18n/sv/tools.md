@@ -23,7 +23,7 @@ Nomads verktyg är färgkodade i verktygslådan (stäng av `Färgade verktyg` i 
 * <span class=stamp>**Stämpelverktyg**</span> (Stämpel, VDM)
 * <span class=selection>**Markeringsbaserade verktyg**</span>, där du först ritar en 2d-mask och sedan utförs en åtgärd (Beskär, Dela, Projekt)
 * <span class=creation>**Skapandeverktyg**</span> (Rör, Svarv, Infoga)
-* <span class=transform>**Transformeringsverktyg**</span> (Transformera, Gizmo, Ordna, Galler)
+* <span class=transform>**Transformeringsverktyg**</span> (Transformera, Gizmo, Ordna, Galler, Böj, Formanpassa)
 * <span class=misc>**Övriga verktyg**</span> (Ytgrupp, Dölj)
 * <span class=view>**Visningsverktyg**</span> (Vy, Mät, Välj)
 
@@ -66,9 +66,13 @@ Tryck på formknappen i det vänstra verktygsfältet (den visar den aktuella for
 * `Kurva` - (endast Projekt) - En frihandskurva för projektionen
 * `Bana` - (endast Projekt) - En kurva som definieras av punkter. Se [Formredigering](#shape-editing) nedan för mer information.
 * `Linje` - Dra en linje för att definiera ett plant snitt. Som standard påverkas meshen direkt; ändra alternativet `Redigera` om du inte vill det (håll fingret på eller svep över linjeikonen)
-* `Band` - En remsa mellan två parallella hjälplinjer, med en gradient tvärs över. `Förläng` behåller fullt värde förbi den bortre hjälplinjen i stället för att stanna vid bandet, och `Vänd` byter vilken hjälplinje gradienten börjar från.
+* `Band` - En remsa mellan två parallella hjälplinjer, med en gradient tvärs över. `Vänd` byter vilken hjälplinje gradienten börjar från, och `Förläng` anger vad som händer utanför hjälplinjerna:
+    * `Förläng: Av` - Stannar vid bandet.
+    * `Förläng: En sida` - Den bortre sidan får fullt värde.
+    * `Förläng: Båda` - Även den närmaste sidan fortsätter, med värdet från gradientens början.
 * `Rekt` - Dra en diagonal linje som anger hörnen på en rektangel. Håll fingret på eller svep för att visa alternativet `Redigera`, `Kvadrat` för att tvinga fram en kvadrat och `Centrerad` för att låta första klicket bli rektangelns mittpunkt.
 * `Ellips` - Dra en diagonal linje som anger storleken på en ellips. Håll fingret på eller svep för att visa alternativet `Redigera`, `Cirkel` för att tvinga fram en cirkel och `Centrerad` för att låta första klicket bli ellipsens mittpunkt.
+* `Form` - Dra för att placera en form från ditt formbibliotek. Verktygsfältet högst upp i vyn visar den aktuella formen, tryck på den för att välja en annan. Det är samma bibliotek som för primitiven [Form](scene.md#shape), så du kan importera dina egna SVG-filer.
 * `Vänd` - Inverterar formmasken, eller riktningen för verktyget Projekt.
 
 De flesta verktyg har alternativet `Redigera`, som avgör vad som händer när du har ritat färdigt formen:
@@ -84,6 +88,17 @@ Polygon- och kurvredigering fungerar på liknande sätt:
 * Klicka och dra på kurv- eller linjesegmenten för att skapa nya punkter.
 * För att ta bort en punkt drar du den mot sin granne tills den blir röd.
 * Papperskorgsikonen i hörnet av polygon- eller banikonen tar bort formen.
+
+Medan en form väntar på att bekräftas har ett verktygsfält högst upp i vyn fler alternativ. De beror på formen:
+
+* Formbibliotek - Ersätter formen med en från ditt bibliotek.
+* `Redigera` - Öppnar formen i [formredigeraren](scene.md#shape-editor).
+* Kurvtyp - Hur kurvan går genom sina punkter, se [kurvtyper](stroke.md#bezier).
+* `Skärm` - Nålar fast formen på skärmen, så att du kan flytta kameran bakom den.
+* `Flytta` / `Rotera` / `Skala` - Vad som får ändras när du drar formen med 1 eller 2 fingrar. Stäng till exempel av `Skala` för att rotera en form utan att ändra dess storlek.
+* `Förskjutning` - Utökar eller krymper formen jämnt längs dess kontur.
+* `Band` - Gör om konturen till en remsa med den här bredden. Vid 0 fylls hela formen.
+* `Fog` - Förskjutningens hörn: ett negativt värde fasar av dem, 0 håller dem skarpa, ett positivt värde rundar av dem.
 
 ### Inställningsmeny {#settings-menu}
 
@@ -101,6 +116,7 @@ Många verktyg har extra inställningar i menyn `Verktyg`, bland menyerna uppe t
 | ![](/icons/tool_inflate.webp) <br> [Blås upp](#inflate) | ![](/icons/tool_nudge.webp)   <br> [Knuffa](#nudge)     | ![](/icons/tool_stamp.webp)      <br> [Stämpel](#stamp)            | [VDM](#vdm)                                                  | ![](/icons/tool_clearLayer.webp) <br> [Radera lager](#delete-layer) | ![](/icons/tool_tube.webp)    <br> [Rör](#tube)       |
 | ![](/icons/tool_lathe.webp)   <br> [Svarv](#lathe)     | ![](/icons/tool_insert.webp)  <br> [Infoga](#insert)   | ![](/icons/tool_transform.webp)  <br> [Transformera](#transform)    | ![](/icons/tool_gizmo.webp)     <br> [Gizmo](#gizmo)         | ![](/icons/tool_faceGroup.webp) <br> [Ytgrupp](#facegroup) | ![](/icons/tool_hide.webp)    <br> [Dölj](#hide)       |
 | ![](/icons/tool_measure.webp) <br> [Mät](#measure) | [Ordna](#arrange)                                      | ![](/icons/tool_remesh.webp)     <br> [Quad Remesher](#quad-remesher) | ![](/icons/tool_select.webp)    <br> [Välj](#select)       | ![](/icons/tool_lattice.webp)   <br> [Galler](#lattice)     | ![](/icons/tool_view.webp)    <br> [Vy](#view)       |
+| ![](/icons/tool_bend.webp)    <br> [Böj](#bend)       | ![](/icons/tool_conform.webp) <br> [Formanpassa](#conform) |                                                                   |                                                         |                                                         |                                                                     |
 
 ------
 
@@ -113,6 +129,10 @@ Verktyget Lera är praktiskt när du bygger upp din skulptur. `Sub` tar i ställ
 Standardpenseln. `Sub` tar bort material.
 
 ![](/videos/tool_brush.mp4)
+
+#### Inställningar för Pensel {#brush-settings}
+
+* `Stanna inom radien` - Vertexerna flyttas aldrig utanför penselns radie, så att en hög intensitet inte kan lämna spikar efter sig. Stäng av det för en starkare effekt.
 
 ### ![](/icons/tool_move.webp) Flytta {#move}
 Området under penseln fastnar på penseln, vilket ger en elastisk deformation. Markeringen behålls under hela förflyttningen, så om du flyttar bort penseln och sedan tillbaka dit du började blir det ingen deformation alls.
@@ -174,10 +194,10 @@ Sub-läget är `Slappna av`, som bara jämnar ut trådnätet men försöker beh�
 * `Slappna av` - Jämnar ut ytgruppernas gränser. Använd en intensitet över 100 % för att snabbt jämna ut gränserna. `Auto` jämnar bara ut om förhandsvisningen av ytgrupper är aktiverad, `Nej` stänger av det och `Ja` slår på det.
 
 ##### Vertex {#vertex}
-* `Bevara volymen` - Jämnar ut utan att ytan krymper, så att upprepad utjämning inte får dina former att tappa luft. Kugghjulsknappen bredvid innehåller mängderna `Krymp` och `Blås upp` som används för detta.
+* `Bevara volymen` - Jämnar ut utan att ytan krymper, så att upprepad utjämning inte får dina former att tappa luft.
 * `Bevara kanter` - På mesher med öppna kanter, till exempel ett plan, kan hörnen jämnas ut. Med det här alternativet ligger vertexerna längs meshens kant kvar på plats.
-* `Stabil utjämning` - Försöker göra utjämningen oberoende av topologin. Det fungerar bäst när topologin har varierande täthet och med ett högt intensitetsvärde.
 * `Slappna av` - Samma som det alternativa läget Slappna av i det vänstra verktygsfältet.
+* `Enhetlig utjämning` - Skalar utjämningen efter polygonernas lokala storlek, så att glesa områden inte jämnas ut snabbare än täta. Det fungerar bäst när topologin har varierande täthet och med ett högt intensitetsvärde.
 
 ##### Målning {#painting}
 * `Skärmutjämning` - Använd det här alternativet för att få en utjämning som är oberoende av topologin, även med höga polygonantal. `Auto`, `Nej` eller `Ja`.
@@ -199,6 +219,8 @@ Precis som markeringar i 2d-målarprogram kan masker målas med pensel eller ska
 Till skillnad från i 2d-målarprogram kan masker också skapas utifrån ytgrupper, och de kan användas för att skapa ny geometri genom åtgärder som extrudering och extrahering.
 
 ![](/videos/tool_mask1.mp4)
+
+När du maskerar med en form som förblir redigerbar visar alternativet `Förhandsgranska` i formens popup-fönster masken på meshen medan du justerar formen. Bekräfta den för att behålla masken.
 
  Ett verktygsfält med extra kontroller visas högst upp i vyn.
 
@@ -277,6 +299,7 @@ När det är aktivt jämnas den extraherade formen ut. Det fungerar bättre med 
 * `Rak` - Enkla väggar på den extraherade formens sidor.
 * `Fasning` - (endast Extrahera med `Skal`) En sluttande kant på framsidan. `Fasning` anger dess bredd, i % av `Höjd` eller i världsenheter (knappen bredvid växlar), `Fasningsdelningar` delar upp den (`Auto` som standard), och med en kurva formar du dess profil.
 * `Profil` - Formar väggarna med en profilkurva, med en `Bredd` i % av `Höjd` eller i världsenheter.
+* `Hörn` - (`Fasning` och `Profil`) Den lilla knappen bredvid bredden håller konturens hörn skarpa längs kanten, i stället för att runda av dem.
 * `Mask` - Höjden följer masken: suddiga delar av masken får lägre höjd, vilket ger mjuka former med varierande höjd.
 * `Väggdelningar` - Antalet kantslingor på sidorna. Med `Auto` väljer Nomad det antal delningar som ger kvadratiska polygoner som matchar polygonerna i det maskerade området.
 
@@ -296,8 +319,15 @@ Sub-läget är `Radera`, som tar bort färg.
 
 Förutom med penseldrag kan Måla också fylla former (`Lasso`, `Rekt`, `Band`...), se [Markeringskontroller](#selection-controls).
 
+#### Målningsgradient {#paint-gradient}
+Med former kan färgen ändras över formen. Penseldragets popup-fönster har:
+
+* `Gradient` - En kurva som anger hur färgen tonas ut över formen. Med `Band` kan du spegla kurvan runt mitten: redigera ena halvan, så följer den andra med.
+* `Slutmaterial` - Blandar till ett andra material i stället för att tonas ut. Knappen bredvid rubriken kopierar ditt aktuella målningsmaterial till det.
+* `Förläng` - Fortsätter förbi konturen: ytan runt formen får slutmaterialet.
+
 #### Inställningar för Måla {#paint-settings}
-* `Lagerren filtrering` - Fungerar som lagrets alfalås i Photoshop eller Procreate. Om du målar på ett lager och det här är aktiverat kan du bara ändra där det redan finns färg; omålade områden skyddas. Det är bara tillgängligt när ett lager är valt.
+* `Lagerfiltrering` - Fungerar som lagrets alfalås i Photoshop eller Procreate. Om du målar på ett lager och det här är aktiverat kan du bara ändra där det redan finns färg; omålade områden skyddas. Det är bara tillgängligt när ett lager är valt.
 
 ![](/videos/tool_paint.mp4)
 
@@ -336,7 +366,7 @@ Plan är egentligen samma verktyg som `Platta ut`, men med `Lås planriktning` a
 ![](/videos/tool_planar.mp4)
 
 ### ![](/icons/tool_polish.webp) Polera {#polish}
-Ytterligare en medlem i Platta ut-familjen, inställd för att polera ytor till rena plan. Det är samma verktyg som `Platta ut`, med andra standardvärden i [Penseldrag](stroke.md): `Spårning bakom penseldraget`, `Områdes-normalfilter` och `Djupmaskering` är aktiverade.
+Ytterligare en medlem i Platta ut-familjen, inställd för att polera ytor till rena plan. Det är samma verktyg som `Platta ut`, med andra standardvärden i [Penseldrag](stroke.md): `Spårning bakom penseldraget`, `Områdes-normalfilter` och `Djupfilter` är aktiverade.
 
 Sub-läget är `Fyll`, precis som för Platta ut.
 
@@ -404,7 +434,7 @@ Med `Fyll`:
 ### ![](/icons/tool_split.webp) Dela {#split}
 Liknar verktyget [Beskär](#trim), men medan Beskär kastar markeringen behåller Dela den som ett nytt objekt.
 
-Sub-läget är `Dela`: varje bit behålls som ett eget objekt, så överlappande former (till exempel med symmetri) delas upp i separata delar i stället för att slås ihop till en.
+Sub-läget är `Dela`: varje bit behålls som ett eget objekt, så överlappande former (till exempel med symmetri) delas upp i separata delar i stället för att slås ihop till en. Det är bara tillgängligt när symmetri är på.
 
 #### Inställningar för Dela {#split-settings}
 
@@ -470,7 +500,7 @@ Sub-läget är `Vikning`, som skjuter en veckning av material längs penseldrage
 
 Klicka och dra för att höja ett område av skulpturen i formen av den valda alfan.
 
-Det är helt enkelt [Pensel-verktyget](#brush) med typen av penseldrag inställd på `Lås + radie`.
+Det är helt enkelt [Pensel-verktyget](#brush) med [typen av penseldrag](stroke.md#stroke) inställd på `Förankrad radie`.
 
 `Sub` trycker in stämpeln i stället för att dra ut den ur ytan.
 
@@ -479,8 +509,8 @@ Stämpel fungerar oftast bäst med högupplöst geometri. Söker du på nätet e
 
 De två typerna av penseldrag passar för olika saker.
 
-* `Lås + radie` har en fast *höjd*, och genom att dra justerar du stämpelns bredd och rotation. Bra för hudtexturer som ska ha samma djup eller höjd, men olika rotation och skala för att dölja upprepade mönster.
-* `Lås + intensitet` har en fast *bredd*, och genom att dra justerar du stämpelns rotation och höjd. Bra för nitar, som ska ha samma storlek men olika rotation och höjd.
+* `Förankrad radie` har en fast *höjd*, och genom att dra justerar du stämpelns bredd och rotation. Bra för hudtexturer som ska ha samma djup eller höjd, men olika rotation och skala för att dölja upprepade mönster.
+* `Förankrad intensitet` har en fast *bredd*, och genom att dra justerar du stämpelns rotation och höjd. Bra för nitar, som ska ha samma storlek men olika rotation och höjd.
 
 :::
 
@@ -488,7 +518,7 @@ De två typerna av penseldrag passar för olika saker.
 
 ### ![](/icons/tool_vdm.webp) VDM {#vdm}
 
-Stämplar en vektorförskjutningskarta (VDM). Till skillnad från en alfa, som bara kan trycka ytan uppåt eller nedåt, lagrar en VDM en fullständig 3d-form, så den kan stämpla överhäng som öron, horn eller ihoprullade blad. Den fungerar som [Stämpel](#stamp), med samma typer av penseldrag `Lås + radie` och `Lås + intensitet`.
+Stämplar en vektorförskjutningskarta (VDM). Till skillnad från en alfa, som bara kan trycka ytan uppåt eller nedåt, lagrar en VDM en fullständig 3d-form, så den kan stämpla överhäng som öron, horn eller ihoprullade blad. Den fungerar som [Stämpel](#stamp), med samma typer av penseldrag `Förankrad radie` och `Förankrad intensitet`.
 
 `Sub` (`Invertera`) vänder stämpelns djup, så att den trycks in i ytan som en gjutform.
 
@@ -503,6 +533,9 @@ Med knappen `Skapa` i det vänstra verktygsfältet gör du egna stämplar:
 Undvik DynTopo när du skulpterar på ett VDM-plan, det förstör planets UV:er och förvränger stämpeln. Håll också skulpteringen borta från planets kant, annars får stämpeln en hård kant.
 :::
 
+#### Inställningar för VDM {#vdm-settings}
+
+* `Blandning` - Hur mjukt överlappande stämplar går ihop på det aktiva [lagret](layers.md#layers). 0 % behåller en skarp skarv, högre värden mjukar upp övergången.
 
 ### ![](/icons/tool_clearLayer.webp) Radera lager {#delete-layer}
 Med det här verktyget kan du nollställa lager lokalt. Du behöver ett aktivt lager, annars händer ingenting. Det suddar bort lagrets skulpterade data, och även dess färg när målning är aktiverad.
@@ -528,6 +561,7 @@ Det vänstra verktygsfältet har följande alternativ:
 
 * `Synka` - Om det aktuella röret är instansierat och rörets barnnoder skiljer sig mellan instanserna synkroniseras de igen.
 * `Snap` - När det är aktivt fäster kurv- och banlägena mot andra objekt medan du ritar. När det är inaktivt fäster bara första punkten, och resten av röret ritas på det djupet.
+* `Formanpassa` - Hur nära röret följer ytan när det fäster. Lägre värden ignorerar små bulor.
 * `Förskjutning` - Anger djupet för fästningen: vid 0 % fäster mitten av rörets tvärsnitt mot ytan, positiva värden lyfter det från ytan och negativa sänker det. 100 % motsvarar rörets radie.
 * `Visa` - Inget ritläge, så att du kan flytta kameran fritt.
 * `Kurva` - Skissa ett rör på fri hand. Det har en liten utfällbar meny:
@@ -548,16 +582,28 @@ När ett rör är markerat visas ett verktygsfält med extra kontroller högst u
 * `Slutför` - Bakar röret till vanliga polygoner så att det kan skulpteras.
 * `Redigera` - Visar kurvpunkterna så att de kan flyttas
 * `Spegel` - Lägger till en spegel-repeater som förälder till kurvan
-* `Snap` - Fäster kurvpunkterna mot närliggande ytor
+* `Snap` - Fäster kurvan mot närliggande ytor. Popup-fönstret anger vad kurvan gör mellan sina punkter:
+    * `Punkter` - Bara kontrollpunkterna fäster mot ytan.
+    * `Normal` - Hela kurvan ligger kvar på ytan, tryckt mot den längs ytans normal.
+    * `Vy` - Hela kurvan ligger kvar på ytan, tryckt mot den i den riktning du tittade från när du ritade den.
+    * `Snitt` - Kurvan blir en ring runt formen, skuren genom dess två punkter.
+* `Formanpassa` - Med `Snap`: hur nära kurvan följer ytan. Lägre värden ignorerar små bulor.
 * `Stängd` - Sammanfogar kurvans början och slut till en slinga
-* `B-spline` - Växlar mellan Catmull-Rom- och B-spline-interpolering.
-* `Hätta` - Växlar mellan hättor i båda ändarna av röret, bara i början eller slutet, eller inga hättor.
+* `Kurvtyp` - Hur kurvan går genom sina punkter: `Catmull-Rom`, `B-spline`, `Fasning` eller `Bézier`, se [kurvtyper](stroke.md#bezier).
+* `Lock` - Växlar mellan lock i båda ändarna av röret, bara i början eller slutet, eller inga lock.
 * `Hål` - Ger röret tjocklek och gör det till en ledning. Växlar mellan hål i båda ändarna, bara i slutet, eller inga hål.
 * `Radie` - Växlar mellan en enhetlig radie, en radie i början och slutet, eller en radie per kurvpunkt. De redigeras med orange handtag på kurvan.
-* `Twist` - Växlar mellan ingen vridning, en enhetlig vridning, en vridning i början och slutet, eller en vridning per kurvpunkt. De redigeras med rosa handtag på kurvan.
+* `Vridning` - Växlar mellan ingen vridning, en enhetlig vridning, en vridning i början och slutet, eller en vridning per kurvpunkt. De redigeras med rosa handtag på kurvan.
 * `Profil` - Växlar mellan ingen profil (alltså en cirkulär profil), en enhetlig profil, en profil i början och slutet, eller en profil per punkt.
 * `Profilredigering` - Visar en profilredigerare. Den fungerar som verktygen för [Formredigering](#shape-editing), kan spara och läsa in profilförinställningar och har en knapp för att redigera profilen i 3d-rymden.
-* `Spiral` - Visar en meny för att ge röret en spiralvridning. Menyn har alternativen `Vridningsvinkel`, `Förskjutning`, `Skala` och `Vinkelförskjutning`.
+* `Spiral` - Lindar röret runt dess kurva, som en fjäder, ett rep eller en fläta. Popup-fönstret har:
+    * `Lindning` - Hur många varv det gör längs kurvan.
+    * `Rotation` - Roterar hela spiralen runt kurvan.
+    * `Spridning` - Avståndet mellan spiralen och kurvan.
+    * `Trådar` - Antalet trådar. `Packa` anpassar deras storlek så att de ligger tätt mot varandra.
+    * `Rep`, `Band`, `Fläta`, `Hölje` - Hur trådarna läggs: tvinnade, sida vid sida, eller flätade till en platt eller en rund fläta.
+    * `Kärna` - (`Rep` och `Hölje`) Fyller mitten med ett rakt rör.
+    * `Djup` och `Hårdhet` - (`Fläta` och `Hölje`) Hur långt och hur skarpt trådarna går över och under varandra.
 * `X-indelningar` - Antalet indelningar runt röret; med 4 indelningar blir röret till exempel fyrkantigt.
 * `Konstant densitet` - När det är aktivt hålls polygonerna kvadratiska. När det är avstängt kan du ställa in `Y-indelningar` längs rörets längd.
 * `...` - Menyn med rörinställningar.
@@ -572,8 +618,8 @@ Under verktygsfältet finns en knapp för att ta bort kurvpunkter. När du drar 
 
 #### Rörinställningar {#tube-settings}
 * `Primitiv` - Knappar för att aktivera eller inaktivera UV:er, eller för att slutföra röret.
-* `Postdelning` - En genväg för att ställa in multiresolution-nivån innan du slutför.
-* `Linjär indelning` - En genväg för att ställa in nivån för linjär indelning innan du slutför.
+* `Undvik veck` - Trycker ihop insidan av snäva böjar, så att röret inte viker sig över sig självt.
+* `Postdelning` - En genväg för att ställa in multiresolution-nivån innan du slutför. Varje nivå har sedan en liten knapp som anger hur den delas in, se [Postdelning](scene.md#post-subdivision).
 * `Division X` - Samma som X-indelningar i verktygsfältet.
 * `Division Y` - Samma som Y-indelningar i verktygsfältet.
 * `Kurva (Repeater)` - Omvandlar röret till en [kurv-repeater](scene.md#curve)
@@ -621,17 +667,16 @@ När en svarvform är markerad visas ett verktygsfält med extra kontroller hög
 * `Stabil` - När det är aktiverat är kurvprofilen barn till svarvens mittlinje. När det är avstängt kan mittlinjen redigeras utan att kurvan flyttas, vilket ger möjlighet till mer komplexa former.
 * `Fokus` - Roterar vyn så att kurvprofilen ligger helt plant mot kameran.
 * `Stängd` - Sammanfogar kurvans början och slut till en slinga
-* `Hätta` - Om Stängd är avstängt: växlar mellan hättor i båda ändarna, bara i början eller slutet, eller inga hättor.
+* `Lock` - Om Stängd är avstängt: växlar mellan lock i båda ändarna, bara i början eller slutet, eller inga lock.
 * `Hål` - Ger svarvformen tjocklek och gör den till en ledning. Växlar mellan hål i båda ändarna, bara i slutet, eller inga hål.
-* `B-spline` - Växlar mellan Catmull-Rom- och B-spline-interpolering.
+* `Kurvtyp` - Hur kurvan går genom sina punkter: `Catmull-Rom`, `B-spline`, `Fasning` eller `Bézier`, se [kurvtyper](stroke.md#bezier).
 * `X-indelningar` - Antalet indelningar runt svarvformen; med 4 indelningar får svarvformen till exempel en fyrkantig profil.
 * `Konstant densitet` - När det är aktivt hålls polygonerna kvadratiska. När det är avstängt kan du ställa in `Y-indelningar` längs formens längd.
 * `...` - Menyn med svarvinställningar.
 
 #### Svarvinställningar {#lathe-settings}
-* `Primitiv` - Knappar för att aktivera eller inaktivera UV:er, eller för att slutföra formen.
-* `Postdelning` - En genväg för att ställa in multiresolution-nivån innan du slutför.
-* `Linjär indelning` - En genväg för att ställa in nivån för linjär indelning innan du slutför.
+* `Primitiv` - Knappar för att aktivera eller inaktivera UV:er, eller för att slutföra svarvformen.
+* `Postdelning` - En genväg för att ställa in multiresolution-nivån innan du slutför. Varje nivå har sedan en liten knapp som anger hur den delas in, se [Postdelning](scene.md#post-subdivision).
 * `Division X` - Samma som X-indelningar i verktygsfältet.
 * `Division Y` - Samma som Y-indelningar i verktygsfältet.
 * `Kurva (Repeater)` - Omvandlar kurvprofilen till en [kurv-repeater](scene.md#curve)
@@ -639,7 +684,29 @@ När en svarvform är markerad visas ett verktygsfält med extra kontroller hög
 ### ![](/icons/tool_insert.webp) Infoga {#insert}
 Placerar ett objekt på ytan av ett annat. Det används ungefär som stämpelverktyget, men för hela 3d-former.
 
-Om du väljer en grundform i det vänstra verktygsfältet placerar ett klick-och-drag på valfri yta grundformen där du klickar, och draget bestämmer storleken. När du har dragit klart byter Infoga till läget [Transformera](#transform).
+Välj vad du vill infoga i verktygsfältet högst upp i vyn, och klicka och dra sedan på valfri yta: objektet hamnar där du klickar, och draget bestämmer storleken. Medan du drar lämnar Infoga över till [Transformera](#transform), så dess knappar visas i det vänstra verktygsfältet.
+
+#### Förinställningar för Infoga {#insert-presets}
+
+Den första knappen i verktygsfältet visar vad du är på väg att infoga. Tryck på den för att öppna förinställningarna, som innehåller både [primitiverna](scene.md#primitives) och dina egna mesher:
+
+* `Spara som förinställning` - Sparar det markerade objektet, så att du kan infoga det i vilket projekt som helst.
+* Importera - Lägger till meshfiler från din enhet. ZBrush-penslar i `.zbp` fungerar också.
+* `Byt namn` / `Radera` - Hantera dina egna förinställningar.
+* `Infoga som instanser` - Kopior av samma sparade mesh delar geometri: skulpterar du en ändras alla.
+
+::: tip
+Om du kommer från ZBrush fungerar en sparad mesh som en Insert Mesh-pensel (IMM).
+:::
+
+#### Verktygsfältet för Infoga {#insert-toolbar}
+
+* `Klona` / `Instans` - Infogar en kopia eller en instans av det markerade objektet, i stället för en förinställning.
+* `Yta` / `Vertex` - Fäster mot ytan, eller mot närmaste vertex.
+* `Synka` - När målobjektet är instansierat läggs det nya objektet till på alla andra instanser också.
+* `Fortsätt infoga` - Stanna kvar i Infoga efter varje placering, redo för nästa.
+
+#### Klona och instans {#insert-clone}
 
 I instansläget skapar ett drag en ny instans och låter den glida över ytan. Storleken kopieras från den första formen, så på det här sättet kan du placera många lika stora instanser av ett objekt på andra ytor.
 
@@ -647,7 +714,7 @@ Du är inte begränsad till grundformer! Markera *vilken* form som helst i scent
 
 Om ett objekt har en egen pivot används den som förankringspunkt. Se videon nedan.
 
-Det vänstra verktygsfältet har också `Visa`, för att flytta kameran utan att infoga något, och `Synka`: när målobjektet är instansierat läggs det nya objektet till på alla andra instanser också.
+Bland förinställningarna finns också `Visa`, för att flytta kameran utan att infoga något.
 
 ![](/videos/tool_insert.mp4)
 
@@ -697,7 +764,7 @@ Handtaget i vyn har följande funktioner:
 
 * `Flytta` - Dra i linjen med pilen för att flytta längs X/Y/Z. Dra i den persikofärgade punkten i mitten av gizmon för att flytta fritt i skärmplanet. Klicka på de röda, gröna och blå rutorna för att flytta i planen X/Y/Z.
 * `Rotera` - Dra i de röda, gröna och blå cirklarna för att rotera runt X/Y/Z. Dra i sfären innanför cirklarna för att rotera fritt.
-* `Skala` - Dra i de yttre röda, gröna och blå punkterna för att skala längs X/Y/Z. Dra i de yttre röda, gröna och blå konerna för att skala i planen X/Y/Z. Dra i den yttre persikofärgade cirkeln för att skala enhetligt.
+* `Skala` - Dra i de yttre röda, gröna och blå kuberna för att skala längs X/Y/Z. Dra i de röda, gröna och blå tillplattade kulorna för att skala två axlar på en gång. Dra i det orange hörnet för att skala enhetligt. I [inställningarna](#gizmo-settings) kan du flytta det här hörnet, eller ersätta det med en ring runt gizmon.
 
 ![](/images/tool_gizmo.webp)
 
@@ -758,11 +825,16 @@ Bara aktivt när `Pivot` är på. Det avgör vad som händer när du trycker en 
 
 ![](/images/tool_gizmo_settings.webp)
 
+* `Skuggad` - Ritar pilarna, ringarna och skalhandtagen med mjuk belysning, som navigatorkuben
 * `Kompakt` - Växlar gizmons layout så att de extra handtagen ligger utanför eller innanför rotationssfären
 * `Gizmostorlek` - Gizmons storlek
 * `Tjocklek` - Tjockleken på gizmons linjer
 * `Opacitet` - Gizmons opacitet
-* `Dölj vid interaktion` - Om gizmon ska döljas tillfälligt medan du drar i den
+* `Opacitet vid dragning` - Opaciteten för de andra handtagen medan du drar i ett. Vid 0 % försvinner de, så att du kan se din modell
+* `Skala längs två axlar` - Visar handtagen som skalar två axlar på en gång. När de är dolda sitter hörnet för enhetlig skalning närmare gizmon
+* `Enhetlig skala` - Hur handtaget för enhetlig skalning ser ut:
+    * `Hörn` - Små hörnhandtag som sitter på en fast plats runt gizmon. `Position` väljer vilka av de 4 hörnen som visas.
+    * `Ring` - En stor ring runt gizmon.
 
 -----
 
@@ -804,7 +876,7 @@ Flytta och rotera lådan igen, och klicka den här gången på `Baka`. Pivoten s
 * `Rotation` - Rotationsvärdena för X, Y och Z
 * `Skala` - Den enhetliga skalan om det är aktiverat, annars skalan för X, Y och Z.
 * `Skevhet` - Skevhetsvärdena (skjuvning) för X, Y och Z, visas bara när objektet redan är skevt
-* `Jamförd skala` - Växlar mellan att skala enhetligt eller oberoende längs varje axel
+* `Enhetlig skala` - Växlar mellan att skala enhetligt eller oberoende längs varje axel
 
 Till vänster kan du flytta gizmons pivot, se videon nedan i praktiken.
 Det är särskilt användbart för rotation, eftersom det inte ändrar något för förflyttning.
@@ -827,7 +899,7 @@ Med ytgrupper delar du upp ditt objekt i ytor med olika färger. Du kan använda
 * `Grupp` - Knappen visar den aktuella ytgruppen. Tryck på den för att visa de tillgängliga ytgrupperna som färgrutor och välja en. Tryck på en ruta för att byta namn på den, ändra dess färg eller ta bort den. `Ta bort oanvänd` tar bort rutor som inte används, och `Återställ` tar bort alla. Plusikonen skapar nya rutor.
 * `Punkt` - Måla på objektet för att definiera ytgrupper. När '+ Ytgrupp' är aktiverat skapar varje nytt penseldrag automatiskt en ny ytgrupp, praktiskt för att snabbt definiera områden. Ett tryck fyller det valda området. Reglaget anger punktens radie.
 * `Slappna av` - Jämnar ut ytgruppernas gränser. Mycket användbart för att få rena kanter inför quad-omnätning, eller för att definiera paneler vid hårdytemodellering. Reglagen styr radie och intensitet för avslappningen.
-* Former - Skapa ytgrupper med former i stället för pensel, via `Lås + radie`, `Lasso`, `Polygon`, `Linje`, `Rekt` och `Ellips`. Se [Markeringskontroller](#selection-controls) för mer information.
+* Former - Skapa ytgrupper med former i stället för pensel, via `Förankrad radie`, `Lasso`, `Polygon`, `Linje`, `Rekt`, `Ellips` och `Form`. Se [Markeringskontroller](#selection-controls) för mer information.
 * `Välj` - Sub-läget. När det är aktiverat väljs rutan där penseldraget börjar, och den används sedan under resten av draget. Mycket användbart för att städa upp ytgrupper: om en ytgrupp har spridit sig för långt aktiverar du `Välj`, börjar ett penseldrag där ytgruppen är rätt och drar fram till gränsen för att tilldela rätt ruta igen.
 
 #### Ytgruppens övre verktygsfält {#facegroup-top-toolbar}
@@ -845,7 +917,10 @@ Ett verktygsfält högst upp i vyn har extra kontroller:
 
 #### Inställningar för Ytgrupp {#facegroup-settings}
 
-Menyn `Verktyg` extraherar ytgrupper till nya objekt, med samma alternativ som `Extrahera` i [inställningarna för Mask](#mask-settings). Knappen `Ytgrupp` högst upp väljer vilka grupper som extraheras, och det finns ett extra reglage för `Mellanrum`: det flyttar varje gräns inåt längs ytan, och ett negativt värde flyttar den utåt så att delarna överlappar. För angränsande paneler använder du halva det önskade mellanrummet.
+Menyn `Verktyg` extraherar ytgrupper till nya objekt, med samma alternativ som `Extrahera` i [inställningarna för Mask](#mask-settings). Knappen `Ytgrupp` högst upp väljer vilka grupper som extraheras, och det finns 2 extra alternativ:
+
+* `Separera` - Skapar ett separat objekt för varje vald ytgrupp. När det är av förblir de valda ytgrupperna sammanslagna till ett enda objekt.
+* `Mellanrum` - Flyttar varje gräns inåt längs ytan, och ett negativt värde flyttar den utåt så att delarna överlappar. För angränsande paneler använder du halva det önskade mellanrummet.
 
 ### ![](/icons/tool_hide.webp) Dölj {#hide}
 Döljer eller isolerar delar av objektet.
@@ -982,6 +1057,7 @@ Ett verktygsfält högst upp i vyn har:
 * `Slutför` - Tillämpar deformationen på objektet och tar bort buren.
 * `Återställ` - Tar bort buren och dess deformation.
 * `Opacitet` - Burens opacitet på skärmen.
+* `Skymd` - Opaciteten på skärmen för de delar av buren som är bakom objektet.
 * `Spegelsidan` - Med symmetri: växlar vilken spegelsida av buren som visas och kan väljas, med en egen `Opacitet` för den dolda sidan.
 * `Rutnätspunkter` - Vilka punkter i buren som kan flyttas: hela rutnätet, ytan och mittpunkten, eller bara ytan.
 * `Styvhet` - Hur stel deformationen är, från mjuk (0 %) till stel och linjär (100 %).
@@ -991,6 +1067,70 @@ Ett verktygsfält högst upp i vyn har:
 
 #### Inställningar för Galler {#lattice-settings}
 * `Rullhastighet` - Samma rullningsalternativ som för verktyget [Flytta](#move-settings), används när du drar i burpunkter.
+
+### ![](/icons/tool_bend.webp) Böj {#bend}
+Böjer ett objekt längs en kurva. Objektet sträcks mellan kurvans 2 ändar och följer den när du flyttar dess punkter. Perfekt för svansar, tentakler och horn, eller för att kröka ett rakt ornament. Det fungerar på primitiver också, och böjningen förblir aktiv tills du slutför den.
+
+En typisk böjning går till så här:
+
+* Välj ett objekt och verktyget Böj. En kurva dyker upp längs objektet.
+* Med `Aktivera` av placerar du kurvan där den passar objektet. Objektet rör sig inte än.
+* Slå på `Aktivera` och flytta sedan kurvans punkter för att böja objektet.
+* Tryck på `Slutför` när du är nöjd med resultatet.
+
+#### Verktygsfältet för Böj {#bend-toolbar}
+
+* `Aktivera` - Böjer objektet med kurvan. När det är av flyttas kurvan utan att böja objektet, så att du kan placera den först.
+* `Snap` - Fäster kurvan mot andra objekt, med samma alternativ `Snap` och `Formanpassa` som för [Rör](#tube-top-toolbar).
+* `Kurvtyp` - Hur kurvan går genom sina punkter, se [kurvtyper](stroke.md#bezier).
+
+När `Aktivera` är av:
+
+* `Återställ` - Lägger tillbaka kurvan på standardplatsen.
+* `Autopassa` - Lägger kurvan längs mitten av objektet.
+* `Följ ytan` - Lägger kurvan längs objektet, så att den följer dess yta.
+* `Medial` - Punkterna du drar hamnar mitt i objektet under pekaren, i stället för på dess yta.
+
+När `Aktivera` är på:
+
+* `Slutför` - Tillämpar böjningen på objektet och tar bort kurvan.
+* `Återställ` - Tar bort böjningen.
+* ![](/icons/eye_open.webp) - Visar eller döljer böjningen, så att du kan jämföra med originalet.
+* `Vänd kurva` - Byter plats på kurvans 2 ändar. Det ändrar inte formen.
+* `Radie` - Skalar objektet längs kurvan: ett värde för hela kurvan, ett för varje ände eller ett per punkt.
+* `Vridning` - Vrider objektet längs kurvan, med samma val.
+* `Mjukhet` - Hur mjukt formen följer kurvan. Lägre värden följer varje skiva tätt för skarpare avsmalningar och nyp, högre värden ger mjukare övergångar.
+
+De 2 sista knapparna visas inte för primitiver:
+
+* `Mask` - De maskerade delarna böjs inte.
+* `Dölj` - De dolda delarna böjs inte.
+
+### ![](/icons/tool_conform.webp) Formanpassa {#conform}
+Dra ett objekt mot andra så lindar det sig runt dem, i stället för att gå igenom dem. Använd det för att passa in kläder, remmar, rustningar eller ett bandage på en karaktär. Det fungerar på plan och andra öppna ytor också. När ett [lager](layers.md#layers) är valt hamnar resultatet i det lagret.
+
+Det vänstra verktygsfältet väljer hur du flyttar objektet:
+
+* `Transformera` - Drar objektet direkt, som verktyget [Transformera](#transform). Handtaget runt det har en rund punkt för att rotera och en fyrkantig för att skala.
+* `Elastisk` - Drar i en del av objektet med en elastisk avtoning, som verktyget [Elastisk](#elastic).
+* `Gizmo` - Flyttar, roterar och skalar objektet med gizmon.
+* `Avtoning` - Gizmon igen, men dess effekt avtar med avståndet.
+
+#### Verktygsfältet för Formanpassa {#conform-toolbar}
+
+* `Slutför` - Avslutar och behåller den aktuella formen.
+* `Snap` - (Bara `Transformera`) Objektet följer ytan under ditt finger och vrids med den.
+* `Linda` - Drar meshen mot de närliggande ytorna. Tryck igen för att dra den närmare.
+* `Attrahera` - Drar de närliggande delarna av meshen mot andra ytor medan du drar. Vid 0 % kolliderar meshen bara, utan att fastna.
+* `Styvhet` - Hur mycket objektet står emot deformationen. Höj den för hårda delar som rustningar, sänk den för tyg.
+* `Detalj` - Hur fint objektet kan deformeras. Högre värden följer mindre former, men är långsammare.
+* `Självkollision` - Hindrar objektet från att gå igenom sig självt.
+* `Mask` - De maskerade delarna deformeras inte.
+* `Dölj` - De dolda delarna ignoreras.
+
+::: tip
+Inställningarna gäller nästa gång du drar. Om objektet inte lindar sig tillräckligt tätt höjer du `Attrahera` och `Detalj`, sänker `Styvhet` och drar sedan igen eller trycker på `Linda`.
+:::
 
 ### ![](/icons/tool_view.webp) Vy {#view}
 Det här "verktyget" gör inget särskilt, det är helt enkelt ett sätt att titta på modellen utan att ändra något i scenen.

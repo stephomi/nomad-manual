@@ -69,7 +69,7 @@ Tlačítkem `Lesklý nátěr` můžete model přemalovat na drsnost a kovovost 0
 
 Ve hře jsou 2 různé drsnosti: jedna určuje, jak rozmazaný je odraz na povrchu, druhá řídí vnitřek (lom).  
 Nomad ale má jen jeden malovaný kanál drsnosti, takže vnitřní i vnější drsnost sdílejí stejnou hodnotu.  
-Chcete-li mít různé hodnoty (například lízátko s ostrým povrchem, ale rozmazaným vnitřkem), použijte posuvníky `Povrch` a `Interiér` v části `Přepsat drsnost`, které malovanou drsnost přepíšou.
+Chcete-li mít různé hodnoty (například lízátko s ostrým povrchem, ale rozmazaným vnitřkem), použijte posuvníky `Povrch` a `Interiér`, které malovanou drsnost přepíšou. Najdete je pod nadpisem `Lesk | Drsnost`: nízké hodnoty jsou lesklé, vysoké drsné.
 
 ![](/videos/refraction.mp4)
 
@@ -87,7 +87,7 @@ Udělá objekt poloprůhledným tím, že náhodně vynechá některé pixely.
 
 Udělá objekt neviditelným, takže jen přijímá stíny od světel. Hodí se ke kombinování renderů z Nomadu s jinými obrázky, obvykle na rovině. Barevný vzorek nastavuje barvu stínu.
 
-Ve scéně musí být světlo vrhající stíny, jinak stínový zachytávač nedělá nic. Tlačítka `Kovovost → 0%` a `Kovovost → 100%` objekt přemalují: když je plně kovový, může stínový zachytávač také odrážet scénu, pokud je zapnutý postproces [Odraz (SSR)](postprocess.md#reflection-ssr).
+Vyžaduje režim stínování PBR a ve scéně musí být světlo vrhající stíny, jinak stínový zachytávač nedělá nic. Tlačítka `Kovovost → 0%` a `Kovovost → 100%` objekt přemalují: když je plně kovový, může stínový zachytávač také odrážet scénu, pokud je zapnutý postproces [Odraz (SSR)](postprocess.md#reflection-ssr).
 
 ::: tip
 
@@ -166,7 +166,7 @@ Posuvník v každém řádku nastavuje, jak silně se textura použije, od vůbe
 
 `Posunutí` nastavuje, jak daleko mapa posunutí vytlačí povrch. Jeho tlačítko `Použít` posune vrcholy podle posunutí a mapu pak odstraní. Výsledek se uloží do aktivní vrstvy.
 
-Tlačítko palety vedle nadpisu otevře předvolby materiálů z nabídky [malování](painting.md): klepnutím na jednu zkopírujete její textury na objekt. Na počítači se importované obrázky synchronizují s původním souborem, když se vrátíte do Nomadu, a tlačítko synchronizace vedle nadpisu je znovu načte.
+Tlačítko palety vedle nadpisu otevře předvolby materiálů z nabídky [malování](painting.md#material-presets): klepnutím na jednu ji použijete na vybrané objekty. Předvolba uložená odsud obsahuje celý materiál objektu (typ materiálu, nastavení a textury), takže ho můžete použít na jiném objektu. Textura emise v ní není. Na počítači se importované obrázky synchronizují s původním souborem, když se vrátíte do Nomadu, a tlačítko synchronizace vedle nadpisu je znovu načte.
 
 Klepnutím na texturový slot otevřete výběr. Když už je ke slotu materiálu textura přiřazená, dalším klepnutím otevřete panel textury:
 
@@ -174,7 +174,7 @@ Klepnutím na texturový slot otevřete výběr. Když už je ke slotu materiál
 
 ![](/images/material_texture_panel.webp)
 
-Panel ukazuje velikost obrázku a náhled textury.
+Panel ukazuje velikost obrázku a náhled textury. Tři tlačítka nad náhledem určují, co se zobrazí: samotný obrázek, obrázek s použitým nastavením [Přeměnit](#transform), nebo 3d tvar s materiálem. Tažením 3d tvar otáčíte.
 
 ### ![](/icons/open.webp) Otevřít {#open}
 Vybere jinou texturu. Na počítači `Prozkoumat` ukáže soubor obrázku ve správci souborů.

@@ -140,7 +140,7 @@ Bir ışık seçildiğinde bu araç çubuğu görünüm alanının üstünde bel
 * Gölge, gölgeleri açıp kapatır.
 * Açı (_yönsel ve ortam_) ya da Büyüklük (_spot ve nokta_) ışığın genişliğini belirler. Daha geniş ışıklar yumuşak gölgeler, yumuşak aydınlatma ve nesnelerde daha yumuşak parlamalar oluşturur.
 * İliştirme (_yalnızca yönsel_), Koni açısı ve Yumuşaklık (_yalnızca spot_) aşağıdaki [ışık düzenleyicisi](#light-extra-controls) bölümünde anlatılmıştır.
-* ... düğmesi, gölge ayarlarıyla birlikte `Klonlama`, `Yeniden ortala` ve `Sil` seçeneklerini açar.
+* ... düğmesi, gölge ayarlarıyla birlikte `Klonla`, `Yeniden ortala` ve `Sil` seçeneklerini açar.
 
 ### Işık ek denetimleri {#light-extra-controls}
 
@@ -163,7 +163,7 @@ Listedeki bir ışığın 3 nokta simgesi, onun tam düzenleyicisini açar. Baz�
 
 Görünüm alanı araç çubuğunun `...` düğmesi aynı gölge ayarlarını ve ek olarak şunları içerir:
 
-* `Klonlama` ışığı çoğaltır.
+* `Klonla` ışığı çoğaltır.
 * `Yeniden ortala` ışığı yönelimini koruyarak kameranın önüne taşır.
 * `Sil` ışığı siler.
 
@@ -239,7 +239,7 @@ Boyama rengi matcap ile çarpılır; yani siyah/gri bir matcap'iniz varsa beyaz 
 
 Sanatçılar heykel yaparken bu kipi tercih etme eğilimindedir, çünkü şeklin ve geometrinin kendisine odaklanmalarını sağlar.
 
-Küreye dokunmak bir görüntü tarayıcısı açar. Kendi matcap'inizi de ekleyebilirsiniz; genel olarak bir kürenin kare olarak sıkıca kırpılmış herhangi bir fotoğrafı, işlemesi, hatta resmi bile kullanılabilir. İnternette birçok matcap kütüphanesi bulunur; faydalı bir kaynak [nidorx matcap kütüphanesidir](https://github.com/nidorx/matcaps).
+Küreye dokunmak bir görüntü tarayıcısı açar. Kendi matcap'inizi de ekleyebilirsiniz; genel olarak bir kürenin kare olarak sıkıca kırpılmış herhangi bir fotoğrafı, işlemesi, hatta resmi bile kullanılabilir. ZBrush malzemeleri (.zmt) de çalışır. İnternette birçok matcap kütüphanesi bulunur; faydalı bir kaynak [nidorx matcap kütüphanesidir](https://github.com/nidorx/matcaps).
 
 ### Global MatCap kullan {#matcap-global}
 

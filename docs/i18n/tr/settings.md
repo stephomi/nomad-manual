@@ -39,7 +39,7 @@ Kamerayı kürenin içine taşırsanız bu yüzlerin arka tarafını görürsün
 `İki taraflı` gösterimi kapatmak işleme performansını biraz artırabilir.
 
 
-### ![](/icons/wireframe.webp) Genel taslak {#wireframe-quick}
+### ![](/icons/wireframe.webp) Tel kafes {#wireframe-quick}
 Bir tel kafes katmanını açıp kapatır.
 
 Tel kafesi etkinleştirmenin performansı düşüreceğini unutmayın.
@@ -114,7 +114,7 @@ Göstergenin rengi.
 ### Büyüklük/Simge/Daire {#indicator-shape}
 Göstergenin büyüklüğünü ve içindeki simge ile dairenin opaklığını ayarlayan kontroller.
 
-## ![](/icons/wireframe.webp) Genel taslak {#wireframe}
+## ![](/icons/wireframe.webp) Tel kafes {#wireframe}
 ![](/images/settings_wireframe.webp)
 Tel kafes katmanını etkinleştirir.
 
@@ -195,6 +195,15 @@ Gezgin'in hangi köşede olacağını belirler.
 ![](/images/settings_stats.webp)
 
 Sistem belleğiniz, sahnedeki toplam verteks sayısı ve geçerli seçimin verteks sayısı hakkında bilgi gösterir.
+
+### İmleç XYZ {#stats-cursor}
+İmlecin altındaki noktanın koordinatlarını `Dünya` uzayında, nesnenin uzayında (`Yerel`) ya da `Her ikisi` ile ikisinde birden gösterir.
+
+### ![](/icons/ram.webp) Bellek ayrıntıları {#stats-memory}
+Belleği neyin kullandığını kategorilere göre gösterir. Tüm ayrıntılar için [Bellek](interface.md#memory) paneline bakın.
+
+### Dokunma Belleği açar {#stats-memory-tap}
+[Bellek](interface.md#memory) panelini açmak için bellek istatistiklerine dokunun.
 
 ### Konum {#stats-position}
 İstatistiklerin hangi köşede olacağını belirler.

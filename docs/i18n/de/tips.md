@@ -134,10 +134,10 @@ Nomad ist für Tablets gemacht, funktioniert aber auch auf Smartphones gut. Mit 
 
 ## Aufblähen- oder Spitzen-Deformer {#inflate-or-peak-deformer}
 
-Viele 3d-Apps bieten einen Aufblähen-Deformer, der alle Vertices um einen einstellbaren Betrag entlang ihrer Normale verschiebt. Nomad hat derzeit keine Deformer, das Verhalten lässt sich aber mit dem Pinsel Aufblähen nachbilden:
+Viele 3d-Apps bieten einen Aufblähen-Deformer, der alle Vertices um einen einstellbaren Betrag entlang ihrer Normale verschiebt. Verwenden Sie in Nomad die Regler `Aufblähen` oder `Ballon` im [Menü Aktion](./operation.md#inflate). Es geht auch mit dem Pinsel Aufblähen, mit dem Sie gezielt einen Bereich bearbeiten können:
 
 * Wählen Sie den Pinsel Aufblähen
-* Stellen Sie im [Menü Strich](./stroke.md#stroke) den Strichtyp auf `Grab • Dynamischer Radius`
+* Stellen Sie im [Menü Strich](./stroke.md#stroke) den Strichtyp auf `Verankerter Radius`
 * Machen Sie den Pinselradius größer als Ihr Modell und zoomen Sie die Kamera bei Bedarf vom Modell weg.
 * Tippen Sie auf die Oberfläche Ihres Objekts und ziehen Sie einen Strich. Ist der Radius größer als das Objekt, wird die gesamte Form gleichmäßig um einen festen Betrag aufgebläht.
 * Mit der Pinselstärke steuern Sie, wie stark aufgebläht wird
@@ -154,7 +154,7 @@ Voxel Remesh eignet sich hervorragend für gleichmäßig verteilte Polygone, erz
 
 ![](/videos/tip_pimples_before.mp4)
 
-Um das beim Sculpten zu beheben, probieren Sie die Option `Stabiles Glätten` in den Einstellungen von Glätten. Sie kommt mit der ungleichmäßigen Topologie des Voxel Remesh zurecht und liefert saubere Ergebnisse.
+Um das beim Sculpten zu beheben, probieren Sie die Option `Gleichmäßiges Glätten` in den Einstellungen von Glätten. Sie kommt mit der ungleichmäßigen Topologie des Voxel Remesh zurecht und liefert saubere Ergebnisse.
 
 ![](/videos/tip_pimples_stable_smooth.mp4)
 

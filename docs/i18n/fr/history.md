@@ -18,12 +18,18 @@ Ce panneau affiche la pile de l'historique : le numéro de chaque étape, le nom
 Touchez une entrée pour revenir en arrière (ou avancer) jusqu'à cet état. Un appui long sur une entrée la supprime définitivement, avec tout l'historique plus ancien : un moyen rapide de libérer de la mémoire une fois satisfait de votre sculpture.
 
 ### ![](/icons/speed.webp) Rejouer {#replay}
-Le bouton de lecture en bas à gauche revient à la base, puis rétablit les opérations une par une : une façon amusante de voir votre sculpture prendre forme. Le curseur règle la vitesse, en opérations par seconde. Touchez à nouveau le bouton pour arrêter ; une annulation, un rétablissement ou un appui sur une entrée l'arrêtent aussi.
+Le bouton de lecture en bas à gauche revient à la base, puis rétablit les opérations une par une : une façon amusante de voir votre sculpture prendre forme. Le curseur règle la vitesse, en opérations par seconde, et `Lissage de la caméra` fait glisser la caméra d'un point de vue à l'autre au lieu de sauter de l'un à l'autre. Plus la valeur est élevée, plus la caméra est calme.
 
 Avant le démarrage, une fenêtre vous laisse choisir :
-* `Inverser` - Annule depuis l'état actuel jusqu'à la base, au lieu de rejouer depuis la base.
 * `Restaurer la caméra` - La caméra suit les opérations rejouées, même quand [Restaurer la caméra](#restore-camera) est désactivé.
-* `Lissage de la caméra` - La caméra glisse d'un point de vue à l'autre au lieu de sauter de l'un à l'autre. Plus la valeur est élevée, plus la caméra est calme.
+* `Inverser` - Annule depuis l'état actuel jusqu'à la base, au lieu de rejouer depuis la base.
+* `Réduire l'interface` - Masque l'interface pendant la relecture, y compris les commandes de lecture. Idéal pour enregistrer une vidéo.
+* `Poignées` - Affiche le gizmo, les poignées et les éléments des outils superposés à la vue.
+
+Touchez l'écran pendant la relecture pour la mettre en pause. Vous pouvez alors choisir :
+* `Reprendre` - Continue la relecture.
+* `Arrêter ici` - Garde l'état affiché à l'écran. Si vous faites ensuite une modification, toutes les opérations postérieures à ce point sont perdues.
+* `Aller à la fin` - Saute à l'état le plus récent.
 
 ::: warning
 La fonction Rejouer est expérimentale.

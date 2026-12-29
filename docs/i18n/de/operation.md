@@ -24,14 +24,18 @@ Die Schaltflächen oben schränken ein, wo die Operationen wirken:
 
 ## Glättung {#smoothing}
 
-* `Volumen bewahren` - Glättet, ohne dass die Oberfläche schrumpft. Die Zahnrad-Schaltfläche enthält die dafür verwendeten Werte `Schrumpfen` und `Aufblähen`.
+Die Schaltflächen oben ändern, wie sich die Regler darunter verhalten:
+
 * `Grenzen bewahren` - Vertices am Rand des Meshes (dem Rand eines Lochs) bleiben unbewegt.
-* `Stabiles Glätten` - Versucht, die Glättung unabhängig von der Topologie zu machen. Das funktioniert am besten, wenn die Polygondichte stark schwankt.
+* `Scharfe Grenze` - Die Grenzen zwischen [Face-Gruppen](tools.md#facegroup) verschieben sich nur entlang ihrer selbst, sodass jede Gruppe ihren Umriss behält.
+* `Gleichmäßig` - Passt die Glättung an die lokale Größe der Polygone an, sodass grobe Bereiche nicht schneller geglättet werden als dichte. Nützlich, wenn die Polygondichte stark schwankt.
+* `Ecken bewahren` - Ist `Scharfe Grenze` aktiv, bleiben die Grenzen dort fixiert, wo sie stärker als dieser Winkel abknicken. So bleiben die Ecken scharf, während die Seiten geglättet werden. Aktivieren Sie es über sein Kontrollkästchen.
+
+Ziehen Sie dann an einem Regler:
+
 * `Glätten` - Glättet die Oberfläche. Ziehen Sie nach links, um sie stattdessen zu `Schärfen`.
-* ![](/icons/group.webp) `Glätten` - Glättet die Grenzen zwischen [Face-Gruppen](tools.md#facegroup) und begradigt so gezackte Gruppenumrisse. Ziehen Sie nach links, um sie zu schärfen.
+* `Volumen bewahren` - Glättet, ohne dass die Oberfläche schrumpft. Ziehen Sie nach links, um sie stattdessen zu `Schärfen`.
 * `Entspannen` - Gleicht die Polygone aus, ohne die Form zu verändern.
-* ![](/icons/group.webp) `Entspannen` - Entspannt die Polygone entlang der Grenzen der Face-Gruppen.
-* `Ecken bewahren` - Beim `Glätten` und `Entspannen` der Face-Gruppen bleiben die Grenzen dort fixiert, wo sie stärker als dieser Winkel abknicken. So bleiben die Ecken scharf, während die Seiten geglättet werden. Aktivieren Sie es über sein Kontrollkästchen.
 
 ## Polieren {#polish}
 
@@ -39,7 +43,9 @@ Plättet die Oberfläche zu sauberen Facetten, wie das Werkzeug [Polieren](tools
 
 ## Aufblähen {#inflate}
 
-Drückt die Oberfläche entlang ihrer Normalen nach außen, oder nach innen, wenn Sie nach links ziehen. `Normal (Entspannen)` entspannt dabei gleichzeitig die Polygone, damit sie sich nicht verzerren; über sein Kontrollkästchen können Sie es ausschalten.
+* `Aufblähen` - Drückt die Oberfläche entlang ihrer Normalen nach außen, oder nach innen, wenn Sie nach links ziehen.
+* `Ballon` - Bläht runder und weicher auf, als würden Sie Luft in das Objekt blasen. Ziehen Sie nach links, um es schrumpfen zu lassen: Dünne Teile wie Arme schrumpfen langsamer als große Volumen und bleiben so länger erhalten. Dafür muss `Normal (Entspannen)` aktiv sein.
+* `Normal (Entspannen)` - Glättet die Richtung, in die sich die Oberfläche bewegt, damit kleine Details nicht in alle Richtungen auseinanderstieben. Erhöhen Sie den Wert für ein gleichmäßigeres Ergebnis, oder schalten Sie es über sein Kontrollkästchen aus.
 
 ## Farbanpassungen {#color-adjustments}
 

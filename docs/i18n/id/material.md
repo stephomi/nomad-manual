@@ -56,7 +56,7 @@ Mode pencampuran bisa menyebabkan kedipan dan bagian yang tiba-tiba muncul-hilan
 Dengan material ini Anda bisa membuat mesh semi-transparan. Mirip dengan material pencampuran, tetapi jika pencampuran akan berbaur dengan sekitarnya, material tambah akan selalu lebih terang daripada objek di belakangnya, cocok untuk efek terang seperti berkas cahaya, api, atau ledakan.
 
 Anda bisa mengatur nilai opasitas lebih dari 1, yang berarti objek akan menjadi lebih terang.  
-Ini berguna jika Anda ingin memakai [kembang](postprocess.md#bloom) dan `parameter ambang batas` agar hanya objek ini yang berpendar seperti objek emisif.
+Ini berguna jika Anda ingin memakai [bloom](postprocess.md#bloom) dan `parameter ambang batas` agar hanya objek ini yang berpendar seperti objek emisif.
 
 Mode ini cenderung menghasilkan lebih sedikit artefak daripada [Pencampuran](#blending) (transparansi yang tidak bergantung pada urutan).
 
@@ -69,7 +69,7 @@ Anda bisa memakai tombol `Mengecat berkilau` untuk mengecat ulang model dengan k
 
 Ada 2 kekasaran yang berperan: yang satu menentukan seberapa buram pantulan di permukaan, yang lain menentukan bagian dalam (pembiasan).  
 Namun, karena Nomad hanya memiliki satu kanal kekasaran cat, kekasaran bagian dalam dan luar akan berbagi nilai yang sama.  
-Agar nilainya bisa berbeda (misalnya permen lolipop dengan permukaan tajam tetapi bagian dalam buram), gunakan penggeser `Permukaan` dan `Bagian Dalam` di bawah `Timpa kekasaran` untuk menimpa kekasaran yang dicat.
+Agar nilainya bisa berbeda (misalnya permen lolipop dengan permukaan tajam tetapi bagian dalam buram), gunakan penggeser `Permukaan` dan `Bagian Dalam` untuk menimpa kekasaran yang dicat. Keduanya berada di bawah judul `Kegemilangan | Kekasaran`: nilai rendah mengilap, nilai tinggi kasar.
 
 ![](/videos/refraction.mp4)
 
@@ -87,7 +87,7 @@ Membuat objek semi-transparan dengan membuang sebagian piksel secara acak.
 
 Membuat objek tidak terlihat, dan hanya menerima bayangan dari lampu. Berguna untuk menggabungkan hasil render Nomad dengan gambar lain, biasanya pada sebuah bidang datar. Kotak warna menentukan warna bayangan.
 
-Harus ada lampu yang menghasilkan bayangan di adegan; jika tidak, penangkap bayangan tidak melakukan apa-apa. Tombol `Kemetalan → 0%` dan `Kemetalan → 100%` mengecat ulang objek: jika sepenuhnya metalik, penangkap bayangan juga bisa memantulkan adegan saat pemrosesan pasca [Refleksi (SSR)](postprocess.md#reflection-ssr) diaktifkan.
+Fitur ini memerlukan mode shading PBR, dan harus ada lampu yang menghasilkan bayangan di adegan; jika tidak, penangkap bayangan tidak melakukan apa-apa. Tombol `Kemetalan → 0%` dan `Kemetalan → 100%` mengecat ulang objek: jika sepenuhnya metalik, penangkap bayangan juga bisa memantulkan adegan saat pemrosesan pasca [Refleksi (SSR)](postprocess.md#reflection-ssr) diaktifkan.
 
 ::: tip
 
@@ -166,7 +166,7 @@ Penggeser di setiap baris mengatur seberapa kuat teksturnya diterapkan, dari tid
 
 `Perpindahan` mengatur seberapa jauh peta perpindahan mendorong permukaan. Tombol `Terapkan`-nya memindahkan verteks sesuai perpindahan, lalu menghapus petanya. Hasilnya masuk ke lapisan aktif.
 
-Tombol palet di sebelah judul membuka preset material dari menu [lukis](painting.md): ketuk salah satunya untuk menyalin teksturnya ke objek. Di desktop, gambar yang diimpor akan disinkronkan dengan file aslinya saat Anda kembali ke Nomad, dan tombol sinkronisasi di sebelah judul akan memuat ulang gambar-gambar tersebut.
+Tombol palet di sebelah judul membuka preset material dari menu [lukis](painting.md#material-presets): ketuk salah satunya untuk menerapkannya ke objek yang dipilih. Preset yang disimpan dari sini memuat seluruh material objek (jenis material, pengaturan, dan tekstur), jadi Anda bisa memakainya lagi di objek lain. Tekstur emisif tidak disertakan. Di desktop, gambar yang diimpor akan disinkronkan dengan file aslinya saat Anda kembali ke Nomad, dan tombol sinkronisasi di sebelah judul akan memuat ulang gambar-gambar tersebut.
 
 Mengklik slot tekstur akan memunculkan pemilih. Setelah tekstur ditetapkan ke slot material, mengklik lagi akan memunculkan panel tekstur:
 
@@ -174,7 +174,7 @@ Mengklik slot tekstur akan memunculkan pemilih. Setelah tekstur ditetapkan ke sl
 
 ![](/images/material_texture_panel.webp)
 
-Panel ini menampilkan ukuran gambar dan pratinjau teksturnya.
+Panel ini menampilkan ukuran gambar dan pratinjau teksturnya. Tiga tombol di atas pratinjau memilih apa yang ditampilkan: gambarnya sendiri, gambar dengan [Transformasi](#transform) yang diterapkan, atau bentuk 3d dengan materialnya. Seret bentuk 3d untuk memutarnya.
 
 ### ![](/icons/open.webp) Buka {#open}
 Memilih tekstur lain. Di desktop, `Jelajahi` menampilkan file gambar di penjelajah file Anda.
@@ -265,5 +265,5 @@ Rotasi tekstur
 #### Skala {#scale}
 Skala tekstur; angka yang lebih besar membuat tekstur lebih kecil pada objek. Gunakan opsi Ubin - X dan Ubin - Y untuk mengatur apa yang terjadi.
 
-### Skala Uniform {#uniform-scale}
+### Skala seragam {#uniform-scale}
 Jika dinonaktifkan, Nomad akan menampilkan kontrol terpisah untuk Skala-X dan Skala-Y.

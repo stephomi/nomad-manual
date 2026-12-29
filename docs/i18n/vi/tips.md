@@ -134,10 +134,10 @@ Nomad được thiết kế để dùng trên máy tính bảng, nhưng cũng ho
 
 ## Bộ biến dạng bơm phồng hoặc đẩy đỉnh {#inflate-or-peak-deformer}
 
-Nhiều ứng dụng 3d có bộ biến dạng bơm phồng, giúp đẩy tất cả các đỉnh theo pháp tuyến của chúng một lượng có thể điều chỉnh. Tuy Nomad hiện chưa có bộ biến dạng, bạn vẫn có thể mô phỏng hành vi này bằng cọ bơm phồng:
+Nhiều ứng dụng 3d có bộ biến dạng bơm phồng, giúp đẩy tất cả các đỉnh theo pháp tuyến của chúng một lượng có thể điều chỉnh. Trong Nomad, hãy dùng các thanh trượt `Bơm phồng` hoặc `Bóng bay` của [menu Hoạt động](./operation.md#inflate). Bạn cũng có thể làm việc này bằng cọ bơm phồng, giúp bạn nhắm vào một vùng cụ thể:
 
 * Chọn cọ bơm phồng
-* Từ [menu Nét vẽ](./stroke.md#stroke), đổi kiểu nét vẽ thành `Khóa + bán kính`
+* Từ [menu Nét vẽ](./stroke.md#stroke), đổi kiểu nét vẽ thành `Bán kính neo`
 * Đặt bán kính cọ lớn hơn tác phẩm điêu khắc, kéo camera ra xa tác phẩm nếu cần.
 * Nhấn rồi kéo một nét vẽ trên bề mặt đối tượng; khi bán kính lớn hơn đối tượng, toàn bộ hình dạng sẽ được bơm phồng đều một lượng cố định.
 * Chỉnh cường độ cọ để điều khiển mức bơm phồng
@@ -154,7 +154,7 @@ Lưới lại voxel rất tuyệt để tạo các đa giác cách đều, nhưn
 
 ![](/videos/tip_pimples_before.mp4)
 
-Để sửa bằng cách điêu khắc, hãy thử tùy chọn `Làm mịn ổn định` trong thiết lập làm mịn. Nó có thể xử lý cách bố trí lưới không đều của lưới lại voxel, và cho kết quả sạch sẽ.
+Để sửa bằng cách điêu khắc, hãy thử tùy chọn `Làm mịn đồng nhất` trong thiết lập làm mịn. Nó có thể xử lý cách bố trí lưới không đều của lưới lại voxel, và cho kết quả sạch sẽ.
 
 ![](/videos/tip_pimples_stable_smooth.mp4)
 

@@ -56,28 +56,28 @@ Przeciągasz jak zwykłym pociągnięciem pędzla.
 ![](/videos/stroke_dot.mp4) 
 
 ### ![](/icons/stroke_roll.webp) Roluj {#roll}
-Alfa pędzla obraca się zgodnie z kierunkiem pociągnięcia. Przydaje się do tworzenia szwów na tkaninie. 
+Alfa pędzla jest rozwijana wzdłuż pociągnięcia jak wzorzysty wałek malarski: powtarza się bez przerw i podąża za kierunkiem pociągnięcia. Przydaje się do tworzenia szwów na tkaninie. 
 ![](/videos/stroke_roll.mp4) 
 
-### ![](/icons/radius.webp) Blokada + promień {#lock-radius}
+### ![](/icons/radius.webp) Zakotwiczony promień {#lock-radius}
 Odciska pociągnięcie o stałej **_wysokości_**. Przeciąganie ustawia skalę i obrót.
 ![](/videos/stroke_lock_radius.mp4) 
 
-### ![](/icons/normal.webp) Blokada + intensywność {#lock-intensity}
+### ![](/icons/normal.webp) Zakotwiczona intensywność {#lock-intensity}
 Odciska pociągnięcie o stałym **_promieniu_**. Przeciąganie ustawia wysokość i obrót.
 ![](/videos/stroke_lock_intensity.mp4) 
 
 ::: tip
-Tryby `Blokada + promień` i `Blokada + intensywność` ignorują ustawienia [Nacisku](#pressure), ponieważ rozmiar i siłę ustala już samo przeciąganie.
+Tryby `Zakotwiczony promień` i `Zakotwiczona intensywność` ignorują ustawienia [Nacisku](#pressure), ponieważ rozmiar i siłę ustala już samo przeciąganie.
 :::
 
 ![](/images/stroke_strokemodemove.webp)
 
-Narzędzia `Przenieś` i `Przeciągnij` mają własne 3 opcje:
+Narzędzia `Przenieś` i `Przeciągnij` mają własne 3 opcje. W każdej z nich intensywność określa, jak daleko powierzchnia podąża za wskaźnikiem: przy 100% pozostaje pod nim, a przy 50% (domyślnie w narzędziu `Przenieś`) pokonuje połowę tej odległości.
 
 ### ![](/icons/snake.webp) Przeciągnij {#drag}
 
-Przez cały czas pociągnięcia aktualizuje to, co znajduje się w promieniu pędzla. Szybkie pociągnięcie zostawi powierzchnię w tyle, a wolne będzie trzymać materiał, tworząc dłuższe kształty. To domyślny tryb narzędzia `Przeciągnij`. Z `Topologią dynamiczną` możesz w ten sposób tworzyć wężowate wyciągnięcia. 
+Przez cały czas pociągnięcia aktualizuje to, co znajduje się w promieniu pędzla. Szybkie pociągnięcie zostawi powierzchnię w tyle, a wolne będzie trzymać materiał, tworząc dłuższe kształty. To domyślny tryb narzędzia `Przeciągnij`. Z `Topologią dynamiczną` możesz w ten sposób tworzyć wężowate wyciągnięcia (w narzędziu `Przenieś` zwiększ w tym celu intensywność do 100%). 
 ![](/videos/stroke_drag.mp4) 
 
 
@@ -86,11 +86,21 @@ Na początku pociągnięcia zaznacza to, co znajduje się w promieniu pędzla, i
 ![](/videos/stroke_grab.mp4) 
 
 
-### ![](/icons/radius.webp) Blokada + promień (przeciąganie) {#lock-radius-drag}
-Promień ustawiony przez użytkownika jest ignorowany i zmienia się dynamicznie w zależności od tego, jak daleko od punktu początkowego przeciągniesz pociągnięcie. Mała odległość = mały promień, większa odległość = większy promień. Suwakiem intensywności sterujesz kształtem zanikania. Przydaje się do szkicowania organicznych, gumowatych kształtów.
+### ![](/icons/radius.webp) Zakotwiczony promień (przeciąganie) {#lock-radius-drag}
+Promień ustawiony przez użytkownika jest ignorowany i zmienia się dynamicznie w zależności od tego, jak daleko od punktu początkowego przeciągniesz pociągnięcie. Mała odległość = mały promień, większa odległość = większy promień. Przydaje się do szkicowania organicznych, gumowatych kształtów.
 ![](/videos/stroke_lockradius_drag.mp4) 
 
 Niektóre inne narzędzia wyświetlają tu własne typy pociągnięć, na przykład `Złagodź`, `Gładkie` i `Smużenie` w narzędziach do wygładzania, albo kształty takie jak `Lasso` i `Krzywa` w narzędziach opartych na zaznaczeniu. Opisano je przy każdym [narzędziu](tools.md).
+
+### ![](/icons/cog.webp) Pasek boczny {#side-bar}
+
+Przycisk koła zębatego przy tytule `Pociągnięcie` określa, jak lewy pasek boczny pokazuje pociągnięcia bieżącego narzędzia, jeśli ma ich ono kilka:
+
+* `Ukryte` - Brak przycisku pociągnięcia. Pociągnięcie wybierasz w tym menu.
+* `Jeden przycisk` - Pojedynczy przycisk otwiera listę pociągnięć.
+* `Wszystkie pociągnięcia` - Osobny przycisk dla każdego pociągnięcia. Promień i intensywność przenoszą się do okienka każdego z nich.
+
+Każde narzędzie zachowuje własny wybór. `Zastosuj do wszystkich narzędzi` używa wszędzie układu bieżącego narzędzia, a okienko wyświetla też pozostałe narzędzia, więc możesz ustawić je bez przełączania się na nie.
 
 
 ### Dostosuj intensywność odstępów {#adjust-spacing-intensity}
@@ -199,7 +209,7 @@ Włączenie `Skalowanie Y` pozwala rozciągnąć alfę w pionie. Pierwszy suwak 
 
 Tekstura alfy obraca się zgodnie z kierunkiem pociągnięcia. Możesz dodać przesunięcie obrotu, a jeśli ikona kłódki jest włączona, tekstura pozostanie zablokowana w tym obrocie względem ekranu.
 
-Przycisk z piórem obok obraca alfę, gdy obracasz rysik wokół własnej osi (barrel roll), przy pociągnięciach `Blokada + promień` i `Blokada + intensywność`, o ile obrót nie jest zablokowany. Działa to tylko z rysikami, które to obsługują.
+Przycisk z piórem obok obraca alfę, gdy obracasz rysik wokół własnej osi (barrel roll), przy pociągnięciach `Zakotwiczony promień` i `Zakotwiczona intensywność`, o ile obrót nie jest zablokowany. Działa to tylko z rysikami, które to obsługują.
 
 ### Rozmieszczenie sąsiadująco {#tiling}
 ![](/images/stroke_tiling.webp) 
@@ -250,14 +260,22 @@ Po wybraniu tej opcji możesz rysować własne krzywe zanikania. Edytor działa 
 ### ![](/icons/curve_bevel.webp) Faza {#bevel}
 Punkty są połączone prostymi odcinkami z zaokrąglonymi narożnikami, których wielkość zależy od ostrości każdego punktu. Przydaje się do pędzli z płaskim wierzchem i czystą fazą na krawędzi.
 
+### ![](/icons/curve_bezier.webp) Bézier {#bezier}
+Każdy punkt ma uchwyty, które przeciągasz, aby kształtować krzywą po obu jego stronach, jak pióro w programie do grafiki wektorowej. Wymaga to trochę więcej pracy niż przy innych typach, ale daje pełną kontrolę.
+
 Edytor krzywych ma 3 przyciski:
 
 | Element   | Ikona                       | Opis                                              |
 | :-------: | :-------------------------: | :-----------------------------------------------: |
-| Maksymalizuj | ![](/icons/maximize.webp) | Powiększa edytor krzywych                         |
+| Powiększ  | ![](/icons/maximize.webp)  | Powiększa edytor krzywych                         |
 | Wyzeruj   | ![](/icons/reset.webp)     | Przywraca krzywą do stanu domyślnego              |
 | Symetria  | ![](/icons/symmetric.webp) | Wyświetla krzywą jako symetryczny „czubek pędzla” |
 
+### Przesunięcie {#shift}
+Przesuwa zanikanie w stronę środka lub krawędzi pędzla, bez ruszania punktów krzywej. To szybki sposób na zwężenie lub poszerzenie czubka pędzla.
+
+### ![](/icons/falloff_dome.webp) Kopuła {#dome}
+Przycisk obok suwaka `Przesunięcie` zaokrągla czubek zanikania w kopułę zamiast szpica.
 
 ### Wpływ {#influence}
 
@@ -317,17 +335,17 @@ Przy 0% brany jest pod uwagę tylko najbliższy wierzchołek lub trójkąt. Wart
 ### Filtr normalnych obszaru {#keep-sharp-edges}
 Wyklucza punkty, których normalne zbyt mocno odbiegają od normalnej powierzchni.
 
-Zmienia to sposób obliczania płaszczyzny obszaru (próbkowanie obszaru), więc najbardziej przydaje się w narzędziach typu glina lub opartych na spłaszczaniu, albo gdy chcesz pokolorować w miarę płaską powierzchnię, nie wychodząc poza nią.
+Zmienia to sposób obliczania płaszczyzny obszaru (próbkowanie obszaru), więc najbardziej przydaje się w narzędziach typu glina lub opartych na spłaszczaniu.
 
 Kąty `Min.` i `Max.` sterują przejściem między punktami wykluczonymi a w pełni objętymi działaniem, co pokazuje mały kolorowy krążek obok nich.
 
+### Filtr normalnych wygaszania {#falloff-normal-filter}
+Podobnie jak [Filtr normalnych obszaru](#keep-sharp-edges) wyklucza punkty, których normalne zbyt mocno odbiegają od normalnej powierzchni, ale działa na zanikanie pędzla, a nie na obliczanie płaszczyzny. To jego używaj przy malowaniu: kolor zostaje po jednej stronie ostrej krawędzi, zamiast się przez nią przelewać, a filtr pomaga też przy malowaniu zagłębień i wypukłości. `Min.` i `Max.` działają tak samo.
+
 ![](/videos/filter_keep_sharp_edges.mp4)
 
-### Filtr normalnych wygaszania {#falloff-normal-filter}
-Podobnie jak [Filtr normalnych obszaru](#keep-sharp-edges) wyklucza punkty, których normalne zbyt mocno odbiegają od normalnej powierzchni, ale działa na zanikanie pędzla, a nie na obliczanie płaszczyzny. Przydaje się do malowania zagłębień lub wypukłości.
 
-
-### Maskowanie głębokości {#depth-masking}
+### Filtr głębokości {#depth-masking}
 ![](/images/stroke_depthmask.webp)
 
 Wyklucza punkty, które leżą powyżej lub poniżej pewnej odległości od obliczonej płaszczyzny (próbkowanie obszaru).
@@ -337,12 +355,12 @@ Dzięki temu możesz malować tylko na wypukłych fragmentach albo tylko we wgł
 Wykres przedstawia przekrój powierzchni: pozioma linia to miejsce, w którym leży powierzchnia, a okrąg to promień zanikania farby powyżej i poniżej powierzchni. `Przesunięcie wysokości` to procent powyżej lub poniżej powierzchni, od którego zaczyna się obliczanie maskowania. Gdy włączone jest `Zanikanie głębokości`, suwaki `Górny obszar` i `Dolny obszar` pozwalają skalować zanikanie powyżej i poniżej punktu przesunięcia.
 
 #### Przykład: malowanie we wgłębieniach {#example-paint-in-cavities}
-Aby malować tylko we wgłębieniach, ustaw przesunięcie wysokości na -100% i przesuń suwak górnego obszaru tak, by okrąg oddalił się od poziomej linii. Pierwsze kliknięcie ustala wtedy „zerową” głębokość, a działanie obejmuje tylko obszary leżące poniżej niej.
+Aby malować tylko we wgłębieniach, zostaw przesunięcie wysokości na 0%, włącz `Zanikanie głębokości` i zmniejsz `Górny obszar` do około 10%, tak by malowane było tylko to, co leży poniżej powierzchni. Ustaw [Próbkowanie obszaru](#area-sampling) na 100%: płaszczyzna opiera się wtedy na wierzchu powierzchni, zamiast zapadać się w każdy rowek.
 
 ![](/videos/stroke_depth_cavity.mp4)
 
 #### Przykład: malowanie na wypukłościach {#example-paint-on-bumps}
-Aby malować tylko wysoko położone obszary, ustaw przesunięcie wysokości na +90%, tak by dół okręgu odrobinę przecinał poziomą linię. Kliknięcie na szczycie „wysokiego” obszaru ustala głębokość, więc pomalowane zostanie wszystko na tej głębokości, trochę poniżej niej i wszystko, co leży wyżej. Głębokie wgłębienia zostaną pominięte.
+Aby malować tylko wysoko położone obszary, ustaw przesunięcie wysokości na około +50%, z wyłączoną opcją `Zanikanie głębokości` i [Próbkowaniem obszaru](#area-sampling) na 100%. Płaszczyzna podąża za ogólnym kształtem powierzchni, więc pomalowane zostanie wszystko, co leży na jej wysokości lub wyżej, a głębokie wgłębienia zostaną pominięte.
 ![](/videos/stroke_depth_bump.mp4)
 
 
@@ -359,7 +377,7 @@ Domyślnie opcja `Użyj ustawień globalnych` jest włączona, co oznacza, że w
 
 Ta krzywa określa, jak nacisk wpływa na promień pędzla. Domyślnie zależność jest liniowa, więc jeśli Twój rysik reaguje płynnie, zmiana promienia też powinna być płynna. Wiele rysików ma jednak nieliniową reakcję, którą możesz skompensować tą krzywą. Jeśli na przykład masz wrażenie, że przy mocnym nacisku promień nie osiąga maksimum, wybierz ustawienie wstępne krzywej, takie jak „out-pow3”, wygięte ku górze, aby promień rósł szybciej.
 
-To okno działa podobnie jak wykres krzywej zanikania: możesz wybrać ustawienie wstępne, stukając w okno krzywej, albo narysować własne krzywe w trybach `Catmull-Rom`, `B-splajn` i `Faza`.
+To okno działa podobnie jak wykres krzywej zanikania: możesz wybrać ustawienie wstępne, stukając w okno krzywej, albo narysować własne krzywe w trybach `Catmull-Rom`, `B-splajn`, `Faza` i `Bézier`.
 
 Jeśli chcesz mieć stały promień, wyłącz tę sekcję.
 

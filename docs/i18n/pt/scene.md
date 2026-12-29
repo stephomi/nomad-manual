@@ -212,13 +212,14 @@ O botão `UVs` ao lado do título Primitiva ativa as UVs nas primitivas. As UVs 
 | Icosaedro      | ![](/icons/icosahedron.webp)             | -                                                                                                               |
 | Esfera UV      | ![](/icons/circle.webp)                  | Uma esfera com distribuição irregular de polígonos, veja o [aviso abaixo](#uv-sphere)                           |
 | Plano          | ![](/icons/rectangle.webp)               | Um plano simples; é a única primitiva que não é fechada                                                         |
-| Texto          | ![](/icons/text.webp)                    | Texto 3d, com fonte, estilo, alinhamento, profundidade e curvatura. `Mesclar letras` funde as letras que se tocam |
+| Texto          | ![](/icons/text.webp)                    | Texto 3d, veja [Texto](#text)                                                                                   |
+| Forma          | ![](/icons/star.webp)                    | Uma forma 2d ou um arquivo SVG transformado em objeto 3d, veja [Forma](#shape)                                  |
 | Tubo           | ![](/icons/tube.webp)                    | veja [Tubo](tools#tube)                                                                                         |
 | Torno          | ![](/icons/lathe.webp)                   | veja [Torno](tools#lathe)                                                                                       |
 | Triplano       | ![](/icons/triplanar.webp)               | veja [Triplano](#triplanar)                                                                                     |
 | VDM            | ![](/icons/vdm.webp)                     | Um plano preparado para esculpir um carimbo de deslocamento vetorial: ele vem com UVs e fica de frente para a câmera |
 | Capturador de sombras | ![](/icons/material_shadow_catcher.webp) | veja [Capturador de sombras](#shadow-catcher)                                                          |
-| Cabeça         | ![](/icons/face.webp)                    | Uma cabeça simples com uma camada para misturar entre masculino e feminino                                      |
+| Cabeça         | ![](/icons/head.webp)                    | Uma cabeça que você pode moldar e posar, veja [Cabeça](#head)                                                   |
 
 ::: tip
 Se você está se perguntando qual é a malha base que aparece quando você abre o Nomad: também é uma caixa subdividida.
@@ -241,7 +242,8 @@ Quando uma primitiva é criada, aparece uma barra de ferramentas para controlar 
 Algumas primitivas têm opções extras na barra:
 
 * `Esfera` A esfera é construída como um cubo subdividido, o que é melhor para esculpir, mas significa que ela não é perfeitamente redonda. Esta opção aproxima a forma de uma esfera perfeita. O icosaedro também tem esta opção.
-* `Tampa` Ativa ou desativa as tampas nas pontas de uma forma: por exemplo, um cilindro pode ter tampa em cima, embaixo, nos dois lados ou em nenhum.
+* `Tampa` Ativa ou desativa as tampas nas pontas de uma forma: por exemplo, um cilindro pode ter tampa em cima, embaixo, nos dois lados ou em nenhum. Veja [Tampa e lado](#cap-and-side).
+* `Lado` Em um cilindro, um texto ou uma forma, dá às paredes um perfil personalizado. Veja [Tampa e lado](#cap-and-side).
 * `Furo` Cria um furo atravessando o centro de uma forma. Alterna entre sem furo, furo com um único raio ou furo com raios diferentes em cima e embaixo.
 * `Raio` Define se um cilindro tem um único raio ou raios diferentes em cima e embaixo.
 * `Disco` Define se um plano tem 4 lados ou forma de círculo.
@@ -266,8 +268,31 @@ A maioria dos parâmetros das primitivas fala por si, e alguns são comuns a tod
 * `UVs` O pequeno botão UVs no topo do menu ativa ou desativa a criação de coordenadas UV
 * `Validar` O pequeno botão Validar converte a primitiva em um objeto comum, para que possa ser esculpido e pintado.
 * `Máximo de faces` Define um limite máximo de polígonos no objeto, para não travar o seu dispositivo.
-* `Subdivisão posterior` Aplica o número escolhido de subdivisões da seção de multirresolução do menu Topologia. Junto com poucas divisões de topologia, serve para criar primitivas suavizadas, com cantos arredondados. Por exemplo, uma caixa com 2 divisões de topologia e 4 subdivisões posteriores fica com cantos suaves.
-* `Subdivisão linear` Define quantos níveis de subdivisão linear usar antes da subdivisão suave normal. Serve para controlar o quanto os cantos das superfícies subdivididas ficam nítidos ou suaves. Por exemplo, coloque 2 divisões de topologia e 4 subdivisões posteriores em uma caixa e depois experimente variar a subdivisão linear entre 0 e 4. Os cantos da caixa vão de suaves a nítidos.
+* `Subdivisão posterior` Subdivide a primitiva, veja [abaixo](#post-subdivision).
+
+### Subdivisão posterior {#post-subdivision}
+
+Aplica o número escolhido de subdivisões da seção de multirresolução do menu Topologia. Junto com poucas divisões de topologia, serve para criar primitivas suavizadas, com cantos arredondados. Por exemplo, uma caixa com 2 divisões de topologia e 4 subdivisões posteriores fica com cantos suaves.
+
+Abaixo do controle, cada nível tem o seu próprio botãozinho. Toque nele para alternar esse nível entre suave, `Linear` e `Borda afiada`, ou arraste sobre os botões para definir vários níveis de uma vez. Os botões de baixo atuam em todos os níveis:
+
+* `Linear` - Subdivide sem suavizar, então a forma continua igual. Use nos primeiros níveis para manter os cantos mais nítidos: na caixa acima, cada nível que você passa para `Linear` deixa os cantos menos redondos.
+* `Borda afiada` - Mantém nítidas as bordas entre os [grupos de faces](tools.md#facegroup) e suaviza o resto.
+* `Manter triângulos` - Divide os triângulos em triângulos, em vez de quads. Disponível quando a primitiva tem triângulos.
+
+### Tampa e lado {#cap-and-side}
+
+A janela `Tampa` fecha as pontas de um cilindro, um tubo, um torno, um texto ou uma forma:
+
+* `Arredondamento` - Arredonda a borda da tampa. Ative o botão de chanfro para ter, em vez disso, um chanfro reto ou personalizado, e use a curva para moldá-lo.
+* `Limitar sobreposição` - O botãozinho ao lado do tamanho do chanfro interrompe o chanfro antes que as bordas dele se choquem. Desative-o para aplicar o chanfro inteiro, passando das partes estreitas.
+
+A janela `Lado` molda as paredes entre as 2 tampas, em um cilindro, um texto ou uma forma:
+
+* `Reto` - Paredes simples.
+* `Perfil` - As paredes seguem uma curva de perfil. `Largura` define até onde elas vão; um valor negativo vai no sentido contrário. O arredondamento das tampas precisa de um lado reto, então ele é desativado.
+
+Você pode salvar um perfil e usá-lo em outros objetos. Ative `Sincronizar` em um perfil, e as edições feitas nele também atualizam os outros objetos que o usam com `Sincronizar` ativado.
 
 ### Topologia {#topology}
 
@@ -290,6 +315,89 @@ Depois você pode usar o controle `Subdivisão geral` para aumentar o número de
 Embora não sirva para esculpir em geral, ela é útil para olhos: se você girar a esfera para que os polos fiquem na pupila, a distribuição dos polígonos se encaixa naturalmente para pintar e esculpir a íris e a pupila.
 :::
 
+
+### ![](/icons/text.webp) Texto {#text}
+Escreva um texto 3d, coloque-o plano sobre um ponto ou faça-o seguir uma curva. A barra de ferramentas tem:
+
+* `Ajuste` - Ajusta o texto sobre outros objetos. `Conformar` define o quanto ele acompanha a superfície deles; valores mais baixos ignoram as pequenas saliências e o deixam mais plano, até ficar rígido.
+* `Ponto` / `Curva` - Posiciona o texto com um único ponto, ou ao longo de uma curva que você pode editar.
+* `Fechado` e `Tipo de curva` - (Só em `Curva`) As mesmas opções do [Tubo](tools.md#tube-top-toolbar).
+* `Tampa` e `Lado` - Veja [Tampa e lado](#cap-and-side).
+* `Raio`, `Profundidade`, `Torção` - O tamanho, a espessura e a torção do texto. Em uma curva, `Raio` e `Torção` podem mudar ao longo do caminho.
+* `Editar texto` - Altera o texto.
+* `Fonte` - Escolhe uma fonte.
+* `Estilo` - `Normal`, `Negrito`, `Itálico` ou `Negrito itálico`.
+* `Inclinação` - Inclina as letras, como em um itálico. Funciona com qualquer fonte.
+* `Curvar` / `Rígido` - Curva as letras ao longo da curva, ou mantém cada letra reta. Com `Curvar`, aumente `Leque` para abrir as letras em leque onde uma curva muito acentuada as espremeria.
+* `Alinhamento` - Alinha o texto à esquerda, ao centro ou à direita.
+* `Deslocamento` e `Linha de base` - Deslizam o texto ao longo da curva, ou o afastam dela.
+* `Espaçamento` - O espaço entre as letras.
+* `Quebra de linha` - Quebra as linhas em uma `Largura`; palavras mais largas ficam inteiras. Um segundo controle `Espaçamento` define a distância entre as linhas.
+
+No [menu da primitiva](#primitive-menu), `Mesclar letras` funde as letras que se tocam em uma única peça sem emendas.
+
+### ![](/icons/star.webp) Forma {#shape}
+Transforma uma forma 2d em um objeto 3d: uma estrela, um logotipo, um ornamento ou qualquer coisa que você desenhe ou importe como arquivo SVG. Ela tem as mesmas opções de posicionamento, tampa, lado e curvatura que o [Texto](#text), e mais:
+
+* Biblioteca de formas - Escolhe outra forma. O botão de mais importa os seus próprios arquivos SVG, e `Novo` salva a forma atual na biblioteca. Mantenha uma forma pressionada para adicioná-la à atual, em vez de substituí-la.
+* `Editar` - Abre o [editor de formas](#shape-editor).
+
+::: tip
+Desenhe o seu logotipo ou padrão em qualquer aplicativo de vetores 2d, exporte-o como SVG e importe-o no Nomad. Você também pode usar as suas formas com ferramentas como [Aparar](tools.md#trim) e [Máscara](tools.md#mask), veja [Controles de seleção](tools.md#selection-controls).
+:::
+
+#### Editor de formas {#shape-editor}
+Edite as curvas da forma em uma tela 2d; o objeto 3d se atualiza enquanto você trabalha. Toque em uma curva para selecioná-la e depois arraste os pontos dela. Os botões ao redor da tela têm:
+
+* `Círculo` / `Quadrado` / biblioteca - Adiciona uma curva à forma.
+* `Clonar` / `Apagar` - Duplica ou apaga a curva selecionada.
+* `Furo` - A curva recorta todas as formas abaixo dela, em vez de ser preenchida.
+* `Sobreposições` - Como as curvas de uma forma são preenchidas onde se sobrepõem. Com `Cortar`, a sobreposição fica vazia, então uma curva dentro de outra cria um furo. Com `Preencher`, as curvas se somam.
+* `Ordem` - A lista de formas, da frente para trás.
+    * Mantenha uma linha pressionada e arraste-a para mudar a ordem.
+    * Solte uma curva na metade de cima de uma linha para agrupá-la com essa linha.
+    * Toque em um grupo para movê-lo, girá-lo ou redimensioná-lo por inteiro.
+* `X` / `Y` - Edita com espelhamento ao vivo.
+* `Centro` - Centraliza a forma inteira.
+* `Gizmo` - Mostra uma moldura em volta da curva selecionada para movê-la, girá-la e redimensioná-la.
+* `Segurar` - Quando ativado, mantenha um ponto pressionado e arraste para mudar a nitidez dele. Em uma alça de Bézier, isso move a alça sem mover a oposta.
+* `Mesclar` - Quando ativado, um ponto arrastado sobre o vizinho se funde com ele.
+* `Simplificar` - Remove os pontos desnecessários. Aumente a `Tolerância` para remover mais, útil para arquivos SVG com pontos demais.
+* `Vértice` / `Grade` - Ajusta aos outros pontos, ou à grade.
+* `Mesclar formas` - Funde as formas que se sobrepõem em um único contorno. Quando desativado, cada forma continua sendo uma peça separada, mas os furos ainda recortam todas as formas abaixo deles.
+* `Mostrar no viewport` - Permite editar as curvas também diretamente no objeto 3d.
+
+Cada curva tem o seu próprio tipo. As curvas `Bézier` têm alças, veja [Bézier](stroke.md#bezier).
+
+### ![](/icons/head.webp) Cabeça {#head}
+Uma cabeça humana que você pode moldar e posar antes de esculpir nela. É um jeito rápido de começar um personagem, ou de estudar proporções e expressões.
+
+Você pode arrastar a cabeça diretamente na viewport. A barra de ferramentas escolhe o que o arrasto faz:
+
+* `Forma` - Arraste as orelhas, o nariz, a mandíbula, o queixo, as bochechas, as sobrancelhas, os olhos, os lábios, o crânio ou o pescoço para mudar as proporções.
+* `Pose` - Arraste o rosto para criar expressões, e arraste a cabeça ou o pescoço para virá-la, abaixá-la, levantá-la ou incliná-la para o lado.
+
+Os outros controles são:
+
+* `Feminino` / `Masculino` - Deslize para a esquerda para uma cabeça feminina, para a direita para uma masculina.
+* `Aleatório` (`Forma`) - Sorteia outra cabeça, de acordo com o ajuste atual de `Feminino` / `Masculino`. A pose não muda.
+* `Redefinir` (`Forma`) - Volta à cabeça média.
+* `Poses` - As suas expressões e poses de cabeça, veja [abaixo](#head-poses).
+* `Aleatório` (`Pose`) - Sorteia outra expressão. Com `Virar cabeça`, também vira, abaixa ou levanta e inclina a cabeça.
+* `Redefinir` (`Pose`) - Remove a expressão e a rotação da cabeça. A cabeça mantém os traços dela.
+* `Controles deslizantes` - Ajusta a cabeça com controles deslizantes, em 3 abas: `Forma`, `Expressão` e `Cabeça e olhos`.
+* `Simetria` - Edita os dois lados ao mesmo tempo. Desative para rostos irregulares: os lados esquerdo e direito passam a ter controles próprios.
+* `Zonas` - Colore as partes da cabeça que você pode arrastar. Mantenha o botão pressionado para mudar a `Opacidade das zonas` e a `Opacidade da guia`, a forma que mostra onde você pode arrastar.
+
+#### Poses {#head-poses}
+Salve expressões e poses de cabeça e volte a elas com um toque. A janela já vem com algumas expressões comuns, como `Alegria`, `Tristeza`, `Raiva`, `Surpresa`, `Medo` e `Nojo`.
+
+* ![](/icons/plus.webp) - Salva a pose atual. Depois você pode atualizar, renomear, apagar ou reordenar as suas poses na lista.
+* `Intensidade` - Aumenta ou diminui a expressão atual, até 150% para exagerá-la.
+
+::: tip
+Quando você valida a cabeça, cada pose salva vira uma [camada](layers.md#layers). Esculpa o seu personagem na cabeça neutra e depois misture as expressões com os controles das camadas.
+:::
 
 ### ![](/icons/triplanar.webp) Triplano {#triplanar}
 Esta primitiva é especial: você deve usar a [ferramenta Máscara](tools.md#mask) nela para modelar a geometria.
@@ -343,10 +451,10 @@ Os objetos colocados como secundários deste nó podem ser instanciados em uma g
 Cria uma curva; os secundários deste nó são repetidos ao longo dela. Quando selecionado, ele tem controles para:
 * `Curva` - edita a curva: adiciona pontos e move os pontos da curva.
 * `Mostrar` - mostra ou esconde a curva e seus pontos.
-* `Ajuste` - encaixa os pontos da curva em outra geometria.
+* `Ajuste` - ajusta a curva sobre outra geometria, com as mesmas opções do [Tubo](tools.md#tube-top-toolbar).
 * `Simetria` - edita a curva de forma simétrica.
 * `Fechado` - liga o início ao fim da curva, ou a deixa aberta.
-* `B-spline` - faz as instâncias seguirem a curva exatamente, ou usa interpolação b-spline, que dá resultados mais suaves.
+* `Tipo de curva` - como a curva passa pelos seus pontos, veja os [tipos de curva](stroke.md#bezier).
 * `Deformar` - curva cada cópia ao longo da curva, para que as cópias encostem nas vizinhas (`Suave` curva os lados delas para que se encontrem sem ângulo).
 * `Alinhar` - gira as cópias para seguir a direção da curva.
 * `Pivô` - o pivô das cópias: a própria curva (`Ela mesma`) ou os secundários dela.
@@ -381,7 +489,7 @@ Os secundários deste nó são copiados sobre a superfície de um objeto: uma c�
 * A cada - uma cópia a cada N faces, arestas ou vértices. `Aleatório` os escolhe ao acaso, e `Redistribuir` sorteia outro conjunto aleatório.
 * Espaçamento - ao espalhar, a distância mínima entre duas cópias.
 * Alinhar - as cópias ficam de pé sobre a superfície, seguindo a normal dela, em vez de manter a orientação do original.
-* Encaixar - projeta o original no ponto mais próximo da superfície, e as cópias acompanham.
+* Redefinir secundário - coloca o primeiro secundário de volta na superfície, de pé ao longo da normal. O tamanho dele é mantido, e os outros secundários acompanham.
 * Ajustar tamanho, Cisalhamento - redimensionam e esticam as cópias conforme a forma de cada face.
 * Deformar - curva cada cópia sobre a sua face, ou ao longo da sua aresta, para que as cópias vizinhas se encontrem sem frestas.
 

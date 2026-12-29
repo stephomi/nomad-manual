@@ -144,9 +144,11 @@ Câu trả lời ngắn: Có. Câu trả lời dài: Không trực tiếp, nhưn
 * Sau khi bake, xuất tệp obj cũng sẽ xuất kèm kết cấu, mà bạn có thể đưa sang một ứng dụng như Procreate để vẽ trực tiếp lên kết cấu.
 
 ### Tôi có thể quay video bàn xoay không? {#video}
-Hiện tại chưa có kế hoạch, iOS có sẵn [tính năng quay màn hình](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) rất dễ dùng.
+Có, thẻ `Đĩa xoay` của [menu Tệp tin](files.md#turntable) xuất cảnh của bạn thành video MP4 hoặc ảnh GIF động.
 
-Trên iOS, bạn vuốt xuống từ góc trên bên trái, rồi chạm vào nút ghi. Bạn sẽ có 3 giây đếm ngược, hãy vuốt menu đi để hiện Nomad, và dùng tính năng bàn xoay. Khi xong, vuốt xuống lần nữa từ góc trên bên phải, rồi chạm lại vào nút ghi. Chỉnh sửa video trong thư viện ảnh để cắt bỏ phần thừa ở đầu và cuối video.
+Để quay thứ khác, chẳng hạn buổi điêu khắc của bạn, hãy dùng tính năng quay màn hình của thiết bị. iOS có sẵn [tính năng quay màn hình](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) rất dễ dùng.
+
+Trên iOS, bạn vuốt xuống từ góc trên bên phải, rồi chạm vào nút ghi. Bạn sẽ có 3 giây đếm ngược, hãy vuốt menu đi để hiện Nomad. Khi xong, vuốt xuống lần nữa từ góc trên bên phải, rồi chạm lại vào nút ghi. Chỉnh sửa video trong thư viện ảnh để cắt bỏ phần thừa ở đầu và cuối video.
 
 ### Bạn có thể thêm [tính-năng-yêu-thích] thành một nút ở cấp trên cùng không? {#interface}
 Có, giờ đây thanh công cụ phía dưới có thể được tùy chỉnh từ menu [giao diện](interface.md#shortcuts), và bạn cũng có thể tạo các thanh công cụ nổi.
@@ -164,7 +166,7 @@ Không, nhưng đã có kế hoạch. Hiện tại, bạn có thể gắn các h
 Bạn có thể dùng tối đa 4 đèn trên thiết bị di động, và tối đa 6 đèn trên máy tính. Đây là giới hạn của bộ máy kết xuất thời gian thực trong Nomad. Bạn có thể giả lập nhiều đèn hơn bằng các đối tượng phát sáng và chiếu sáng toàn cầu trong hậu kỳ, như trong [video hướng dẫn này](https://www.youtube.com/watch?v=QhrUGH7CuUA)
 
 ### Có thể nhập công cụ của Zbrush không? {#zbrush-import}
-Không, Zbrush dùng định dạng độc quyền. Bạn có thể trích xuất các alpha map và dùng chúng trong Nomad. 
+Có, Nomad nhập được công cụ (.ztl) và dự án (.zpr) của ZBrush. Nomad cũng nhập được các alpha và VDM của cọ (.zbp), và vật liệu (.zmt) dưới dạng matcap. Xem [Nhập](files.md#import).
 
 ### Tại sao màu không giống với màu tôi đã vẽ? Tại sao tôi không có được màu trắng trong ảnh kết xuất? {#paint-pbr}
 Hãy tưởng tượng chụp ảnh một tờ giấy, so với chụp ảnh một chiếc đèn bàn, so với chụp ảnh mặt trời. Máy ảnh và màn hình đời cũ sẽ đơn giản là cho tất cả thành ‘trắng’. Các hệ thống hiện đại hơn có thể thể hiện sự khác biệt giữa màu trắng phản chiếu của tờ giấy, ánh sáng phát ra từ chiếc đèn, và độ sáng chói của mặt trời.

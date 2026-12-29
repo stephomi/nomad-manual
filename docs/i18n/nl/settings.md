@@ -196,6 +196,15 @@ Bepaalt in welke hoek de navigator staat.
 
 Toont informatie over het systeemgeheugen, het totale aantal vertices in de scène en het aantal vertices in de huidige selectie.
 
+### Cursor XYZ {#stats-cursor}
+Toont de coördinaten van het punt onder de cursor, in de ruimte van de `Wereld`, in de ruimte van het object (`Lokaal`), of `Beide`.
+
+### ![](/icons/ram.webp) Geheugendetails {#stats-memory}
+Toont per categorie wat het geheugen gebruikt. Het volledige overzicht vind je in het paneel [Geheugen](interface.md#memory).
+
+### Tikken opent Geheugen {#stats-memory-tap}
+Tik op de geheugenstatistiek om het paneel [Geheugen](interface.md#memory) te openen.
+
 ### Positie {#stats-position}
 Bepaalt in welke hoek de statistieken staan.
 

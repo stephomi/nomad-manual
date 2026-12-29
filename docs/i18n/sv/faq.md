@@ -144,9 +144,11 @@ Kort svar: Ja. Långt svar: Inte direkt, men det finns flera sätt att kombinera
 * Efter bakningen exporteras även texturerna när du exporterar en OBJ, och de kan tas vidare till en app som Procreate för att måla direkt på texturerna.
 
 ### Kan jag spela in en vridbordsvideo? {#video}
-Det är inte planerat just nu, men iOS har en [skärminspelningsfunktion](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) som är väldigt enkel att använda.
+Ja, fliken `Vridbord` i [menyn Filer](files.md#turntable) exporterar en MP4-video eller en animerad GIF av din scen.
 
-På iOS sveper du nedåt från övre vänstra hörnet och trycker på inspelningsknappen. Du får en nedräkning på 3 sekunder: svep bort menyn så att Nomad syns och använd vridbordsfunktionen. När du är klar sveper du nedåt igen från övre högra hörnet och trycker på inspelningsknappen igen. Redigera filmen i bildbiblioteket för att ta bort överflödigt material i början och slutet av videon.
+Vill du spela in något annat, till exempel när du skulpterar, använder du enhetens skärminspelning. iOS har en [skärminspelningsfunktion](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) som är väldigt enkel att använda.
+
+På iOS sveper du nedåt från övre högra hörnet och trycker på inspelningsknappen. Du får en nedräkning på 3 sekunder: svep bort menyn så att Nomad syns. När du är klar sveper du nedåt igen från övre högra hörnet och trycker på inspelningsknappen igen. Redigera filmen i bildbiblioteket för att ta bort överflödigt material i början och slutet av videon.
 
 ### Kan du lägga till [favoritfunktion] som en knapp på toppnivå? {#interface}
 Ja, det nedre verktygsfältet kan nu anpassas från menyn [Gränssnitt](interface.md#shortcuts), och du kan nu skapa flytande verktygsfält.
@@ -164,7 +166,7 @@ Nej, men det är planerat. Just nu kan du koppla ihop former och ändra pivotpun
 Du kan använda upp till 4 ljuskällor på mobilen och upp till 6 på datorn. Det är en begränsning i Nomads renderingsmotor för realtid. Det går att fejka fler med självlysande objekt och global belysning i efterbehandlingen, som visas i [den här guiden](https://www.youtube.com/watch?v=QhrUGH7CuUA)
 
 ### Kan man importera verktyg från Zbrush? {#zbrush-import}
-Nej, Zbrush använder ett eget, slutet format. Du bör dock kunna extrahera alfabilderna och använda dem i Nomad.
+Ja, Nomad importerar verktyg (.ztl) och projekt (.zpr) från ZBrush. Du kan också importera alfabilder och VDM från penslar (.zbp), och material (.zmt) som matcaps. Se [Importera](files.md#import).
 
 ### Varför stämmer inte färgerna med det jag målade? Varför kan jag inte få vitt i renderingen? {#paint-pbr}
 Tänk dig att du fotograferar ett papper, en skrivbordslampa och solen. Äldre kameror och skärmar gör helt enkelt alla tre "vita". Modernare system kan visa skillnaden mellan det reflekterade vita från papperet, det utsända ljuset från en lampa och solens extrema ljusstyrka.

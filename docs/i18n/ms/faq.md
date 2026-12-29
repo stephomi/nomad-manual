@@ -144,9 +144,11 @@ Jawapan ringkas: Ya. Jawapan panjang: Tidak secara langsung, tetapi terdapat beb
 * Selepas bake, mengeksport OBJ juga akan mengeksport tekstur, yang boleh dibawa ke aplikasi seperti Procreate untuk mewarna terus pada tekstur.
 
 ### Bolehkah saya merakam video meja putar? {#video}
-Belum dirancang buat masa ini. iOS mempunyai [ciri rakaman video](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) yang sangat mudah digunakan.
+Ya, tab `Meja putar` dalam [menu Fail](files.md#turntable) mengeksport video MP4 atau GIF animasi bagi adegan anda.
 
-Pada iOS, ini dilakukan dengan meleret ke bawah dari bahagian atas kiri, dan mengetik butang rakam. Ia akan memberikan kira detik 3 saat; leret menu itu ke tepi untuk memaparkan Nomad, dan gunakan ciri meja putar. Apabila selesai, leret ke bawah sekali lagi dari bahagian atas kanan, dan ketik butang rakam sekali lagi. Sunting video dalam pustaka foto untuk membuang rakaman berlebihan di awal dan di akhir video.
+Untuk merakam perkara lain, seperti sesi mengukir anda, gunakan perakam skrin peranti anda. iOS mempunyai [ciri rakaman video](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) yang sangat mudah digunakan.
+
+Pada iOS, ini dilakukan dengan meleret ke bawah dari bahagian atas kanan, dan mengetik butang rakam. Ia akan memberikan kira detik 3 saat; leret menu itu ke tepi untuk memaparkan Nomad. Apabila selesai, leret ke bawah sekali lagi dari bahagian atas kanan, dan ketik butang rakam sekali lagi. Sunting video dalam pustaka foto untuk membuang rakaman berlebihan di awal dan di akhir video.
 
 ### Bolehkah anda menambah [ciri-kegemaran-anda] sebagai butang di aras atas? {#interface}
 Ya, bar alat bawah kini boleh disesuaikan daripada menu [Antara Muka](interface.md#shortcuts), dan bar alat terapung kini boleh dicipta.
@@ -164,7 +166,7 @@ Tidak, tetapi ia dirancang. Buat masa ini, anda boleh menjadikan bentuk-bentuk b
 Anda boleh menggunakan sehingga 4 lampu pada peranti mudah alih, dan sehingga 6 pada desktop. Ini ialah had enjin render masa nyata dalam Nomad. Anda boleh memalsukannya menggunakan objek yang memancar dan pencahayaan global dalam pemprosesan pasca, seperti yang ditunjukkan dalam [tutorial ini](https://www.youtube.com/watch?v=QhrUGH7CuUA)
 
 ### Bolehkah kita mengimport alat Zbrush? {#zbrush-import}
-Tidak, Zbrush menggunakan format proprietari. Anda sepatutnya boleh mengekstrak peta alfa dan menggunakannya dalam Nomad.
+Ya, Nomad mengimport alat (.ztl) dan projek (.zpr) ZBrush. Ia juga boleh mengimport alfa dan VDM daripada berus (.zbp), serta bahan (.zmt) sebagai matcap. Lihat [Import](files.md#import).
 
 ### Mengapa warna tidak sepadan dengan apa yang saya warnakan? Mengapa saya tidak boleh mendapat warna putih dalam render? {#paint-pbr}
 Bayangkan mengambil foto sehelai kertas, berbanding foto lampu meja, berbanding foto matahari. Kamera dan skrin yang lebih lama akan menjadikan semuanya 'putih'. Sistem yang lebih moden boleh menunjukkan perbezaan antara putih kertas yang dipantulkan, cahaya yang dipancarkan oleh lampu, dan cahaya matahari yang sangat terang.

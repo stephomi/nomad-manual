@@ -148,9 +148,9 @@ Vytvoří při voxelovém přesíťování nižší úrovně multirezoluce. Poku
 
 Při vysokém rozlišení je to také rychlejší a spotřebuje méně paměti. Při nízkém rozlišení a mnoha úrovních ale přijdete o detaily.
 
-::: tip Tip: Vytvořit multirezoluci a stabilní vyhlazování
+::: tip Tip: Vytvořit multirezoluci a rovnoměrné vyhlazení
 
-Tato možnost někdy v geometrii vytvoří „smyčky“, které se špatně vyhlazují a dělají malé pupínky. Pokud se to stane, zapněte v možnostech nástroje Hladit „Stabilní vyhlazování“.
+Tato možnost někdy v geometrii vytvoří „smyčky“, které se špatně vyhlazují a dělají malé pupínky. Pokud se to stane, zapněte v možnostech nástroje [Hladit](tools.md#smooth) `Rovnoměrné vyhlazení`.
 
 :::
 
@@ -334,7 +334,7 @@ Výpočet [nástroje Quad Remesher](tools.md#quad-remesher) na objektech s vysok
 
 * Rozdělte síť na skupiny ploch podle ideálního toku čtyřúhelníků.
 * Uvolněte skupiny ploch, aby měly hladké hranice.
-* Decimujte. Tím zajistíte, že na hranici skupin ploch nebudou tenké ani zdeformované plochy. V části `Zachovat hranice` mějte zapnuté `SkupinaPovrch`. Hrany trojúhelníků pak budou přesně sledovat hranice skupin ploch.
+* Decimujte. Tím zajistíte, že na hranici skupin ploch nebudou tenké ani zdeformované plochy. V části `Zachovat hranice` mějte zapnuté `Skupina ploch`. Hrany trojúhelníků pak budou přesně sledovat hranice skupin ploch.
 * V možnostech Quad Remesheru mějte vypnuté uvolnění (síť už je uvolněná) a měli byste dostat dobré výsledky.
 
 :::
@@ -347,7 +347,7 @@ Ikony vedle tlačítka decimace zobrazují níže uvedené možnosti a umožňuj
 * ![](/icons/palette.webp)  `Zachovat malbu` - Více trojúhelníků umístí tam, kde jsou detaily malby.
 * ![](/icons/triforce.webp) `Jednotné plochy` - Upřednostní trojúhelníky podobné velikosti.
 * ![](/icons/hole.webp)  `Díra` - Decimace se pokusí zachovat beze změny okraje u otevřené geometrie a otvorů.
-* ![](/icons/group.webp) `SkupinaPovrch` - Decimace se pokusí zachovat beze změny hranice skupin ploch.
+* ![](/icons/group.webp) `Skupina ploch` - Decimace se pokusí zachovat beze změny hranice skupin ploch.
 * ![](/icons/uv.webp) `UV` - Decimace se pokusí zachovat beze změny hranice UV.
 
 ### Cílové trojúhelníky {#target-triangles}
@@ -363,7 +363,7 @@ Hodnota určuje, jak přesně se zachová detail malby. Vyšší hodnoty zachova
 Vyšší hodnoty dají trojúhelníky podobné velikosti.
 
 #### Zachovat hranice {#preserve-borders}
-Zabrání decimaci okrajů. Váhy okrajů lze nastavit pro hranice `Díra`, `SkupinaPovrch` nebo `UV` (`UV` vyžaduje objekt s UV).
+Zabrání decimaci okrajů. Váhy okrajů lze nastavit pro hranice `Díra`, `Skupina ploch` nebo `UV` (`UV` vyžaduje objekt s UV).
 
 ## ![](/icons/quad.webp) Quad přesíťování {#quad-remesh}
 ![](/images/topology_quadremesh_menu.webp)
@@ -471,7 +471,7 @@ Vypočítá UV vybraného objektu.
 #### Možnosti {#uvatlas-gear-menu}
 Tlačítka vedle `Rozbalit`:
 
-##### SkupinaPovrch {#atlas-face-group}
+##### Skupina ploch {#atlas-face-group}
 Když ukazuje `Ano`, určují střihy UV skupiny ploch. Toto nastavení je společné s BFF.
 
 ##### Smazat UV {#delete-uvs}
@@ -496,9 +496,9 @@ Výpočet UV může chvíli trvat, nejlépe je mít síť s méně než 100k vrc
 UV metodou BFF dávají přednost přístupu „méně střihů, větší deformace“.
 
 #### Možnosti {#uv-bff-gear-menu}
-Vedle `Rozbalit` jsou stejná tlačítka `SkupinaPovrch`, smazání a `Kontrola` jako u [UVAtlas](#uvatlas-gear-menu).
+Vedle `Rozbalit` jsou stejná tlačítka `Skupina ploch`, smazání a `Kontrola` jako u [UVAtlas](#uvatlas-gear-menu).
 
-##### SkupinaPovrch {#bff-face-group}
+##### Skupina ploch {#bff-face-group}
 
 Střihy UV určí skupiny ploch.
 
@@ -618,7 +618,7 @@ Převede ostatní objekty na hodnoty vrcholů vybraného objektu. Číslo na tla
 Přeprojektování jiných objektů neslouží jen k přenosu barev, ale i k promítnutí vrcholů na jiné objekty, např. obvazy lze promítnout na postavu.
 :::
 
-#### Vrcholky, Barva, Drsnost, Kovovost, Krytí, Maska, Vrstvy, SkupinaPovrch {#vertex-vertices-roughness-metalness-color-opacity-opacity-mask-mask-layers-face-group}
+#### Vrcholky, Barva, Drsnost, Kovovost, Krytí, Maska, Vrstvy, Skupina ploch {#vertex-vertices-roughness-metalness-color-opacity-opacity-mask-mask-layers-face-group}
 Tato tlačítka určují, které vlastnosti se promítnou na vybraný objekt. `Vrstvy` přenese ostatní vrstvy na vybranou síť.
 
 #### ![](/icons/cog.webp) Nabídka ozubeného kolečka přeprojektování {#vertex-reproject-gear-menu}
@@ -664,6 +664,6 @@ Na rovině nepoužívejte DynTopo, poškodí její UV a razítko vyjde zdeformov
 :::
 
 ## ![](/icons/dot.webp) Primitiva {#primitive}
-Parametry vybraného primitiva. Většina z nich je dostupná i přes tlačítko `…` na panelu nástrojů primitiva ve viewportu.
+Parametry vybraného primitiva. Tlačítko `…` na panelu nástrojů primitiva ve viewportu otevře kratší verzi s možnostmi, které na panelu nástrojů ani na úchytech nejsou.
 
 ![](/images/topology_primitive_screenshot.webp)

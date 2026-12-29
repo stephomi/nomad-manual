@@ -67,8 +67,8 @@ Ta opcja wymaga trybu cieniowania [Oświetlony (PBR)](shading.md#pbr).
 
 Globalne oświetlenie symuluje odbijanie się światła między powierzchniami, np. czerwona ściana rzuca czerwoną poświatę na pobliski biały obiekt. W połączeniu z okluzją otoczenia i odbiciami może to ogromnie zwiększyć realizm renderu. Podobnie jak odbicia, wymaga trybu cieniowania [Oświetlony (PBR)](shading.md#pbr).
 
-`Siła` - Intensywność globalnego oświetlenia.
-
+* `Siła` - Intensywność globalnego oświetlenia.
+* `Odbicie od tyłu` - Pozwala światłu odbijać się od tylnej strony obiektów na pierwszym planie. Wyłącz tę opcję, jeśli kolory z oświetlonej strony obiektu przebijają przez jego cień.
 
 
 | SSGI wyłączone             | SSGI włączone             |
@@ -190,7 +190,7 @@ Symuluje artefakty obiektywu, przyciemniając krawędzie ekranu.
 | :-----------------------------: | :----------------------------: |
 | ![](/images/vignette_off.webp) | ![](/images/vignette_on.webp) |
 
-## ![](/icons/postprocess_grain.webp) Tekstura (ziarno) {#grain}
+## ![](/icons/postprocess_grain.webp) Ziarno {#grain}
 Dodaje efekt ziarna, dzięki któremu obraz wygląda nieco mniej sztucznie.
 
 * `Siła` - ilość ziarna/szumu dodawanego do obrazu.
@@ -215,7 +215,8 @@ Efekt wyostrzenia podobny do tego z Photoshopa lub aplikacji do obróbki zdjęć
 Symuluje pixel art ze starych gier. Ten efekt zastępuje [Rozdzielczość renderowania](#resolution-multiplier).
 
 * `Suwak` - rozmiar pikseli
-* `Zezwól na próbkowanie klatek` - jeśli pojawia się dużo czarnych pikseli, spróbuj to włączyć. Bez tej opcji efekt pixel art wyłącza [próbkowanie klatek](#max-frame-sampling).
+* `Poziomy kolorów` - ogranicza obraz do kilku płaskich stopni koloru, jak w ograniczonych paletach starych konsol. Wartość to liczba stopni dla każdego z kanałów: czerwonego, zielonego i niebieskiego. Włączasz to jego polem wyboru.
+* `Dithering` (_tylko z poziomami kolorów_) - miesza sąsiednie piksele we wzór, aby ukryć pasy między 2 stopniami koloru. Przy 0% stopnie pozostają płaskie.
 
 | Piksele wyłączone           | Piksele włączone           |
 | :-------------------------: | :------------------------: |

@@ -33,31 +33,54 @@ Jika Anda memakai lapisan untuk blendshape/morph target, ada fungsi lapisan tamb
 
 Judulnya menampilkan nama objek yang dipilih. Lapisan tidak tersedia untuk primitif, jadi validasi primitifnya terlebih dahulu.
 
-Tekan `Tambah lapisan` untuk membuat lapisan baru. `Gabungkan Lapisan` menggabungkan semua lapisan ke dalam mesh dasar; angka di sebelah ikonnya menunjukkan jumlah lapisan yang ada.
-
-Setiap lapisan memiliki nama, penggeser untuk mengatur kekuatan/faktornya, dan tombol-tombol opsi. Ketuk sebuah lapisan untuk menjadikannya lapisan aktif: pahatan dan cat akan masuk ke lapisan itu. Ketuk `Dasar` untuk kembali bekerja pada mesh dasar.
-
-### ![](/icons/sort_right.webp) Bentangkan daftar {#ui-expand-list}
-
-Secara bawaan, daftar lapisan hanya menampilkan visibilitas, mode blend, dan kekuatan setiap lapisan, sedangkan lapisan aktif dibentangkan dengan semua kontrolnya. Panah di sebelah kiri judul akan membentangkan semua kontrol untuk setiap lapisan.
-
-![](/images/layers_expand.webp)
+Setiap lapisan berupa satu baris: namanya, penggeser untuk mengatur kekuatan/faktornya, dan beberapa tombol. Ketuk sebuah lapisan untuk menjadikannya lapisan aktif: pahatan dan cat akan masuk ke lapisan itu. Ketuk `Dasar` untuk kembali bekerja pada mesh dasar.
 
 ### Opsi {#options}
 
+Ikon-ikon di bagian atas menu berlaku untuk lapisan aktif. Ikon-ikon ini tetap di tempatnya saat Anda menggulir daftar yang panjang:
+
+| Tindakan     | Ikon                            | Deskripsi                                           |
+| :----------: | :-----------------------------: | :-------------------------------------------------  |
+| Tambahkan    | ![](/icons/plus.webp)          | Membuat lapisan baru. Jika lapisan aktif berada di dalam sebuah [grup](#groups), lapisan baru masuk ke grup yang sama |
+| Hapus        | ![](/icons/trash.webp)         | Menghapus lapisan                                   |
+| Kloning      | ![](/icons/clone.webp)         | Menduplikasi lapisan                                |
+| Ganti nama   | ![](/icons/pencil.webp)        | Mengubah nama lapisan                               |
+| Grup         | ![](/icons/folder.webp)        | Memasukkan lapisan ke [grup](#groups) baru          |
+| Pisahkan grup | ![](/icons/folder_remove.webp) | Menghapus grup dari lapisan aktif. Lapisan-lapisannya tetap ada |
+| Gabungkan ke bawah | ![](/icons/merge_down.webp) | Menggabungkan lapisan dengan lapisan di bawahnya (atau mesh dasar) |
+| Gabungkan Lapisan | ![](/icons/merge.webp)    | Menggabungkan semua lapisan ke dalam mesh dasar     |
+
+Setiap baris lapisan punya tombolnya sendiri:
+
 | Tindakan     | Ikon                         | Deskripsi                                           |
 | :----------: | :--------------------------: | :-------------------------------------------------  |
-| Tampak       | ![](/icons/eye_open.webp)   | Menampilkan/menyembunyikan lapisan                  |
 | Mode blend   | ![](/icons/opacity.webp)    | Mode blend ala Photoshop. Keempat ikon menunjukkan mode untuk Warna, Kekasaran, Kemetalan, Opasitas. |
-| Ganti nama   | ![](/icons/pencil.webp)     | Mengubah nama lapisan                               |
-| Hapus        | ![](/icons/trash.webp)      | Menghapus lapisan                                   |
-| Kloning      | ![](/icons/clone.webp)      | Menduplikasi lapisan                                |
-| Gabungkan ke bawah | ![](/icons/merge_down.webp) | Menggabungkan lapisan dengan lapisan di bawahnya (atau mesh dasar) |
+| Tampak       | ![](/icons/eye_open.webp)   | Menampilkan/menyembunyikan lapisan                  |
 | Lainnya      | ![](/icons/more.webp)       | Opsi [Lainnya...](#more)                            |
 
-Jika sebuah lapisan tidak dibentangkan, `Ganti nama`, `Hapus`, `Kloning` dan `Gabungkan ke bawah` ada di menu [Lainnya...](#more)-nya.
-
 Untuk memindahkan lapisan ke posisi lain di tumpukan lapisan, tekan dan tahan namanya, lalu seret.
+
+### ![](/icons/sort_right.webp) Cari dan lipat {#ui-expand-list}
+
+Judulnya punya 2 tombol untuk daftar yang panjang: kaca pembesar menyaring lapisan berdasarkan nama, dan panah melipat atau membentangkan semua [grup](#groups) sekaligus.
+
+### ![](/icons/folder.webp) Grup {#groups}
+
+Masukkan lapisan ke dalam sebuah grup untuk menyembunyikan atau memudarkannya bersama-sama. Pilih sebuah lapisan dan ketuk `Grup` untuk membuatnya, lalu tekan dan tahan lapisan lainnya dan seret ke dalamnya.
+
+Baris grup bekerja seperti baris lapisan: ada nama, ikon mata untuk menampilkan atau menyembunyikan semua isinya, dan penggeser. Penggeser ini mengalikan kekuatan lapisan-lapisannya, jadi lapisan dengan nilai 100% di dalam grup dengan nilai 50% tampil dengan setengah kekuatan. Ketuk panah di sebelah grup untuk melipatnya.
+
+Tombol tempat sampah di baris grup menghapus grup beserta semua lapisannya. Untuk mempertahankan lapisannya, gunakan `Pisahkan grup`.
+
+### ![](/icons/link.webp) Eksklusif {#exclusive}
+
+Tombol tautan di baris grup muncul saat grup punya setidaknya 2 lapisan. Jika aktif, lapisan-lapisan di dalam grup berbagi total 100%: menaikkan satu lapisan akan menurunkan yang lain, sehingga jumlahnya tidak pernah melebihi 100%. Sebuah garis menghubungkan penggeser-penggeser yang tertaut.
+
+::: tip
+`Eksklusif` dibuat untuk memadukan pose atau ekspresi wajah. Pahat senyuman dan cemberut di 2 lapisan, masukkan keduanya ke dalam grup, dan Anda bisa beralih dari satu ke yang lain tanpa pernah menumpuk keduanya.
+
+[Primitif Kepala](scene.md#head) bisa membuatkan lapisan seperti ini untuk Anda, satu untuk setiap pose yang disimpan.
+:::
 
 ### Dasar {#base}
 
@@ -69,7 +92,7 @@ Tombol titik tiga di baris `Dasar` memindahkan cat mesh dasar ke lapisan baru, d
 
 ### ![](/icons/more.webp) Lainnya... {#more}
 
-Tombol 'Lainnya...' menampilkan opsi tambahan untuk lapisan saat ini, dalam dua tab: pengaturan (ikon roda gigi), dan ekstraksi (ikon kubus).
+Tombol 'Lainnya...' menampilkan opsi tambahan untuk lapisan tersebut, dalam dua tab: pengaturan (ikon roda gigi), dan ekstraksi (ikon kubus). Tab pengaturan juga punya tombol `Ganti nama`, `Hapus`, `Kloning` dan `Gabungkan ke bawah`, jadi Anda bisa memakainya pada sebuah lapisan tanpa memilihnya terlebih dahulu.
 
 ![](/images/layers_more.webp) 
 
@@ -84,7 +107,7 @@ Ofset bisa dipakai untuk mengubah lapisan tonjolan menjadi lapisan cekungan, ata
 ![](/videos/layer_happysad.mp4)
 
 
-Lapisan yang simetris bisa dikloning lalu dipisah menjadi bentuk kiri/kanan dengan HapusLapisan:
+Lapisan yang simetris bisa dikloning lalu dipisah menjadi bentuk kiri/kanan dengan alat [`HapusLapisan`](tools.md#delete-layer):
 ![](/videos/layer_leftright.mp4)
 
 Lapisan dengan faktor ofset negatif bisa di-bake ke lapisan kosong untuk membuat bentuk positif baru.
@@ -141,6 +164,8 @@ Tanda plus/minus di sebelah nilai ini menentukan arah ekstrusi:
 
 Bagian ini terlihat jika aksi penutupannya adalah `Kulit`. 
 
+Pilih bentuk dindingnya: `Lurus`, `Bevel` untuk bibir yang miring, atau `Profil` untuk menggambarnya dengan kurva. Cara kerjanya seperti [Sisi](tools.md#edge-loop-side) pada ekstraksi topeng.
+
 `Pembagian dinding` mengatur jumlah pembagian di sepanjang sisi kulit. Dengan sakelar `Otomatis` aktif, Nomad menghitung jumlah edge loop agar menghasilkan poligon berbentuk persegi.
 
 #### Kelembutan {#smoothness}
@@ -157,7 +182,7 @@ Tombol `Lanjutan` di bagian bawah menu muncul setelah objek memiliki lapisan.
 
 #### Tetap detail lapisan atas {#keep-top-layers-details}
 
-Memastikan detail kecil di lapisan yang lebih atas tetap terlihat saat Anda membuat perubahan besar di lapisan yang lebih bawah. Selama Anda memahat, deformasi dari lapisan atas diabaikan, tetapi detailnya tetap terlihat. Ini hanya bekerja dengan baik jika lapisan atas tersebut berisi detail yang relatif kecil.
+Memastikan detail kecil di lapisan yang lebih atas tetap terlihat saat Anda membuat perubahan besar di lapisan yang lebih bawah. Selama Anda memahat, deformasi dari lapisan atas diabaikan, tetapi detailnya tetap terlihat. Ini hanya bekerja dengan baik jika lapisan atas tersebut berisi detail yang relatif kecil. Saat diaktifkan, Nomad meminta konfirmasi terlebih dahulu.
 
 Secara bawaan, jika Anda memahat kerutan kecil di sebuah lapisan, lalu membuat perubahan besar di lapisan dasar, kerutan itu akan hilang. Mengaktifkan sakelar ini membuat detail kecil tersebut selalu mengambang di atas perubahan besar di bawahnya. Pada video berikut, perhatikan bagaimana detail kerutan hilang secara bawaan, tetapi tetap terlihat saat 'tetap detail lapisan atas' diaktifkan:
 

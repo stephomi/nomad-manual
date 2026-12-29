@@ -23,7 +23,7 @@ Nomad'ın araçları araç kutusunda renklerle gruplanmıştır (düz etiketler 
 * <span class=stamp>**Damga araçları**</span> (Damga, VDM)
 * <span class=selection>**Seçim tabanlı araçlar**</span>: önce 2d bir maske çizilir, ardından bir işlem uygulanır (Kes, Ayır, Yansıt)
 * <span class=creation>**Oluşturma araçları**</span> (Tüp, Torna, Ekle)
-* <span class=transform>**Dönüştürme araçları**</span> (Dönüştür, Gizmo, Düzenle, Kafes)
+* <span class=transform>**Dönüştürme araçları**</span> (Dönüştür, Gizmo, Düzenle, Kafes, Bük, Uydur)
 * <span class=misc>**Çeşitli araçlar**</span> (Yüz Grubu, Gizle)
 * <span class=view>**Görünüm araçları**</span> (Görüntüle, Ölç, Seç)
 
@@ -66,9 +66,13 @@ Varsayılan olarak bunların hepsi yapışkan düğme gibi çalışır: geçici 
 * `Eğri` - (Yalnızca Yansıt) - Yansıtma için serbest elle çizilen bir eğri
 * `Yol` - (Yalnızca Yansıt) - Noktalarla tanımlanan bir eğri. Daha fazla bilgi için aşağıdaki [Şekil düzenleme](#shape-editing) bölümüne bakın.
 * `Çizgi` - Düzlemsel bir kesit tanımlamak için bir çizgi sürükleyin. Varsayılan olarak işlem ağa hemen uygulanır; bunu istemiyorsanız `Düzenle` seçeneğini değiştirin (çizgi simgesine uzun basın veya kaydırın)
-* `Şerit` - İki paralel kılavuz arasında, boyunca bir gradyan olan bir şerit. `Uzat`, şeritte durmak yerine uzaktaki kılavuzun ötesinde de tam değeri korur; `Ters çevir`, gradyanın hangi kılavuzdan başlayacağını değiştirir.
+* `Şerit` - İki paralel kılavuz arasında, boyunca bir gradyan olan bir şerit. `Ters çevir`, gradyanın hangi kılavuzdan başlayacağını değiştirir; `Uzat`, kılavuzların ötesinde ne olacağını belirler:
+    * `Uzat: Kapalı` - Şeritte durur.
+    * `Uzat: Tek taraf` - Uzak taraf tam değeri alır.
+    * `Uzat: İki taraf` - Yakın taraf da gradyanın başındaki değerle devam eder.
 * `Dikdörtgen` - Çapraz bir çizgi sürükleyin, bu çizgi dikdörtgenin köşelerini belirler. `Düzenle` seçeneğini, şekli kareye zorlayan `Kare` seçeneğini ve ilk tıklamayı dikdörtgenin merkezi yapan `Ortalanmış` seçeneğini görmek için uzun basın veya kaydırın.
 * `Elips` - Çapraz bir çizgi sürükleyin, bu çizgi elipsin boyutunu belirler. `Düzenle` seçeneğini, şekli daireye zorlayan `Daire` seçeneğini ve ilk tıklamayı elipsin merkezi yapan `Ortalanmış` seçeneğini görmek için uzun basın veya kaydırın.
+* `Biçim` - Şekil kitaplığınızdan bir şekil yerleştirmek için sürükleyin. Görünümün üst kısmındaki araç çubuğu geçerli şekli gösterir; başka bir şekil seçmek için ona dokunun. [Şekil](scene.md#shape) primitifiyle aynı kitaplıktır, yani kendi SVG dosyalarınızı içe aktarabilirsiniz.
 * `Ters Çevir` - Şekil maskesini veya Yansıt aracının yönünü tersine çevirir.
 
 Çoğu aracın, şekli çizmeyi bitirdiğinizde ne olacağını belirleyen bir `Düzenle` seçeneği vardır:
@@ -84,6 +88,17 @@ Poligon düzenleme ve eğri düzenleme benzer şekilde çalışır:
 * Yeni noktalar oluşturmak için eğri veya çizgi parçalarına tıklayıp sürükleyin.
 * Bir noktayı silmek için onu kırmızıya dönene kadar komşusunun üzerine sürükleyin.
 * Poligon veya yol simgesinin köşesindeki çöp kutusu simgesi şekli siler.
+
+Bir şekil onaylanmayı beklerken görünümün üst kısmındaki araç çubuğunda daha fazla seçenek bulunur. Bunlar şekle göre değişir:
+
+* Şekil kitaplığı - Şeklin yerine kitaplığınızdan bir şekil koyar.
+* `Düzenle` - Şekli [şekil düzenleyicide](scene.md#shape-editor) açar.
+* Eğri türü - Eğrinin noktalarından nasıl geçtiği, bkz. [eğri türleri](stroke.md#bezier).
+* `Ekran` - Şekli ekrana sabitler, böylece kamerayı onun arkasında hareket ettirebilirsiniz.
+* `Taşı` / `Döndür` / `Ölçek` - Şekli 1 veya 2 parmakla sürüklemenin neyi değiştirebileceği. Örneğin bir şekli boyutunu değiştirmeden döndürmek için `Ölçek` seçeneğini kapatın.
+* `Ofset` - Şekli dış hattı boyunca eşit olarak genişletir veya daraltır.
+* `Şerit` - Dış hattı bu genişlikte bir şeride dönüştürür. 0 değerinde şeklin tamamı doldurulur.
+* `Birleşim` - Ofsetin köşeleri: negatif değer pah kırar, 0 keskin bırakır, pozitif değer yuvarlar.
 
 ### Ayarlar menüsü {#settings-menu}
 
@@ -101,6 +116,7 @@ Birçok aracın, sağ üstteki menüde bulunan `Araç` menüsünde ek ayarları 
 | ![](/icons/tool_inflate.webp) <br> [Şişir](#inflate)   | ![](/icons/tool_nudge.webp)   <br> [Dürt](#nudge)      | ![](/icons/tool_stamp.webp)      <br> [Damga](#stamp)            | [VDM](#vdm)                                                  | ![](/icons/tool_clearLayer.webp) <br> [KatmanSil](#delete-layer) | ![](/icons/tool_tube.webp)    <br> [Tüp](#tube)        |
 | ![](/icons/tool_lathe.webp)   <br> [Torna](#lathe)     | ![](/icons/tool_insert.webp)  <br> [Ekle](#insert)     | ![](/icons/tool_transform.webp)  <br> [Dönüştür](#transform)     | ![](/icons/tool_gizmo.webp)     <br> [Gizmo](#gizmo)         | ![](/icons/tool_faceGroup.webp) <br> [Yüz Grubu](#facegroup) | ![](/icons/tool_hide.webp)    <br> [Gizle](#hide)      |
 | ![](/icons/tool_measure.webp) <br> [Ölç](#measure)     | [Düzenle](#arrange)                                      | ![](/icons/tool_remesh.webp)     <br> [Quad Remesher](#quad-remesher) | ![](/icons/tool_select.webp)    <br> [Seç](#select)          | ![](/icons/tool_lattice.webp)   <br> [Kafes](#lattice)       | ![](/icons/tool_view.webp)    <br> [Görüntüle](#view)  |
+| ![](/icons/tool_bend.webp)    <br> [Bük](#bend)        | ![](/icons/tool_conform.webp) <br> [Uydur](#conform)   |                                                                   |                                                         |                                                         |                                                                     |
 
 ------
 
@@ -113,6 +129,10 @@ Kil aracı, heykelinize hacim eklemek için idealdir. `Alt`, heykelinizden malze
 Standart fırça. `Alt` malzeme kaldırır.
 
 ![](/videos/tool_brush.mp4)
+
+#### Fırça ayarları {#brush-settings}
+
+* `Yarıçap içinde kal` - Verteksler hiçbir zaman fırça yarıçapının dışına çıkmaz; böylece yüksek bir yoğunluk sivri çıkıntılar bırakmaz. Daha güçlü bir etki için kapatın.
 
 ### ![](/icons/tool_move.webp) Taşı {#move}
 Fırçanın altındaki bölge fırçaya yapışır ve elastik bir deformasyon sağlar. Seçim taşıma boyunca korunur; yani fırçayı uzaklaştırıp sonra başladığınız yere geri getirirseniz hiçbir deformasyon görmezsiniz.
@@ -174,10 +194,10 @@ Alt mod `Rahatlat`'tır; yalnızca tel kafesi pürüzsüzleştirir ama geometrik
 * `Rahatlat` - Yüz gruplarının sınırlarını pürüzsüzleştirir. Sınırları hızlıca pürüzsüzleştirmek için %100'ün üzerinde yoğunluk kullanın. `Otomatik` yalnızca yüz grubu önizlemesi etkinse pürüzsüzleştirir, `Hayır` devre dışı bırakır, `Evet` etkinleştirir. 
 
 ##### Verteks {#vertex}
-* `Hacmi koru` - Yüzeyi küçültmeden pürüzsüzleştirir; böylece tekrarlanan pürüzsüzleştirmeler şekillerinizi söndürmez. Yanındaki çark düğmesi, bunun için kullanılan `Küçült` ve `Şişir` miktarlarını içerir.
+* `Hacmi koru` - Yüzeyi küçültmeden pürüzsüzleştirir; böylece tekrarlanan pürüzsüzleştirmeler şekillerinizi söndürmez.
 * `Sınırı koru` - Açık kenarları olan ağlarda, örneğin bir düzlemde, köşeler pürüzsüzleşip yuvarlanabilir. Bu seçeneği etkinleştirmek, ağın sınırındaki verteksleri yerinde tutar.
-* `Stabil düzleştirme` - Pürüzsüzleştirmeyi topolojiden bağımsız hâle getirmeye çalışır. Değişken topoloji yoğunluğunda ve yüksek bir pürüzsüzleştirme yoğunluğu değeriyle en iyi sonucu verir.
 * `Rahatlat` - Sol araç çubuğundaki Rahatlat alternatif moduyla aynıdır.
+* `Düzgün yumuşatma` - Pürüzsüzleştirmeyi poligonların yerel boyutuna göre ölçekler; böylece seyrek bölgeler yoğun bölgelerden daha hızlı pürüzsüzleşmez. Değişken topoloji yoğunluğunda ve yüksek bir pürüzsüzleştirme yoğunluğu değeriyle en iyi sonucu verir.
 
 ##### Boyama {#painting}
 * `Ekran düzleştirme` - Yüksek poligon sayılarında bile topolojiden bağımsız pürüzsüzleştirme elde etmek için bu seçeneği kullanın. `Otomatik`, `Hayır` veya `Evet`.
@@ -199,6 +219,8 @@ Alt mod `Maske Yok`'tur; maskenin boyandığı yerleri siler.
 2d boyama programlarından farklı olarak maskeler yüz grupları üzerinden de oluşturulabilir ve maskeler, ekstrüzyon/çıkarma tarzı işlemlerle yeni geometri oluşturmak için kullanılabilir. 
 
 ![](/videos/tool_mask1.mp4)
+
+Düzenlenebilir kalan bir şekille maskelediğinizde, şekil açılır penceresindeki `Önizleme` seçeneği siz şekli ayarlarken maskeyi ağın üzerinde gösterir. Maskeyi korumak için şekli onaylayın.
 
  Görünümün üst kısmında ek kontroller içeren bir araç çubuğu belirir. 
 
@@ -277,6 +299,7 @@ Etkinken çıkarılan şekli pürüzsüzleştirir; daha yüksek poligon sayılar
 * `Düz` - Çıkarılan şeklin yanlarında düz duvarlar.
 * `Pah` - (Yalnızca `Kabuk` ile Çıkar) Ön kenarda eğimli bir kenar şeridi. `Pah` genişliğini `Yükseklik`'in yüzdesi veya dünya birimi olarak belirler (yanındaki düğme ikisi arasında geçiş yapar), `Pah bölümleri` onu alt bölümlere ayırır (varsayılan olarak `Otomatik`), bir eğri ise profilini şekillendirmenizi sağlar.
 * `Profil` - Duvarları bir profil eğrisiyle şekillendirir; `Genişlik`, `Yükseklik`'in yüzdesi veya dünya birimi olarak verilir.
+* `Köşeler` - (`Pah` ve `Profil`) Genişliğin yanındaki küçük düğme, dış hattın köşelerini yuvarlamak yerine kenar boyunca keskin tutar.
 * `Maske` - Yükseklik maskeyi takip eder: maskenin bulanık kısımları daha düşük bir yükseklik alır; böylece yumuşak ve değişken yükseklikte şekiller elde edilir.
 * `Duvar bölümleri` - Yanlardaki kenar döngüsü sayısı. `Otomatik` ile Nomad, maskelenen bölgenin poligonlarına uyan kare poligonlar oluşturacak bölüm sayısını kendisi seçer.
 
@@ -295,6 +318,13 @@ Renk ve malzeme özelliklerini uygular. Malzeme hakkında daha fazla bilgi için
 Alt mod `Sil`'dir ve boyayı kaldırır.
 
 Fırça darbelerinin yanı sıra Boya, şekilleri de (`Lasso`, `Dikdörtgen`, `Şerit`...) doldurabilir, bkz. [Seçim kontrolleri](#selection-controls).
+
+#### Boya gradyanı {#paint-gradient}
+Şekillerle boya, şekil boyunca değişebilir. Darbe açılır penceresinde şunlar bulunur:
+
+* `Gradyan` - Boyanın şekil boyunca nasıl solacağını belirleyen bir eğri. `Şerit` ile eğriyi ortasına göre aynalayabilirsiniz: bir yarısını düzenleyin, diğer yarısı onu takip eder.
+* `Bitiş malzemesi` - Solmak yerine ikinci bir malzemeye geçiş yapar. Başlığın yanındaki düğme geçerli boya malzemenizi buna kopyalar.
+* `Uzat` - Dış hattın ötesine devam eder: şeklin çevresindeki yüzey bitiş malzemesini alır.
 
 #### Boya ayarları {#paint-settings}
 * `Katman filtreleme` - Photoshop veya Procreate'teki katman alfa kilidi gibi çalışır. Bir katman üzerinde boyuyorsanız ve bu seçenek etkinse, yalnızca zaten boya olan yerleri değiştirebilirsiniz; boyanmamış bölgeler korunur. Yalnızca bir katman seçiliyken kullanılabilir.
@@ -336,7 +366,7 @@ Düzlemsel aslında `Düzleştir` ile aynı araçtır, ancak `Düzlem yönünü 
 ![](/videos/tool_planar.mp4)
 
 ### ![](/icons/tool_polish.webp) Parlat {#polish}
-Düzleştir ailesinin bir başka üyesi; yüzeyleri temiz düzlemlere dönüştürecek şekilde ayarlanmıştır. `Düzleştir` ile aynı araçtır, ancak [Darbe](stroke.md) varsayılanları farklıdır: `İz`, `Alan Normal Filtresi` ve `Derinlik maskesi` etkindir.
+Düzleştir ailesinin bir başka üyesi; yüzeyleri temiz düzlemlere dönüştürecek şekilde ayarlanmıştır. `Düzleştir` ile aynı araçtır, ancak [Darbe](stroke.md) varsayılanları farklıdır: `İz`, `Alan Normal Filtresi` ve `Derinlik filtresi` etkindir.
 
 Alt mod, Düzleştir'de olduğu gibi `Doldur`'dur.
 
@@ -404,7 +434,7 @@ Ayarlar `Delik doldurma` altında toplanmıştır:
 ### ![](/icons/tool_split.webp) Ayır {#split}
 [Kes](#trim) aracına benzer; farkı, Kes seçimi atarken Ayır'ın seçimi yeni bir nesne olarak tutmasıdır.
 
-Alt mod `Böl`'dür: her parça kendi başına bir nesne olarak tutulur; böylece örtüşen şekiller (örneğin simetriyle) tek parçada birleştirilmek yerine ayrı parçalara kesilir.
+Alt mod `Böl`'dür: her parça kendi başına bir nesne olarak tutulur; böylece örtüşen şekiller (örneğin simetriyle) tek parçada birleştirilmek yerine ayrı parçalara kesilir. Yalnızca simetri açıkken kullanılabilir.
 
 #### Ayır ayarları {#split-settings}
 
@@ -470,7 +500,7 @@ Alt mod `Kıvrım`'dır ve darbe boyunca malzemeden bir kıvrım iter: fırçan�
 
 Heykelin bir bölgesini seçili Alfa şeklinde yükseltmek için tıklayıp sürükleyin.
 
-Bu, darbe türü `Yakala • dinamik yarıçap` olarak ayarlanmış [Fırça aracından](#brush) ibarettir. 
+Bu, [Fırça aracının](#brush) [darbe türü](stroke.md#stroke) `Sabit noktadan yarıçap` olarak ayarlanmış hâlidir. 
 
 `Alt`, damgayı yüzeyden dışarı çekmek yerine içeri iter.
 
@@ -479,8 +509,8 @@ Damga genellikle yüksek çözünürlüklü geometriyle en iyi sonucu verir. İn
 
 İki darbe modu farklı işler için kullanışlıdır. 
 
-* `Yakala • dinamik yarıçap` sabit bir *yüksekliğe* sahiptir; sürüklemek damganın genişliğini ve dönüşünü ayarlar. Tekrarlayan desenleri gizlemek için aynı derinlikte/yükseklikte ama farklı dönüş ve ölçeklerde olması gereken cilt dokuları için iyidir.
-* `Yakala • dinamik yoğunluk` sabit bir *genişliğe* sahiptir; sürüklemek damganın dönüşünü ve yüksekliğini ayarlar. Hepsinin aynı boyutta ama farklı dönüş ve yükseklikte olması gereken perçinler için iyidir. 
+* `Sabit noktadan yarıçap` sabit bir *yüksekliğe* sahiptir; sürüklemek damganın genişliğini ve dönüşünü ayarlar. Tekrarlayan desenleri gizlemek için aynı derinlikte/yükseklikte ama farklı dönüş ve ölçeklerde olması gereken cilt dokuları için iyidir.
+* `Sabit noktadan yoğunluk` sabit bir *genişliğe* sahiptir; sürüklemek damganın dönüşünü ve yüksekliğini ayarlar. Hepsinin aynı boyutta ama farklı dönüş ve yükseklikte olması gereken perçinler için iyidir. 
 
 :::
 
@@ -488,7 +518,7 @@ Damga genellikle yüksek çözünürlüklü geometriyle en iyi sonucu verir. İn
 
 ### ![](/icons/tool_vdm.webp) VDM {#vdm}
 
-Bir vektör yer değiştirme haritası (VDM) damgalar. Yüzeyi yalnızca yukarı veya aşağı itebilen bir alfanın aksine, VDM tam bir 3d şekil saklar; bu sayede kulak, boynuz veya kıvrık yaprak gibi çıkıntılı (alttan boşluklu) şekilleri damgalayabilir. [Damga](#stamp) gibi çalışır ve aynı `Yakala • dinamik yarıçap` ve `Yakala • dinamik yoğunluk` darbe modlarına sahiptir.
+Bir vektör yer değiştirme haritası (VDM) damgalar. Yüzeyi yalnızca yukarı veya aşağı itebilen bir alfanın aksine, VDM tam bir 3d şekil saklar; bu sayede kulak, boynuz veya kıvrık yaprak gibi çıkıntılı (alttan boşluklu) şekilleri damgalayabilir. [Damga](#stamp) gibi çalışır ve aynı `Sabit noktadan yarıçap` ve `Sabit noktadan yoğunluk` darbe modlarına sahiptir.
 
 `Alt` (`Ters Çevir`), damganın derinliğini tersine çevirerek onu bir kalıp gibi yüzeye bastırır.
 
@@ -503,6 +533,9 @@ Sol araç çubuğundaki `Oluştur` düğmesi kendi damgalarınızı yapmanızı 
 Bir VDM düzlemini yontarken DinTopo kullanmaktan kaçının; düzlemin UV'lerini bozar ve damgayı çarpıtır. Yontuyu düzlemin kenarından da uzak tutun, yoksa damga sert bir kenar gösterir.
 :::
 
+#### VDM ayarları {#vdm-settings}
+
+* `Karışım` - Çakışan damgaların etkin [katmanda](layers.md#layers) ne kadar yumuşak birleştiği. %0 keskin bir dikiş bırakır, daha yüksek değerler geçişi yumuşatır.
 
 ### ![](/icons/tool_clearLayer.webp) Katmanı Sil {#delete-layer}
 Bu araç katmanları yerel olarak sıfırlayabilir; etkin bir katmanınız olmalıdır, aksi hâlde hiçbir şey olmaz. Katmanın yontu verilerini, boyama etkinse boyasını da siler.
@@ -528,6 +561,7 @@ Sol araç çubuğunda şu seçenekler bulunur:
 
 * `Senkronize` - Geçerli tüp örneklenmişse ve tüpün örnekler arasında farklılık gösteren alt düğümleri varsa, bu onları yeniden senkronize eder.
 * `Yasla` - Etkinken eğri ve yol modları çizdikçe diğer nesnelere yaslanır. Devre dışıyken ilk nokta yaslanır, tüpün geri kalanı o derinlikte çizilir.
+* `Uydur` - Yaslandığında tüpün yüzeyi ne kadar yakından izlediği. Düşük değerler küçük çıkıntıları yok sayar.
 * `Kaydırma` - Yaslamanın derinliğini belirler; %0'da tüp kesitinin ortası yüzeye yaslanır, pozitif değerler onu yüzeyden kaldırır, negatif değerler alçaltır. %100, tüpün yarıçapına eşittir.
 * `Görüntüle` - Çizim modu yok, böylece kamerayı serbestçe hareket ettirebilirsiniz.
 * `Eğri` - Serbest elle bir tüp çizin. Küçük bir açılır menüsü vardır:
@@ -548,16 +582,28 @@ Bir tüp seçiliyken, görünümün üst kısmında ek kontroller içeren bir ar
 * `Tamamla` - Tüpü yontulabilmesi için normal poligonlara pişirir.
 * `Düzenle` - Eğri noktalarını üzerinde oynanabilmeleri için gösterir
 * `Aynala` - Bu eğrinin üst öğesi olarak bir ayna tekrarlayıcısı ekler
-* `Yasla` - Eğri noktalarını yakındaki yüzeylere yaslar
+* `Yasla` - Eğriyi yakındaki yüzeylere yaslar. Açılır pencere, eğrinin noktaları arasında ne yapacağını belirler:
+    * `Noktalar` - Yalnızca kontrol noktaları yüzeye yaslanır.
+    * `Normal boyunca` - Eğrinin tamamı, yüzey normali boyunca yüzeye yansıtılarak yüzey üzerinde kalır.
+    * `Görüntüle` - Eğrinin tamamı, onu çizerken baktığınız yön boyunca yüzeye yansıtılarak yüzey üzerinde kalır.
+    * `Kesit` - Eğri, iki noktasından geçecek şekilde kesilerek şeklin etrafında bir halkaya dönüşür.
+* `Uydur` - `Yasla` ile, eğrinin yüzeyi ne kadar yakından izlediği. Düşük değerler küçük çıkıntıları yok sayar.
 * `Kapalı` - Bir döngü oluşturmak için eğrinin başını ve sonunu birleştirir
-* `B-spline` - Catmull-rom ve B-spline enterpolasyonu arasında geçiş yapar.
+* `Eğri türü` - Eğrinin noktalarından nasıl geçtiği: `Catmull-Rom`, `B-spline`, `Pah` veya `Bézier`, bkz. [eğri türleri](stroke.md#bezier).
 * `Kapak` - Tüpün iki ucunda, yalnızca başında veya sonunda kapak ya da hiç kapak olmaması arasında geçiş yapar.
 * `Delik` - Tüpe kalınlık ekleyerek onu bir boruya dönüştürür. İki uçta delik, yalnızca sonda delik veya hiç delik olmaması arasında geçiş yapar. 
 * `Yarıçap` - Tekdüze bir yarıçap, başta ve sonda birer yarıçap veya her eğri noktası için ayrı bir yarıçap arasında geçiş yapar. Bunlar eğri üzerindeki turuncu tutamaçlarla düzenlenir.
-* `Sarım` - Sarım yok, tekdüze bir sarım, başta ve sonda birer sarım veya her eğri noktası için ayrı bir sarım arasında geçiş yapar. Bunlar eğri üzerindeki pembe tutamaçlarla düzenlenir.
+* `Kıvır` - Kıvrım yok, tekdüze bir kıvrım, başta ve sonda birer kıvrım veya her eğri noktası için ayrı bir kıvrım arasında geçiş yapar. Bunlar eğri üzerindeki pembe tutamaçlarla düzenlenir.
 * `Profil` - Profil yok (yani daire profili), tekdüze bir profil, başta ve sonda birer profil veya her nokta için ayrı bir profil arasında geçiş yapar.
 * `Profil düzenleme` - Bir profil düzenleyici gösterir. [Şekil düzenleme](#shape-editing) araçlarına benzer şekilde çalışır, profil önayarlarını kaydedip yükleyebilir ve profili 3d alanda düzenlemenizi sağlayan bir anahtarı vardır.
-* `Sarmal` - Tüpe sarmal bir sarım eklemek için bir menüyü açıp kapatır. Bu menüde `Sarım açısı`, `Kaydırma`, `Ölçek` ve `Açı kaydırma` seçenekleri bulunur.
+* `Sarmal` - Tüpü yay, halat veya örgü gibi kendi eğrisinin etrafına sarar. Açılır pencerede şunlar bulunur:
+    * `Sarım` - Eğri boyunca kaç tur attığı.
+    * `Dönüş` - Sarmalın tamamını eğrinin etrafında döndürür.
+    * `Yayılma` - Sarmal ile eğri arasındaki mesafe.
+    * `Teller` - Tel sayısı. `Sıkıştır`, telleri birbirine değecek şekilde boyutlandırır.
+    * `Halat`, `Şerit`, `Örgü`, `Kılıf` - Tellerin nasıl dizildiği: birbirine burulmuş, yan yana ya da yassı veya yuvarlak bir örgü hâlinde.
+    * `Çekirdek` - (`Halat` ve `Kılıf`) Ortayı düz bir tüple doldurur.
+    * `Derinlik` ve `Sertlik` - (`Örgü` ve `Kılıf`) Tellerin birbirinin üstünden ve altından ne kadar uzaktan ve ne kadar keskin geçtiği.
 * `X bölümleri` - Tüpün çevresindeki bölüm sayısı; örneğin 4 bölüm kare bir tüp oluşturur. 
 * `Sabit yoğunluk` - Etkinken poligonları kare tutar. Devre dışıyken tüpün uzunluğu boyunca `Y bölümleri` ayarlamanıza izin verir.
 * `...` - Tüp ayarları menüsü.
@@ -572,8 +618,8 @@ Araç çubuğunun altında bir eğri noktası silme anahtarı bulunur. Bir eğri
 
 #### Tüp ayarları {#tube-settings}
 * `Primitif` - UV'leri etkinleştirmenizi/devre dışı bırakmanızı veya tüpü tamamlamanızı sağlayan düğmeler.
-* `İşlem sonrası altbölümleme` - Tamamlamadan önce çoklu çözünürlük seviyesini ayarlamak için bir kısayol.
-* `Lineer altbölümleme` - Tamamlamadan önce lineer altbölümleme seviyesini ayarlamak için kısayol. 
+* `Katlanmayı önle` - Keskin dönüşlerin iç tarafını sıkıştırır, böylece tüp kendi üzerine katlanmaz.
+* `İşlem sonrası altbölümleme` - Tamamlamadan önce çoklu çözünürlük seviyesini ayarlamak için bir kısayol. Ardından her seviyenin, nasıl alt bölümleneceğini belirleyen küçük bir düğmesi olur, bkz. [İşlem sonrası altbölümleme](scene.md#post-subdivision).
 * `Bölüm X` - Araç çubuğundaki X bölümleri ile aynı.
 * `Bölüm Y` - Araç çubuğundaki Y bölümleri ile aynı.
 * `Eğri (Tekrarlayıcı)` - Tüpü bir [Eğri Tekrarlayıcısına](scene.md#curve) dönüştürür
@@ -623,15 +669,14 @@ Bir torna seçiliyken, görünümün üst kısmında ek kontroller içeren bir a
 * `Kapalı` - Bir döngü oluşturmak için eğrinin başını ve sonunu birleştirir
 * `Kapak` - Kapalı devre dışıysa, iki uçta, yalnızca başta veya sonda kapak ya da hiç kapak olmaması arasında geçiş yapar.
 * `Delik` - Tornaya kalınlık ekleyerek onu bir boruya dönüştürür. İki uçta delik, yalnızca sonda delik veya hiç delik olmaması arasında geçiş yapar. 
-* `B-spline` - Catmull-rom ve B-spline enterpolasyonu arasında geçiş yapar.
+* `Eğri türü` - Eğrinin noktalarından nasıl geçtiği: `Catmull-Rom`, `B-spline`, `Pah` veya `Bézier`, bkz. [eğri türleri](stroke.md#bezier).
 * `X bölümleri` - Tornanın çevresindeki bölüm sayısı; örneğin 4 bölüm kare profilli bir torna oluşturur. 
 * `Sabit yoğunluk` - Etkinken poligonları kare tutar. Devre dışıyken tüpün uzunluğu boyunca `Y bölümleri` ayarlamanıza izin verir.
 * `...` - Torna ayarları menüsü.
 
 #### Torna ayarları {#lathe-settings}
-* `Primitif` - UV'leri etkinleştirmenizi/devre dışı bırakmanızı veya tüpü tamamlamanızı sağlayan düğmeler.
-* `İşlem sonrası altbölümleme` - Tamamlamadan önce çoklu çözünürlük seviyesini ayarlamak için bir kısayol.
-* `Lineer altbölümleme` - Tamamlamadan önce lineer altbölümleme seviyesini ayarlamak için kısayol. 
+* `Primitif` - UV'leri etkinleştirmenizi/devre dışı bırakmanızı veya tornayı tamamlamanızı sağlayan düğmeler.
+* `İşlem sonrası altbölümleme` - Tamamlamadan önce çoklu çözünürlük seviyesini ayarlamak için bir kısayol. Ardından her seviyenin, nasıl alt bölümleneceğini belirleyen küçük bir düğmesi olur, bkz. [İşlem sonrası altbölümleme](scene.md#post-subdivision).
 * `Bölüm X` - Araç çubuğundaki X bölümleri ile aynı.
 * `Bölüm Y` - Araç çubuğundaki Y bölümleri ile aynı.
 * `Eğri (Tekrarlayıcı)` - Eğri profilini bir [Eğri Tekrarlayıcısına](scene.md#curve) dönüştürür
@@ -639,15 +684,37 @@ Bir torna seçiliyken, görünümün üst kısmında ek kontroller içeren bir a
 ### ![](/icons/tool_insert.webp) Ekle {#insert}
 Bir nesneyi başka bir nesnenin yüzeyine yerleştirir. Kullanımı damga aracına benzer, ancak tam 3d şekiller içindir.
 
-Sol araç çubuğundan bir primitif seçerseniz, herhangi bir yüzeyde tıklayıp sürüklemek, tıkladığınız yere bir primitif yerleştirir; sürükleme boyutunu belirler. Sürüklemeyi bitirdiğinizde Ekle, [Dönüştür](#transform) moduna geçer.
+Ne ekleyeceğinizi görünümün üst kısmındaki araç çubuğundan seçin, ardından herhangi bir yüzeyde tıklayıp sürükleyin: nesne tıkladığınız yere yerleşir, sürükleme boyutunu belirler. Siz sürüklerken Ekle, kontrolü [Dönüştür](#transform) aracına bırakır; bu yüzden sol araç çubuğunda onun düğmeleri görünür.
+
+#### Ekleme önayarları {#insert-presets}
+
+Araç çubuğunun ilk düğmesi ne eklemek üzere olduğunuzu gösterir. Hem [primitifleri](scene.md#primitives) hem de kendi ağlarınızı içeren önayarları açmak için ona dokunun:
+
+* `Önayar olarak kaydet` - Seçili nesneyi kaydeder, böylece onu herhangi bir projeye ekleyebilirsiniz.
+* İçe aktar - Cihazınızdan ağ dosyaları ekler. ZBrush `.zbp` fırçaları da çalışır.
+* `Yeniden Adlandır` / `Sil` - Kendi önayarlarınızı yönetin.
+* `Örnek olarak ekle` - Aynı kayıtlı ağdan eklenen kopyalar geometrilerini paylaşır: birini yontmak hepsini değiştirir.
+
+::: tip
+ZBrush'tan geliyorsanız, kayıtlı bir ağ Insert Mesh (IMM) fırçası gibi çalışır.
+:::
+
+#### Ekle araç çubuğu {#insert-toolbar}
+
+* `Klonla` / `Örnek` - Bir önayar yerine seçili nesnenin bir kopyasını veya örneğini ekler.
+* `Yüzey` / `Verteks` - Yüzeye veya en yakın vertekse yaslar.
+* `Senkronize` - Hedef nesne örneklenmişse yeni nesne diğer tüm örneklere de eklenir.
+* `Eklemeye devam et` - Her yerleştirmeden sonra bir sonrakini yerleştirmeye hazır olarak Ekle aracında kalır.
+
+#### Klonla ve örnek {#insert-clone}
 
 Örnek modunda sürüklemek yeni bir örnek oluşturur ve yüzey üzerinde kaydırır. Boyut ilk şekilden kopyalanır; bu sayede bir nesnenin aynı boyuttaki birçok örneğini başka yüzeylerin üzerine yerleştirebilirsiniz.
 
-Yalnızca primitif eklemek zorunda değilsiniz! Anahat görünümünde *herhangi bir* şekli seçin; Ekle, Örnek veya Klonlama modundaysa seçili nesnenin kopyalarını başka herhangi bir yüzeyin üzerine sürükleyebilirsiniz.
+Yalnızca primitif eklemek zorunda değilsiniz! Anahat görünümünde *herhangi bir* şekli seçin; Ekle, Örnek veya Klonla modundaysa seçili nesnenin kopyalarını başka herhangi bir yüzeyin üzerine sürükleyebilirsiniz.
 
 Bir nesnenin özel bir ekseni varsa, bu eksen bir bağlantı noktası olarak kullanılır. Aşağıdaki videoya bakın.
 
-Sol araç çubuğunda ayrıca hiçbir şey eklemeden kamerayı hareket ettirmek için `Görüntüle` ve `Senkronize` bulunur: hedef nesne örneklenmişse yeni nesne diğer tüm örneklere de eklenir.
+Önayarlarda ayrıca hiçbir şey eklemeden kamerayı hareket ettirmek için `Görüntüle` bulunur.
 
 ![](/videos/tool_insert.mp4)
 
@@ -656,7 +723,7 @@ Bir modeli 1 ve 2 parmakla doğrudan, genellikle başka bir nesnenin yüzeyi üz
 
 Sol araç çubuğunda şu düğmeler bulunur:
 
-* `Klonlama` / `Örnek` - Nesnenin bir kopyasını veya örneğini oluşturur, bkz. [Gizmo](#left-menu-toolbar) araç çubuğu.
+* `Klonla` / `Örnek` - Nesnenin bir kopyasını veya örneğini oluşturur, bkz. [Gizmo](#left-menu-toolbar) araç çubuğu.
 * `Taşı` - Tek parmakla sürüklemek nesneyi taşır. Yaslama etkinken nesneyi parmağınızın altındaki yüzey boyunca kaydırır.
 * `Döndür` - Tek parmakla sürüklemek nesneyi döndürür. Yaslama etkinken parmağınızın altındaki yüzeyin normali etrafında döndürür.
 * `Ölçek` - Tek parmakla sürüklemek nesneyi ölçekler.
@@ -680,7 +747,7 @@ Dönüştür, 2 parmak kullanarak bu modlardan ikisini hızla kullanabilir:
 * Araç döndürme moduna geçer. Dönüşü ayarlamak için ilk parmağınızı sürükleyin.
 * İkinci parmakla önceki gibi dokunun; araç yeniden taşıma moduna geçer.
 
-Bu, nesneleri başka bir nesnenin üzerine klonlamak için hızlı bir iş akışı sunar, örneğin bir arazinin üzerine kayalar. Klonlama düğmesinin de kolay erişim için sol araç çubuğunda olduğuna dikkat edin:
+Bu, nesneleri başka bir nesnenin üzerine klonlamak için hızlı bir iş akışı sunar, örneğin bir arazinin üzerine kayalar. Klonla düğmesinin de kolay erişim için sol araç çubuğunda olduğuna dikkat edin:
 
 * Bir kayayı yerine taşımak için dönüştürme aracını kullanın.
 * Bırakın, klonlama düğmesine basın
@@ -697,7 +764,7 @@ Görünümdeki tutamacın şu özellikleri vardır:
 
 * `Taşı` - X/Y/Z üzerinde taşımak için çizgi+ok üzerinde sürükleyin. Ekran alanında serbestçe taşımak için gizmonun ortasındaki şeftali rengi noktayı sürükleyin. X/Y/Z düzlemlerinde taşımak için kırmızı, yeşil, mavi karelere tıklayın.
 * `Döndür` - X/Y/Z üzerinde döndürmek için kırmızı/yeşil/mavi daireleri sürükleyin. Serbestçe döndürmek için dairelerin içindeki küreyi sürükleyin.
-* `Ölçek`- X/Y/Z üzerinde ölçeklemek için dıştaki kırmızı/yeşil/mavi noktaları sürükleyin. X/Y/Z düzlemlerinde ölçeklemek için dıştaki kırmızı/yeşil/mavi konileri sürükleyin. Tekdüze ölçeklemek için dıştaki şeftali rengi daireyi sürükleyin.
+* `Ölçek`- X/Y/Z üzerinde ölçeklemek için dıştaki kırmızı/yeşil/mavi küpleri sürükleyin. İki ekseni aynı anda ölçeklemek için kırmızı/yeşil/mavi yassı topları sürükleyin. Tekdüze ölçeklemek için turuncu köşeyi sürükleyin. [Ayarlarda](#gizmo-settings) bu köşenin yerini değiştirebilir veya onun yerine gizmonun çevresinde bir halka kullanabilirsiniz.
 
 ![](/images/tool_gizmo.webp)
 
@@ -714,7 +781,7 @@ Nomad'daki her nesne bir düğüm ve vertekslerden oluşur:
 
 Sol araç çubuğunda şunlar bulunur:
 
-* `Klonlama` - Geçerli nesnenin, gizmo ile sürüklenip uzaklaştırılabilen bağımsız bir kopyasını oluşturur.
+* `Klonla` - Geçerli nesnenin, gizmo ile sürüklenip uzaklaştırılabilen bağımsız bir kopyasını oluşturur.
 * `Örnek` - Geçerli nesnenin bir örnek kopyasını oluşturur. Nesneler birbirine bağlıdır; bu yüzden bir nesnedeki yontma değişiklikleri tüm örneklenmiş nesnelerde görünür.
 * `Eksen` - (Kilit simgesi, `Alt` düğmesinin yerinde) Etkinken gizmo, nesne hareket etmeden taşınabilir ve döndürülebilir. `Alt` gibi, hızlı bir geçiş için basılı tutun veya açık bırakmak için dokunun.
 
@@ -758,11 +825,16 @@ Yalnızca `Eksen` açıkken etkindir; ağ yüzeyine bir kez dokunduğunuzda ne o
 
 ![](/images/tool_gizmo_settings.webp)
 
+* `Gölgelendirilmiş` - Okları, halkaları ve ölçek tutamaçlarını Gezgin küpü gibi yumuşak bir ışıklandırmayla çizer
 * `Kompakt` - Gizmo düzenini değiştirerek ek tutamaçları döndürme küresinin dışına veya içine yerleştirir
 * `Araç boyutu` - Gizmonun boyutu
 * `Kalınlık` - Gizmo üzerindeki çizgilerin kalınlığı
 * `Opaklık` - Gizmonun opaklığı
-* `Etkileşimde gizle` - Gizmonun sürüklenirken geçici olarak gizlenip gizlenmeyeceğini belirler
+* `Sürüklerken opaklık` - Bir tutamacı sürüklerken diğer tutamaçların opaklığı. %0'da kaybolurlar, böylece modelinizi görebilirsiniz
+* `İki eksenli ölçek` - İki ekseni aynı anda ölçekleyen tutamaçları gösterir. Gizliyken tekdüze ölçek köşesi gizmoya daha yakın durur
+* `Tek tip ölçeklendirme` - Tekdüze ölçek tutamacının görünümü:
+    * `Köşe` - Gizmonun çevresinde sabit bir yerde duran küçük köşe tutamaçları. `Konum`, 4 köşeden hangilerinin gösterileceğini seçer.
+    * `Halka` - Gizmonun çevresinde büyük bir halka.
 
 -----
 
@@ -827,7 +899,7 @@ Yüz grupları, nesnenizi farklı renklerdeki yüzlere ayırarak düzenlemenizi 
 * `Grup` - Düğme geçerli yüz grubunu gösterir. Mevcut yüz gruplarını renk lekeleri olarak görüntülemek ve birini seçmek için dokunun. Bir lekeye dokunarak adını veya rengini değiştirebilir ya da silebilirsiniz. `Kullanılmayanları kaldır` kullanılmayan lekeleri siler, `Sıfırla` hepsini kaldırır. Artı simgesi yeni lekeler oluşturmanızı sağlar.
 * `Nokta` - Yüz gruplarını tanımlamak için nesnenin üzerine boyayın. '+ Yüz Grubu' etkinken her yeni darbe otomatik olarak yeni bir yüz grubu oluşturur; bölgeleri hızla tanımlamak için kullanışlıdır. Bir dokunuş seçili bölgeyi tamamen doldurur. Kaydırıcı noktanın yarıçapını belirler.
 * `Rahatlat` - Yüz gruplarının sınırlarını pürüzsüzleştirir. Dörtgen yeniden örgüleme için temiz kenarlar tanımlamada veya sert yüzey modellemede paneller tanımlamada çok kullanışlıdır. Kaydırıcılar rahatlatma işleminin yarıçapını ve yoğunluğunu kontrol eder.
-* Şekiller - Fırça yerine şekillerle yüz grupları oluşturun: `Yakala • dinamik yarıçap`, `Lasso`, `Poligon`, `Çizgi`, `Dikdörtgen` ve `Elips`. Daha fazla bilgi için bkz. [Seçim kontrolleri](#selection-controls).
+* Şekiller - Fırça yerine şekillerle yüz grupları oluşturun: `Sabit noktadan yarıçap`, `Lasso`, `Poligon`, `Çizgi`, `Dikdörtgen`, `Elips` ve `Biçim`. Daha fazla bilgi için bkz. [Seçim kontrolleri](#selection-controls).
 * `Seç` - Alt mod. Etkinken darbenin başladığı lekeyi seçer ve darbenin geri kalanında o lekeyi uygular. Yüz grubu bölgelerini toparlamak için çok kullanışlıdır: bir yüz grubu fazla taşmışsa `Seç`'i etkinleştirin, yüz grubu lekesinin doğru olduğu yerden bir darbe başlatın ve doğru lekeyi yeniden atamak için sınıra kadar sürükleyin.
 
 #### Yüz Grubu üst araç çubuğu {#facegroup-top-toolbar}
@@ -845,7 +917,10 @@ Görünümün üst kısmındaki bir araç çubuğunda ek kontroller bulunur:
 
 #### Yüz Grubu ayarları {#facegroup-settings}
 
-`Araç` menüsü yüz gruplarını yeni nesnelere çıkarır; seçenekleri [Maske ayarları](#mask-settings) bölümündeki `Çıkar` ile aynıdır. Üstteki `Yüz Grubu` düğmesi hangi grupların çıkarılacağını seçer ve ek bir `Boşluk` kaydırıcısı vardır: her sınırı yüzey boyunca içe doğru kaydırır, negatif bir değer ise üst üste binecek şekilde dışa doğru kaydırır. Komşu paneller için istediğiniz boşluğun yarısını kullanın.
+`Araç` menüsü yüz gruplarını yeni nesnelere çıkarır; seçenekleri [Maske ayarları](#mask-settings) bölümündeki `Çıkar` ile aynıdır. Üstteki `Yüz Grubu` düğmesi hangi grupların çıkarılacağını seçer ve 2 ek seçenek vardır:
+
+* `Ayır` - Seçili her yüz grubu için ayrı bir nesne oluşturur. Kapalıyken seçili yüz grupları tek bir nesnede birleşik kalır.
+* `Boşluk` - Her sınırı yüzey boyunca içe doğru kaydırır, negatif bir değer ise üst üste binecek şekilde dışa doğru kaydırır. Komşu paneller için istediğiniz boşluğun yarısını kullanın.
 
 ### ![](/icons/tool_hide.webp) Gizle {#hide}
 Nesnenin parçalarını gizler veya yalıtır. 
@@ -982,6 +1057,7 @@ Görünümün üst kısmındaki bir araç çubuğunda şunlar bulunur:
 * `Tamamla` - Deformasyonu nesneye uygular ve kafesi kaldırır.
 * `Sıfırla` - Kafesi ve deformasyonunu kaldırır.
 * `Opaklık` - Kafesin görüntülenme opaklığı.
+* `Örtülü` - Kafesin nesnenin arkasında kalan kısımlarının görüntülenme opaklığı.
 * `Ayna tarafı` - Simetriyle, kafesin hangi ayna tarafının gösterileceği ve seçilebileceği arasında geçiş yapar; gizli taraf için ayrı bir `Opaklık` ayarı vardır.
 * `Izgara noktaları` - Kafesin hangi noktalarının hareket ettirilebileceği: tam ızgara, yüzey ve merkez noktası veya yalnızca yüzey.
 * `Rijitlik` - Deformasyonun ne kadar sert olduğu; pürüzsüzden (%0) rijit ve doğrusala (%100) kadar.
@@ -991,6 +1067,70 @@ Görünümün üst kısmındaki bir araç çubuğunda şunlar bulunur:
 
 #### Kafes ayarları {#lattice-settings}
 * `Yuvarlanma hızı` - [Taşı](#move-settings) aracındakiyle aynı yuvarlama seçenekleri; kafes noktaları sürüklenirken kullanılır.
+
+### ![](/icons/tool_bend.webp) Bük {#bend}
+Bir nesneyi bir eğri boyunca bükün. Nesne eğrinin 2 ucu arasında uzanır ve siz noktalarını taşıdıkça onu takip eder. Kuyruklar, dokunaçlar, boynuzlar veya düz bir süslemeyi kavislendirmek için harikadır. Primitiflerde de çalışır ve bükme siz tamamlayana kadar canlı kalır.
+
+Tipik bir bükme şöyle yapılır:
+
+* Bir nesne ve Bük aracını seçin. Nesne boyunca bir eğri belirir.
+* `Etkinleştir` kapalıyken eğriyi nesneye uyacak şekilde yerleştirin. Nesne henüz hareket etmez.
+* `Etkinleştir` seçeneğini açın, ardından nesneyi bükmek için eğrinin noktalarını taşıyın.
+* Sonucu beğendiğinizde `Tamamla` düğmesine dokunun.
+
+#### Bük araç çubuğu {#bend-toolbar}
+
+* `Etkinleştir` - Nesneyi eğriyle büker. Kapalıyken eğri nesneyi bükmeden hareket eder, böylece önce onu yerleştirebilirsiniz.
+* `Yasla` - Eğriyi diğer nesnelere yaslar; [Tüp](#tube-top-toolbar) ile aynı `Yasla` ve `Uydur` seçeneklerine sahiptir.
+* `Eğri türü` - Eğrinin noktalarından nasıl geçtiği, bkz. [eğri türleri](stroke.md#bezier).
+
+`Etkinleştir` kapalıyken:
+
+* `Sıfırla` - Eğriyi varsayılan yerine geri koyar.
+* `Otomatik uydur` - Eğriyi nesnenin ortası boyunca yerleştirir.
+* `Yüzeye uydur` - Eğriyi, yüzeyini izleyerek nesne boyunca yerleştirir.
+* `Orta` - Sürüklediğiniz noktalar nesnenin yüzeyine değil, imlecin altında nesnenin ortasına yerleşir.
+
+`Etkinleştir` açıkken:
+
+* `Tamamla` - Bükmeyi nesneye uygular ve eğriyi kaldırır.
+* `Sıfırla` - Bükmeyi kaldırır.
+* ![](/icons/eye_open.webp) - Orijinaliyle karşılaştırmak için bükmeyi gösterir veya gizler.
+* `Eğriyi çevir` - Eğrinin 2 ucunu yer değiştirir. Şekli değiştirmez.
+* `Yarıçap` - Nesneyi eğri boyunca ölçekler: tüm eğri için tek bir değer, her uç için bir değer veya her nokta için bir değer.
+* `Kıvır` - Nesneyi eğri boyunca burar; seçenekler aynıdır.
+* `Yumuşaklık` - Şeklin eğriyi ne kadar yumuşak izlediği. Düşük değerler her dilimi sıkıca izleyerek daha keskin incelmeler ve sıkışmalar verir, yüksek değerler daha yumuşak geçiş yapar.
+
+Son 2 düğme primitiflerde gösterilmez:
+
+* `Maske` - Maskeli kısımlar bükülmez.
+* `Gizle` - Gizli kısımlar bükülmez.
+
+### ![](/icons/tool_conform.webp) Uydur {#conform}
+Bir nesneyi diğerlerine doğru sürükleyin; içlerinden geçmek yerine onları sarar. Bir karaktere kıyafet, kayış, zırh veya bandaj oturtmak için kullanın. Düzlemlerde ve diğer açık yüzeylerde de çalışır. Bir [katman](layers.md#layers) seçiliyse sonuç o katmana gider.
+
+Sol araç çubuğu nesneyi nasıl hareket ettireceğinizi seçer:
+
+* `Dönüştür` - Nesneyi [Dönüştür](#transform) aracındaki gibi doğrudan sürükleyin. Etrafındaki tutamaçta döndürmek için yuvarlak, ölçeklemek için kare bir nokta vardır.
+* `Elastik` - Nesnenin bir parçasını [Elastik](#elastic) aracındaki gibi elastik bir düşüşle çekin.
+* `Gizmo` - Nesneyi gizmo ile taşıyın, döndürün ve ölçekleyin.
+* `Düşüş` - Yine gizmo, ancak etkisi mesafeyle azalır.
+
+#### Uydur araç çubuğu {#conform-toolbar}
+
+* `Tamamla` - İşlemi bitirir ve geçerli şekli korur.
+* `Yasla` - (Yalnızca `Dönüştür`) Nesne parmağınızın altındaki yüzeyi izler ve onunla birlikte döner.
+* `Sar` - Ağı yakındaki yüzeylerin üzerine çeker. Daha yakına çekmek için tekrar dokunun.
+* `Çek` - Siz sürüklerken ağın yakındaki kısımlarını diğer yüzeylere doğru çeker. %0'da ağ yapışmadan yalnızca çarpışır.
+* `Rijitlik` - Nesnenin deformasyona ne kadar direndiği. Zırh gibi sert parçalar için artırın, kumaş için azaltın.
+* `Detay` - Nesnenin ne kadar ince deforme olabildiği. Yüksek değerler daha küçük şekilleri izler, ancak daha yavaştır.
+* `Kendi kendine çarpışma` - Nesnenin kendi içinden geçmesini engeller.
+* `Maske` - Maskeli kısımlar deforme olmaz.
+* `Gizle` - Gizli kısımlar yok sayılır.
+
+::: tip
+Ayarlar bir sonraki sürüklemenizde geçerli olur. Nesne yeterince sıkı sarmıyorsa `Çek` ve `Detay` değerlerini artırın, `Rijitlik` değerini azaltın, ardından yeniden sürükleyin veya `Sar` düğmesine dokunun.
+:::
 
 ### ![](/icons/tool_view.webp) Görüntüle {#view}
 Bu "araç" özel bir şey yapmaz; sahnenizi değiştirmeden modeli görüntülemenin basit bir yoludur.
@@ -1012,7 +1152,7 @@ Görüntüle aracı etkinken bu ayarlar bazı görüntüleme seçeneklerini geç
 Araç kutusundaki bir araca sağ tıklamak veya uzun basmak bir bağlam menüsü açar. Bu menüde şu seçenekler bulunur:
 
 * `Kaydet` - Araçta yaptığınız değişiklikleri kaydeder
-* `Klonlama` - Aracı yeni bir araç kısayolu olarak çoğaltır
+* `Klonla` - Aracı yeni bir araç kısayolu olarak çoğaltır
 * `Son kaydetme` - Aracın daha önce kaydedilmiş sürümüne geri döner
 * `Simge` - Aracın simgesini değiştirir. Aracın özel bir simgesi varsa bu düğme onu kaldırır.
 * `→ ...` - Aracı araç kutusunun başka bir klasörüne veya yeni bir klasöre taşır

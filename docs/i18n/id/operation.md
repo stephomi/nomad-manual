@@ -24,14 +24,18 @@ Tombol-tombol di bagian atas membatasi di mana operasi diterapkan:
 
 ## Penghalusan {#smoothing}
 
-* `Pertahankan volume` - Menghaluskan tanpa menyusutkan permukaan. Tombol roda gigi menyimpan nilai `Menyusut` dan `Kembung` yang dipakai untuk itu.
+Tombol-tombol di bagian atas mengubah perilaku penggeser di bawahnya:
+
 * `Pertahankan batas` - Verteks di batas mesh (tepi sebuah lubang) tetap diam.
-* `Pelembutan stabil` - Berusaha membuat penghalusan tidak bergantung pada topologi. Paling efektif ketika kepadatan poligon sangat bervariasi.
+* `Batas tajam` - Batas antar [grup face](tools.md#facegroup) hanya bergeser di sepanjang batas itu sendiri, sehingga setiap grup mempertahankan garis tepinya.
+* `Seragam` - Menskalakan penghalusan menurut ukuran poligon setempat, sehingga area yang renggang tidak menjadi halus lebih cepat daripada area yang padat. Gunakan jika kepadatan poligon sangat bervariasi.
+* `Pertahankan pojok` - Dengan `Batas tajam` aktif, batas tetap diam di tempat yang berbelok lebih dari sudut ini, sehingga pojoknya tetap tajam sementara sisi-sisinya dihaluskan. Aktifkan dengan kotak centangnya.
+
+Lalu seret sebuah penggeser:
+
 * `Haluskan` - Menghaluskan permukaan. Seret ke kiri untuk `Mempertajam` permukaan.
-* ![](/icons/group.webp) `Haluskan` - Menghaluskan batas antar [grup face](tools.md#facegroup), meluruskan garis tepi grup yang bergerigi. Seret ke kiri untuk mempertajamnya.
+* `Pertahankan volume` - Menghaluskan tanpa menyusutkan permukaan. Seret ke kiri untuk `Mempertajam` permukaan.
 * `Santai` - Meratakan poligon sambil mempertahankan bentuknya.
-* ![](/icons/group.webp) `Santai` - Merilekskan poligon di sepanjang batas grup face.
-* `Pertahankan pojok` - Dengan `Haluskan` dan `Santai` grup face, batas tetap diam di tempat yang berbelok lebih dari sudut ini, sehingga pojoknya tetap tajam sementara sisi-sisinya dihaluskan. Aktifkan dengan kotak centangnya.
 
 ## Poles {#polish}
 
@@ -39,7 +43,9 @@ Meratakan permukaan menjadi bidang-bidang (facet) yang bersih, seperti alat [Pol
 
 ## Kembung {#inflate}
 
-Mendorong permukaan ke luar mengikuti normalnya, atau ke dalam jika Anda menyeret ke kiri. `Normal (Santai)` sekaligus merilekskan poligon agar tidak meregang; matikan dengan kotak centangnya.
+* `Kembung` - Mendorong permukaan ke luar mengikuti normalnya, atau ke dalam jika Anda menyeret ke kiri.
+* `Balon` - Menggembung dengan cara yang lebih bulat dan lembut, seolah-olah Anda meniupkan udara ke dalam objek. Seret ke kiri untuk mengempiskannya: bagian tipis seperti lengan menyusut lebih lambat daripada volume besar, sehingga bertahan lebih lama. `Normal (Santai)` harus aktif.
+* `Normal (Santai)` - Menghaluskan arah gerak permukaan, sehingga detail kecil tidak menyebar ke segala arah. Naikkan untuk hasil yang lebih merata, atau matikan dengan kotak centangnya.
 
 ## Penyesuaian warna {#color-adjustments}
 

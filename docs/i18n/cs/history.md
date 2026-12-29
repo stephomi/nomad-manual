@@ -18,12 +18,18 @@ Tento panel zobrazuje zásobník historie: počet kroků, název operace, objekt
 Klepnutím na položku skočíte zpět (nebo dopředu) do daného stavu. Dlouhým stiskem položky ji trvale smažete spolu s celou starší historií, což je rychlý způsob, jak uvolnit paměť, když už jste se sochou spokojeni.
 
 ### ![](/icons/speed.webp) Přehrát {#replay}
-Tlačítko přehrávání vlevo dole přetočí historii na začátek a pak operace jednu po druhé znovu provede. Je to zábavný způsob, jak sledovat, jak vaše socha vzniká. Posuvník nastavuje rychlost v operacích za sekundu. Dalším klepnutím na tlačítko přehrávání zastavíte, zastaví ho i zpět/znovu nebo klepnutí na položku.
+Tlačítko přehrávání vlevo dole přetočí historii na začátek a pak operace jednu po druhé znovu provede. Je to zábavný způsob, jak sledovat, jak vaše socha vzniká. Posuvník nastavuje rychlost v operacích za sekundu a díky `Vyhlazení kamery` kamera mezi pohledy plynule klouže, místo aby na každý skočila. Vyšší hodnoty dávají klidnější kameru.
 
 Před spuštěním si v okně můžete vybrat:
-* `Opačný` - Vrací kroky od aktuálního stavu zpět až na začátek, místo přehrávání od začátku.
 * `Obnovit kameru` - Kamera sleduje přehrávané operace, i když je volba [Obnovit kameru](#restore-camera) vypnutá.
-* `Vyhlazení kamery` - Kamera mezi pohledy plynule klouže, místo aby na každý skočila. Vyšší hodnoty dávají klidnější kameru.
+* `Opačný` - Vrací kroky od aktuálního stavu zpět až na začátek, místo přehrávání od začátku.
+* `Minimalizovat UI` - Během přehrávání skryje rozhraní včetně ovládání přehrávání. Skvělé pro nahrávání videa.
+* `Úchopy` - Zobrazí gizmo, úchopy a překryvy nástrojů ve viewportu.
+
+Klepnutím na obrazovku přehrávání pozastavíte. Pak můžete zvolit:
+* `Pokračovat` - Pokračuje v přehrávání.
+* `Zastavit zde` - Ponechá stav, který je na obrazovce. Když potom provedete úpravu, všechny operace po tomto bodě se ztratí.
+* `Přejít na konec` - Skočí na nejnovější stav.
 
 ::: warning
 Přehrávání je experimentální.

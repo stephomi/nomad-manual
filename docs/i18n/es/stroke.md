@@ -56,28 +56,28 @@ Arrastra como en un trazo de pintura normal.
 ![](/videos/stroke_dot.mp4) 
 
 ### ![](/icons/stroke_roll.webp) Rodar {#roll}
-El alfa del pincel gira para seguir la dirección del trazo, algo muy útil para hacer costuras en tela. 
+El alfa del pincel se despliega a lo largo del trazo, como un rodillo de pintura con dibujo: se repite de un extremo a otro y sigue la dirección del trazo. Muy útil para hacer costuras en tela. 
 ![](/videos/stroke_roll.mp4) 
 
-### ![](/icons/radius.webp) Bloqueo + radio {#lock-radius}
+### ![](/icons/radius.webp) Radio anclado {#lock-radius}
 Estampa un trazo con una **_altura_** fija. Al arrastrar ajustas la escala y la rotación.
 ![](/videos/stroke_lock_radius.mp4) 
 
-### ![](/icons/normal.webp) Bloqueo + intensidad {#lock-intensity}
+### ![](/icons/normal.webp) Intensidad anclada {#lock-intensity}
 Estampa un trazo con un **_radio_** fijo. Al arrastrar ajustas la altura y la rotación.
 ![](/videos/stroke_lock_intensity.mp4) 
 
 ::: tip
-Los modos `Bloqueo + radio` y `Bloqueo + intensidad` ignoran los ajustes de [Presión](#pressure), ya que el propio arrastre fija el tamaño y la fuerza.
+Los modos `Radio anclado` e `Intensidad anclada` ignoran los ajustes de [Presión](#pressure), ya que el propio arrastre fija el tamaño y la fuerza.
 :::
 
 ![](/images/stroke_strokemodemove.webp)
 
-Las herramientas `Mover` y `Arrastrar` tienen sus propias 3 opciones:
+Las herramientas `Mover` y `Arrastrar` tienen sus propias 3 opciones. En todas ellas, la intensidad define hasta dónde sigue la superficie a tu puntero: al 100 % se queda debajo de él, y al 50 % (el valor por defecto de `Mover`) recorre la mitad de la distancia.
 
 ### ![](/icons/snake.webp) Arrastrar {#drag}
 
-Actualiza continuamente lo que queda dentro del radio del pincel durante el trazo. Un trazo rápido deja atrás la superficie, mientras que uno lento sujeta el material y crea formas más alargadas. Es el modo por defecto de la herramienta `Arrastrar`. Con la `Topología dinámica` sirve para hacer extrusiones en forma de serpiente. 
+Actualiza continuamente lo que queda dentro del radio del pincel durante el trazo. Un trazo rápido deja atrás la superficie, mientras que uno lento sujeta el material y crea formas más alargadas. Es el modo por defecto de la herramienta `Arrastrar`. Con la `Topología dinámica` sirve para hacer extrusiones en forma de serpiente (con la herramienta `Mover`, sube la intensidad al 100 % para ello). 
 ![](/videos/stroke_drag.mp4) 
 
 
@@ -86,12 +86,21 @@ Selecciona lo que queda dentro del radio del pincel al empezar el trazo y conser
 ![](/videos/stroke_grab.mp4) 
 
 
-### ![](/icons/radius.webp) Bloqueo + radio (arrastre) {#lock-radius-drag}
-Se ignora el radio que hayas elegido: se ajusta sobre la marcha según lo lejos que arrastres el trazo desde el punto de partida. Poca distancia = radio pequeño, más distancia = radio más grande. Usa el regulador de intensidad para controlar la forma de la atenuación. Muy útil para encajar formas orgánicas y gomosas.
+### ![](/icons/radius.webp) Radio anclado (arrastre) {#lock-radius-drag}
+Se ignora el radio que hayas elegido: se ajusta sobre la marcha según lo lejos que arrastres el trazo desde el punto de partida. Poca distancia = radio pequeño, más distancia = radio más grande. Muy útil para encajar formas orgánicas y gomosas.
 ![](/videos/stroke_lockradius_drag.mp4) 
 
 Otras herramientas muestran aquí sus propios tipos de trazo, por ejemplo `Relajar`, `Suavizar` y `Difuminar` para las herramientas de suavizado, o formas como `Lazo` y `Curva` para las herramientas basadas en selección. Se describen con cada [herramienta](tools.md).
 
+### ![](/icons/cog.webp) Barra lateral {#side-bar}
+
+El botón del engranaje del título `Trazo` define cómo muestra la barra lateral izquierda los trazos de la herramienta actual, en las herramientas que tienen varios:
+
+* `Oculta` - Sin botón de trazo. Elige el trazo desde este menú.
+* `Un botón` - Un solo botón abre la lista de trazos.
+* `Todos los trazos` - Un botón por trazo. El radio y la intensidad pasan a la ventana emergente de cada trazo.
+
+Cada herramienta conserva su propia elección. `Aplicar a todas las herramientas` usa en todas partes la distribución de la herramienta actual, y la ventana emergente también lista las demás herramientas, para que puedas ajustarlas sin cambiar de herramienta.
 
 ### Ajustar intensidad por espaciado {#adjust-spacing-intensity}
 ![](/images/stroke_space_smooth.webp)
@@ -199,7 +208,7 @@ Al activar `Escala Y` puedes estirar el alfa en vertical. El primer regulador pa
 
 La textura del alfa gira para seguir la dirección del trazo. Puedes añadir un desfase de rotación y, si el icono del candado está activado, la textura se queda bloqueada en esa rotación respecto a la pantalla.
 
-El botón del lápiz que hay al lado gira el alfa cuando haces rodar el lápiz sobre sí mismo (barrel roll), con los trazos `Bloqueo + radio` y `Bloqueo + intensidad` mientras la rotación está desbloqueada. Solo funciona con lápices que lo admitan.
+El botón del lápiz que hay al lado gira el alfa cuando haces rodar el lápiz sobre sí mismo (barrel roll), con los trazos `Radio anclado` e `Intensidad anclada` mientras la rotación está desbloqueada. Solo funciona con lápices que lo admitan.
 
 ### Mosaico {#tiling}
 ![](/images/stroke_tiling.webp) 
@@ -250,14 +259,22 @@ Con esta opción puedes dibujar tus propias curvas de atenuación. El editor fun
 ### ![](/icons/curve_bevel.webp) Bisel {#bevel}
 Los puntos se unen con líneas rectas, con esquinas redondeadas cuyo tamaño depende de la nitidez de cada punto. Muy práctico para pinceles de punta plana con un bisel limpio en el borde.
 
+### ![](/icons/curve_bezier.webp) Bézier {#bezier}
+Cada punto tiene tiradores que arrastras para dar forma a la curva a ambos lados, como la pluma de una aplicación de dibujo vectorial. Da un poco más de trabajo que los otros tipos, pero te da un control total.
+
 El editor de curvas tiene 3 botones:
 
 | Elemento | Icono                       | Descripción                                  |
 | :------: | :-------------------------: | :------------------------------------------: |
-| Maximizar | ![](/icons/maximize.webp) | Amplía el editor de curvas                   |
+| Expandir | ![](/icons/maximize.webp)  | Amplía el editor de curvas                   |
 | Restablecer | ![](/icons/reset.webp)  | Devuelve la curva a su estado por defecto    |
 | Simetría | ![](/icons/symmetric.webp) | Muestra la curva como una «punta de pincel» simétrica |
 
+### Desfase {#shift}
+Empuja la atenuación hacia el centro o hacia el borde del pincel, sin tocar los puntos de la curva. Es una forma rápida de estrechar o ensanchar la punta del pincel.
+
+### ![](/icons/falloff_dome.webp) Cúpula {#dome}
+El botón junto al regulador `Desfase` redondea la punta de la atenuación en forma de cúpula, en lugar de terminar en pico.
 
 ### Influencia {#influence}
 
@@ -317,14 +334,14 @@ Al 0 %, solo se tiene en cuenta el vértice o triángulo más cercano. Estos val
 ### Filtro de normales por área {#keep-sharp-edges}
 Excluye los puntos cuyas normales se desvían demasiado de la normal de la superficie.
 
-Cambia la forma en que se calcula el plano del área (Muestreo de área), así que es útil sobre todo con las herramientas basadas en arcilla o en aplanar, o si quieres colorear una superficie casi plana sin desbordarte.
+Cambia la forma en que se calcula el plano del área (Muestreo de área), así que es útil sobre todo con las herramientas basadas en arcilla o en aplanar.
 
 Los ángulos `Mín.` y `Máx.` controlan la transición entre los puntos excluidos y los afectados por completo, como muestra el pequeño disco de color que hay al lado.
 
-![](/videos/filter_keep_sharp_edges.mp4)
-
 ### Filtro de normales con caída {#falloff-normal-filter}
-Igual que el [Filtro de normales por área](#keep-sharp-edges), excluye los puntos cuyas normales se desvían demasiado de la normal de la superficie, pero actúa sobre la atenuación del pincel en lugar de sobre el cálculo del plano. Es útil para pintar pliegues o relieves.
+Igual que el [Filtro de normales por área](#keep-sharp-edges), excluye los puntos cuyas normales se desvían demasiado de la normal de la superficie, pero actúa sobre la atenuación del pincel en lugar de sobre el cálculo del plano. Es el que conviene usar al pintar: el color se queda a un lado de un borde afilado en lugar de desbordarse al otro, y ayuda a pintar pliegues o relieves. `Mín.` y `Máx.` funcionan igual.
+
+![](/videos/filter_keep_sharp_edges.mp4)
 
 
 ### Filtro de profundidad {#depth-masking}
@@ -337,12 +354,12 @@ Sirve para pintar solo en las zonas con relieve, o solo en las cavidades.
 El gráfico representa un corte transversal de la superficie: la línea horizontal es donde está la superficie, y el círculo representa el radio de atenuación de la pintura por encima y por debajo de ella. `Desplazamiento de altura` es un porcentaje por encima o por debajo de la superficie a partir del cual empieza el cálculo de la máscara. Con `Atenuación de profundidad` activada, `Área superior` y `Área inferior` te permiten escalar la atenuación por encima y por debajo del punto de desplazamiento.
 
 #### Ejemplo: pintar en las cavidades {#example-paint-in-cavities}
-Para pintar solo las cavidades, pon el desplazamiento de altura en -100 % y ajusta el regulador del área superior para que se separe de la línea horizontal. Así, el primer toque fija la profundidad «cero» y solo se ven afectadas las zonas por debajo de esa profundidad.
+Para pintar solo las cavidades, deja el desplazamiento de altura en 0 %, activa `Atenuación de profundidad` y baja `Área superior` a un 10 % más o menos, para que solo se pinte lo que queda por debajo de la superficie. Pon el [Muestreo de área](#area-sampling) al 100 %: así el plano se apoya en la parte alta de la superficie en lugar de hundirse en cada surco.
 
 ![](/videos/stroke_depth_cavity.mp4)
 
 #### Ejemplo: pintar en los relieves {#example-paint-on-bumps}
-Para pintar solo las zonas altas, pon el desplazamiento de altura en +90 %, de modo que la parte inferior del círculo corte un poco la línea horizontal. Al tocar la parte superior de una zona «alta», se fija la profundidad, y se pinta todo lo que esté a esa profundidad, un poco por debajo, y todo lo que esté más alto. Las cavidades profundas se saltan.
+Para pintar solo las zonas altas, pon el desplazamiento de altura en un +50 % más o menos, con `Atenuación de profundidad` desactivada y el [Muestreo de área](#area-sampling) al 100 %. El plano sigue la superficie general, así que se pinta todo lo que esté a su altura o por encima, y las cavidades profundas se saltan.
 ![](/videos/stroke_depth_bump.mp4)
 
 
@@ -359,7 +376,7 @@ Por defecto, `Utilizar configuración global` está activado, lo que significa q
 
 Esta curva controla cómo afecta la presión al radio del pincel. Por defecto, la relación es lineal, así que si tu lápiz tiene una respuesta suave, el cambio de radio también debería sentirse suave. Dicho esto, muchos lápices tienen una respuesta no lineal, que puedes compensar con esta curva. Por ejemplo, si te parece que el radio no llega a su valor máximo con una presión alta, usa un preajuste de curva como «out-pow3», con una curvatura hacia arriba, para que el radio aumente antes.
 
-Esta ventana se parece a la de la curva de atenuación: puedes usar un preajuste tocando la ventana de la curva, o dibujar tus propias curvas con los modos `Catmull-Rom`, `B-spline` y `Bisel`.
+Esta ventana se parece a la de la curva de atenuación: puedes usar un preajuste tocando la ventana de la curva, o dibujar tus propias curvas con los modos `Catmull-Rom`, `B-spline`, `Bisel` y `Bézier`.
 
 Si quieres un radio constante, desactiva esta sección.
 

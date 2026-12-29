@@ -239,7 +239,7 @@ The painting color will be multiplied against the matcap, meaning if you have a 
 
 Artists tend to favor this mode for sculpting purposes since they allow them to focus on the shape and geometry itself.
 
-Tapping on the sphere will bring up an image browser. You can also add your own matcap, generally any photo, render, even a painting of a sphere that has been cropped tightly into a square can be used. Many matcap libraries are available online, a useful resource is the [nidorx matcap library](https://github.com/nidorx/matcaps).
+Tapping on the sphere will bring up an image browser. You can also add your own matcap, generally any photo, render, even a painting of a sphere that has been cropped tightly into a square can be used. ZBrush materials (.zmt) work too. Many matcap libraries are available online, a useful resource is the [nidorx matcap library](https://github.com/nidorx/matcaps).
 
 ### Use global MatCap {#matcap-global}
 

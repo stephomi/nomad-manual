@@ -56,28 +56,28 @@ Sleep zoals bij een gewone verfstreek.
 ![](/videos/stroke_dot.mp4) 
 
 ### ![](/icons/stroke_roll.webp) Rollen {#roll}
-De alpha van het penseel draait mee met de richting van de streek. Handig om stiksels in stof te maken.
+De alpha van het penseel wordt langs de streek uitgerold, als een verfroller met een patroon: hij herhaalt zich achter elkaar en volgt de richting van de streek. Handig om stiksels in stof te maken.
 ![](/videos/stroke_roll.mp4) 
 
-### ![](/icons/radius.webp) Vergrendelen + straal {#lock-radius}
+### ![](/icons/radius.webp) Verankerde straal {#lock-radius}
 Stempelt een penseelafdruk met een vaste **_hoogte_**. Door te slepen stel je de schaal en de rotatie in.
 ![](/videos/stroke_lock_radius.mp4) 
 
-### ![](/icons/normal.webp) Vergrendelen + intensiteit {#lock-intensity}
+### ![](/icons/normal.webp) Verankerde intensiteit {#lock-intensity}
 Stempelt een penseelafdruk met een vaste **_straal_**. Door te slepen stel je de hoogte en de rotatie in.
 ![](/videos/stroke_lock_intensity.mp4) 
 
 ::: tip
-De modi `Vergrendelen + straal` en `Vergrendelen + intensiteit` negeren de instellingen voor [Druk](#pressure), omdat het slepen de grootte en de sterkte al bepaalt.
+De modi `Verankerde straal` en `Verankerde intensiteit` negeren de instellingen voor [Druk](#pressure), omdat het slepen de grootte en de sterkte al bepaalt.
 :::
 
 ![](/images/stroke_strokemodemove.webp)
 
-De tools `Verplaats` en `Slepen` hebben hun eigen 3 opties:
+De tools `Verplaats` en `Slepen` hebben hun eigen 3 opties. Bij alle drie bepaalt de intensiteit hoe ver het oppervlak je aanwijzer volgt: bij 100% blijft het eronder, bij 50% (de standaard voor `Verplaats`) gaat het half zo ver mee.
 
 ### ![](/icons/snake.webp) Slepen {#drag}
 
-Werkt tijdens de streek steeds bij wat zich binnen de penseelstraal bevindt. Bij een snelle streek blijft het oppervlak achter, terwijl een langzame streek het materiaal vasthoudt en zo langere vormen maakt. Dit is de standaardmodus van de tool `Slepen`. Met `Dynamische topologie` kun je hiermee slangachtige uitstulpingen maken.
+Werkt tijdens de streek steeds bij wat zich binnen de penseelstraal bevindt. Bij een snelle streek blijft het oppervlak achter, terwijl een langzame streek het materiaal vasthoudt en zo langere vormen maakt. Dit is de standaardmodus van de tool `Slepen`. Met `Dynamische topologie` kun je hiermee slangachtige uitstulpingen maken (zet bij de tool `Verplaats` de intensiteit hiervoor op 100%).
 ![](/videos/stroke_drag.mp4) 
 
 
@@ -86,11 +86,21 @@ Selecteert wat zich binnen de penseelstraal bevindt op het moment dat je de stre
 ![](/videos/stroke_grab.mp4) 
 
 
-### ![](/icons/radius.webp) Vergrendelen + straal (slepen) {#lock-radius-drag}
-De ingestelde straal wordt genegeerd en hangt af van hoe ver je de streek vanaf het beginpunt sleept: een kleine afstand geeft een kleine straal, een grotere afstand een grotere straal. Met de intensiteitsschuif bepaal je de vorm van de afname. Handig om organische, rubberachtige vormen neer te zetten.
+### ![](/icons/radius.webp) Verankerde straal (slepen) {#lock-radius-drag}
+De ingestelde straal wordt genegeerd en hangt af van hoe ver je de streek vanaf het beginpunt sleept: een kleine afstand geeft een kleine straal, een grotere afstand een grotere straal. Handig om organische, rubberachtige vormen neer te zetten.
 ![](/videos/stroke_lockradius_drag.mp4) 
 
 Sommige andere tools tonen hier hun eigen streektypes, bijvoorbeeld `Ontspannen`, `Gladstrijken` en `Vlekken` bij de gladstrijktools, of vormen zoals `Lasso` en `Kromme` bij de tools die met selecties werken. Die worden bij elke [tool](tools.md) beschreven.
+
+### ![](/icons/cog.webp) Zijbalk {#side-bar}
+
+De tandwielknop van de titel `Streek` bepaalt hoe de linkerzijbalk de streken van de huidige tool toont, bij tools die er meerdere hebben:
+
+* `Verborgen` - Geen streekknop. Kies de streek in dit menu.
+* `Eén knop` - Eén knop opent de lijst met streken.
+* `Alle streken` - Eén knop per streek. Straal en intensiteit verhuizen naar de pop-up van elke streek.
+
+Elke tool onthoudt zijn eigen keuze. `Op alle gereedschappen toepassen` gebruikt de indeling van de huidige tool overal, en de pop-up toont ook de andere tools, zodat je ze kunt instellen zonder van tool te wisselen.
 
 
 ### Pas de intensiteit van de ruimte aan {#adjust-spacing-intensity}
@@ -199,7 +209,7 @@ Zet je `Schalen Y` aan, dan kun je de alpha verticaal uitrekken. De eerste schui
 
 De alpha-textuur draait mee met de richting van de streek. Je kunt een rotatieverschuiving toevoegen, en als het slotje aan staat, blijft de textuur vast in die rotatie ten opzichte van het scherm.
 
-Met de penknop ernaast draait de alpha mee als je je stylus om zijn as draait (barrel roll), bij de streken `Vergrendelen + straal` en `Vergrendelen + intensiteit` en zolang de rotatie niet vergrendeld is. Dit werkt alleen met een stylus die het ondersteunt.
+Met de penknop ernaast draait de alpha mee als je je stylus om zijn as draait (barrel roll), bij de streken `Verankerde straal` en `Verankerde intensiteit` en zolang de rotatie niet vergrendeld is. Dit werkt alleen met een stylus die het ondersteunt.
 
 ### Patroontegels {#tiling}
 ![](/images/stroke_tiling.webp) 
@@ -250,14 +260,22 @@ Hiermee teken je je eigen afnamecurves. De editor werkt hetzelfde als bij Catmul
 ### ![](/icons/curve_bevel.webp) Afschuining {#bevel}
 De punten worden verbonden met rechte lijnen, met afgeronde hoeken waarvan de grootte afhangt van de scherpte van elk punt. Handig voor penselen met een vlakke bovenkant en een strakke afschuining aan de rand.
 
+### ![](/icons/curve_bezier.webp) Bézier {#bezier}
+Elk punt heeft grepen waaraan je sleept om de curve aan beide kanten ervan te vormen, zoals het pengereedschap van een vectortekenapp. Het kost wat meer werk dan de andere types, maar je hebt er volledige controle mee.
+
 De curve-editor heeft 3 knoppen:
 
 | Item          | Icoon                       | Beschrijving                                   |
 | :-----------: | :-------------------------: | :--------------------------------------------: |
-| Maximaliseren | ![](/icons/maximize.webp)  | Vergroot de curve-editor                       |
+| Vergroten     | ![](/icons/maximize.webp)  | Vergroot de curve-editor                       |
 | Herstellen    | ![](/icons/reset.webp)     | Zet de curve terug naar de standaardvorm       |
 | Symmetrie     | ![](/icons/symmetric.webp) | Toont de curve als een symmetrische 'penseelpunt' |
 
+### Verschuiving {#shift}
+Duwt de afname naar het midden of naar de rand van het penseel, zonder de punten van de curve te veranderen. Zo maak je een penseelpunt snel smaller of breder.
+
+### ![](/icons/falloff_dome.webp) Koepel {#dome}
+De knop naast de schuifregelaar `Verschuiving` rondt de top van de afname af tot een koepel in plaats van een punt.
 
 ### Invloed {#influence}
 
@@ -316,17 +334,17 @@ Bij 0% telt alleen de dichtstbijzijnde vertex of driehoek mee. Je kunt deze waar
 ### Gebieds-normaalfilter {#keep-sharp-edges}
 Sluit punten uit waarvan de normaal te veel afwijkt van de normaal van het oppervlak.
 
-Dit verandert hoe het vlak van het gebied wordt berekend (Gebied sampling), dus het is vooral nuttig voor klei- of afvlaktools, of als je een grotendeels vlak oppervlak wilt inkleuren zonder dat de kleur overloopt.
+Dit verandert hoe het vlak van het gebied wordt berekend (Gebied sampling), dus het is vooral nuttig voor klei- of afvlaktools.
 
 De hoeken `Min` en `Max` bepalen de overgang tussen uitgesloten en volledig beïnvloede punten, zoals het kleine gekleurde schijfje ernaast laat zien.
 
+### Verval-normaalfilter {#falloff-normal-filter}
+Net als het [Gebieds-normaalfilter](#keep-sharp-edges) sluit het punten uit waarvan de normaal te veel afwijkt van de normaal van het oppervlak, maar het werkt op de afname van het penseel in plaats van op de berekening van het vlak. Dit is het filter om bij het schilderen te gebruiken: de kleur blijft aan één kant van een scherpe rand in plaats van eroverheen te lopen, en het helpt bij het beschilderen van plooien of bulten. `Min` en `Max` werken op dezelfde manier.
+
 ![](/videos/filter_keep_sharp_edges.mp4)
 
-### Verval-normaalfilter {#falloff-normal-filter}
-Net als het [Gebieds-normaalfilter](#keep-sharp-edges) sluit het punten uit waarvan de normaal te veel afwijkt van de normaal van het oppervlak, maar het werkt op de afname van het penseel in plaats van op de berekening van het vlak. Handig om plooien of bulten te beschilderen.
 
-
-### Dieptemasking {#depth-masking}
+### Dieptefilter {#depth-masking}
 ![](/images/stroke_depthmask.webp)
 
 Sluit punten uit die meer dan een bepaalde afstand boven of onder het berekende vlak liggen (Gebied sampling).
@@ -336,12 +354,12 @@ Zo kun je alleen op bobbelige delen schilderen, of alleen in holtes.
 De grafiek toont een dwarsdoorsnede van het oppervlak: de horizontale lijn is waar het oppervlak ligt, en de cirkel stelt de afnamestraal van de verf voor, boven en onder het oppervlak. `Hoogte compensatie` is een percentage boven of onder het oppervlak waar de maskering begint. Met `Diepte-afname` aan kun je met `Bovenste gebied` en `Onderste gebied` de afname boven en onder dat punt schalen.
 
 #### Voorbeeld: schilderen in holtes {#example-paint-in-cavities}
-Om alleen in holtes te schilderen, zet je de hoogtecompensatie op -100% en stel je de schuif voor het bovenste gebied zo in dat die los van de horizontale lijn komt. De eerste tik bepaalt dan de 'nul'-diepte, en alleen wat dieper ligt, wordt beïnvloed.
+Om alleen in holtes te schilderen, laat je de hoogtecompensatie op 0%, zet je `Diepte-afname` aan en verlaag je `Bovenste gebied` tot ongeveer 10%, zodat alleen wat onder het oppervlak ligt wordt beschilderd. Zet [Gebied sampling](#area-sampling) op 100%: het vlak rust dan boven op het oppervlak in plaats van in elke groef weg te zakken.
 
 ![](/videos/stroke_depth_cavity.mp4)
 
 #### Voorbeeld: schilderen op bulten {#example-paint-on-bumps}
-Om alleen op hoge delen te schilderen, zet je de hoogtecompensatie op +90%, zodat de onderkant van de cirkel de horizontale lijn een klein stukje snijdt. Tik je bovenop een 'hoog' gebied, dan bepaalt dat de diepte: alles op die diepte, een klein beetje eronder en alles wat hoger ligt, wordt beschilderd. Diepe holtes worden overgeslagen.
+Om alleen op hoge delen te schilderen, zet je de hoogtecompensatie op ongeveer +50%, met `Diepte-afname` uit en [Gebied sampling](#area-sampling) op 100%. Het vlak volgt het oppervlak als geheel: alles op die hoogte of erboven wordt beschilderd, en diepe holtes worden overgeslagen.
 ![](/videos/stroke_depth_bump.mp4)
 
 
@@ -358,7 +376,7 @@ Standaard staat `Gebruik globale instellingen` aan, zodat alle penselen dezelfde
 
 Deze curve bepaalt hoe de penseelstraal reageert op druk. Standaard is het verband lineair: reageert je stylus soepel, dan voelt de verandering van de straal ook soepel aan. Veel stylussen reageren echter niet lineair, en dat kun je met deze curve compenseren. Heb je bijvoorbeeld het gevoel dat de straal bij hoge druk zijn maximum niet haalt, kies dan een curvepreset zoals 'out-pow3', met een bocht naar boven, zodat de straal eerder groter wordt.
 
-Dit venster lijkt op de weergave van de afnamecurve: kies een preset door op het curvevenster te tikken, of teken je eigen curves met de modi `Catmull-Rom`, `B-spline` en `Afschuining`.
+Dit venster lijkt op de weergave van de afnamecurve: kies een preset door op het curvevenster te tikken, of teken je eigen curves met de modi `Catmull-Rom`, `B-spline`, `Afschuining` en `Bézier`.
 
 Wil je een constante straal, zet dit onderdeel dan uit.
 

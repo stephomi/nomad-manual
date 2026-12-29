@@ -22,7 +22,7 @@ Pokud se chcete o kovovosti a drsnosti dozvědět víc, podívejte se do části
 
 ![](/images/shading_second.webp)
 
-### ![](/icons/group_gray.webp) SkupinaPovrch {#face-group}
+### ![](/icons/group_gray.webp) Skupina ploch {#face-group}
 Zobrazí barvy skupin ploch. Skupiny ploch jsou barevně odlišené výběry polygonů, které můžete vytvořit nástrojem [Skupina ploch](tools#facegroup) a které se automaticky vytvářejí u většiny primitiv.
 
 Některé nástroje se při viditelných skupinách ploch automaticky omezují podle skupin ploch.
@@ -72,7 +72,7 @@ Toto jsou aktuálně podporované typy světel:
 | :-------------------------: | :-----------------------------------------------------: | :--------------: |
 | [Směrové](#directional)     | Sluneční světlo z nekonečné dálky                       | Ano              |
 | [Prostředí](#env-light)     | Vzdálené světlo sladěné s HDR prostředí                 | Ano              |
-| [Bodové (kužel)](#spot)     | Světla ve tvaru kužele                                  | Ano              |
+| [Reflektor](#spot)          | Světla ve tvaru kužele                                  | Ano              |
 | [Bodové](#point)            | Všesměrový bodový zdroj světla                          | Ano              |
 
 #### ![](/icons/sun.webp) Směrové {#directional}
@@ -87,7 +87,7 @@ Můžete tak například vytvořit kontrastní světlo (rim light, silné světl
 
 Toto světlo tu práci udělá za vás. Automaticky se natočí tak, aby odpovídalo nejjasnější části HDR, a pak samostatně nastavíte jeho intenzitu a úhel (měkkost stínu). 
 
-#### ![](/icons/spotlight.webp) Bodové (kužel) {#spot}
+#### ![](/icons/spotlight.webp) Reflektor {#spot}
 Toto světlo svítí jedním směrem a jeho paprsek je omezený tvarem kužele.
 
 #### ![](/icons/light.webp) Bodové {#point}
@@ -134,7 +134,7 @@ Zapne nebo vypne zobrazení ikon světel v zobrazení
 Tento panel nástrojů se objeví v horní části zobrazení, když je vybrané světlo.
 
 * `Viditelný` přepíná viditelnost světla.
-* Směrové/Prostředí/Bodové (kužel)/Bodové mění typ světla. Klepnutím je postupně přepínáte, dlouhým stiskem zobrazíte nabídku.
+* Směrové/Prostředí/Reflektor/Bodové mění typ světla. Klepnutím je postupně přepínáte, dlouhým stiskem zobrazíte nabídku.
 * Intenzita řídí sílu světla. Hodnota může přesáhnout 1,0 pro velmi intenzivní světla, což se hodí s globálním osvětlením v nabídce Postproces
 * Klepnutím na barevný vzorek otevřete výběr barvy. Nomad nabízí několik způsobů, jak barvu vybrat. Ovládání v kelvinech nabízí přirozený způsob, jak zvolit teplé nebo studené osvětlení.
 * Stín zapíná a vypíná stíny.
@@ -148,7 +148,7 @@ Tento panel nástrojů se objeví v horní části zobrazení, když je vybrané
 
 Ikona se 3 tečkami u světla v seznamu otevře jeho úplný editor. Některé volby jsou specifické jen pro určité typy světel.
 
-* `Směrové/Prostředí/Bodové` umožňují změnit typ světla.
+* `Směrové/Prostředí/Reflektor/Bodové` umožňují změnit typ světla.
 * Klepnutím na `barevný vzorek` otevřete výběr barvy. 
 * `Intenzita` řídí sílu světla.
 * `Připojení` (_jen směrové_) připojí světlo ke světu (`Pevně`) nebo ke kameře (`Kamera`). Pokud například použijete směrové světlo za postavou jako kontrastní světlo a zvolíte připojení ke kameře, bude světlo i při otáčení kamery vždy za postavou.
@@ -239,7 +239,7 @@ Barva malby se s matcapem násobí, takže pokud máte černý nebo šedý matca
 
 Umělci tento režim při sochání často upřednostňují, protože se v něm mohou soustředit na samotný tvar a geometrii.
 
-Klepnutím na kouli otevřete prohlížeč obrázků. Můžete přidat i vlastní matcap: obecně poslouží jakákoli fotka, render, nebo dokonce malba koule, která je těsně oříznutá do čtverce. Na internetu najdete mnoho knihoven matcapů, užitečným zdrojem je [knihovna matcapů nidorx](https://github.com/nidorx/matcaps).
+Klepnutím na kouli otevřete prohlížeč obrázků. Můžete přidat i vlastní matcap: obecně poslouží jakákoli fotka, render, nebo dokonce malba koule, která je těsně oříznutá do čtverce. Fungují i materiály ze ZBrush (.zmt). Na internetu najdete mnoho knihoven matcapů, užitečným zdrojem je [knihovna matcapů nidorx](https://github.com/nidorx/matcaps).
 
 ### Použít globální MatCap {#matcap-global}
 

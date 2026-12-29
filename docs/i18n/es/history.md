@@ -18,12 +18,18 @@ Este panel muestra la pila del historial: el número de pasos, el nombre de la o
 Pulsa una entrada para volver atrás (o adelante) a ese estado. Mantén pulsada una entrada para borrar definitivamente esa entrada y todo el historial más antiguo, una forma rápida de liberar memoria cuando ya estés contento con tu escultura.
 
 ### ![](/icons/speed.webp) Reproducir {#replay}
-El botón de reproducción, abajo a la izquierda, rebobina hasta la raíz y luego rehace las operaciones una a una: una forma divertida de ver cómo se construye tu escultura. El regulador ajusta la velocidad en operaciones por segundo. Vuelve a pulsar el botón para detenerla; también se detiene al deshacer o rehacer, o al pulsar una entrada.
+El botón de reproducción, abajo a la izquierda, rebobina hasta la raíz y luego rehace las operaciones una a una: una forma divertida de ver cómo se construye tu escultura. El regulador ajusta la velocidad en operaciones por segundo, y `Suavizado de cámara` hace que la cámara se deslice suavemente entre las vistas en lugar de saltar de una a otra. Los valores altos dan una cámara más tranquila.
 
 Antes de empezar, una ventana emergente te permite elegir:
-* `Reverso` - Deshace desde el estado actual hasta la raíz, en lugar de reproducir desde la raíz.
 * `Restaurar cámara` - La cámara sigue las operaciones reproducidas, aunque [Restaurar cámara](#restore-camera) esté desactivado.
-* `Suavizado de cámara` - La cámara se desliza suavemente entre las vistas en lugar de saltar de una a otra. Los valores altos dan una cámara más tranquila.
+* `A la inversa` - Deshace desde el estado actual hasta la raíz, en lugar de reproducir desde la raíz.
+* `Interfaz compacta` - Oculta la interfaz durante la reproducción, incluidos los controles de reproducción. Ideal para grabar un vídeo.
+* `Manipuladores` - Muestra en el visor el gizmo, los manipuladores y las superposiciones de las herramientas.
+
+Toca la pantalla durante la reproducción para pausarla. Entonces puedes:
+* `Continuar` - Sigue con la reproducción.
+* `Detener aquí` - Conserva el estado que se ve en pantalla. Si haces una edición después, se pierden todas las operaciones posteriores a ese punto.
+* `Ir al final` - Salta al estado más reciente.
 
 ::: warning
 La reproducción es experimental.

@@ -18,8 +18,9 @@ file once every list is done.
 
 ## Done
 
-Overviews and 1x panels from the first pass are all retaken (2x, current UI), plus grading_off/on
-and pixel_off/on (woman project). Annotated images were redrawn with ImageMagick in the Nomad accent
+Everything that shows the interface matches 2.15, except tool_quadremesher and
+tool_quadremesher_toolbar (they need a build with a Quad Remesher license) and shortcuts (iOS only).
+grading_off/on uses the woman project, pixel_off/on the dragon (size 6, 10 color levels). Annotated images were redrawn with ImageMagick in the Nomad accent
 `#ebbe6c`: interface_overview1, topology_primitive_screenshot, symmetry_button,
 tools_shape_selector_panel.
 

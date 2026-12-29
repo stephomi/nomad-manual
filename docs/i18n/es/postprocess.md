@@ -67,8 +67,8 @@ Esta opción requiere el modo de sombreado [Iluminado (PBR)](shading.md#pbr).
 
 La iluminación global simula cómo rebota la luz entre las superficies; por ejemplo, una pared roja proyecta un tono rojo sobre un objeto blanco cercano. Combinada con la oclusión ambiental y los reflejos, puede aumentar muchísimo el realismo de un render. Al igual que los reflejos, requiere el modo de sombreado [Iluminado (PBR)](shading.md#pbr).
 
-`Fuerza` - La intensidad de la iluminación global.
-
+* `Fuerza` - La intensidad de la iluminación global.
+* `Rebote en cara posterior` - Permite que la luz rebote en la parte trasera de los objetos en primer plano. Desactívalo si los colores del lado iluminado de un objeto se cuelan en su sombra.
 
 
 | SSGI desactivado           | SSGI activado             |
@@ -215,7 +215,8 @@ Un efecto de enfoque parecido al de Photoshop o al de las aplicaciones de edici�
 Simula el pixel art de los juegos retro. Este efecto anula la [Resolución de renderizado](#resolution-multiplier).
 
 * `Regulador` - el tamaño de los píxeles
-* `Permitir muestreo de fotogramas` - si te salen muchos píxeles negros, prueba a activarlo. Sin él, el efecto de arte pixelado desactiva el [muestreo de fotogramas](#max-frame-sampling).
+* `Niveles de color` - reduce la imagen a unos pocos pasos de color planos, como las paletas limitadas de las consolas antiguas. El valor es el número de pasos de cada uno de los canales rojo, verde y azul. Actívalo con su casilla.
+* `Tramado` (_solo con niveles de color_) - mezcla los píxeles vecinos en un patrón para ocultar las bandas entre 2 pasos de color. Al 0 %, los pasos se quedan planos.
 
 | Píxeles desactivados        | Píxeles activados          |
 | :-------------------------: | :------------------------: |

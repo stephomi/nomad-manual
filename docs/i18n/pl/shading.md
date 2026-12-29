@@ -73,7 +73,7 @@ Obecnie obsługiwane są następujące typy świateł:
 | [Kierunkowe](#directional)  | Światło słoneczne z nieskończenie daleka                    | Tak          |
 | [Środowisko](#env-light)    | Odległe światło dopasowane do HDR środowiska                | Tak          |
 | [Stożkowe](#spot)           | Światło w kształcie stożka                                  | Tak          |
-| [Wielokierunkowe](#point)   | Punktowe źródło światła świecące we wszystkich kierunkach   | Tak          |
+| [Punktowe](#point)          | Punktowe źródło światła świecące we wszystkich kierunkach   | Tak          |
 
 #### ![](/icons/sun.webp) Kierunkowe {#directional}
 Emituje światło z nieskończenie daleka, z jednakową intensywnością.
@@ -90,7 +90,7 @@ To światło robi to za Ciebie. Automatycznie obraca się tak, by pokrywało si�
 #### ![](/icons/spotlight.webp) Stożkowe {#spot}
 Światło stożkowe świeci w jednym kierunku, w obrębie stożka.
 
-#### ![](/icons/light.webp) Wielokierunkowe {#point}
+#### ![](/icons/light.webp) Punktowe {#point}
 Światło wielokierunkowe świeci we wszystkich kierunkach i również może rzucać cienie.
 
 #### Cienie {#shadows}
@@ -134,7 +134,7 @@ Włącza i wyłącza wyświetlanie ikon świateł w widoku
 Ten pasek narzędzi pojawia się u góry widoku, gdy zaznaczysz światło.
 
 * `Widoczne` włącza i wyłącza widoczność światła.
-* Kierunkowe/Środowisko/Stożkowe/Wielokierunkowe zmienia typ światła. Stuknij, aby przełączać kolejno, albo przytrzymaj, aby wyświetlić menu.
+* Kierunkowe/Środowisko/Stożkowe/Punktowe zmienia typ światła. Stuknij, aby przełączać kolejno, albo przytrzymaj, aby wyświetlić menu.
 * Intensywność steruje siłą światła. Wartość może przekroczyć 1.0 dla bardzo intensywnych świateł, co przydaje się przy globalnym oświetleniu w Postprocessingu.
 * Kliknięcie próbki koloru otwiera selektor kolorów. Nomad oferuje kilka sposobów wybierania koloru. Suwak Kelvin to naturalny sposób na wybór ciepłego lub chłodnego światła.
 * Cień włącza i wyłącza cienie.
@@ -148,7 +148,7 @@ Ten pasek narzędzi pojawia się u góry widoku, gdy zaznaczysz światło.
 
 Ikona 3 kropek przy świetle na liście otwiera jego pełny edytor. Pamiętaj, że niektóre opcje dotyczą tylko wybranych typów świateł.
 
-* `Kierunkowe/Środowisko/Stożkowe/Wielokierunkowe` pozwala zmienić typ światła.
+* `Kierunkowe/Środowisko/Stożkowe/Punktowe` pozwala zmienić typ światła.
 * Kliknięcie `próbki koloru` otwiera selektor kolorów. 
 * `Intensywność` steruje siłą światła.
 * `Połączenie` (_tylko kierunkowe_) przypina światło do świata (`Stałe`) albo do kamery (`Kamera`). Jeśli na przykład używasz światła kierunkowego za postacią jako światła konturowego, to przy połączeniu z kamerą światło pozostanie za postacią bez względu na to, jak obracasz kamerę.
@@ -239,7 +239,7 @@ Malowany kolor jest mnożony przez matcap, więc jeśli masz czarny lub szary ma
 
 Artyści chętnie wybierają ten tryb do rzeźbienia, bo pozwala skupić się na samym kształcie i geometrii.
 
-Stuknięcie kuli otwiera przeglądarkę obrazów. Możesz też dodać własny matcap: zwykle nada się dowolne zdjęcie, render, a nawet obraz kuli ciasno przycięty do kwadratu. W internecie dostępnych jest wiele bibliotek matcapów, przydatnym źródłem jest [biblioteka matcapów nidorx](https://github.com/nidorx/matcaps).
+Stuknięcie kuli otwiera przeglądarkę obrazów. Możesz też dodać własny matcap: zwykle nada się dowolne zdjęcie, render, a nawet obraz kuli ciasno przycięty do kwadratu. Materiały ZBrush (.zmt) też działają. W internecie dostępnych jest wiele bibliotek matcapów, przydatnym źródłem jest [biblioteka matcapów nidorx](https://github.com/nidorx/matcaps).
 
 ### Użyj globalnego MatCap {#matcap-global}
 

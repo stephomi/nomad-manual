@@ -213,13 +213,14 @@ Přepínač `UV` vedle nadpisu Primitivum zapne UV u primitiv. UV (často nazýv
 | Ikosahedron    | ![](/icons/icosahedron.webp)             | -                                                                                                               |
 | UV koule       | ![](/icons/circle.webp)                  | Koule s nerovnoměrným rozložením polygonů, viz [upozornění níže](#uv-sphere)                                    |
 | Rovina         | ![](/icons/rectangle.webp)               | Jednoduchá rovina, jako jediné primitivum není uzavřená                                                         |
-| Text           | ![](/icons/text.webp)                    | 3d text s písmem, stylem, zarovnáním, hloubkou a ohybem. `Sloučit písmena` spojí písmena, která se dotýkají     |
+| Text           | ![](/icons/text.webp)                    | 3d text, viz [Text](#text)                                                                                      |
+| Tvar           | ![](/icons/star.webp)                    | 2d tvar nebo soubor SVG převedený na 3d objekt, viz [Tvar](#shape)                                              |
 | Trubka         | ![](/icons/tube.webp)                    | viz [Trubka](tools#tube)                                                                                        |
 | Soustruh       | ![](/icons/lathe.webp)                   | viz [Soustruh](tools#lathe)                                                                                     |
 | Triplanární    | ![](/icons/triplanar.webp)               | viz [Triplanární](#triplanar)                                                                                   |
 | VDM            | ![](/icons/vdm.webp)                     | Rovina připravená k sochání razítka vektorového posunutí: obsahuje UV a je natočená ke kameře                   |
 | Stínový zachytávač | ![](/icons/material_shadow_catcher.webp) | viz [Stínový zachytávač](#shadow-catcher)                                                                   |
-| Hlava          | ![](/icons/face.webp)                    | Jednoduchá hlava s vrstvou pro prolínání mezi mužskou a ženskou podobou                                         |
+| Hlava          | ![](/icons/head.webp)                    | Hlava, kterou můžete tvarovat a pózovat, viz [Hlava](#head)                                                     |
 
 ::: tip
 Pokud vás zajímá, co je základní síť po spuštění Nomadu: je to také dělený kvádr.
@@ -242,7 +243,8 @@ Po vytvoření primitiva se zobrazí panel nástrojů pro ovládání jeho param
 Různá primitiva mají na panelu nástrojů další možnosti:
 
 * `Koule` Koule je postavená jako dělená krychle, protože to je pro sochání lepší, takže není dokonale kulatá. Tato možnost tvar přiblíží dokonalé kouli. Stejnou možnost má i ikosahedron.
-* `Víčko` Přepíná víčka na koncích tvaru, např. válec může mít víčko nahoře, dole, na obou koncích, nebo nikde.
+* `Víčko` Přepíná víčka na koncích tvaru, např. válec může mít víčko nahoře, dole, na obou koncích, nebo nikde. Viz [Víčko a bok](#cap-and-side).
+* `Bok` U válce, textu nebo tvaru dá stěnám vlastní profil. Viz [Víčko a bok](#cap-and-side).
 * `Díra` Přepíná díru středem tvaru. Střídá se bez díry, díra s jedním poloměrem a díra s různým poloměrem nahoře a dole.
 * `Poloměr` Přepíná, zda má válec jeden poloměr, nebo různý poloměr nahoře a dole.
 * `Disk` Přepíná, zda je rovina čtyřúhelník, nebo kruh.
@@ -267,8 +269,31 @@ Většina parametrů primitiv by měla být srozumitelná sama o sobě a někter
 * `UV` Malé tlačítko UV v horní části nabídky přepíná vytváření UV souřadnic
 * `Dokončit` Malé tlačítko pro dokončení zapeče primitivum do běžného objektu, na kterém můžete sochat a malovat.
 * `Max. počet ploch` Nastaví horní limit počtu polygonů objektu, aby zařízení nespadlo.
-* `Post-pododdíl` Zapne zvolený počet dělení ze sekce multirezoluce v nabídce Topologie. V kombinaci s nízkým počtem dělení topologie z toho můžete udělat vyhlazená primitiva s měkkými rohy. Například kvádr s dělením topologie 2 a následným dělením 4 bude mít hladké rohy.
-* `Lineární poddělení` Nastaví, kolik úrovní lineárního dělení se použije před běžným hladkým dělením. Tím řídíte, jak ostré nebo měkké budou rohy dělených povrchů. Např. nastavte kvádru dělení topologie na 2, následné dělení na 4 a pak zkoušejte měnit lineární dělení mezi 0 a 4. Rohy kvádru přejdou od měkkých k ostrým.
+* `Následné dělení` Rozdělí primitivum na jemnější síť, viz [níže](#post-subdivision).
+
+### Následné dělení {#post-subdivision}
+
+Přidá zvolený počet dělení ze sekce multirezoluce v nabídce Topologie. V kombinaci s nízkým počtem dělení topologie z toho můžete udělat vyhlazená primitiva s měkkými rohy. Například kvádr s dělením topologie 2 a následným dělením 4 bude mít hladké rohy.
+
+Pod posuvníkem má každá úroveň vlastní malé tlačítko. Klepnutím ji přepínáte mezi hladkým dělením, `Lineární` a `Ostrá hrana`, tažením přes tlačítka nastavíte víc úrovní naráz. Tlačítka pod nimi působí na všechny úrovně:
+
+* `Lineární` - Rozdělí bez vyhlazení, takže tvar zůstane stejný. Použijte ho na prvních úrovních, aby rohy zůstaly ostřejší: u kvádru výše je každá úroveň přepnutá na `Lineární` udělá méně kulaté.
+* `Ostrá hrana` - Zachová ostré hranice mezi [skupinami ploch](tools.md#facegroup) a zbytek vyhladí.
+* `Udržet trojúhelníky` - Rozdělí trojúhelníky na trojúhelníky místo čtyřúhelníků. Dostupné, když primitivum obsahuje trojúhelníky.
+
+### Víčko a bok {#cap-and-side}
+
+Okno `Víčko` uzavírá konce válce, trubky, soustruhu, textu nebo tvaru:
+
+* `Zaoblení` - Zaoblí okraj víčka. Zapnutím tlačítka zkosení místo toho získáte rovné nebo vlastní zkosení, které vytvarujete křivkou.
+* `Omezit překrytí` - Malé tlačítko vedle velikosti zkosení ho zastaví dřív, než se jeho hrany střetnou. Vypnutím protlačíte celé zkosení i přes úzké části.
+
+Okno `Bok` tvaruje stěny mezi 2 víčky u válce, textu nebo tvaru:
+
+* `Rovné` - Obyčejné stěny.
+* `Profil` - Stěny sledují profilovou křivku. `Šířka` nastavuje, jak daleko sahají, záporná hodnota je vede na druhou stranu. Zaoblení víček potřebuje rovný bok, takže se vypne.
+
+Profil můžete uložit a použít na dalších objektech. Zapněte u profilu `Synchronizovat` a jeho úpravy se projeví i u ostatních objektů, které ho používají se zapnutou volbou `Synchronizovat`.
 
 ### Topologie {#topology}
 
@@ -291,6 +316,89 @@ Počet polygonů pak můžete zvýšit posuvníkem `Celkové dělení`.
 I když se nehodí pro běžné sochání, hodí se na oči: když kouli natočíte tak, aby póly byly v místě zornice, rozložení polygonů přirozeně sedne pro malování a sochání duhovky a zornice.
 :::
 
+
+### ![](/icons/text.webp) Text {#text}
+Napište 3d text, položte ho naplocho na bod, nebo ho nechte sledovat křivku. Panel nástrojů obsahuje:
+
+* `Zachycení` - Přichytí text k jiným objektům. `Přilnutí` nastavuje, jak těsně sleduje jejich povrch, nižší hodnoty ignorují malé nerovnosti a text postupně narovnávají, až je úplně pevný.
+* `Bod` / `Křivka` - Umístí text jediným bodem, nebo podél křivky, kterou můžete upravovat.
+* `Uzavřeno` a `Typ křivky` - (jen `Křivka`) Stejné možnosti jako u [Trubky](tools.md#tube-top-toolbar).
+* `Víčko` a `Bok` - Viz [Víčko a bok](#cap-and-side).
+* `Poloměr`, `Hloubka`, `Zkrut` - Velikost, tloušťka a zkroucení textu. Na křivce se `Poloměr` a `Zkrut` mohou po délce měnit.
+* `Upravit text` - Změní text.
+* `Písmo` - Vybere písmo.
+* `Styl` - `Obyčejné`, `Tučné`, `Kurzíva` nebo `Tučná kurzíva`.
+* `Sklon` - Nakloní písmena jako kurzíva. Funguje s každým písmem.
+* `Ohyb` / `Pevné` - Ohne písmena podél křivky, nebo každé písmeno nechá rovné. S volbou `Ohyb` zvyšte `Vějíř`, aby se písmena rozevřela jako vějíř tam, kde by je těsná křivka zmáčkla k sobě.
+* `Zarovnání` - Zarovná text vlevo, na střed nebo vpravo.
+* `Posun` a `Účaří` - Posune text po křivce, nebo směrem od ní.
+* `Rozestupy` - Mezera mezi písmeny.
+* `Zalomit` - Zalomí slova podle hodnoty `Šířka`, širší slova zůstanou celá. Druhý posuvník `Rozestupy` nastavuje vzdálenost mezi řádky.
+
+V [nabídce primitiva](#primitive-menu) `Sloučit písmena` spojí dotýkající se písmena do jednoho souvislého dílu.
+
+### ![](/icons/star.webp) Tvar {#shape}
+Udělá z 2d tvaru 3d objekt: hvězdu, logo, ornament nebo cokoli, co nakreslíte nebo importujete jako soubor SVG. Má stejné možnosti umístění, víček, boku a ohybu jako [Text](#text) a navíc:
+
+* Knihovna tvarů - Vybere jiný tvar. Tlačítko plus importuje vaše vlastní soubory SVG a `Nový` uloží aktuální tvar do knihovny. Dlouhým stiskem tvaru ho přidáte k aktuálnímu, místo abyste ho nahradili.
+* `Upravit` - Otevře [editor tvaru](#shape-editor).
+
+::: tip
+Nakreslete své logo nebo vzor v libovolné 2d vektorové aplikaci, exportujte ho jako SVG a importujte do Nomadu. Své tvary můžete použít i s nástroji jako [Oříznout](tools.md#trim) a [Maska](tools.md#mask), viz [Ovládání výběru](tools.md#selection-controls).
+:::
+
+#### Editor tvaru {#shape-editor}
+Křivky tvaru upravujete na 2d plátně a 3d objekt se průběžně aktualizuje. Klepnutím vyberte křivku a pak táhněte její body. Tlačítka kolem plátna:
+
+* `Kruh` / `Čtverec` / knihovna - Přidá křivku k tvaru.
+* `Klonovat` / `Smazat` - Duplikuje nebo smaže vybranou křivku.
+* `Díra` - Křivka vyřízne každý tvar pod sebou, místo aby se vyplnila.
+* `Překryvy` - Jak se křivky tvaru vyplní tam, kde se překrývají. S `Vyříznout` je překryv prázdný, takže křivka uvnitř jiné vytvoří díru. S `Vyplnit` se křivky sčítají.
+* `Pořadí` - Seznam tvarů zepředu dozadu.
+    * Podržte řádek a přetáhněte ho, abyste změnili pořadí.
+    * Pusťte křivku na horní polovinu řádku, abyste ji s ním seskupili.
+    * Klepněte na skupinu, abyste ji posunuli, otočili nebo změnili její velikost jako celek.
+* `X` / `Y` - Úpravy s živým zrcadlením.
+* `Střed` - Vystředí celý tvar.
+* `Gizmo` - Zobrazí kolem vybrané křivky rám, kterým ji posouváte, otáčíte a měníte její velikost.
+* `Držet` - Když je zapnuto, dlouhým stiskem bodu a tažením změníte jeho ostrost. U úchytu Bézier pohne jen tímto úchytem, ne protějším.
+* `Sloučit` - Když je zapnuto, bod přetažený na sousední bod se s ním sloučí.
+* `Zjednodušit` - Odstraní body, které nejsou potřeba. Zvyšte `Tolerance`, abyste jich odstranili víc, což se hodí u souborů SVG s příliš mnoha body.
+* `Vrchol` / `Mřížka` - Přichytávání k ostatním bodům, nebo k mřížce.
+* `Sloučit tvary` - Spojí překrývající se tvary do jednoho obrysu. Když je vypnuto, každý tvar zůstane samostatným dílem, díry však stále vyříznou každý tvar pod sebou.
+* `Zobrazit ve viewportu` - Křivky můžete upravovat i přímo na 3d objektu.
+
+Každá křivka má vlastní typ. Křivky `Bézier` mají úchyty, viz [Bézier](stroke.md#bezier).
+
+### ![](/icons/head.webp) Hlava {#head}
+Lidská hlava, kterou můžete vytvarovat a napózovat, než na ní začnete sochat. Je to rychlý způsob, jak začít postavu nebo studovat proporce a výrazy.
+
+Hlavu můžete táhnout přímo ve viewportu. Panel nástrojů určuje, co tažení udělá:
+
+* `Tvar` - Tažením uší, nosu, čelisti, brady, tváří, obočí, očí, rtů, lebky nebo krku změníte proporce.
+* `Póza` - Tažením obličeje vytvoříte výrazy, tažením hlavy nebo krku hlavu otočíte, kývnete s ní nebo ji nakloníte.
+
+Další ovládací prvky:
+
+* `Žena` / `Muž` - Posunem doleva získáte ženskou hlavu, doprava mužskou.
+* `Náhodně` (`Tvar`) - Vybere náhodně jinou hlavu podle aktuálního nastavení `Žena` / `Muž`. Póza zůstane.
+* `Resetovat` (`Tvar`) - Vrátí se k průměrné hlavě.
+* `Pózy` - Vaše výrazy a pózy hlavy, viz [níže](#head-poses).
+* `Náhodně` (`Póza`) - Vybere náhodně jiný výraz. Se zapnutou volbou `Otočit hlavu` hlavu také otočí, kývne s ní a nakloní ji.
+* `Resetovat` (`Póza`) - Odstraní výraz a natočení hlavy. Hlava si zachová své rysy.
+* `Posuvníky` - Nastavíte hlavu posuvníky ve 3 kartách: `Tvar`, `Výraz` a `Hlava a oči`.
+* `Symetrie` - Upravuje obě strany naráz. Pro nesouměrné obličeje ji vypněte: levá a pravá strana pak mají vlastní posuvníky.
+* `Zóny` - Obarví části hlavy, které lze táhnout. Podržením tlačítka změníte `Krytí zón` a `Krytí vodítka`, tedy tvaru, který ukazuje, kam lze táhnout.
+
+#### Pózy {#head-poses}
+Ukládejte výrazy a pózy hlavy a vracejte se k nim klepnutím. Okno na začátku obsahuje několik běžných výrazů, například `Radost`, `Smutek`, `Hněv`, `Překvapení`, `Strach` a `Znechucení`.
+
+* ![](/icons/plus.webp) - Uloží aktuální pózu. Své pózy pak můžete v seznamu aktualizovat, přejmenovat, smazat nebo změnit jejich pořadí.
+* `Síla` - Upraví míru aktuálního výrazu, až na 150 %, když ho chcete přehnat.
+
+::: tip
+Když hlavu dokončíte, každá uložená póza se stane [vrstvou](layers.md#layers). Vymodelujte postavu na neutrální hlavě a pak prolínejte výrazy posuvníky vrstev.
+:::
 
 ### ![](/icons/triplanar.webp) Triplanární {#triplanar}
 Toto primitivum je zvláštní tím, že jeho geometrii tvarujete [nástrojem Maska](tools.md#mask).
@@ -344,10 +452,10 @@ Objekty, které se stanou potomky tohoto uzlu, lze instancovat do mřížky. Kdy
 Vytvoří křivku a potomci tohoto uzlu se budou opakovat podél ní. Když je uzel vybraný, má tyto ovládací prvky:
 * `Křivka` - úprava křivky: přidávání bodů a posouvání bodů na křivce.
 * `Zobrazit` - zobrazí nebo skryje křivku a její body.
-* `Zachycení` - přichytí body křivky k jiné geometrii.
+* `Zachycení` - přichytí křivku k jiné geometrii, se stejnými možnostmi jako u [Trubky](tools.md#tube-top-toolbar).
 * `Sym` - upravuje křivku symetricky.
 * `Uzavřeno` - přepíná, zda se začátek a konec křivky spojí, nebo zda je křivka otevřená.
-* `B-splajn` - přepíná, zda instance sledují křivku přesně, nebo použijí interpolaci b-splajnem s hladším výsledkem.
+* `Typ křivky` - jak křivka prochází svými body, viz [typy křivek](stroke.md#bezier).
 * `Deformovat` - ohne každou kopii podél křivky, takže kopie navazují na sousedy (`Plynulé` ohne jejich boky tak, aby navazovaly bez úhlu).
 * `Zarovnat` - natočí kopie podle směru křivky.
 * `Otočný bod` - otočný bod kopií: samotná křivka (`Vlastní`) nebo její potomci.
@@ -382,7 +490,7 @@ Potomci tohoto uzlu se kopírují na povrch objektu: jedna kopie na plochu, na h
 * Každých - jedna kopie každých N ploch, hran nebo vrcholů. `Náhodně` je místo toho vybere náhodně a `Promíchat` vylosuje jinou náhodnou sadu.
 * Rozestupy - při rozptylování minimální vzdálenost mezi dvěma kopiemi.
 * Zarovnat - kopie stojí na povrchu podle jeho normály, místo aby si zachovaly natočení originálu.
-* Přichytit - promítne originál do nejbližšího bodu povrchu, kopie ho následují.
+* Obnovit dítě - vrátí prvního potomka na povrch, postaveného podél normály. Jeho velikost zůstane zachována a ostatní potomci ho následují.
 * Přizpůsobit velikost, Klopení - změní měřítko kopií a natáhne je podle tvaru každé plochy.
 * Deformovat - ohne každou kopii na její plochu nebo podél její hrany, takže sousední kopie na sebe navazují bez mezer.
 
@@ -414,7 +522,7 @@ Vytvoří směrové světlo, nekonečně vzdálený zdroj světla podobný slunc
 ### ![](/icons/panorama.webp) Prostředí {#environment}
 Vytvoří světlo prostředí, které osvětluje scénu obrázkem kolem ní (osvětlení podle obrázku, jako HDRI).
 
-### ![](/icons/spotlight.webp) Bodové (reflektor) {#spot}
+### ![](/icons/spotlight.webp) Reflektor {#spot}
 Vytvoří reflektor s nastavením šířky a měkkosti kužele
 
 ### ![](/icons/light.webp) Bodové {#point}

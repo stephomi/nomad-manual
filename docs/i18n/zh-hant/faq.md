@@ -144,9 +144,11 @@ Google Play 和 AppGallery 都會自動處理同步。
 * 烘焙之後，匯出 OBJ 時也會一併匯出貼圖，可以拿到像 Procreate 這樣的 App 中直接在貼圖上繪畫。
 
 ### 可以錄製轉盤展示影片嗎？ {#video}
-目前沒有計畫，iOS 有一個非常好用的 [螢幕錄製功能](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados)。
+可以，[檔案選單](files.md#turntable) 的 `轉盤` 分頁可以把場景匯出成 MP4 影片或 GIF 動畫。
 
-在 iOS 上，從左上角往下滑，然後點錄製按鈕。它會倒數 3 秒，把選單滑開回到 Nomad，然後使用轉盤功能。完成後，再從右上角往下滑，並再點一次錄製按鈕。到照片圖庫中編輯影片，剪掉開頭和結尾多餘的片段。
+如果想錄製其他內容，例如您的雕刻過程，請使用裝置內建的螢幕錄製功能。iOS 有一個非常好用的 [螢幕錄製功能](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados)。
+
+在 iOS 上，從右上角往下滑，然後點錄製按鈕。它會倒數 3 秒，把選單滑開回到 Nomad。完成後，再從右上角往下滑，並再點一次錄製按鈕。到照片圖庫中編輯影片，剪掉開頭和結尾多餘的片段。
 
 ### 可以把 [您最愛的功能] 做成頂層按鈕嗎？ {#interface}
 可以，下方工具列現在可以在 [介面](interface.md#shortcuts) 選單中自訂，也可以建立浮動工具列了。
@@ -164,7 +166,7 @@ Google Play 和 AppGallery 都會自動處理同步。
 行動裝置上最多可以使用 4 盞燈，桌面版最多 6 盞。這是 Nomad 內建即時算繪引擎的限制。可以用自發光物件搭配後製中的全域光照來模擬更多燈光，如 [這個教學](https://www.youtube.com/watch?v=QhrUGH7CuUA) 所示
 
 ### 可以匯入 Zbrush 的工具嗎？ {#zbrush-import}
-不行，Zbrush 使用的是專有格式。不過您應該可以把 Alpha 貼圖取出來，在 Nomad 中使用。 
+可以，Nomad 可以匯入 ZBrush 的工具（.ztl）和專案（.zpr），也可以匯入筆刷（.zbp）中的 Alpha 和 VDM，以及將材質（.zmt）匯入為 MatCap。請參閱 [匯入](files.md#import)。
 
 ### 為什麼顏色和我畫的不一樣？為什麼算繪時無法呈現白色？ {#paint-pbr}
 想像一下分別拍攝一張紙、一盞檯燈和太陽。舊式的相機和螢幕會把它們全都拍成「白色」。較現代的系統則能呈現出紙張反射的白、檯燈發出的光，以及超亮的太陽之間的差別。

@@ -239,7 +239,7 @@ Màu vẽ sẽ được nhân với matcap, nghĩa là nếu bạn dùng một m
 
 Các nghệ sĩ thường ưa chuộng chế độ này khi điêu khắc vì nó giúp họ tập trung vào hình dạng và hình học.
 
-Chạm vào hình cầu sẽ mở trình duyệt ảnh. Bạn cũng có thể thêm matcap của riêng mình: nhìn chung, bất kỳ ảnh chụp, ảnh kết xuất, hay thậm chí một bức vẽ hình cầu nào được cắt sát thành hình vuông đều có thể dùng được. Có nhiều thư viện matcap trên mạng, một nguồn hữu ích là [thư viện matcap của nidorx](https://github.com/nidorx/matcaps).
+Chạm vào hình cầu sẽ mở trình duyệt ảnh. Bạn cũng có thể thêm matcap của riêng mình: nhìn chung, bất kỳ ảnh chụp, ảnh kết xuất, hay thậm chí một bức vẽ hình cầu nào được cắt sát thành hình vuông đều có thể dùng được. Vật liệu ZBrush (.zmt) cũng dùng được. Có nhiều thư viện matcap trên mạng, một nguồn hữu ích là [thư viện matcap của nidorx](https://github.com/nidorx/matcaps).
 
 ### Sử dụng MatCap toàn cục {#matcap-global}
 

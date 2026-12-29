@@ -1,20 +1,23 @@
 # ![](/icons/open.webp) Tệp tin {#files}
 
-Menu tệp tin cho phép bạn lưu và mở các dự án Nomad, nhập và xuất mô hình 3d, xuất ảnh kết xuất, và liên kết Nomad với các ứng dụng khác. Menu có ba tab: `Tệp tin`, `Kết xuất` và `Liên kết`.
+Menu tệp tin cho phép bạn lưu và mở các dự án Nomad, nhập và xuất mô hình 3d, xuất ảnh kết xuất, và liên kết Nomad với các ứng dụng khác. Menu có bốn tab: `Tệp tin`, `Kết xuất`, `Đĩa xoay` và `Liên kết`.
 
 ![](/images/file_menu.webp)
 
-## Dự án {#project}
+## Dự án hiện tại {#project}
 ![](/images/file_project.webp)
 
 Ảnh thu nhỏ ở trên cùng hiển thị dự án hiện tại, kèm theo dung lượng tệp, bản tự động lưu và lịch sử đã lưu bên cạnh. Chạm vào ảnh thu nhỏ để mở một trình duyệt nhỏ chứa các dự án của bạn, rồi chạm vào một dự án để mở menu cho phép mở, thêm, ghi đè, nhân bản, đổi tên hoặc xóa nó.
 
 Khi dự án có thay đổi chưa được lưu, dòng `Thay đổi chưa lưu!` sẽ hiện dưới ảnh thu nhỏ.
 
-### Phạm vi {#scope}
-Trên máy tính, chọn nơi lưu các dự án của bạn:
-* `Nội bộ` - Mặc định, giống như trên thiết bị di động. Dự án chỉ được lưu bên trong thư mục chính của Nomad.
-* `Tại chỗ` - Khi bạn mở một dự án nằm ngoài thư mục Nomad, thao tác lưu sẽ ghi đè lên tệp gốc. Tự động lưu không hoạt động với những dự án bên ngoài này.
+### Dự án mới {#scope}
+Trên máy tính và iOS, chọn nơi lưu các dự án mới của bạn. Nomad cũng hỏi khi bạn lưu lần đầu, và bạn có thể thay đổi ở đây sau:
+* `Nomad` - Dự án được lưu trong thư mục Nomad và hiện trong menu Tệp tin.
+* `Máy tính` - (Máy tính) Hoạt động như hầu hết ứng dụng máy tính: `Lưu` mở trình quản lý tệp, và dự án được mở từ máy tính sẽ lưu lại vào chính tệp đó.
+* `Ứng dụng Tệp` - (iOS) `Lưu` hỏi nơi đặt dự án mới, ví dụ trong iCloud Drive hoặc OneDrive. Dự án được mở từ ứng dụng Tệp sẽ lưu lại vào chính tệp đó.
+
+Với 2 lựa chọn cuối, chạm vào ảnh thu nhỏ sẽ hiện `Tệp gần đây` của bạn thay cho trình duyệt dự án. Một nút trong danh sách chuyển giữa các tệp này và các dự án bên trong Nomad.
 
 ### ![](/icons/nomad.webp) Thiết lập sẵn {#preset}
 Truy cập một bộ sưu tập các bản demo và bộ phận nhân vật. Chọn một mục, rồi chọn lại lần nữa để `Mở` nó hoặc `Thêm vào cảnh`. Bạn cũng có thể tải các mô hình miễn phí từ Poly Haven ngay trong trình duyệt này.
@@ -46,7 +49,15 @@ Mở trình duyệt dự án; khi bạn chọn một dự án, nội dung của 
 Mở trình duyệt dự án; mọi dự án bạn chọn sẽ bị xóa khỏi hệ thống tệp.
 
 ### ![](/icons/new_file.webp) Mới {#new}
-Bắt đầu một dự án mới; nếu có thay đổi chưa lưu, bạn sẽ được yêu cầu xác nhận. Hộp xác nhận cho phép bạn `Giữ nguyên` hoặc `Đặt lại` các thiết lập `Nền`, `Môi trường`, `MatCap` và `X-quang`, đồng thời chọn xem dự án mới có dùng `Lưu lịch sử` hay không.
+Bắt đầu một dự án mới; nếu có thay đổi chưa lưu, bạn sẽ được yêu cầu xác nhận. Hộp xác nhận còn có:
+
+* `Mẫu` - Cảnh mới bắt đầu từ đâu. Chạm vào ảnh thu nhỏ để chọn `Nomad`, cảnh mặc định, hoặc một trong các mẫu của bạn. Chạm lần nữa vào một mẫu của bạn để đổi tên hoặc xóa nó.
+* `Lưu làm mẫu` - Biến cảnh hiện tại thành một mẫu. Các cảnh mới sẽ bắt đầu từ một bản sao của nó: đối tượng, đèn, máy ảnh, nền và hậu kỳ.
+* `Lưu lịch sử` - Dự án mới có giữ lại lịch sử hoàn tác khi bạn lưu hay không.
+
+::: tip
+Nếu bạn luôn bắt đầu bằng việc thêm cùng một lưới cơ sở, đèn hoặc nền, hãy dựng một cảnh một lần rồi lưu nó làm mẫu.
+:::
 
 ### ![](/icons/autosave.webp) Tự động lưu... {#auto-save}
 Menu điều khiển các tùy chọn tự động lưu. Bật `Tự động lưu` để lưu dự án của bạn vào một tệp riêng theo khoảng thời gian đều đặn. Huy hiệu trên nút cho biết tính năng này đang bật hay tắt.
@@ -69,7 +80,9 @@ Nếu một dự án có tệp tự động lưu, tệp đó sẽ tự động �
 Khi một dự án có cả bản tự động lưu và bản lưu thủ công, nút này sẽ mở bản cũ hơn trong hai bản (`Mở lưu tự động cũ không còn sử dụng` hoặc `Mở lưu thủ công cũ không còn sử dụng`), kèm theo ngày lưu. Rất tiện nếu bản lưu mới nhất không phải là bản bạn muốn.
 
 ### ![](/icons/storage.webp) Đã xóa gần đây... {#recently-deleted}
-Nomad giữ lại dữ liệu của những dự án đã rời khỏi thư mục dự án, cùng các tệp bị thay thế khi nhập, trong một số ngày trước khi xóa vĩnh viễn. Những tệp nhập thất bại sẽ được giữ cho đến khi bạn xóa chúng. Danh sách này hiển thị chúng kèm dung lượng và ngày, để bạn có thể xóa từng tệp một hoặc xóa hết bằng `Xóa tất cả`.
+Nomad giữ lại dữ liệu của những dự án đã rời khỏi thư mục dự án, cùng các tệp bị thay thế khi nhập, trong 30 ngày trước khi xóa vĩnh viễn. Những tệp nhập thất bại sẽ được giữ cho đến khi bạn xóa chúng. Danh sách này hiển thị chúng kèm dung lượng và ngày.
+
+Chạm vào một tệp để nhập lại nó, hoặc để tải bản xem trước nếu nó chưa có. `Tải tất cả bản xem trước` làm việc này cho cả danh sách. Trên máy tính, `Khám phá` hiện tệp trong trình quản lý tệp của bạn. Bạn có thể xóa từng tệp một hoặc xóa hết bằng `Xóa tất cả`.
 
 ## Nhập {#import}
 
@@ -88,10 +101,14 @@ Nomad có thể nhập các định dạng sau:
 - glTF (.glb, .gltf)
 - OBJ (.obj)
 - STL (.stl)
+- 3MF (.3mf)
 - PLY (.ply)
 - FBX (.fbx)
-- ZBrush (.ztl, .zpr)
+- ZBrush (.ztl, .zpr, .zbp)
 - USD (.usd, .usdz, .usda, .usdc), trên những nền tảng có hỗ trợ
+- SVG (.svg), dưới dạng [Hình](scene.md#shape)
+
+Vật liệu ZBrush (.zmt) được nhập dưới dạng `MatCap`, còn các alpha và VDM của cọ ZBrush (.zbp) có thể được đưa vào thư viện cọ của bạn. Nút trợ giúp bên cạnh tiêu đề `Nhập` liệt kê tất cả các định dạng.
 
 ### ![](/icons/cog.webp) Cài đặt {#advanced}
 Nút `Cài đặt...` bên cạnh ảnh thu nhỏ của dự án hiển thị các tùy chọn nhập chính. Các thiết lập này không được lưu lại, và cửa sổ nhập sẽ hiển thị những tùy chọn áp dụng cho các tệp bạn đang nhập.
@@ -142,6 +159,10 @@ Gộp các tọa độ kết cấu có cùng UV.
 #### ![](/icons/image.webp) Định dạng {#normal-format-fbx}
 Định dạng normal map của các kết cấu: `Tự động`, `OpenGL (+Y)` hoặc `DirectX (-Y)`.
 
+### ZBrush {#zbrush}
+#### Chia nhỏ động {#zbrush-dynamic-subdivision}
+Chuyển Dynamic Subdivision của ZBrush thành các cấp [đa phân giải](topology.md#multiresolution). Tắt nó để chỉ nhập các lưới ít đa giác và tiết kiệm bộ nhớ.
+
 ### USD {#usd}
 #### ![](/icons/paint.webp) Không gian màu {#color-space-usd}
 Đặt chế độ màu dùng để đọc tệp là `Tự động`, `Tuyến tính` hoặc `sRGB`.
@@ -178,7 +199,7 @@ Mỗi định dạng tệp hỗ trợ những tính năng khác nhau, nên các 
 Nhấn vào đây để xuất hình học với các thiết lập đã chọn. Nút này hiển thị định dạng đã chọn và dung lượng tệp ước tính. Trên Android, nút `Chia sẻ` bên cạnh sẽ gửi tệp thẳng sang một ứng dụng khác.
 
 ### Định dạng tệp {#file-format}
-Chọn định dạng để xuất: `NOMAD`, `glTF`, `OBJ`, `FBX`, `PLY`, `STL` hoặc `USD`. NOMAD là định dạng riêng của Nomad, nó không mở được trong phần mềm khác, nên chủ yếu dùng để nhập lại vào Nomad.
+Chọn định dạng để xuất: `NOMAD`, `glTF`, `OBJ`, `FBX`, `PLY`, `STL`, `3MF` hoặc `USD`. NOMAD là định dạng riêng của Nomad, nó không mở được trong phần mềm khác, nên chủ yếu dùng để nhập lại vào Nomad.
 
 ### Bao gồm {#allvisibleselected}
 Chọn những đối tượng sẽ được xuất: `Tất cả`, `Có thể nhìn thấy` hoặc `Đã chọn`. Con số bên cạnh mỗi tùy chọn cho biết có bao nhiêu đối tượng sẽ được xuất.
@@ -246,6 +267,20 @@ Chỉ dành cho FBX. `Nhị phân` nhỏ gọn hơn nhưng có thể không ho�
 ### Nén {#compressed}
 Chỉ dành cho FBX. Giảm dung lượng tệp, đổi lại việc xuất và nhập sẽ chậm hơn.
 
+### 3MF {#3mf}
+3MF là định dạng nên chọn để in 3d. Khác với STL, phần mềm cắt lớp (slicer) đọc được kích thước thật và màu sắc của mô hình. Các lớp sẽ bị mất.
+
+* `Đơn vị` - Kích thước thật của một đơn vị Nomad: milimét, xentimét, mét hoặc inch. Slicer dùng nó để đặt tỷ lệ cho mô hình.
+* `Màu sắc` - Cách xử lý màu đỉnh:
+    * `Không có` - Không có màu.
+    * `Đỉnh` - Giữ nguyên phần sơn. Bambu Studio đọc nó và tự chọn sợi nhựa.
+    * `Sợi nhựa` - Giảm phần sơn xuống còn vài màu phẳng, dành cho OrcaSlicer, PrusaSlicer và Bambu Studio. `Số lượng` đặt số màu tối đa được giữ lại, và màu được dùng nhiều nhất sẽ thành sợi nhựa 1.
+* `Gộp tất cả` - Mọi thứ trở thành một đối tượng duy nhất. Khi đó slicer giữ các bộ phận đúng vị trí, thay vì thả từng cái xuống bàn in.
+
+::: tip
+Với `Sợi nhựa`, hãy vẽ bằng màu phẳng và viền sắc: viền mềm và dải chuyển giữa 2 màu sẽ không có màu riêng.
+:::
+
 ### Thiết lập sẵn {#usd-preset}
 Chỉ dành cho USD. Chọn ứng dụng mà bạn xuất tệp để dùng: `OpenUSD`, `Apple`, `Procreate` hoặc `Zbrush`. Một số tùy chọn chỉ có sẵn với một số thiết lập sẵn.
 
@@ -290,7 +325,7 @@ Nút `Xem trước` bên cạnh tiêu đề menu làm giao diện trở nên tro
 Căn khung cảnh hoặc vùng chọn sao cho vừa với kích thước kết xuất. Chạm lần nữa để chuyển đổi giữa hai chế độ.
 
 ### ![](/icons/map.webp) Bản đồ chiều cao {#heightmap}
-Kết xuất cảnh thành một bản đồ chiều cao thang xám nhìn từ camera, phần càng gần thì càng sáng. Bật tùy chọn này sẽ chuyển sang kích thước `Hình vuông` và căn khung vùng chọn. Một thanh nhỏ trong khung nhìn cho phép bạn chỉnh `Lấy nét` của dải chuyển màu.
+Kết xuất cảnh thành một bản đồ chiều cao thang xám nhìn từ camera, phần càng gần thì càng sáng. Bật tùy chọn này sẽ chuyển sang tỷ lệ vuông `1∶1` và căn khung vùng chọn. Một thanh nhỏ trong khung nhìn cho phép bạn chỉnh `Lấy nét` của dải chuyển màu.
 
 Khi bật `Bản đồ chiều cao`, nút `Lưu dưới dạng alpha` sẽ xuất hiện bên cạnh nút xuất, để lưu ảnh kết xuất thành một alpha cọ mới thay vì xuất ra tệp.
 
@@ -300,16 +335,31 @@ Bật kênh alpha cho ảnh kết xuất, hữu ích khi muốn kết hợp ản
 ### ![](/icons/sliders.webp) Hiển thị giao diện {#show-interface}
 Đưa giao diện của Nomad vào ảnh kết xuất.
 
-### Kích thước cuối cùng {#final-size}
-Độ phân giải dùng cho ảnh kết xuất: `Màn hình`, `720`, `1080`, `4096`, `Hình vuông` hoặc `Tùy chỉnh`.
+### Tỷ lệ khung hình {#final-size}
+Hình dạng của ảnh: tỷ lệ màn hình của bạn, `1∶1`, `4∶3`, `3∶2`, `16∶9` hoặc tùy chỉnh (`x∶x`). Nút bên cạnh hoán đổi chiều rộng và chiều cao, để chuyển từ khổ ngang sang khổ dọc.
 
-Khi menu Tệp tin đang mở, một khung viền nét đứt sẽ được vẽ trong khung nhìn để cho biết vùng kết xuất, nếu nó không khớp với độ phân giải màn hình.
+Khi menu đang mở, một khung được vẽ trong khung nhìn để cho biết phần sẽ được kết xuất, nếu nó không khớp với màn hình.
+
+### Độ phân giải {#render-resolution}
+Kích thước cạnh dài của ảnh, tính bằng điểm ảnh, tối đa 8192. Nút bên cạnh thanh trượt liệt kê các kích thước thông dụng cho tỷ lệ bạn đã chọn.
 
 ### Chiều rộng / Chiều cao {#render-ratio}
-Với `Tùy chỉnh`, đặt chiều rộng và chiều cao của ảnh. Nút liên kết giữa hai thanh trượt giữ nguyên tỷ lệ khi bạn thay đổi một trong hai. Với `Hình vuông`, chỉ có thể đặt chiều rộng.
+Với tỷ lệ tùy chỉnh, đặt chiều rộng và chiều cao của ảnh. Bạn cũng có thể cắt khung trực tiếp trong khung nhìn: kéo các góc và cạnh của khung để đổi kích thước, và kéo núm ở giữa để di chuyển nó.
 
 ### ![](/icons/export.webp) Xuất → PNG {#export-png}
-Nhấn nút này để bắt đầu quá trình kết xuất. Khi hoàn tất, bạn có thể chọn cách lưu hoặc chia sẻ ảnh. Với kích thước rất lớn, Nomad sẽ yêu cầu xác nhận trước: hãy lưu dự án của bạn trước đó, phòng khi thiết bị hết bộ nhớ.
+Nhấn nút này để bắt đầu quá trình kết xuất, nút hiển thị kích thước của ảnh. Khi hoàn tất, bạn có thể chọn cách lưu hoặc chia sẻ ảnh. Với kích thước rất lớn, Nomad sẽ yêu cầu xác nhận trước, và cảnh báo bạn khi kích thước có thể không vừa với bộ nhớ còn lại của thiết bị: hãy lưu dự án của bạn trước đó, phòng khi thiết bị hết bộ nhớ.
+
+## ![](/icons/turntable.webp) Đĩa xoay {#turntable}
+
+Xuất ảnh động của máy ảnh xoay quanh cảnh, sẵn sàng để chia sẻ.
+
+* `Xuất` - Bắt đầu xuất. Nút hiển thị định dạng và kích thước.
+* `Định dạng` - `MP4` cho video, hoặc `GIF` cho ảnh động. MP4 đẹp hơn nhiều, còn GIF chỉ có một số ít màu.
+* `Độ phân giải` - Kích thước cạnh dài, tính bằng điểm ảnh. Nút bên cạnh thanh trượt liệt kê các kích thước thông dụng.
+* `Nền trong suốt` - Chỉ dành cho GIF. Mỗi điểm ảnh hoặc trong suốt hoặc đục, nên viền có thể bị răng cưa.
+* `Thời lượng` - Thời gian của một vòng xoay đầy đủ, từ 1 đến 4 giây.
+* `Lấy mẫu khung tối đa` - Nhiều hiệu ứng kết xuất chất lượng cao của Nomad đến từ việc kết hợp nhiều khung hình với nhau. Thanh trượt này đặt số khung hình được kết hợp, và ô chọn của nó dùng để bật hoặc tắt. Giá trị càng cao thì càng đẹp nhưng xuất càng lâu.
+* `Trung tâm xoay` - Điểm mà máy ảnh xoay quanh: `Giữ nguyên hiện tại` giữ trục xoay hiện tại, `(0, 0, 0)` dùng tâm thế giới, `Cảnh` dùng tâm của cảnh.
 
 ## ![](/icons/network.webp) Liên kết {#link}
 
@@ -324,6 +374,15 @@ Chỉ trên máy tính. Trao đổi lưới với ZBrush trên cùng máy tính 
 * `Tham gia` - Tìm các thiết bị ở gần, rồi chạm vào tên của máy chủ để tham gia.
 
 Để liên kết hai Nomad, chọn `Máy chủ` trên một thiết bị và `Tham gia` trên các thiết bị còn lại. Để liên kết với Blender, Nomad nên là máy chủ: nút trợ giúp bên cạnh tiêu đề `Liên kết` sẽ hướng dẫn cách cài tiện ích Nomad Blender Link.
+
+### Thiết bị đã ghép {#paired-devices}
+Nút chìa khóa liệt kê các thiết bị và ứng dụng mà bạn đã chấp nhận. Xóa một mục khỏi danh sách, và Nomad sẽ hỏi lại vào lần kết nối tiếp theo của nó.
+
+### Cho phép ứng dụng AI {#allow-ai-apps}
+Chỉ trên máy tính. Cho phép các ứng dụng AI trên máy tính này điều khiển Nomad qua MCP, một giao thức được nhiều trợ lý AI hỗ trợ. Không cần đăng nhập hay khóa, nhưng Nomad sẽ hỏi bạn một lần trước khi một ứng dụng giành quyền điều khiển.
+
+* `MCP` - Sao chép địa chỉ, rồi thêm nó vào ứng dụng AI của bạn dưới dạng máy chủ MCP HTTP.
+* `Sao chép lời nhắc thiết lập` - Sao chép một tin nhắn để bạn gửi cho ứng dụng AI, để nó tự thiết lập kết nối.
 
 ### ![](/icons/network.webp) Cổng mạng {#network-port}
 Cổng mạng mà liên kết sử dụng. Chỉ thay đổi nó nếu một ứng dụng khác đã dùng cổng này.

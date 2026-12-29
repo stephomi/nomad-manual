@@ -148,9 +148,9 @@ Crea niveles de multiresolución inferiores para el remallado por vóxeles. Si u
 
 Además, es más rápido y usa menos memoria a resoluciones altas. Pero con una resolución baja y muchos niveles, perderás detalles.
 
-::: tip Consejo: Construir multiresolución y suavizado estable
+::: tip Consejo: Construir multiresolución y suavizado uniforme
 
-A veces esta opción crea "bucles" en la geometría difíciles de suavizar, que dejan pequeños granitos. Si te ocurre, activa "Suavizado estable" en las opciones de la herramienta Suavizar.
+A veces esta opción crea "bucles" en la geometría difíciles de suavizar, que dejan pequeños granitos. Si te ocurre, activa `Suavizado uniforme` en las opciones de la herramienta [Suavizar](tools.md#smooth).
 
 :::
 
@@ -663,6 +663,6 @@ Evita usar DynTopo sobre el plano: degrada sus UVs y el sello sale deformado. Es
 :::
 
 ## ![](/icons/dot.webp) Primitivo {#primitive}
-Parámetros de la primitiva seleccionada. La mayoría también están disponibles en el botón `…` de la barra de herramientas de la primitiva en la vista.
+Parámetros de la primitiva seleccionada. El botón `…` de la barra de herramientas de la primitiva en la vista abre una versión más corta, con las opciones que no tienen la barra ni los manipuladores.
 
 ![](/images/topology_primitive_screenshot.webp)

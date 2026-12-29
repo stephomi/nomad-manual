@@ -213,13 +213,14 @@ The `UVs` toggle next to the Primitive title enables UV's on primitives. UV's (o
 | Icosahedron    | ![](/icons/icosahedron.webp)             | -                                                                                                               |
 | UV Sphere      | ![](/icons/circle.webp)                  | A sphere with uneven poly layout, see [Warning below](#uv-sphere)                                               |
 | Plane          | ![](/icons/rectangle.webp)               | It's a simple plane, note that this is the only primitive that is not closed                                    |
-| Text           | ![](/icons/text.webp)                    | 3d text, with a font, a style, an alignment, a depth and a bend. `Merge letters` fuses letters that touch       |
+| Text           | ![](/icons/text.webp)                    | 3d text, see [Text](#text)                                                                                      |
+| Shape          | ![](/icons/star.webp)                    | A 2d shape or an SVG file turned into a 3d object, see [Shape](#shape)                                          |
 | Tube           | ![](/icons/tube.webp)                    | see [Tube](tools#tube)                                                                                          |
 | Lathe          | ![](/icons/lathe.webp)                   | see [Lathe](tools#lathe)                                                                                        |
 | Triplanar      | ![](/icons/triplanar.webp)               | see [Triplanar](#triplanar)                                                                                     |
 | VDM            | ![](/icons/vdm.webp)                     | A plane set up to sculpt a vector displacement stamp: it includes UVs and faces the camera                      |
 | Shadow Catcher | ![](/icons/material_shadow_catcher.webp) | see [Shadow Catcher](#shadow-catcher)                                                                           |
-| Head           | ![](/icons/face.webp)                    | A simple head with a layer to blend between male/female                                                         |
+| Head           | ![](/icons/head.webp)                    | A head that you can shape and pose, see [Head](#head)                                                           |
 
 ::: tip
 If you wonder what is the base mesh when you launch Nomad: this is a subdivided box as well.
@@ -242,7 +243,8 @@ Once a primitive is created, a toolbar will appear to control it's parameters.
 Different primitives will have extra options on the toolbar:
 
 * `Sphere` The sphere is constructed as a subdivided cube, as this is better for sculpting, but this means it is not perfectly round. This option will force the shape closer to a perfect sphere. The icosahedron shares this option.
-* `Cap` Toggle end caps on a shape, eg a cylinder can have caps on top, or bottom, or both, or none.
+* `Cap` Toggle end caps on a shape, eg a cylinder can have caps on top, or bottom, or both, or none. See [Cap and side](#cap-and-side).
+* `Side` On a cylinder, a text or a shape, give the walls a custom profile. See [Cap and side](#cap-and-side).
 * `Hole` Toggle a hole to be created through the center of a shape. This will cycle through no holes, hole with a single radius, or hole with different radius at top and bottom.
 * `Radius` Toggle if a cylinder should have a single radius, or a different radius at its top and bottom.
 * `Disk` Toggle if a plane should be a 4 sided shape, or a circle shape.
@@ -267,8 +269,31 @@ Most primitive parameters should be self-explanatory, and there are some common 
 * `UVs` The small UVs button at the top of the menu will toggle the creation of UV coordinates
 * `Validate` The small validate button will bake the primitive into a standard object so it can be sculpted and painted.
 * `Max faces` Set an upper limit on the amount of polygons in the object to avoid crashing your device.
-* `Post subdivision` Enable the chosen number of subdivisions from the multiresolution section of the topology menu. This can be used to make smoothed, soft cornered primitives in combination with low topology divisions. For example, setting a box topology divisions to 2, and post subdivisions to 4, will make a box with smooth corners.
-* `Linear subdivision` Set how many levels of linear subdivision to use before using regular smooth subdivision. This can be used to control how sharp or soft the corners are on the subdivided surfaces. Eg, set a box topology divisions to 2, post subdivisions to 4, then try changing the linear subdivisions between 0 and 4. The corners of the box will go from soft to sharp.
+* `Post subdivision` Subdivide the primitive, see [below](#post-subdivision).
+
+### Post subdivision {#post-subdivision}
+
+Add the chosen number of subdivisions from the multiresolution section of the topology menu. This can be used to make smoothed, soft cornered primitives in combination with low topology divisions. For example, setting a box topology divisions to 2, and post subdivisions to 4, will make a box with smooth corners.
+
+Below the slider, each level has its own small button. Tap it to switch that level between smooth, `Linear` and `Sharp border`, or drag across the buttons to set several levels at once. The buttons underneath act on all the levels:
+
+* `Linear` - Subdivide without smoothing, so the shape stays the same. Use it on the first levels to keep the corners sharper: on the box above, every level you switch to `Linear` makes the corners less round.
+* `Sharp border` - Keep the borders between [face groups](tools.md#facegroup) sharp, and smooth the rest.
+* `Keep triangles` - Split triangles into triangles, instead of quads. Available when the primitive has triangles.
+
+### Cap and side {#cap-and-side}
+
+The `Cap` popup closes the ends of a cylinder, a tube, a lathe, a text or a shape:
+
+* `Roundness` - Round the edge of the cap. Turn on the bevel button to get a straight or custom bevel instead, and use the curve to shape it.
+* `Clamp overlap` - The small button next to the bevel size stops the bevel before its edges collide. Turn it off to push the full bevel past narrow features.
+
+The `Side` popup shapes the walls between the 2 caps, on a cylinder, a text or a shape:
+
+* `Straight` - Plain walls.
+* `Profile` - The walls follow a profile curve. `Width` sets how far they go, a negative value goes the other way. The roundness of the caps needs a straight side, so it's turned off.
+
+You can save a profile and use it on other objects. Turn on `Sync` for a profile, and edits to it also update the other objects that use it with `Sync` on.
 
 ### Topology {#topology}
 
@@ -291,6 +316,89 @@ You can then use the `Overall Subdivision` slider to raise the number of polygon
 While not suitable for general sculpting, it is useful for eyes; if you rotate the sphere so that the poles sit at the pupil, the polygon layout will naturally fit to paint and sculpt the iris and pupil.
 :::
 
+
+### ![](/icons/text.webp) Text {#text}
+Write 3d text, lay it flat on a dot, or make it follow a curve. The toolbar has:
+
+* `Snap` - Snap the text onto other objects. `Conform` sets how closely it follows their surface, lower values ignore small bumps and flatten toward rigid.
+* `Dot` / `Curve` - Place the text with a single point, or along a curve that you can edit.
+* `Closed` and `Curve type` - (`Curve` only) The same options as the [Tube](tools.md#tube-top-toolbar).
+* `Cap` and `Side` - See [Cap and side](#cap-and-side).
+* `Radius`, `Depth`, `Rotate` - The size, the thickness and the twist of the text. On a curve, `Radius` and `Rotate` can change along the way.
+* `Edit text` - Change the text.
+* `Font` - Pick a font.
+* `Style` - `Regular`, `Bold`, `Italic` or `Bold Italic`.
+* `Slant` - Lean the letters, like an italic. It works with any font.
+* `Bend` / `Rigid` - Bend the letters along the curve, or keep each letter straight. With `Bend`, raise `Fan` to spread the letters like a fan where a tight curve would squeeze them together.
+* `Alignment` - Align the text to the left, center or right.
+* `Offset` and `Baseline` - Slide the text along the curve, or away from it.
+* `Spacing` - The space between the letters.
+* `Wrap` - Wrap the words at a `Width`, wider words stay whole. A second `Spacing` slider sets the distance between the lines.
+
+In the [primitive menu](#primitive-menu), `Merge letters` fuses letters that touch into one seamless piece.
+
+### ![](/icons/star.webp) Shape {#shape}
+Turn a 2d shape into a 3d object: a star, a logo, an ornament, or anything you draw or import as an SVG file. It has the same placement, cap, side and bend options as [Text](#text), plus:
+
+* Shape library - Pick another shape. The plus button imports your own SVG files, and `New` saves the current shape to the library. Long press on a shape to add it to the current one, instead of replacing it.
+* `Edit...` - Open the [shape editor](#shape-editor).
+
+::: tip
+Draw your logo or pattern in any 2d vector app, export it as SVG and import it in Nomad. You can also use your shapes with tools like [Trim](tools.md#trim) and [Mask](tools.md#mask), see [Selection controls](tools.md#selection-controls).
+:::
+
+#### Shape editor {#shape-editor}
+Edit the curves of the shape on a 2d canvas, the 3d object updates as you go. Tap a curve to select it, then drag its points. The buttons around the canvas have:
+
+* `Circle` / `Square` / library - Add a curve to the shape.
+* `Clone` / `Delete` - Duplicate or delete the selected curve.
+* `Hole` - The curve cuts every shape below it, instead of being filled.
+* `Overlaps` - How the curves of a shape fill where they overlap. With `Cut`, the overlap is empty, so a curve inside another makes a hole. With `Fill`, the curves add up.
+* `Order` - The list of shapes, from front to back.
+    * Hold a row, then drag it to reorder.
+    * Drop a curve on the upper half of a row to group it with that row.
+    * Tap a group to move, rotate or scale it as a whole.
+* `X` / `Y` - Edit with a live mirror.
+* `Center` - Center the whole shape.
+* `Gizmo` - Show a frame around the selected curve to move, rotate and scale it.
+* `Hold` - When on, long press a point, then drag to change its sharpness. On a Bézier handle, it moves the handle without the opposite one.
+* `Merge` - When on, a point you drag onto its neighbor merges with it.
+* `Simplify` - Remove the points that aren't needed. Raise the `Tolerance` to remove more, useful for SVG files with too many points.
+* `Vertex` / `Grid` - Snap to the other points, or to the grid.
+* `Merge shapes` - Fuse overlapping shapes into one outline. When off, each shape stays a separate piece, while holes still cut every shape below them.
+* `Show in viewport` - Edit the curves directly on the 3d object too.
+
+Each curve has its own type. `Bézier` curves have handles, see [Bézier](stroke.md#bezier).
+
+### ![](/icons/head.webp) Head {#head}
+A human head that you can shape and pose before you sculpt on it. It's a quick way to start a character, or to study proportions and expressions.
+
+You can drag the head directly in the viewport. The toolbar picks what the drag does:
+
+* `Shape` - Drag the ears, nose, jaw, chin, cheeks, brow, eyes, lips, cranium or neck to change the proportions.
+* `Pose` - Drag the face to pose expressions, and drag the head or neck to turn, nod or tilt.
+
+The other controls are:
+
+* `Female` / `Male` - Slide left for a female head, right for a male head.
+* `Random` (`Shape`) - Pick another head at random, matching the current `Female` / `Male` setting. The pose stays.
+* `Reset` (`Shape`) - Go back to the average head.
+* `Poses` - Your expressions and head poses, see [below](#head-poses).
+* `Random` (`Pose`) - Pick another expression at random. With `Turn head`, it also turns, nods and tilts the head.
+* `Reset` (`Pose`) - Remove the expression and the head rotation. The head keeps its features.
+* `Sliders` - Set the head with sliders, in 3 tabs: `Shape`, `Expression` and `Head & eyes`.
+* `Symmetry` - Edit both sides at once. Turn it off for uneven faces: the left and right sides then have their own sliders.
+* `Zones` - Color the parts of the head you can drag. Hold the button to change the `Zone opacity`, and the `Hint opacity` of the shape that shows where you can drag.
+
+#### Poses {#head-poses}
+Save expressions and head poses, and return to them with a tap. The popup starts with a few common expressions, like `Happy`, `Sad`, `Angry`, `Surprised`, `Scared` and `Disgusted`.
+
+* ![](/icons/plus.webp) - Save the current pose. You can then update, rename, delete or reorder your poses in the list.
+* `Strength` - Scale the current expression, up to 150% to exaggerate it.
+
+::: tip
+When you validate the head, each saved pose becomes a [layer](layers.md#layers). Sculpt your character on the neutral head, then blend the expressions with the layer sliders.
+:::
 
 ### ![](/icons/triplanar.webp) Triplanar {#triplanar}
 This primitive is special in that you should use the [Masking tool](tools.md#mask) on it to shape the geometry.
@@ -344,10 +452,10 @@ When objects are made children of this node, they can be instanced into a grid l
 This will create a curve, children of this node will be repeated along the curve. When selected, it has controls for:
 * `Curve` - edit the curve: add points to the curve, and move points on the curve.
 * `Show` - show or hide the curve and its points.
-* `Snap` - snap curve points to other geometry.
+* `Snap` - snap the curve to other geometry, with the same options as the [Tube](tools.md#tube-top-toolbar).
 * `Sym` - edit the curve symmetrically.
 * `Closed` - toggle the curve to join the start and end, or to be an open curve.
-* `B-spline` - toggle the instances to follow the curve exactly, or use b-spline interpolation which has smoother results.
+* `Curve type` - how the curve goes through its points, see [curve types](stroke.md#bezier).
 * `Warp` - bend each copy along the curve, so the copies meet their neighbors (`Smooth` bends their sides so they meet without an angle).
 * `Align` - rotate the copies to follow the direction of the curve.
 * `Pivot` - the pivot of the copies: the curve itself (`Self`) or its children.
@@ -382,7 +490,7 @@ Children of this node are copied onto the surface of an object: one copy per fac
 * Every - one copy every N faces, edges or vertices. `Random` picks them at random instead, and `Shuffle` draws another random set.
 * Spacing - when scattering, the minimum distance between two copies.
 * Align - the copies stand on the surface, following its normal, instead of keeping the orientation of the original.
-* Snap - project the original onto the nearest surface point, the copies follow.
+* Reset child - put the first child back on the surface, standing along the normal. Its size is kept, and the other children follow.
 * Fit size, Skew - scale and stretch the copies to the shape of each face.
 * Warp - bend each copy onto its face, or along its edge, so neighboring copies meet without gaps.
 

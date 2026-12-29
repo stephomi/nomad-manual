@@ -56,28 +56,28 @@ Ziehen Sie wie bei einem normalen Malstrich.
 ![](/videos/stroke_dot.mp4) 
 
 ### ![](/icons/stroke_roll.webp) Rollen {#roll}
-Das Pinselalpha dreht sich mit der Richtung des Strichs mit, praktisch für Nähte auf Stoff. 
+Das Pinselalpha wird entlang des Strichs abgerollt, wie eine Musterwalze: Es wiederholt sich lückenlos und folgt der Richtung des Strichs. Praktisch für Nähte auf Stoff. 
 ![](/videos/stroke_roll.mp4) 
 
-### ![](/icons/radius.webp) Grab • Dynamischer Radius {#lock-radius}
+### ![](/icons/radius.webp) Verankerter Radius {#lock-radius}
 Setzt einen Pinselabdruck mit fester **_Höhe_**. Durch Ziehen legen Sie Größe und Drehung fest.
 ![](/videos/stroke_lock_radius.mp4) 
 
-### ![](/icons/normal.webp) Grab • Dynamische Intensität {#lock-intensity}
+### ![](/icons/normal.webp) Verankerte Intensität {#lock-intensity}
 Setzt einen Pinselabdruck mit festem **_Radius_**. Durch Ziehen legen Sie Höhe und Drehung fest.
 ![](/videos/stroke_lock_intensity.mp4) 
 
 ::: tip
-Die Modi `Grab • Dynamischer Radius` und `Grab • Dynamische Intensität` ignorieren die [Druck](#pressure)-Einstellungen, da das Ziehen bereits Größe und Stärke bestimmt.
+Die Modi `Verankerter Radius` und `Verankerte Intensität` ignorieren die [Druck](#pressure)-Einstellungen, da das Ziehen bereits Größe und Stärke bestimmt.
 :::
 
 ![](/images/stroke_strokemodemove.webp)
 
-Die Werkzeuge `Bewegen` und `Ziehen` haben ihre eigenen 3 Optionen:
+Die Werkzeuge `Bewegen` und `Ziehen` haben ihre eigenen 3 Optionen. Bei allen legt die Intensität fest, wie weit die Oberfläche Ihrem Zeiger folgt: Bei 100 % bleibt sie darunter, bei 50 % (dem Standard für `Bewegen`) legt sie nur den halben Weg zurück.
 
 ### ![](/icons/snake.webp) Ziehen {#drag}
 
-Aktualisiert während des Strichs ständig, was sich im Pinselradius befindet. Ein schneller Strich lässt die Oberfläche hinter sich, ein langsamer hält das Material fest und zieht so längere Formen heraus. Das ist der Standardmodus des Werkzeugs `Ziehen`. Zusammen mit `Dynamische Topologie` lassen sich damit schlangenartige Extrusionen formen. 
+Aktualisiert während des Strichs ständig, was sich im Pinselradius befindet. Ein schneller Strich lässt die Oberfläche hinter sich, ein langsamer hält das Material fest und zieht so längere Formen heraus. Das ist der Standardmodus des Werkzeugs `Ziehen`. Zusammen mit `Dynamische Topologie` lassen sich damit schlangenartige Extrusionen formen (beim Werkzeug `Bewegen` erhöhen Sie dafür die Intensität auf 100 %). 
 ![](/videos/stroke_drag.mp4) 
 
 
@@ -86,11 +86,21 @@ Wählt zu Beginn des Strichs aus, was sich im Pinselradius befindet, und behält
 ![](/videos/stroke_grab.mp4) 
 
 
-### ![](/icons/radius.webp) Grab • Dynamischer Radius (Ziehen) {#lock-radius-drag}
-Der eingestellte Radius wird ignoriert und stattdessen dynamisch danach bestimmt, wie weit Sie den Strich vom Startpunkt wegziehen. Kurze Strecke = kleiner Radius, längere Strecke = größerer Radius. Mit dem Stärke-Regler steuern Sie die Form des Falloffs. Praktisch, um organische, gummiartige Formen grob anzulegen.
+### ![](/icons/radius.webp) Verankerter Radius (Ziehen) {#lock-radius-drag}
+Der eingestellte Radius wird ignoriert und stattdessen dynamisch danach bestimmt, wie weit Sie den Strich vom Startpunkt wegziehen. Kurze Strecke = kleiner Radius, längere Strecke = größerer Radius. Praktisch, um organische, gummiartige Formen grob anzulegen.
 ![](/videos/stroke_lockradius_drag.mp4) 
 
 Einige andere Werkzeuge zeigen hier ihre eigenen Strichtypen, zum Beispiel `Entspannen`, `Glätten` und `Wischfinger` bei den Glättungswerkzeugen oder Formen wie `Lasso` und `Kurve` bei den auswahlbasierten Werkzeugen. Sie werden beim jeweiligen [Werkzeug](tools.md) beschrieben.
+
+### ![](/icons/cog.webp) Seitenleiste {#side-bar}
+
+Der Zahnrad-Button des Titels `Strich` legt fest, wie die linke Seitenleiste die Striche des aktuellen Werkzeugs anzeigt, bei Werkzeugen, die mehrere haben:
+
+* `Ausgeblendet` - Kein Strich-Button. Wählen Sie den Strich in diesem Menü.
+* `Eine Schaltfläche` - Ein einziger Button öffnet die Liste der Striche.
+* `Alle Striche` - Ein Button pro Strich. Radius und Intensität wandern in das Popup des jeweiligen Strichs.
+
+Jedes Werkzeug behält seine eigene Wahl. `Auf alle Werkzeuge anwenden` übernimmt die Anordnung des aktuellen Werkzeugs überall, und das Popup listet auch die anderen Werkzeuge auf, sodass Sie sie einstellen können, ohne das Werkzeug zu wechseln.
 
 
 ### Intensität der Abstände anpassen {#adjust-spacing-intensity}
@@ -198,7 +208,7 @@ Mit `Skalierung Y` können Sie das Alpha vertikal strecken. Der erste Regler wir
 
 Die Alphatextur dreht sich mit der Richtung des Strichs mit. Sie können einen Drehversatz hinzufügen. Ist das Schloss-Symbol aktiv, bleibt die Textur in dieser Drehung relativ zum Bildschirm fixiert.
 
-Der Stift-Button daneben dreht das Alpha, wenn Sie Ihren Stift um die eigene Achse rollen (Barrel Roll), bei den Strichen `Grab • Dynamischer Radius` und `Grab • Dynamische Intensität`, solange die Drehung nicht gesperrt ist. Das funktioniert nur mit Stiften, die das unterstützen.
+Der Stift-Button daneben dreht das Alpha, wenn Sie Ihren Stift um die eigene Achse rollen (Barrel Roll), bei den Strichen `Verankerter Radius` und `Verankerte Intensität`, solange die Drehung nicht gesperrt ist. Das funktioniert nur mit Stiften, die das unterstützen.
 
 ### Kacheln {#tiling}
 ![](/images/stroke_tiling.webp) 
@@ -249,14 +259,22 @@ In diesem Modus zeichnen Sie Ihre eigenen Falloff-Kurven. Der Editor funktionier
 ### ![](/icons/curve_bevel.webp) Fase {#bevel}
 Die Punkte werden durch gerade Linien verbunden, mit abgerundeten Ecken, deren Größe von der Schärfe des jeweiligen Punkts abhängt. Praktisch für Pinsel mit flacher Spitze und einer sauberen Fase am Rand.
 
+### ![](/icons/curve_bezier.webp) Bézier {#bezier}
+Jeder Punkt hat Griffe, mit denen Sie die Kurve auf beiden Seiten des Punkts formen, wie das Zeichenstift-Werkzeug einer Vektorgrafik-App. Das ist etwas aufwendiger als die anderen Typen, gibt Ihnen aber volle Kontrolle.
+
 Der Kurveneditor hat 3 Buttons:
 
 | Element      | Symbol                      | Beschreibung                                         |
 | :----------: | :-------------------------: | :--------------------------------------------------: |
-| Maximieren   | ![](/icons/maximize.webp)  | Vergrößert den Kurveneditor                          |
+| Vergrößern   | ![](/icons/maximize.webp)  | Vergrößert den Kurveneditor                          |
 | Zurücksetzen | ![](/icons/reset.webp)     | Setzt die Kurve auf den Standard zurück              |
 | Symmetrie    | ![](/icons/symmetric.webp) | Zeigt die Kurve als symmetrische „Pinselspitze“ an   |
 
+### Verschiebung {#shift}
+Schiebt den Falloff zur Mitte oder zum Rand des Pinsels hin, ohne die Punkte der Kurve zu verändern. So machen Sie eine Pinselspitze schnell schmaler oder breiter.
+
+### ![](/icons/falloff_dome.webp) Kuppel {#dome}
+Der Button neben dem Regler `Verschiebung` rundet die Spitze des Falloffs zu einer Kuppel ab, statt sie spitz zulaufen zu lassen.
 
 ### Einfluss {#influence}
 
@@ -316,17 +334,17 @@ Bei 0 % wird nur der nächstgelegene Vertex bzw. das nächstgelegene Dreieck ber
 ### Normalenfilter (Bereich) {#keep-sharp-edges}
 Schließt Punkte aus, deren Normalen zu stark von der Oberflächennormale abweichen.
 
-Das verändert, wie die Ebene berechnet wird (Bereichssampling). Es ist daher vor allem für Ton- oder Abflachen-Werkzeuge nützlich, oder wenn Sie eine weitgehend flache Fläche einfärben möchten, ohne darüber hinauszumalen.
+Das verändert, wie die Ebene berechnet wird (Bereichssampling). Es ist daher vor allem für Ton- oder Abflachen-Werkzeuge nützlich.
 
 Die Winkel `Min.` und `Max.` steuern den Übergang zwischen ausgeschlossenen und voll betroffenen Punkten, wie die kleine farbige Scheibe daneben zeigt.
 
+### Normalenfilter (Verlauf) {#falloff-normal-filter}
+Wie der [Normalenfilter (Bereich)](#keep-sharp-edges) schließt er Punkte aus, deren Normalen zu stark von der Oberflächennormale abweichen, wirkt aber auf den Pinsel-Falloff statt auf die Ebenenberechnung. Diesen Filter sollten Sie beim Malen verwenden: Die Farbe bleibt auf einer Seite einer scharfen Kante, statt darüber hinauszulaufen, und er hilft beim Bemalen von Falten oder Erhebungen. `Min.` und `Max.` funktionieren genauso.
+
 ![](/videos/filter_keep_sharp_edges.mp4)
 
-### Normalenfilter (Verlauf) {#falloff-normal-filter}
-Wie der [Normalenfilter (Bereich)](#keep-sharp-edges) schließt er Punkte aus, deren Normalen zu stark von der Oberflächennormale abweichen, wirkt aber auf den Pinsel-Falloff statt auf die Ebenenberechnung. Nützlich, um Falten oder Erhebungen zu bemalen.
 
-
-### Tiefenmaskierung {#depth-masking}
+### Tiefenfilter {#depth-masking}
 ![](/images/stroke_depthmask.webp)
 
 Schließt Punkte aus, die mehr als einen bestimmten Abstand über oder unter der berechneten Ebene (Bereichssampling) liegen.
@@ -336,12 +354,12 @@ So können Sie nur erhabene Bereiche oder nur Vertiefungen bemalen.
 Das Diagramm zeigt einen Querschnitt der Oberfläche: Die waagerechte Linie ist die Oberfläche, der Kreis stellt den Falloff-Radius der Farbe über und unter der Oberfläche dar. `Höhenversatz` ist ein Prozentwert über oder unter der Oberfläche, ab dem die Maskierung berechnet wird. Mit aktiviertem `Tiefenabfall` skalieren Sie mit `Oberer Bereich` und `Unterer Bereich` den Falloff über und unter dem Versatzpunkt.
 
 #### Beispiel: In Vertiefungen malen {#example-paint-in-cavities}
-Um nur in Vertiefungen zu malen, stellen Sie den Höhenversatz auf -100 % und den Regler für den oberen Bereich so ein, dass er von der waagerechten Linie entfernt ist. Der erste Tipper legt dann die „Null“-Tiefe fest, und nur Bereiche unterhalb dieser Tiefe werden bemalt.
+Um nur in Vertiefungen zu malen, lassen Sie den Höhenversatz auf 0 %, aktivieren `Tiefenabfall` und verringern `Oberer Bereich` auf etwa 10 %, sodass nur bemalt wird, was unter der Oberfläche liegt. Stellen Sie das [Bereichssampling](#area-sampling) auf 100 %: Die Ebene liegt dann oben auf der Oberfläche auf, statt in jede Rille abzusinken.
 
 ![](/videos/stroke_depth_cavity.mp4)
 
 #### Beispiel: Auf Erhebungen malen {#example-paint-on-bumps}
-Um nur auf hohen Bereichen zu malen, stellen Sie den Höhenversatz auf +90 %, sodass die Unterseite des Kreises die waagerechte Linie ein kleines Stück schneidet. Tippen Sie oben auf einen „hohen“ Bereich, legt das die Tiefe fest: Alles auf dieser Tiefe, etwas darunter und alles darüber wird bemalt. Tiefe Vertiefungen werden ausgelassen.
+Um nur auf hohen Bereichen zu malen, stellen Sie den Höhenversatz auf etwa +50 %, bei ausgeschaltetem `Tiefenabfall` und einem [Bereichssampling](#area-sampling) von 100 %. Die Ebene folgt der Oberfläche insgesamt: Alles auf ihrer Höhe oder darüber wird bemalt, tiefe Vertiefungen werden ausgelassen.
 ![](/videos/stroke_depth_bump.mp4)
 
 
@@ -358,7 +376,7 @@ Standardmäßig ist `Globale Vorgabe nutzen` aktiv, alle Pinsel teilen sich also
 
 Diese Kurve steuert, wie sich der Druck auf den Pinselradius auswirkt. Standardmäßig ist der Zusammenhang linear: Reagiert Ihr Stift gleichmäßig, sollte sich auch der Radius gleichmäßig ändern. Viele Stifte reagieren allerdings nicht linear, was Sie mit dieser Kurve ausgleichen können. Erreicht der Radius bei hohem Druck zum Beispiel nicht ganz seinen Maximalwert, wählen Sie ein Kurven-Preset wie „out-pow3“, dessen Biegung nach oben zeigt, damit der Radius früher zunimmt.
 
-Dieser Dialog ähnelt der Anzeige der Falloff-Kurve: Tippen Sie auf das Kurvenfenster, um ein Preset zu wählen, oder zeichnen Sie Ihre eigenen Kurven mit den Modi `Catmull-Rom`, `B-Spline` und `Fase`.
+Dieser Dialog ähnelt der Anzeige der Falloff-Kurve: Tippen Sie auf das Kurvenfenster, um ein Preset zu wählen, oder zeichnen Sie Ihre eigenen Kurven mit den Modi `Catmull-Rom`, `B-Spline`, `Fase` und `Bézier`.
 
 Möchten Sie einen konstanten Radius, deaktivieren Sie diesen Abschnitt.
 

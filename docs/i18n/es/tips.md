@@ -134,10 +134,10 @@ Nomad está pensado para tabletas, pero también funciona bien en teléfonos. Es
 
 ## Deformador de inflado o de picos {#inflate-or-peak-deformer}
 
-Muchas aplicaciones 3d tienen un deformador de inflado que empuja todos los vértices a lo largo de su normal una cantidad ajustable. Aunque Nomad todavía no tiene deformadores, puedes imitar este comportamiento con el pincel Inflar:
+Muchas aplicaciones 3d tienen un deformador de inflado que empuja todos los vértices a lo largo de su normal una cantidad ajustable. En Nomad, usa los reguladores `Inflar` o `Globo` del [menú Operación](./operation.md#inflate). También puedes hacerlo con el pincel Inflar, que te permite centrarte en una zona:
 
 * Selecciona el pincel Inflar
-* En el [menú Trazo](./stroke.md#stroke), cambia el modo de trazo a `Bloqueo + radio`
+* En el [menú Trazo](./stroke.md#stroke), cambia el modo de trazo a `Radio anclado`
 * Haz el radio del pincel más grande que tu escultura; aleja la cámara de la escultura si hace falta.
 * Toca y arrastra un trazo sobre la superficie del objeto: cuando el radio es más grande que el objeto, toda la forma se infla por igual una cantidad fija.
 * Ajusta la intensidad del pincel para controlar cuánto se infla
@@ -154,7 +154,7 @@ El remallado por vóxeles va muy bien para crear polígonos repartidos de forma 
 
 ![](/videos/tip_pimples_before.mp4)
 
-Para corregirlo esculpiendo, prueba la opción `Suavizado estable` en los ajustes de Suavizar. Gestiona bien la topología irregular del remallado por vóxeles y da resultados limpios.
+Para corregirlo esculpiendo, prueba la opción `Suavizado uniforme` en los ajustes de Suavizar. Gestiona bien la topología irregular del remallado por vóxeles y da resultados limpios.
 
 ![](/videos/tip_pimples_stable_smooth.mp4)
 

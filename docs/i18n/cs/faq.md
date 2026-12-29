@@ -144,9 +144,11 @@ Krátká odpověď: Ano. Dlouhá odpověď: Ne přímo, ale existuje několik zp
 * Po zapečení se při exportu obj exportují i textury, které pak můžete otevřít v aplikaci jako Procreate a malovat přímo na ně.
 
 ### Můžu nahrát video s otáčením modelu? {#video}
-Zatím to v plánu není, iOS má ale [funkci nahrávání obrazovky](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados), která se velmi snadno používá.
+Ano, karta `Otočný stůl` v [nabídce Soubory](files.md#turntable) exportuje vaši scénu jako video MP4 nebo animovaný GIF.
 
-Na iOS přejeďte prstem dolů z levého horního rohu a klepněte na tlačítko nahrávání. Spustí se 3sekundový odpočet. Odsuňte nabídku, aby byl vidět Nomad, a použijte funkci otáčení. Až budete hotovi, přejeďte znovu dolů z pravého horního rohu a znovu klepněte na tlačítko nahrávání. Ve fotoknihovně video upravte a odstraňte přebytečné záběry na začátku a na konci.
+Chcete-li nahrát něco jiného, například samotné sochání, použijte nahrávání obrazovky ve svém zařízení. iOS má [funkci nahrávání obrazovky](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados), která se velmi snadno používá.
+
+Na iOS přejeďte prstem dolů z pravého horního rohu a klepněte na tlačítko nahrávání. Spustí se 3sekundový odpočet. Odsuňte nabídku, aby byl vidět Nomad. Až budete hotovi, přejeďte znovu dolů z pravého horního rohu a znovu klepněte na tlačítko nahrávání. Ve fotoknihovně video upravte a odstraňte přebytečné záběry na začátku a na konci.
 
 ### Můžete přidat [oblíbenou-funkci] jako tlačítko na hlavní úrovni? {#interface}
 Ano, spodní panel nástrojů si teď můžete přizpůsobit v nabídce [Rozhraní](interface.md#shortcuts) a vytvářet můžete i plovoucí panely nástrojů.
@@ -164,7 +166,7 @@ Ne, ale je to v plánu. Zatím můžete tvary vnořovat do sebe a měnit otočn�
 Na mobilu můžete použít až 4 světla a na počítači až 6. Je to omezení vykreslovacího jádra Nomadu v reálném čase. Dá se to obejít pomocí emisivních objektů a globálního osvětlení v postprocesu, jak ukazuje [tento návod](https://www.youtube.com/watch?v=QhrUGH7CuUA)
 
 ### Dají se importovat nástroje ze Zbrush? {#zbrush-import}
-Ne, Zbrush používá proprietární formát. Alfa mapy byste ale měli dokázat vyexportovat a použít v Nomadu. 
+Ano, Nomad importuje nástroje (.ztl) a projekty (.zpr) ze ZBrush. Umí také importovat alfy a VDM ze štětců (.zbp) a materiály (.zmt) jako matcapy. Viz [Importovat](files.md#import).
 
 ### Proč barvy neodpovídají tomu, co jsem namaloval? Proč v renderu nedostanu bílou? {#paint-pbr}
 Představte si fotku kusu papíru, fotku stolní lampy a fotku slunce. Starší fotoaparáty a obrazovky z nich všech udělají prostě „bílou“. Modernější systémy dokážou ukázat rozdíl mezi bílou odraženou od papíru, světlem vyzařovaným lampou a extrémním jasem slunce.

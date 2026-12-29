@@ -56,28 +56,28 @@ Dra som med ett vanligt penseldrag.
 ![](/videos/stroke_dot.mp4) 
 
 ### ![](/icons/stroke_roll.webp) Rulla {#roll}
-Penselns alfa roteras för att följa penseldragets riktning, användbart för att göra stygn i tyg.
+Penselns alfa rullas ut längs penseldraget, som en mönstrad målarroller: den upprepas ände mot ände och följer penseldragets riktning. Användbart för att göra stygn i tyg.
 ![](/videos/stroke_roll.mp4) 
 
-### ![](/icons/radius.webp) Lås + radie {#lock-radius}
+### ![](/icons/radius.webp) Förankrad radie {#lock-radius}
 Stämpla ett penseldrag med fast **_höjd_**. Genom att dra ställer du in skala och rotation.
 ![](/videos/stroke_lock_radius.mp4) 
 
-### ![](/icons/normal.webp) Lås + intensitet {#lock-intensity}
+### ![](/icons/normal.webp) Förankrad intensitet {#lock-intensity}
 Stämpla ett penseldrag med fast **_radie_**. Genom att dra ställer du in höjd och rotation.
 ![](/videos/stroke_lock_intensity.mp4) 
 
 ::: tip
-Lägena `Lås + radie` och `Lås + intensitet` bortser från inställningarna under [Tryck](#pressure), eftersom dragningen redan bestämmer storlek och styrka.
+Lägena `Förankrad radie` och `Förankrad intensitet` bortser från inställningarna under [Tryck](#pressure), eftersom dragningen redan bestämmer storlek och styrka.
 :::
 
 ![](/images/stroke_strokemodemove.webp)
 
-Verktygen `Flytta` och `Dra` har sina egna 3 alternativ:
+Verktygen `Flytta` och `Dra` har sina egna 3 alternativ. För alla tre anger intensiteten hur långt ytan följer din pekare: vid 100 % håller den sig under den, vid 50 % (standard för `Flytta`) rör den sig hälften så långt.
 
 ### ![](/icons/snake.webp) Dra {#drag}
 
-Uppdaterar hela tiden det som finns inom penselns radie under draget. Ett snabbt drag lämnar ytan efter sig, medan ett långsamt drag håller kvar materialet och ger längre former. Det här är standardläget för verktyget `Dra`. Med `Dynamisk topologi` kan du använda det för att göra ormliknande utdragningar.
+Uppdaterar hela tiden det som finns inom penselns radie under draget. Ett snabbt drag lämnar ytan efter sig, medan ett långsamt drag håller kvar materialet och ger längre former. Det här är standardläget för verktyget `Dra`. Med `Dynamisk topologi` kan du använda det för att göra ormliknande utdragningar (med verktyget `Flytta` höjer du intensiteten till 100 % för detta).
 ![](/videos/stroke_drag.mp4) 
 
 
@@ -86,11 +86,21 @@ Väljer det som finns inom penselns radie när draget börjar och håller fast v
 ![](/videos/stroke_grab.mp4) 
 
 
-### ![](/icons/radius.webp) Lås + radie (dra) {#lock-radius-drag}
-Den radie du har ställt in ignoreras, och radien bestäms i stället av hur långt du drar från startpunkten. Kort avstånd ger liten radie, längre avstånd ger större radie. Använd intensitetsreglaget för att styra avmattningens form. Användbart för att blocka ut organiska, gummiaktiga former.
+### ![](/icons/radius.webp) Förankrad radie (dra) {#lock-radius-drag}
+Den radie du har ställt in ignoreras, och radien bestäms i stället av hur långt du drar från startpunkten. Kort avstånd ger liten radie, längre avstånd ger större radie. Användbart för att blocka ut organiska, gummiaktiga former.
 ![](/videos/stroke_lockradius_drag.mp4) 
 
 En del andra verktyg visar sina egna typer av penseldrag här, till exempel `Slappna av`, `Jämna ut` och `Smeta ut` för utjämningsverktygen, eller former som `Lasso` och `Kurva` för de markeringsbaserade verktygen. De beskrivs under respektive [verktyg](tools.md).
+
+### ![](/icons/cog.webp) Sidofält {#side-bar}
+
+Kugghjulsknappen i rubriken `Penseldrag` ställer in hur det vänstra sidofältet visar det aktuella verktygets penseldrag, för de verktyg som har flera:
+
+* `Dold` - Ingen penseldragsknapp. Välj penseldraget i den här menyn.
+* `En knapp` - En enda knapp öppnar listan med penseldrag.
+* `Alla penseldrag` - En knapp per penseldrag. Radie och intensitet flyttas till varje penseldrags popup-fönster.
+
+Varje verktyg behåller sitt eget val. `Tillämpa på alla verktyg` använder det aktuella verktygets layout överallt, och popup-fönstret listar också de andra verktygen, så att du kan ställa in dem utan att byta verktyg.
 
 
 ### Justera avståndsintensitet {#adjust-spacing-intensity}
@@ -199,7 +209,7 @@ Om du aktiverar `Skalning Y` kan du sträcka alfan lodrätt. Det första reglage
 
 Alfatexturen roteras för att följa penseldragets riktning. Du kan lägga till en rotationsförskjutning, och om låsikonen är aktiverad förblir texturen låst i den rotationen i förhållande till skärmen.
 
-Pennknappen bredvid roterar alfan när du vrider pennan (barrel roll), med penseldragen `Lås + radie` och `Lås + intensitet` medan rotationen är olåst. Det fungerar bara med pennor som har stöd för det.
+Pennknappen bredvid roterar alfan när du vrider pennan (barrel roll), med penseldragen `Förankrad radie` och `Förankrad intensitet` medan rotationen är olåst. Det fungerar bara med pennor som har stöd för det.
 
 ### Tile {#tiling}
 ![](/images/stroke_tiling.webp) 
@@ -249,14 +259,22 @@ När det här är valt kan du rita dina egna avmattningskurvor. Redigeraren fung
 ### ![](/icons/curve_bevel.webp) Fasning {#bevel}
 Punkterna förbinds med raka linjer, med rundade hörn vars storlek beror på varje punkts skärpa. Praktiskt för penslar med platt topp och en ren fasning vid kanten.
 
+### ![](/icons/curve_bezier.webp) Bézier {#bezier}
+Varje punkt har handtag som du drar i för att forma kurvan på båda sidor om den, som pennverktyget i en vektorritningsapp. Det kräver lite mer arbete än de andra typerna, men ger dig full kontroll.
+
 Kurvredigeraren har 3 knappar:
 
 | Objekt     | Ikon                        | Beskrivning                                  |
 | :------: | :-------------------------: | :------------------------------------------: |
-| Maximera | ![](/icons/maximize.webp)  | Förstora kurvredigeraren                      |
+| Förstora | ![](/icons/maximize.webp)  | Förstora kurvredigeraren                      |
 | Återställ    | ![](/icons/reset.webp)     | Återställ kurvan till standardläget        |
 | Symmetri | ![](/icons/symmetric.webp) | Visa kurvan som en symmetrisk "penselspets" |
 
+### Förskjutning {#shift}
+Flyttar avmattningen mot penselns mitt eller kant, utan att röra kurvans punkter. Det är ett snabbt sätt att göra en penselspets smalare eller bredare.
+
+### ![](/icons/falloff_dome.webp) Kupol {#dome}
+Knappen bredvid reglaget `Förskjutning` rundar av avmattningens topp till en kupol i stället för en spets.
 
 ### Påverkan {#influence}
 
@@ -316,17 +334,17 @@ Vid 0 % räknas bara den närmaste vertexen eller triangeln med. Värdena kan l�
 ### Områdes-normalfilter {#keep-sharp-edges}
 Utesluter punkter vars normaler avviker för mycket från ytans normal.
 
-Det ändrar hur planet beräknas (Områdesprovtagning), så det är mest användbart för ler- eller utplattningsbaserade verktyg, eller om du vill färglägga en mestadels plan yta utan att färgen spiller över.
+Det ändrar hur planet beräknas (Områdesprovtagning), så det är mest användbart för ler- eller utplattningsbaserade verktyg.
 
 Vinklarna `Min` och `Max` styr övergången mellan uteslutna och helt påverkade punkter, som den lilla färgade skivan bredvid dem visar.
 
+### Avtonings-normalfilter {#falloff-normal-filter}
+Precis som [Områdes-normalfilter](#keep-sharp-edges) utesluter det punkter vars normaler avviker för mycket från ytans normal, men det verkar på penselns avmattning i stället för på planberäkningen. Det är det du ska använda när du målar: färgen stannar på ena sidan av en skarp kant i stället för att spilla över den, och det hjälper när du målar veck eller upphöjningar. `Min` och `Max` fungerar på samma sätt.
+
 ![](/videos/filter_keep_sharp_edges.mp4)
 
-### Avtonings-normalfilter {#falloff-normal-filter}
-Precis som [Områdes-normalfilter](#keep-sharp-edges) utesluter det punkter vars normaler avviker för mycket från ytans normal, men det verkar på penselns avmattning i stället för på planberäkningen. Det är användbart för att måla veck eller upphöjningar.
 
-
-### Djupmaskering {#depth-masking}
+### Djupfilter {#depth-masking}
 ![](/images/stroke_depthmask.webp)
 
 Utesluter punkter som ligger över eller under ett visst avstånd från det beräknade planet (Områdesprovtagning).
@@ -336,12 +354,12 @@ Det kan användas för att bara måla på upphöjda partier, eller bara i fördj
 Diagrammet visar ett tvärsnitt av ytan: den vågräta linjen är där ytan ligger, och cirkeln visar målningens avmattningsradie ovanför och under ytan. `Höjdkompensation` är en procentandel ovanför eller under ytan där maskeringsberäkningen börjar. Med `Djupavmattning` aktiverat kan du med `Övre området` och `Nedre området` skala avmattningen ovanför och under förskjutningspunkten.
 
 #### Exempel: Måla i fördjupningar {#example-paint-in-cavities}
-För att bara måla i fördjupningar, sätt höjdkompensationen till -100 % och justera reglaget för det övre området så att det ligger en bit från den vågräta linjen. Det betyder att det första klicket bestämmer "noll"-djupet, och därefter påverkas bara områden under det djupet.
+För att bara måla i fördjupningar, låt höjdkompensationen vara 0 %, aktivera `Djupavmattning` och sänk `Övre området` till omkring 10 %, så att bara det som ligger under ytan målas. Sätt [Områdesprovtagning](#area-sampling) till 100 %: planet vilar då på ytans topp i stället för att sjunka ner i varje skåra.
 
 ![](/videos/stroke_depth_cavity.mp4)
 
 #### Exempel: Måla på upphöjningar {#example-paint-on-bumps}
-För att bara måla på höga partier, sätt höjdkompensationen till +90 %, så att cirkelns underkant skär den vågräta linjen en liten bit. När du klickar på toppen av en "hög" zon bestäms djupet, så att allt på det djupet, plus lite under det, och allt som ligger högre målas. Djupa fördjupningar hoppas över.
+För att bara måla på höga partier, sätt höjdkompensationen till omkring +50 %, med `Djupavmattning` av och [Områdesprovtagning](#area-sampling) på 100 %. Planet följer ytan i stort, så allt på dess höjd eller högre målas, och djupa fördjupningar hoppas över.
 ![](/videos/stroke_depth_bump.mp4)
 
 
@@ -358,7 +376,7 @@ Som standard är `Använd globala inställningar` aktiverat, vilket betyder att 
 
 Den här kurvan styr hur penselns radie påverkas av trycket. Standard är ett linjärt förhållande, så om din penna har en jämn respons bör även radieändringen kännas jämn. Många pennor har dock en icke-linjär respons, som du kan kompensera för med den här kurvan. Om radien till exempel inte känns som att den når sitt maxvärde vid högt tryck, använd en förinställd kurva som "out-pow3", med en böj uppåt, så att radien ökar tidigare.
 
-Den här dialogen liknar visningen av avmattningskurvan: du kan använda en förinställning genom att trycka i kurvfönstret, eller rita dina egna kurvor med lägena `Catmull-Rom`, `B-spline` och `Fasning`.
+Den här dialogen liknar visningen av avmattningskurvan: du kan använda en förinställning genom att trycka i kurvfönstret, eller rita dina egna kurvor med lägena `Catmull-Rom`, `B-spline`, `Fasning` och `Bézier`.
 
 Om du vill ha konstant radie, avaktivera den här sektionen.
 

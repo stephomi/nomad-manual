@@ -69,7 +69,7 @@ Met de knop `Glanzend schilderen` schilder je je model opnieuw met een ruwheid e
 
 Er spelen twee soorten ruwheid mee: de ene bepaalt hoe wazig de reflectie op het oppervlak is, de andere hoe wazig de binnenkant is (de breking).  
 Omdat Nomad maar één geschilderd ruwheidskanaal heeft, delen de binnen- en buitenkant dezelfde waarde.  
-Wil je verschillende waarden (bijvoorbeeld een lolly met een scherp oppervlak maar een wazige binnenkant), gebruik dan de schuifregelaars `Oppervlak` en `Interieur` onder `Ruwheid overschrijven` om de geschilderde ruwheid te vervangen.
+Wil je verschillende waarden (bijvoorbeeld een lolly met een scherp oppervlak maar een wazige binnenkant), gebruik dan de schuifregelaars `Oppervlak` en `Interieur` om de geschilderde ruwheid te vervangen. Ze staan onder de kop `Glans | Ruwheid`: lage waarden zijn glanzend, hoge waarden ruw.
 
 ![](/videos/refraction.mp4)
 
@@ -87,7 +87,7 @@ Maakt het object halfdoorzichtig door willekeurig een deel van de pixels weg te 
 
 Maakt het object onzichtbaar, zodat het alleen nog schaduwen van lichten ontvangt. Handig om renders uit Nomad te combineren met andere afbeeldingen, meestal op een vlak. Het kleurvakje bepaalt de kleur van de schaduw.
 
-Er moet een licht met schaduwen in de scène staan, anders doet de schaduwvanger niets. De knoppen `Metaalheid → 0%` en `Metaalheid → 100%` schilderen het object opnieuw: volledig metallisch kan de schaduwvanger ook de scène weerspiegelen wanneer de nabewerking [Reflectie (SSR)](postprocess.md#reflection-ssr) aanstaat.
+Dit materiaal vereist de shadingmodus PBR, en er moet een licht met schaduwen in de scène staan, anders doet de schaduwvanger niets. De knoppen `Metaalheid → 0%` en `Metaalheid → 100%` schilderen het object opnieuw: volledig metallisch kan de schaduwvanger ook de scène weerspiegelen wanneer de nabewerking [Reflectie (SSR)](postprocess.md#reflection-ssr) aanstaat.
 
 ::: tip
 
@@ -166,7 +166,7 @@ De schuifregelaar van elke rij bepaalt hoe sterk de textuur wordt toegepast, van
 
 `Verplaatsing` bepaalt hoe ver de verplaatsingsmap het oppervlak verschuift. De knop `Toepassen` verplaatst de vertices volgens de verplaatsing en verwijdert daarna de map. Het resultaat komt in de actieve laag.
 
-De paletknop naast de titel opent de materiaalpresets van het menu [Schilderen](painting.md): tik op een preset om de texturen ervan naar het object te kopiëren. Op desktop worden geïmporteerde afbeeldingen gesynchroniseerd met hun originele bestand zodra je terugschakelt naar Nomad, en een synchronisatieknop naast de titel laadt ze opnieuw.
+De paletknop naast de titel opent de materiaalpresets van het menu [Schilderen](painting.md#material-presets): tik op een preset om hem op de geselecteerde objecten toe te passen. Een preset die je hier opslaat, bevat het volledige materiaal van het object (materiaaltype, instellingen en texturen), zodat je het op een ander object kunt hergebruiken. De lichtgevende textuur zit er niet bij. Op desktop worden geïmporteerde afbeeldingen gesynchroniseerd met hun originele bestand zodra je terugschakelt naar Nomad, en een synchronisatieknop naast de titel laadt ze opnieuw.
 
 Tik je op een textuurvak, dan verschijnt een kiezer. Is er al een textuur aan het vak gekoppeld, dan opent een nieuwe tik het textuurpaneel:
 
@@ -174,7 +174,7 @@ Tik je op een textuurvak, dan verschijnt een kiezer. Is er al een textuur aan he
 
 ![](/images/material_texture_panel.webp)
 
-Het paneel toont de afmetingen van de afbeelding en een voorbeeld van de textuur.
+Het paneel toont de afmetingen van de afbeelding en een voorbeeld van de textuur. Met de drie knoppen boven het voorbeeld kies je wat het toont: de afbeelding zelf, de afbeelding met de [transformatie](#transform) toegepast, of een 3d-vorm met het materiaal. Sleep de 3d-vorm om hem te draaien.
 
 ### ![](/icons/open.webp) Openen {#open}
 Kies een andere textuur. Op desktop toont `Verken` het afbeeldingsbestand in je bestandsbeheerder.

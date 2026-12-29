@@ -23,7 +23,7 @@ Các công cụ của Nomad được tô màu theo nhóm trong hộp công cụ 
 * <span class=stamp>**Công cụ dấu**</span> (Dấu Triện, VDM)
 * <span class=selection>**Công cụ dựa trên vùng chọn**</span>: bạn vẽ một mặt nạ 2d trước, rồi một thao tác mới được thực hiện (Cắt, Tách, Chiếu)
 * <span class=creation>**Công cụ tạo hình**</span> (Ống, Tiện, Chèn)
-* <span class=transform>**Công cụ biến đổi**</span> (Biến Đổi, Gizmo, Sắp xếp, Lattice)
+* <span class=transform>**Công cụ biến đổi**</span> (Biến Đổi, Gizmo, Sắp xếp, Lattice, Uốn, Bám bề mặt)
 * <span class=misc>**Công cụ khác**</span> (Nhóm mặt, Ẩn)
 * <span class=view>**Công cụ xem**</span> (Xem, Đo, Chọn)
 
@@ -66,9 +66,13 @@ Chạm vào nút hình dạng ở thanh công cụ bên trái (nút này hiển 
 * `Đường Cong` - (Chỉ với Chiếu) - Một đường cong vẽ tay tự do dùng cho phép chiếu
 * `Đường dẫn` - (Chỉ với Chiếu) - Một đường cong được xác định bởi các điểm. Xem [Chỉnh sửa hình dạng](#shape-editing) bên dưới để biết thêm.
 * `Đường thẳng` - Kéo một đường để xác định một đoạn phẳng. Mặc định nó sẽ tác động lên lưới ngay lập tức, hãy đổi tùy chọn `Chỉnh sửa` nếu bạn không muốn vậy (nhấn giữ hoặc vuốt trên biểu tượng đường thẳng)
-* `Dải` - Một dải nằm giữa hai đường dẫn song song, với một dải chuyển cường độ trên nó. `Kéo dài` giữ nguyên giá trị tối đa ở phía bên kia đường dẫn xa thay vì dừng lại ở dải, `Đảo` đổi đường dẫn mà dải chuyển bắt đầu.
+* `Dải` - Một dải nằm giữa hai đường dẫn song song, với một dải chuyển cường độ trên nó. `Đảo` đổi đường dẫn mà dải chuyển bắt đầu, còn `Kéo dài` đặt điều xảy ra bên ngoài hai đường dẫn:
+    * `Kéo dài: Tắt` - Dừng lại ở dải.
+    * `Kéo dài: Một phía` - Phía xa nhận giá trị tối đa.
+    * `Kéo dài: Hai phía` - Phía gần cũng tiếp tục, với giá trị ở đầu dải chuyển.
 * `Hình chữ nhật` - Kéo một đường chéo để xác định các góc của hình chữ nhật. Nhấn giữ hoặc vuốt để hiện tùy chọn `Chỉnh sửa`, `Hình vuông` để ép thành hình vuông, và `Căn giữa` để điểm nhấp đầu tiên là tâm của hình chữ nhật.
 * `Hình elip` - Kéo một đường chéo để xác định kích thước của hình elip. Nhấn giữ hoặc vuốt để hiện tùy chọn `Chỉnh sửa`, `Hình tròn` để ép thành hình tròn, và `Căn giữa` để điểm nhấp đầu tiên là tâm của hình elip.
+* `Hình dạng` - Kéo để đặt một hình từ thư viện hình của bạn. Thanh công cụ ở phía trên khung nhìn hiển thị hình hiện tại, chạm vào đó để chọn hình khác. Đây chính là thư viện của hình cơ bản [Hình](scene.md#shape), nên bạn có thể nhập các tệp SVG của riêng mình.
 * `Lật` - Đảo ngược mặt nạ của hình dạng, hoặc hướng của công cụ Chiếu.
 
 Hầu hết công cụ có tùy chọn `Chỉnh sửa`, quyết định điều gì xảy ra khi bạn vẽ xong hình dạng:
@@ -84,6 +88,17 @@ Việc chỉnh sửa đa giác và đường cong hoạt động tương tự nh
 * Nhấp và kéo trên các đoạn cong hoặc thẳng để tạo điểm mới.
 * Để xóa một điểm, kéo nó vào điểm bên cạnh cho đến khi nó chuyển sang màu đỏ.
 * Biểu tượng thùng rác ở góc của biểu tượng đa giác hoặc đường dẫn sẽ xóa hình dạng.
+
+Trong khi một hình dạng đang chờ xác nhận, một thanh công cụ ở phía trên khung nhìn có thêm các tùy chọn. Chúng tùy thuộc vào hình dạng:
+
+* Thư viện hình - Thay hình dạng bằng một hình trong thư viện của bạn.
+* `Chỉnh sửa` - Mở hình dạng trong [trình sửa hình](scene.md#shape-editor).
+* Loại đường cong - Cách đường cong đi qua các điểm của nó, xem [các loại đường cong](stroke.md#bezier).
+* `Màn hình` - Ghim hình dạng vào màn hình, để bạn có thể di chuyển máy ảnh phía sau nó.
+* `Di Chuyển` / `Xoay` / `Tỷ lệ` - Những gì thao tác kéo hình dạng bằng 1 hoặc 2 ngón tay được phép thay đổi. Ví dụ, tắt `Tỷ lệ` để xoay một hình dạng mà không đổi kích thước của nó.
+* `Độ lệch` - Mở rộng hoặc thu nhỏ hình dạng đều dọc theo đường viền của nó.
+* `Dải` - Biến đường viền thành một dải có độ rộng này. Ở mức 0, toàn bộ hình dạng được lấp đầy.
+* `Mối nối` - Các góc của phần lệch: giá trị âm sẽ vát góc, 0 giữ góc sắc, giá trị dương sẽ bo tròn góc.
 
 ### Menu cài đặt {#settings-menu}
 
@@ -101,6 +116,7 @@ Nhiều công cụ có cài đặt bổ sung nằm trong menu `Công cụ`, ở 
 | ![](/icons/tool_inflate.webp) <br> [Bơm phồng](#inflate) | ![](/icons/tool_nudge.webp)   <br> [Thúc nhẹ](#nudge)     | ![](/icons/tool_stamp.webp)      <br> [Dấu Triện](#stamp)            | [VDM](#vdm)                                                  | ![](/icons/tool_clearLayer.webp) <br> [Xóa Lớp](#delete-layer) | ![](/icons/tool_tube.webp)    <br> [Ống](#tube)       |
 | ![](/icons/tool_lathe.webp)   <br> [Tiện](#lathe)     | ![](/icons/tool_insert.webp)  <br> [Chèn](#insert)   | ![](/icons/tool_transform.webp)  <br> [Biến Đổi](#transform)    | ![](/icons/tool_gizmo.webp)     <br> [Gizmo](#gizmo)         | ![](/icons/tool_faceGroup.webp) <br> [Nhóm mặt](#facegroup) | ![](/icons/tool_hide.webp)    <br> [Ẩn](#hide)       |
 | ![](/icons/tool_measure.webp) <br> [Đo](#measure) | [Sắp xếp](#arrange)                                      | ![](/icons/tool_remesh.webp)     <br> [Quad Remesher](#quad-remesher) | ![](/icons/tool_select.webp)    <br> [Chọn](#select)       | ![](/icons/tool_lattice.webp)   <br> [Lattice](#lattice)     | ![](/icons/tool_view.webp)    <br> [Xem](#view)       |
+| ![](/icons/tool_bend.webp)    <br> [Uốn](#bend)       | ![](/icons/tool_conform.webp) <br> [Bám bề mặt](#conform) |                                                                   |                                                         |                                                         |                                                                     |
 
 ------
 
@@ -113,6 +129,10 @@ Công cụ Đất sét rất hữu ích để đắp dần khối cho bản đi�
 Cọ tiêu chuẩn. `Trừ` sẽ lấy bớt vật liệu.
 
 ![](/videos/tool_brush.mp4)
+
+#### Cài đặt Cọ {#brush-settings}
+
+* `Giữ trong bán kính` - Các đỉnh không bao giờ di chuyển ra ngoài bán kính cọ, nên cường độ cao không thể để lại gai nhọn. Tắt nó để có hiệu ứng mạnh hơn.
 
 ### ![](/icons/tool_move.webp) Di chuyển {#move}
 Vùng dưới cọ sẽ dính vào cọ, cho phép biến dạng đàn hồi. Vùng chọn được giữ nguyên trong suốt quá trình di chuyển, nên nếu bạn kéo cọ ra xa rồi đưa nó trở lại điểm bắt đầu, bạn sẽ không thấy biến dạng nào.
@@ -174,10 +194,10 @@ Chế độ phụ là `Thư giãn`, chỉ làm mịn khung lưới nhưng cố g
 * `Thư giãn` - Làm mịn đường biên của các nhóm mặt. Dùng cường độ lớn hơn 100% để làm mịn đường biên thật nhanh. `Tự động` chỉ làm mịn khi chế độ xem trước nhóm mặt được bật, `Không` sẽ tắt, `Có` sẽ bật. 
 
 ##### Đỉnh {#vertex}
-* `Bảo toàn thể tích` - Làm mịn mà không làm co bề mặt, nên làm mịn nhiều lần cũng không khiến hình bị xẹp. Nút bánh răng bên cạnh chứa các giá trị `Thu nhỏ` và `Bơm phồng` dùng cho việc này.
+* `Bảo toàn thể tích` - Làm mịn mà không làm co bề mặt, nên làm mịn nhiều lần cũng không khiến hình bị xẹp.
 * `Bảo vệ đường viền` - Với các lưới có cạnh hở, ví dụ một mặt phẳng, các góc có thể bị làm mịn mất. Bật tùy chọn này sẽ giữ cố định các đỉnh nằm trên đường biên của lưới.
-* `Làm mịn ổn định` - Cố gắng làm cho việc làm mịn không phụ thuộc vào tô pô. Tùy chọn này hoạt động tốt nhất khi mật độ tô pô không đồng đều và với giá trị cường độ làm mịn cao.
 * `Thư giãn` - Giống với chế độ thay thế Thư giãn trên thanh công cụ bên trái.
+* `Làm mịn đồng nhất` - Điều chỉnh mức làm mịn theo kích thước đa giác tại chỗ, nên các vùng thưa không được làm mịn nhanh hơn các vùng dày. Tùy chọn này hoạt động tốt nhất khi mật độ tô pô không đồng đều và với giá trị cường độ làm mịn cao.
 
 ##### Sơn {#painting}
 * `Làm mịn màn hình` - Dùng tùy chọn này để làm mịn không phụ thuộc vào tô pô, kể cả khi số đa giác rất cao. `Tự động`, `Không` hoặc `Có`.
@@ -199,6 +219,8 @@ Giống như vùng chọn trong các phần mềm vẽ 2d, mặt nạ có thể 
 Khác với các phần mềm vẽ 2d, mặt nạ còn có thể được tạo từ các nhóm mặt, và có thể dùng để tạo hình học mới qua các thao tác kiểu đùn/tách khối. 
 
 ![](/videos/tool_mask1.mp4)
+
+Khi bạn che mặt nạ bằng một hình dạng vẫn còn chỉnh sửa được, tùy chọn `Xem trước` trong cửa sổ hình dạng sẽ hiển thị mặt nạ trên lưới trong lúc bạn điều chỉnh hình dạng. Hãy xác nhận hình dạng để giữ mặt nạ.
 
  Một thanh công cụ sẽ xuất hiện ở phía trên khung nhìn với các điều khiển bổ sung. 
 
@@ -277,6 +299,7 @@ Khi bật, hình được chiết xuất sẽ được làm mịn, hoạt độn
 * `Thẳng` - Các thành bên phẳng trơn của hình được chiết xuất.
 * `Vát` - (Chỉ với Chiết xuất dùng `Lớp vỏ`) Một viền nghiêng ở mép trước. `Vát` đặt độ rộng của nó, theo % của `Chiều cao` hoặc theo đơn vị thế giới (nút bên cạnh dùng để chuyển đổi), `Phân đoạn vát` chia nhỏ viền (mặc định là `Tự động`), và một đường cong cho phép bạn tạo dáng mặt cắt của nó.
 * `Biên dạng` - Tạo dáng các thành bên bằng một đường cong biên dạng, với `Chiều rộng` theo % của `Chiều cao` hoặc theo đơn vị thế giới.
+* `Góc` - (`Vát` và `Biên dạng`) Nút nhỏ bên cạnh độ rộng giữ các góc của đường viền sắc nét dọc theo mép, thay vì bo tròn chúng.
 * `Mặt nạ` - Chiều cao đi theo mặt nạ: những phần mặt nạ bị làm mờ sẽ có chiều cao thấp hơn, cho phép tạo các hình mềm mại với chiều cao thay đổi.
 * `Phân đoạn thành` - Số vòng cạnh trên các thành bên. Với `Tự động`, Nomad chọn số phân đoạn sao cho các đa giác vuông vắn, khớp với đa giác của vùng có mặt nạ.
 
@@ -295,6 +318,13 @@ Chế độ phụ `Gỡ mặt nạ` cũng dùng được với các hình dạng
 Chế độ phụ là `Xóa`, sẽ xóa lớp sơn.
 
 Ngoài các nét cọ, Vẽ còn có thể tô kín các hình dạng (`Dây thòng lọng`, `Hình chữ nhật`, `Dải`...), xem [Điều khiển vùng chọn](#selection-controls).
+
+#### Chuyển màu khi vẽ {#paint-gradient}
+Với các hình dạng, lớp sơn có thể thay đổi trên khắp hình. Cửa sổ nét vẽ có:
+
+* `Chuyển màu` - Một đường cong đặt cách lớp sơn mờ dần trên khắp hình. Với `Dải`, bạn có thể phản chiếu đường cong qua điểm giữa: chỉnh sửa một nửa, nửa kia sẽ theo.
+* `Vật liệu cuối` - Hòa trộn sang một vật liệu thứ hai, thay vì mờ dần đi. Nút bên cạnh tiêu đề sao chép vật liệu sơn hiện tại của bạn vào đó.
+* `Kéo dài` - Tiếp tục ra ngoài đường viền: bề mặt quanh hình nhận vật liệu cuối.
 
 #### Cài đặt Vẽ {#paint-settings}
 * `Bộ lọc lớp` - Hoạt động giống như khóa alpha của lớp trong Photoshop hay Procreate. Nếu bạn đang vẽ trên một lớp và bật tùy chọn này, bạn chỉ có thể chỉnh sửa những chỗ đã có sơn; các vùng chưa sơn sẽ được bảo vệ. Tùy chọn này chỉ khả dụng khi có một lớp được chọn.
@@ -404,7 +434,7 @@ Với `Lấp đầy`:
 ### ![](/icons/tool_split.webp) Tách {#split}
 Tương tự công cụ [Cắt](#trim), chỉ khác là trong khi Cắt loại bỏ vùng chọn, Tách sẽ giữ vùng chọn thành một đối tượng mới.
 
-Chế độ phụ là `Chia`: mỗi mảnh được giữ thành một đối tượng riêng, nên các hình chồng lên nhau (ví dụ khi dùng đối xứng) sẽ được cắt thành các phần riêng biệt thay vì gộp thành một.
+Chế độ phụ là `Chia`: mỗi mảnh được giữ thành một đối tượng riêng, nên các hình chồng lên nhau (ví dụ khi dùng đối xứng) sẽ được cắt thành các phần riêng biệt thay vì gộp thành một. Chế độ này chỉ dùng được khi đối xứng đang bật.
 
 #### Cài đặt Tách {#split-settings}
 
@@ -470,7 +500,7 @@ Chế độ phụ là `Nếp gấp`, sẽ đẩy một nếp gấp vật liệu 
 
 Nhấp và kéo để nâng một vùng của bản điêu khắc theo hình dạng của Alpha đang chọn.
 
-Đây đơn giản là [công cụ Cọ](#brush) với kiểu nét vẽ đặt là `Khóa + bán kính`. 
+Đây đơn giản là [công cụ Cọ](#brush) với [kiểu nét vẽ](stroke.md#stroke) đặt là `Bán kính neo`. 
 
 `Trừ` sẽ ấn dấu lõm vào thay vì kéo nổi lên khỏi bề mặt.
 
@@ -479,8 +509,8 @@ Dấu Triện thường cho kết quả tốt nhất với hình học độ ph�
 
 Hai chế độ nét vẽ hữu ích cho những việc khác nhau. 
 
-* `Khóa + bán kính` có *chiều cao* cố định, thao tác kéo điều chỉnh độ rộng và góc xoay của dấu. Phù hợp với họa tiết da, khi chúng cần cùng độ sâu/chiều cao nhưng khác góc xoay và tỷ lệ để che đi các mẫu lặp lại.
-* `Khóa + cường độ` có *độ rộng* cố định, thao tác kéo điều chỉnh góc xoay và chiều cao của dấu. Phù hợp với đinh tán, khi tất cả phải cùng kích thước nhưng khác góc xoay và chiều cao. 
+* `Bán kính neo` có *chiều cao* cố định, thao tác kéo điều chỉnh độ rộng và góc xoay của dấu. Phù hợp với họa tiết da, khi chúng cần cùng độ sâu/chiều cao nhưng khác góc xoay và tỷ lệ để che đi các mẫu lặp lại.
+* `Cường độ neo` có *độ rộng* cố định, thao tác kéo điều chỉnh góc xoay và chiều cao của dấu. Phù hợp với đinh tán, khi tất cả phải cùng kích thước nhưng khác góc xoay và chiều cao. 
 
 :::
 
@@ -488,7 +518,7 @@ Hai chế độ nét vẽ hữu ích cho những việc khác nhau.
 
 ### ![](/icons/tool_vdm.webp) VDM {#vdm}
 
-Đóng dấu một bản đồ dịch chuyển vector (VDM). Khác với alpha, vốn chỉ có thể đẩy bề mặt lên hoặc xuống, VDM lưu trữ cả một hình 3d hoàn chỉnh, nên nó có thể đóng dấu những phần nhô ra như tai, sừng hay lá cuộn. Nó hoạt động giống như [Dấu Triện](#stamp), với cùng các chế độ nét vẽ `Khóa + bán kính` và `Khóa + cường độ`.
+Đóng dấu một bản đồ dịch chuyển vector (VDM). Khác với alpha, vốn chỉ có thể đẩy bề mặt lên hoặc xuống, VDM lưu trữ cả một hình 3d hoàn chỉnh, nên nó có thể đóng dấu những phần nhô ra như tai, sừng hay lá cuộn. Nó hoạt động giống như [Dấu Triện](#stamp), với cùng các chế độ nét vẽ `Bán kính neo` và `Cường độ neo`.
 
 `Trừ` (`Đảo ngược`) sẽ lật độ sâu của dấu, để ấn nó vào bề mặt như một chiếc khuôn.
 
@@ -503,6 +533,9 @@ Nút `Tạo` ở thanh công cụ bên trái cho phép bạn tự làm dấu c�
 Tránh dùng DynTopo khi điêu khắc trên mặt phẳng VDM, nó làm hỏng UV của mặt phẳng và làm méo dấu. Cũng hãy giữ phần điêu khắc cách xa đường biên của mặt phẳng, nếu không dấu sẽ lộ ra một cạnh cứng.
 :::
 
+#### Cài đặt VDM {#vdm-settings}
+
+* `Hòa trộn` - Mức độ mượt khi các dấu chồng lên nhau hợp nhất trên [lớp](layers.md#layers) đang hoạt động. 0% giữ một đường nối sắc, giá trị cao hơn làm mềm phần chuyển tiếp.
 
 ### ![](/icons/tool_clearLayer.webp) Xóa Lớp {#delete-layer}
 Công cụ này có thể đặt lại các lớp một cách cục bộ, bạn cần có một lớp đang hoạt động, nếu không sẽ chẳng có gì xảy ra. Nó xóa dữ liệu điêu khắc của lớp, và cả lớp sơn khi tính năng vẽ màu được bật.
@@ -528,6 +561,7 @@ Thanh công cụ bên trái có các tùy chọn sau:
 
 * `Đồng bộ` - Nếu ống hiện tại là thực thể, và có các nút con của ống khác nhau giữa các thực thể, tùy chọn này sẽ đồng bộ lại chúng.
 * `Snap` - Khi bật, các chế độ đường cong và đường dẫn sẽ bám vào các đối tượng khác khi bạn vẽ. Khi tắt, chỉ điểm đầu tiên được bám, phần còn lại của ống sẽ được vẽ ở độ sâu đó.
+* `Bám bề mặt` - Mức độ ống đi sát theo bề mặt khi nó bám. Giá trị thấp hơn bỏ qua những chỗ gồ nhỏ.
 * `Độ dịch chuyển` - Đặt độ sâu của điểm bám; 0% sẽ cho tâm mặt cắt của ống bám vào bề mặt, giá trị dương sẽ nâng nó lên khỏi bề mặt, giá trị âm sẽ hạ nó xuống. 100% bằng bán kính của ống.
 * `Xem` - Không ở chế độ vẽ, để bạn có thể di chuyển máy ảnh tự do.
 * `Đường Cong` - Phác thảo ống tự do. Nó có một menu nhỏ bật ra:
@@ -548,16 +582,28 @@ Khi một ống được chọn, một thanh công cụ sẽ xuất hiện ở p
 * `Hoàn tất` - Bake ống thành các đa giác thông thường để có thể điêu khắc.
 * `Chỉnh sửa` - Hiển thị các điểm của đường cong để có thể thao tác với chúng
 * `Gương` - Thêm một bộ lặp gương làm cha của đường cong này
-* `Snap` - Bám các điểm đường cong vào các bề mặt gần đó
+* `Snap` - Bám đường cong vào các bề mặt gần đó. Cửa sổ bật lên đặt cách đường cong đi giữa các điểm của nó:
+    * `Điểm` - Chỉ các điểm điều khiển bám vào bề mặt.
+    * `Pháp tuyến` - Toàn bộ đường cong nằm trên bề mặt, được đẩy lên đó theo pháp tuyến của bề mặt.
+    * `Xem` - Toàn bộ đường cong nằm trên bề mặt, được đẩy lên đó theo hướng mà bạn đã nhìn khi vẽ nó.
+    * `Mặt cắt` - Đường cong trở thành một vòng bao quanh hình, cắt qua hai điểm của nó.
+* `Bám bề mặt` - Với `Snap`, mức độ đường cong đi sát theo bề mặt. Giá trị thấp hơn bỏ qua những chỗ gồ nhỏ.
 * `Đóng` - Nối điểm đầu và điểm cuối của đường cong thành một vòng khép kín
-* `B-spline` - Chuyển đổi giữa nội suy Catmull-rom và B-spline.
+* `Loại đường cong` - Cách đường cong đi qua các điểm của nó: `Catmull-Rom`, `B-spline`, `Vát` hoặc `Bézier`, xem [các loại đường cong](stroke.md#bezier).
 * `Nắp` - Chuyển vòng giữa có nắp ở cả hai đầu ống, chỉ ở đầu hoặc cuối, hoặc không có nắp.
 * `Lỗ` - Thêm độ dày cho ống, biến nó thành một đường ống rỗng. Chuyển vòng giữa có lỗ ở cả hai đầu, chỉ ở đầu cuối, hoặc không có lỗ. 
 * `Bán kính` - Chuyển vòng giữa bán kính đồng đều, bán kính ở đầu và cuối, hoặc bán kính cho từng điểm của đường cong. Chúng được chỉnh bằng các tay cầm màu cam trên đường cong.
-* `Quấn` - Chuyển vòng giữa không xoắn, xoắn đồng đều, xoắn ở đầu và cuối, hoặc xoắn cho từng điểm của đường cong. Chúng được chỉnh bằng các tay cầm màu hồng trên đường cong.
+* `Xoắn` - Chuyển vòng giữa không xoắn, xoắn đồng đều, xoắn ở đầu và cuối, hoặc xoắn cho từng điểm của đường cong. Chúng được chỉnh bằng các tay cầm màu hồng trên đường cong.
 * `Biên dạng` - Chuyển vòng giữa không có biên dạng (tức biên dạng tròn), biên dạng đồng đều, biên dạng ở đầu và cuối, hoặc biên dạng cho từng điểm.
 * `Chỉnh sửa biên dạng` - Hiển thị trình chỉnh sửa biên dạng. Nó hoạt động tương tự công cụ [Chỉnh sửa hình dạng](#shape-editing), có thể lưu và tải các biên dạng thiết lập sẵn, và có nút bật/tắt cho phép bạn chỉnh sửa biên dạng trong không gian 3d.
-* `Xoắn ốc` - Bật/tắt menu để thêm độ xoắn ốc cho ống. Menu này có các tùy chọn `Góc quấn`, `Độ lệch`, `Tỷ lệ` và `Độ lệch góc`.
+* `Xoắn ốc` - Cuộn ống quanh đường cong của nó, thành lò xo, dây thừng hoặc bím. Cửa sổ bật lên có:
+    * `Quấn` - Số vòng quấn dọc theo đường cong.
+    * `Quay` - Xoay toàn bộ hình xoắn ốc quanh đường cong.
+    * `Giãn cách` - Khoảng cách giữa hình xoắn ốc và đường cong.
+    * `Sợi` - Số lượng sợi. `Ép sát` chỉnh kích thước của chúng để chúng nằm khít nhau.
+    * `Dây thừng`, `Dải băng`, `Bím`, `Ống bọc` - Cách sắp xếp các sợi: xoắn vào nhau, nằm cạnh nhau, hoặc đan thành bím dẹt hay bím tròn.
+    * `Lõi` - (`Dây thừng` và `Ống bọc`) Lấp phần giữa bằng một ống thẳng.
+    * `Độ sâu` và `Độ cứng` - (`Bím` và `Ống bọc`) Các sợi vắt lên và luồn xuống dưới nhau xa đến đâu và gắt đến đâu.
 * `Phân chia X` - Số phân đoạn quanh ống, ví dụ 4 phân đoạn sẽ tạo ra một ống vuông. 
 * `Mật độ không đổi` - Khi bật, sẽ giữ cho các đa giác vuông vắn. Khi tắt, cho phép bạn đặt `Phân chia Y` dọc theo chiều dài của ống.
 * `...` - Menu cài đặt Ống.
@@ -572,8 +618,8 @@ Bên dưới thanh công cụ là nút bật/tắt xóa điểm đường cong. 
 
 #### Cài đặt Ống {#tube-settings}
 * `Hình cơ bản` - Các nút cho phép bật/tắt UV, hoặc xác nhận ống.
-* `Hậu phân chia` - Lối tắt để đặt cấp đa độ phân giải trước khi xác nhận.
-* `Phân khu tuyến tính` - Lối tắt để đặt cấp phân chia tuyến tính trước khi xác nhận. 
+* `Tránh gấp` - Ép mặt trong của những chỗ uốn gắt, để ống không gấp chồng lên chính nó.
+* `Hậu phân chia` - Lối tắt để đặt cấp đa độ phân giải trước khi xác nhận. Mỗi cấp có một nút nhỏ đặt cách nó được phân chia, xem [Hậu phân chia](scene.md#post-subdivision).
 * `Phân chia X` - Giống như Phân chia X trên thanh công cụ.
 * `Phân chia Y` - Giống như Phân chia Y trên thanh công cụ.
 * `Đường cong (Lặp lại)` - Chuyển ống thành một [Bộ lặp đường cong](scene.md#curve)
@@ -623,15 +669,14 @@ Khi một hình tiện được chọn, một thanh công cụ sẽ xuất hiệ
 * `Đóng` - Nối điểm đầu và điểm cuối của đường cong thành một vòng khép kín
 * `Nắp` - Nếu Đóng bị tắt, chuyển vòng giữa có nắp ở cả hai đầu ống, chỉ ở đầu hoặc cuối, hoặc không có nắp.
 * `Lỗ` - Thêm độ dày cho hình tiện, biến nó thành một đường ống rỗng. Chuyển vòng giữa có lỗ ở cả hai đầu, chỉ ở đầu cuối, hoặc không có lỗ. 
-* `B-spline` - Chuyển đổi giữa nội suy Catmull-rom và B-spline.
+* `Loại đường cong` - Cách đường cong đi qua các điểm của nó: `Catmull-Rom`, `B-spline`, `Vát` hoặc `Bézier`, xem [các loại đường cong](stroke.md#bezier).
 * `Phân chia X` - Số phân đoạn quanh hình tiện, ví dụ 4 phân đoạn sẽ tạo ra một hình tiện có biên dạng vuông. 
 * `Mật độ không đổi` - Khi bật, sẽ giữ cho các đa giác vuông vắn. Khi tắt, cho phép bạn đặt `Phân chia Y` dọc theo chiều dài của ống.
 * `...` - Menu cài đặt Tiện.
 
 #### Cài đặt Tiện {#lathe-settings}
-* `Hình cơ bản` - Các nút cho phép bật/tắt UV, hoặc xác nhận ống.
-* `Hậu phân chia` - Lối tắt để đặt cấp đa độ phân giải trước khi xác nhận.
-* `Phân khu tuyến tính` - Lối tắt để đặt cấp phân chia tuyến tính trước khi xác nhận. 
+* `Hình cơ bản` - Các nút cho phép bật/tắt UV, hoặc xác nhận hình tiện.
+* `Hậu phân chia` - Lối tắt để đặt cấp đa độ phân giải trước khi xác nhận. Mỗi cấp có một nút nhỏ đặt cách nó được phân chia, xem [Hậu phân chia](scene.md#post-subdivision).
 * `Phân chia X` - Giống như Phân chia X trên thanh công cụ.
 * `Phân chia Y` - Giống như Phân chia Y trên thanh công cụ.
 * `Đường cong (Lặp lại)` - Chuyển biên dạng đường cong thành một [Bộ lặp đường cong](scene.md#curve)
@@ -639,7 +684,29 @@ Khi một hình tiện được chọn, một thanh công cụ sẽ xuất hiệ
 ### ![](/icons/tool_insert.webp) Chèn {#insert}
 Đặt một đối tượng lên bề mặt của một đối tượng khác. Cách dùng tương tự công cụ Dấu Triện, nhưng dành cho các hình 3d hoàn chỉnh.
 
-Nếu bạn chọn một hình cơ bản từ thanh công cụ bên trái, nhấp và kéo trên bất kỳ bề mặt nào sẽ đặt hình cơ bản tại chỗ bạn nhấp, còn thao tác kéo sẽ quyết định kích thước. Khi bạn kéo xong, Chèn sẽ chuyển sang chế độ [Biến Đổi](#transform).
+Chọn thứ cần chèn từ thanh công cụ ở phía trên khung nhìn, rồi nhấp và kéo trên bất kỳ bề mặt nào: đối tượng nằm tại chỗ bạn nhấp, còn thao tác kéo sẽ quyết định kích thước. Trong lúc bạn kéo, Chèn chuyển sang [Biến Đổi](#transform), nên các nút của công cụ đó hiện trên thanh công cụ bên trái.
+
+#### Thiết lập sẵn của Chèn {#insert-presets}
+
+Nút đầu tiên của thanh công cụ hiển thị thứ bạn sắp chèn. Chạm vào nó để mở các thiết lập sẵn, gồm cả các [hình cơ bản](scene.md#primitives) lẫn các lưới của riêng bạn:
+
+* `Lưu làm thiết lập sẵn` - Lưu đối tượng đang chọn, để bạn có thể chèn nó vào bất kỳ dự án nào.
+* Nhập - Thêm các tệp lưới từ thiết bị của bạn. Cọ ZBrush `.zbp` cũng dùng được.
+* `Đổi tên` / `Xóa` - Quản lý các thiết lập sẵn của riêng bạn.
+* `Chèn dưới dạng thực thể` - Các bản chèn của cùng một lưới đã lưu dùng chung hình học: điêu khắc một bản sẽ thay đổi tất cả.
+
+::: tip
+Nếu bạn đến từ ZBrush, một lưới đã lưu hoạt động giống như cọ Insert Mesh (IMM).
+:::
+
+#### Thanh công cụ của Chèn {#insert-toolbar}
+
+* `Nhân bản` / `Thực thể` - Chèn một bản sao hoặc một thực thể của đối tượng đang chọn, thay vì một thiết lập sẵn.
+* `Bề mặt` / `Đỉnh` - Bám lên bề mặt, hoặc lên đỉnh gần nhất.
+* `Đồng bộ` - Khi đối tượng đích là thực thể, đối tượng mới cũng được thêm vào tất cả các thực thể khác.
+* `Chèn tiếp` - Ở lại công cụ Chèn sau mỗi lần đặt, sẵn sàng đặt đối tượng tiếp theo.
+
+#### Nhân bản và thực thể {#insert-clone}
 
 Ở chế độ Thực thể, thao tác kéo sẽ tạo một thực thể mới và trượt nó trên bề mặt. Kích thước được sao chép từ hình đầu tiên, nhờ vậy bạn có thể đặt nhiều thực thể cùng kích thước của một đối tượng lên các bề mặt khác.
 
@@ -647,7 +714,7 @@ Bạn không chỉ chèn được hình cơ bản! Hãy chọn *bất kỳ* hìn
 
 Nếu một đối tượng có trục tùy chỉnh, trục đó sẽ được dùng làm điểm neo. Xem video bên dưới.
 
-Thanh công cụ bên trái còn có `Xem`, để di chuyển máy ảnh mà không chèn gì, và `Đồng bộ`: khi đối tượng đích là thực thể, đối tượng mới cũng được thêm vào tất cả các thực thể khác.
+Trong các thiết lập sẵn còn có `Xem`, để di chuyển máy ảnh mà không chèn gì.
 
 ![](/videos/tool_insert.mp4)
 
@@ -697,7 +764,7 @@ Tay cầm trong khung nhìn có các tính năng sau:
 
 * `Di chuyển` - Kéo trên đường thẳng có mũi tên để di chuyển theo X/Y/Z. Kéo chấm màu hồng đào ở giữa gizmo để dịch chuyển tự do trong không gian màn hình. Nhấp vào các ô vuông đỏ, xanh lá, xanh dương để dịch chuyển trên các mặt phẳng X/Y/Z.
 * `Xoay` - Kéo trên các vòng tròn đỏ/xanh lá/xanh dương để xoay theo X/Y/Z. Kéo khối cầu bên trong các vòng tròn để xoay tự do.
-* `Tỷ lệ`- Kéo các chấm đỏ/xanh lá/xanh dương bên ngoài để thay đổi tỷ lệ theo X/Y/Z. Kéo các hình nón đỏ/xanh lá/xanh dương bên ngoài để thay đổi tỷ lệ trên các mặt phẳng X/Y/Z. Kéo vòng tròn màu hồng đào bên ngoài để thay đổi tỷ lệ đồng đều.
+* `Tỷ lệ`- Kéo các khối lập phương đỏ/xanh lá/xanh dương bên ngoài để thay đổi tỷ lệ theo X/Y/Z. Kéo các quả cầu dẹt đỏ/xanh lá/xanh dương để thay đổi tỷ lệ hai trục cùng lúc. Kéo góc màu cam để thay đổi tỷ lệ đồng đều. Trong [cài đặt](#gizmo-settings), bạn có thể dời góc này, hoặc thay nó bằng một vòng quanh gizmo.
 
 ![](/images/tool_gizmo.webp)
 
@@ -758,11 +825,16 @@ Chỉ hoạt động khi `Trục` đang bật, nó quyết định điều gì x
 
 ![](/images/tool_gizmo_settings.webp)
 
+* `Đổ bóng` - Vẽ các mũi tên, vòng và tay cầm tỷ lệ với ánh sáng dịu, giống như khối lập phương điều hướng
 * `Gọn gàng` - Chuyển bố cục gizmo để đặt các tay cầm phụ bên ngoài hoặc bên trong khối cầu xoay
 * `Kích thước Gizmo` - Kích thước của gizmo
 * `Độ dày` - Kích thước các đường nét trên gizmo
 * `Độ mờ đục` - Độ mờ đục của gizmo
-* `Ẩn khi tương tác` - Bật/tắt việc tạm ẩn gizmo khi đang kéo nó
+* `Độ mờ khi kéo` - Độ mờ đục của các tay cầm khác trong lúc bạn kéo một tay cầm. Ở 0% chúng biến mất, để bạn nhìn thấy mô hình
+* `Tỷ lệ hai trục` - Hiển thị các tay cầm thay đổi tỷ lệ hai trục cùng lúc. Khi ẩn, góc tỷ lệ đồng nhất nằm gần gizmo hơn
+* `Tỷ lệ đồng nhất` - Hình thức của tay cầm tỷ lệ đồng nhất:
+    * `Góc` - Các tay cầm nhỏ ở góc, nằm cố định quanh gizmo. `Vị trí` chọn những góc nào trong 4 góc được hiển thị.
+    * `Vòng` - Một vòng lớn quanh gizmo.
 
 -----
 
@@ -827,7 +899,7 @@ Nhóm mặt cho phép bạn sắp xếp đối tượng thành các mặt có m�
 * `Nhóm` - Nút này hiển thị nhóm mặt hiện tại. Chạm vào để hiển thị các nhóm mặt có sẵn dưới dạng ô màu và chọn một nhóm. Chạm vào một ô để đổi tên, đổi màu hoặc xóa nó. `Xóa Không Dùng` xóa các ô không được dùng, `Đặt lại` xóa tất cả. Biểu tượng dấu cộng cho phép bạn tạo ô mới.
 * `Điểm` - Vẽ lên đối tượng để xác định các nhóm mặt. Khi bật '+ Nhóm mặt', mỗi nét vẽ mới sẽ tự động tạo một nhóm mặt mới, hữu ích để chia vùng nhanh chóng. Chạm một lần sẽ tô kín vùng được chọn. Thanh trượt đặt bán kính của điểm.
 * `Thư giãn` - Làm mịn đường biên của các nhóm mặt. Rất hữu ích để tạo các cạnh gọn gàng cho quad remesh, hoặc để xác định các tấm cho mô hình bề mặt cứng (hard surface). Các thanh trượt điều khiển bán kính và cường độ của thao tác thư giãn.
-* Hình dạng - Tạo nhóm mặt bằng hình dạng thay vì cọ, qua `Khóa + bán kính`, `Dây thòng lọng`, `Đa giác`, `Đường thẳng`, `Hình chữ nhật` và `Hình elip`. Xem [Điều khiển vùng chọn](#selection-controls) để biết thêm.
+* Hình dạng - Tạo nhóm mặt bằng hình dạng thay vì cọ, qua `Bán kính neo`, `Dây thòng lọng`, `Đa giác`, `Đường thẳng`, `Hình chữ nhật`, `Hình elip` và `Hình dạng`. Xem [Điều khiển vùng chọn](#selection-controls) để biết thêm.
 * `Chọn` - Chế độ phụ. Khi bật, nó sẽ lấy ô màu tại chỗ nét vẽ bắt đầu, và áp dụng ô đó cho phần còn lại của nét vẽ. Rất hữu ích để chỉnh gọn các vùng nhóm mặt; nếu một nhóm mặt lan quá xa, hãy bật `Chọn`, bắt đầu nét vẽ từ chỗ ô nhóm mặt đang đúng, và kéo đến đường biên để gán lại đúng ô.
 
 #### Thanh công cụ phía trên của Nhóm mặt {#facegroup-top-toolbar}
@@ -845,7 +917,10 @@ Một thanh công cụ ở phía trên khung nhìn có các điều khiển bổ
 
 #### Cài đặt Nhóm mặt {#facegroup-settings}
 
-Menu `Công cụ` chiết xuất các nhóm mặt thành đối tượng mới, với các tùy chọn giống như `Chiết xuất` trong [Cài đặt Mặt nạ](#mask-settings). Nút `Nhóm mặt` ở phía trên chọn những nhóm nào được chiết xuất, và có thêm thanh trượt `Khe hở`: nó dời từng đường biên vào trong dọc theo bề mặt, giá trị âm sẽ dời ra ngoài để chồng lên nhau. Với các tấm nằm cạnh nhau, hãy dùng một nửa khe hở mong muốn.
+Menu `Công cụ` chiết xuất các nhóm mặt thành đối tượng mới, với các tùy chọn giống như `Chiết xuất` trong [Cài đặt Mặt nạ](#mask-settings). Nút `Nhóm mặt` ở phía trên chọn những nhóm nào được chiết xuất, và có thêm 2 tùy chọn:
+
+* `Tách` - Tạo một đối tượng riêng cho mỗi nhóm mặt được chọn. Khi tắt, các nhóm mặt được chọn vẫn gộp thành một đối tượng duy nhất.
+* `Khe hở` - Dời từng đường biên vào trong dọc theo bề mặt, giá trị âm sẽ dời ra ngoài để chồng lên nhau. Với các tấm nằm cạnh nhau, hãy dùng một nửa khe hở mong muốn.
 
 ### ![](/icons/tool_hide.webp) Ẩn {#hide}
 Ẩn hoặc tách riêng các phần của đối tượng. 
@@ -982,6 +1057,7 @@ Một thanh công cụ ở phía trên khung nhìn có:
 * `Hoàn tất` - Áp dụng biến dạng lên đối tượng và xóa lồng.
 * `Đặt lại` - Xóa lồng cùng biến dạng của nó.
 * `Độ mờ đục` - Độ mờ đục khi hiển thị lồng.
+* `Bị che` - Độ mờ đục khi hiển thị những phần của lồng nằm phía sau đối tượng.
 * `Mặt gương` - Khi dùng đối xứng, chuyển vòng giữa các phía gương của lồng được hiển thị và có thể chọn, với `Độ mờ đục` riêng cho phía bị ẩn.
 * `Điểm lưới` - Những điểm nào của lồng có thể di chuyển: toàn bộ lưới, bề mặt và điểm trung tâm, hoặc chỉ bề mặt.
 * `Độ cứng` - Mức độ cứng của biến dạng, từ mềm mại (0%) đến cứng và tuyến tính (100%).
@@ -991,6 +1067,70 @@ Một thanh công cụ ở phía trên khung nhìn có:
 
 #### Cài đặt Lattice {#lattice-settings}
 * `Tốc độ xoay` - Các tùy chọn xoay giống như công cụ [Di chuyển](#move-settings), dùng khi kéo các điểm của lồng.
+
+### ![](/icons/tool_bend.webp) Uốn {#bend}
+Uốn một đối tượng theo một đường cong. Đối tượng trải dài giữa 2 đầu của đường cong, và đi theo khi bạn di chuyển các điểm của nó. Rất hợp cho đuôi, xúc tu, sừng, hoặc để uốn cong một họa tiết trang trí thẳng. Nó cũng dùng được trên hình cơ bản, và phần uốn vẫn chỉnh sửa được cho đến khi bạn hoàn tất.
+
+Một lần uốn thông thường diễn ra như sau:
+
+* Chọn một đối tượng rồi chọn công cụ Uốn. Một đường cong xuất hiện dọc theo đối tượng.
+* Khi `Kích hoạt` đang tắt, đặt đường cong vào chỗ khớp với đối tượng. Đối tượng chưa di chuyển.
+* Bật `Kích hoạt`, rồi di chuyển các điểm của đường cong để uốn đối tượng.
+* Nhấn `Hoàn tất` khi bạn ưng ý với kết quả.
+
+#### Thanh công cụ của Uốn {#bend-toolbar}
+
+* `Kích hoạt` - Uốn đối tượng theo đường cong. Khi tắt, đường cong di chuyển mà không uốn đối tượng, để bạn đặt nó vào vị trí trước.
+* `Snap` - Bám đường cong lên các đối tượng khác, với các tùy chọn `Snap` và `Bám bề mặt` giống như của [Ống](#tube-top-toolbar).
+* `Loại đường cong` - Cách đường cong đi qua các điểm của nó, xem [các loại đường cong](stroke.md#bezier).
+
+Khi `Kích hoạt` đang tắt:
+
+* `Đặt lại` - Đưa đường cong về vị trí mặc định.
+* `Tự khớp` - Đặt đường cong dọc theo phần giữa của đối tượng.
+* `Khớp bề mặt` - Đặt đường cong dọc theo đối tượng, đi theo bề mặt của nó.
+* `Giữa` - Các điểm bạn kéo nằm vào giữa đối tượng dưới con trỏ, thay vì trên bề mặt của nó.
+
+Khi `Kích hoạt` đang bật:
+
+* `Hoàn tất` - Áp dụng phần uốn lên đối tượng và xóa đường cong.
+* `Đặt lại` - Bỏ phần uốn.
+* ![](/icons/eye_open.webp) - Hiện hoặc ẩn phần uốn, để so sánh với bản gốc.
+* `Lật đường cong` - Hoán đổi 2 đầu của đường cong. Nó không làm thay đổi hình dạng.
+* `Bán kính` - Thay đổi tỷ lệ của đối tượng dọc theo đường cong: một giá trị cho cả đường cong, một giá trị cho mỗi đầu, hoặc một giá trị cho mỗi điểm.
+* `Xoắn` - Vặn xoắn đối tượng dọc theo đường cong, với các lựa chọn tương tự.
+* `Độ mượt` - Mức độ mượt khi hình dạng đi theo đường cong. Giá trị thấp hơn đi sát theo từng lát cắt để có chỗ thuôn và chỗ thắt sắc hơn, giá trị cao hơn hòa trộn mềm mại hơn.
+
+2 nút cuối không hiển thị với hình cơ bản:
+
+* `Mặt nạ` - Các phần có mặt nạ không bị uốn.
+* `Ẩn` - Các phần bị ẩn không bị uốn.
+
+### ![](/icons/tool_conform.webp) Bám bề mặt {#conform}
+Kéo một đối tượng áp vào các đối tượng khác và nó sẽ ôm quanh chúng, thay vì xuyên qua. Dùng nó để khớp quần áo, dây đai, áo giáp hoặc băng vải lên một nhân vật. Nó cũng dùng được trên mặt phẳng và các bề mặt hở khác. Khi có một [lớp](layers.md#layers) được chọn, kết quả sẽ đi vào lớp đó.
+
+Thanh công cụ bên trái chọn cách bạn di chuyển đối tượng:
+
+* `Biến Đổi` - Kéo đối tượng trực tiếp, giống như công cụ [Biến Đổi](#transform). Tay cầm quanh nó có một chấm tròn để xoay, và một chấm vuông để thay đổi tỷ lệ.
+* `Đàn hồi` - Kéo một phần của đối tượng với độ suy giảm đàn hồi, giống như công cụ [Đàn hồi](#elastic).
+* `Gizmo` - Di chuyển, xoay và thay đổi tỷ lệ đối tượng bằng gizmo.
+* `Độ suy giảm` - Vẫn là gizmo, nhưng tác dụng của nó giảm dần theo khoảng cách.
+
+#### Thanh công cụ của Bám bề mặt {#conform-toolbar}
+
+* `Hoàn tất` - Kết thúc, và giữ hình dạng hiện tại.
+* `Snap` - (Chỉ với `Biến Đổi`) Đối tượng đi theo bề mặt dưới ngón tay bạn, và xoay theo nó.
+* `Quấn` - Kéo lưới lên các bề mặt gần đó. Chạm lần nữa để kéo sát hơn.
+* `Hút` - Kéo các phần của lưới ở gần về phía những bề mặt khác trong lúc bạn kéo. Ở 0%, lưới chỉ va chạm chứ không dính.
+* `Độ cứng` - Mức độ đối tượng chống lại biến dạng. Tăng lên cho những phần cứng như áo giáp, giảm xuống cho vải.
+* `Chi tiết` - Mức độ tinh khi đối tượng biến dạng. Giá trị cao hơn đi theo những hình nhỏ hơn, nhưng chậm hơn.
+* `Tự va chạm` - Ngăn đối tượng xuyên qua chính nó.
+* `Mặt nạ` - Các phần có mặt nạ không bị biến dạng.
+* `Ẩn` - Các phần bị ẩn được bỏ qua.
+
+::: tip
+Các cài đặt áp dụng cho lần kéo tiếp theo của bạn. Nếu đối tượng không ôm đủ sát, hãy tăng `Hút` và `Chi tiết`, giảm `Độ cứng`, rồi kéo lại hoặc chạm vào `Quấn`.
+:::
 
 ### ![](/icons/tool_view.webp) Xem {#view}
 "Công cụ" này không làm gì đặc biệt, nó đơn giản là cách để xem mô hình mà không làm thay đổi cảnh của bạn.

@@ -33,31 +33,54 @@ Se usi i livelli come blendshape/morph target, trovi altre funzioni per i livell
 
 Il titolo mostra il nome dell'oggetto selezionato. I livelli non sono disponibili sulle primitive, quindi prima convalida la primitiva.
 
-Premi `Aggiungi livello` per creare un nuovo livello. `Unisci livelli` unisce tutti i livelli nella mesh di base; il numero accanto alla sua icona indica quanti livelli ci sono.
-
-Ogni livello ha un nome, un cursore per controllarne l'intensità/il fattore, e dei pulsanti di opzione. Tocca un livello per renderlo attivo: scultura e pittura finiscono in quel livello. Tocca `Base` per tornare a lavorare sulla mesh di base.
-
-### ![](/icons/sort_right.webp) Espandi elenco {#ui-expand-list}
-
-Di default, l'elenco dei livelli mostra solo la visibilità, la modalità di fusione e l'intensità di ogni livello, e il livello attivo è espanso con tutti i suoi controlli. La freccia a sinistra del titolo espande tutti i controlli per ogni livello.
-
-![](/images/layers_expand.webp)
+Ogni livello è una singola riga: il suo nome, un cursore per controllarne l'intensità/il fattore, e qualche pulsante. Tocca un livello per renderlo attivo: scultura e pittura finiscono in quel livello. Tocca `Base` per tornare a lavorare sulla mesh di base.
 
 ### Opzioni {#options}
 
+Le icone in cima al menu agiscono sul livello attivo. Restano al loro posto quando scorri un elenco lungo:
+
+| Azione       | Icona                           | Descrizione                                         |
+| :----------: | :-----------------------------: | :-------------------------------------------------  |
+| Aggiungi     | ![](/icons/plus.webp)          | Crea un nuovo livello. Se il livello attivo è in un [gruppo](#groups), quello nuovo va nello stesso gruppo |
+| Elimina      | ![](/icons/trash.webp)         | Elimina il livello                                  |
+| Clona        | ![](/icons/clone.webp)         | Duplica il livello                                  |
+| Rinomina     | ![](/icons/pencil.webp)        | Modifica il nome del livello                        |
+| Gruppo       | ![](/icons/folder.webp)        | Mette il livello in un nuovo [gruppo](#groups)      |
+| Separa gruppo | ![](/icons/folder_remove.webp) | Rimuove il gruppo del livello attivo. I suoi livelli vengono mantenuti |
+| Unisci sotto | ![](/icons/merge_down.webp)    | Unisce il livello a quello sottostante (o alla mesh di base) |
+| Unisci livelli | ![](/icons/merge.webp)       | Unisce tutti i livelli nella mesh di base           |
+
+Ogni riga di livello ha i propri pulsanti:
+
 | Azione       | Icona                        | Descrizione                                         |
 | :----------: | :--------------------------: | :-------------------------------------------------  |
-| Visibile     | ![](/icons/eye_open.webp)   | Mostra/nasconde il livello                          |
 | Fusione      | ![](/icons/opacity.webp)    | La modalità di fusione in stile Photoshop. Le 4 icone mostrano le modalità per Colore, Rugosità, Metallicità e Opacità. |
-| Modifica nome | ![](/icons/pencil.webp)    | Modifica il nome del livello                        |
-| Elimina      | ![](/icons/trash.webp)      | Elimina il livello                                  |
-| Duplica      | ![](/icons/clone.webp)      | Duplica il livello                                  |
-| Unisci sotto | ![](/icons/merge_down.webp) | Unisce il livello a quello sottostante (o alla mesh di base) |
+| Visibile     | ![](/icons/eye_open.webp)   | Mostra/nasconde il livello                          |
 | Altro        | ![](/icons/more.webp)       | Opzioni [Altro...](#more)                           |
 
-Quando un livello non è espanso, `Modifica nome`, `Elimina`, `Duplica` e `Unisci sotto` si trovano nel suo menu [Altro...](#more).
-
 Per spostare un livello in un altro punto della pila, tieni premuto sul suo nome, poi trascina.
+
+### ![](/icons/sort_right.webp) Cerca e comprimi {#ui-expand-list}
+
+Il titolo ha 2 pulsanti per gli elenchi lunghi: la lente filtra i livelli per nome, e la freccia comprime o espande tutti i [gruppi](#groups) in una volta sola.
+
+### ![](/icons/folder.webp) Gruppi {#groups}
+
+Metti i livelli in un gruppo per nasconderli o sfumarli insieme. Seleziona un livello e tocca `Gruppo` per crearne uno, poi tieni premuto sugli altri livelli e trascinali all'interno.
+
+La riga del gruppo funziona come quella di un livello: ha un nome, un occhio per mostrare o nascondere tutto il contenuto, e un cursore. Il cursore moltiplica l'intensità dei suoi livelli, quindi un livello al 100% in un gruppo al 50% appare a metà intensità. Tocca la freccia accanto al gruppo per comprimerlo.
+
+Il pulsante cestino della riga del gruppo elimina il gruppo e tutti i suoi livelli. Per mantenere i livelli, usa invece `Separa gruppo`.
+
+### ![](/icons/link.webp) Esclusivo {#exclusive}
+
+Il pulsante di collegamento sulla riga del gruppo compare quando il gruppo ha almeno 2 livelli. Quando è attivo, i livelli del gruppo si dividono il 100%: alzandone uno si abbassano gli altri, così insieme non superano mai il 100%. Una linea unisce i cursori collegati.
+
+::: tip
+`Esclusivo` è pensato per passare da una posa o da un'espressione facciale all'altra. Scolpisci un sorriso e un broncio su 2 livelli, raggruppali, e puoi andare dall'uno all'altro senza mai sommare i 2.
+
+La [primitiva Testa](scene.md#head) può creare per te livelli di questo tipo, uno per ogni posa salvata.
+:::
 
 ### Base {#base}
 
@@ -69,7 +92,7 @@ Il pulsante con i 3 puntini della riga `Base` sposta la pittura della mesh di ba
 
 ### ![](/icons/more.webp) Altro... {#more}
 
-Il pulsante 'Altro...' mostra opzioni aggiuntive per il livello attuale, in due schede: le impostazioni (icona a ingranaggio) e l'estrazione (icona a cubo).
+Il pulsante 'Altro...' mostra opzioni aggiuntive per il livello, in due schede: le impostazioni (icona a ingranaggio) e l'estrazione (icona a cubo). La scheda delle impostazioni contiene anche i pulsanti `Rinomina`, `Elimina`, `Clona` e `Unisci sotto`, così puoi usarli su un livello senza prima selezionarlo.
 
 ![](/images/layers_more.webp) 
 
@@ -84,7 +107,7 @@ Lo spostamento può trasformare un livello di rilievi in un livello di cavità, 
 ![](/videos/layer_happysad.mp4)
 
 
-Un livello simmetrico può essere clonato e poi diviso in forme sinistra/destra con DelLayer:
+Un livello simmetrico può essere clonato e poi diviso in forme sinistra/destra con [`DelLayer`](tools.md#delete-layer):
 ![](/videos/layer_leftright.mp4)
 
 I livelli con fattori di spostamento negativi possono essere trasferiti su livelli vuoti per creare nuove forme positive.
@@ -141,6 +164,8 @@ Il più/meno accanto a questo valore imposta la direzione dell'estrusione:
 
 Questa sezione è visibile quando l'azione di chiusura è `Involucro`. 
 
+Scegli la forma delle pareti: `Dritto`, `Smusso` per un bordo inclinato, o `Profilo` per disegnarle con una curva. Funzionano come i [Lati](tools.md#edge-loop-side) dell'estrazione della maschera.
+
 `Divisioni parete` imposta il numero di divisioni lungo i lati dell'involucro. Con il suo interruttore `Auto` attivo, Nomad calcola il numero di edge loop per creare poligoni quadrati.
 
 #### Levigatezza {#smoothness}
@@ -157,7 +182,7 @@ Il pulsante `Avanzato` in fondo al menu compare quando l'oggetto ha dei livelli.
 
 #### Conserva i dettagli dei livelli superiori {#keep-top-layers-details}
 
-Fa sì che i piccoli dettagli dei livelli superiori restino visibili quando apporti grandi modifiche a quelli inferiori. Mentre scolpisci, la deformazione che arriva dai livelli superiori viene ignorata, ma i loro dettagli restano visibili. Funziona bene solo se quei livelli superiori contengono dettagli relativamente piccoli.
+Fa sì che i piccoli dettagli dei livelli superiori restino visibili quando apporti grandi modifiche a quelli inferiori. Mentre scolpisci, la deformazione che arriva dai livelli superiori viene ignorata, ma i loro dettagli restano visibili. Funziona bene solo se quei livelli superiori contengono dettagli relativamente piccoli. Prima dell'attivazione ti viene chiesta una conferma.
 
 Di default, se scolpisci piccole rughe su un livello e poi fai grandi modifiche al livello di base, le rughe vanno perse. Attivando questa opzione, quei piccoli dettagli restano sempre "a galla" sopra le grandi modifiche sottostanti. Nel video seguente, guarda come il dettaglio delle rughe viene rimosso di default, ma resta visibile quando 'Conserva i dettagli dei livelli superiori' è attivo:
 

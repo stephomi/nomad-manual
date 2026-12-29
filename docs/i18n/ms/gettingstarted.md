@@ -9,13 +9,7 @@ Ia diilhamkan oleh aplikasi pemahatan desktop seperti ZBrush dan Blender, dengan
 Jika ini kali pertama anda memahat 3d, ada baiknya anda mengetahui beberapa asas.
 
 ::: tip Lebih suka video?
-YouTube kini mempunyai SANGAT banyak tutorial video untuk pemula; berikut ialah beberapa pautan yang bagus:
-
-* [Nomad Sculpt Crash Course oleh Dave Reed](https://www.youtube.com/watch?v=69m86ICy2Q4)
-* [Tutorial pemula Nomad Sculpt oleh Small Robot Studio](https://www.youtube.com/watch?v=J644wXoTiww)
-* [Siri NOMAD FOR BEGINNERS oleh SouthernGFX](https://www.youtube.com/watch?v=bEh0WxRoOmg)
-
-Saluran utama pencipta-pencipta ini berbaloi untuk dilawati, kerana mereka kerap menerbitkan tutorial baharu.
+YouTube mempunyai SANGAT banyak tutorial video untuk pemula; lihat senarainya dalam [Sumber komuniti](index.md#community-resources).
 :::
 
 ## Pahatan pertama anda {#your-first-sculpt}
@@ -77,7 +71,7 @@ Dengan tetapan ini, anda boleh mengawal kamera menggunakan pen sahaja:
 
 ## Tambah warna {#add-color}
 
-Nomad membolehkan anda mengecat permukaan pahatan anda. Daripada menu alat di sebelah kanan, cari alat `Lukis`, dan klik padanya. Sebiji sfera berwarna akan muncul pada bar alat kiri. Klik padanya untuk memaparkan pemilih warna. Pilih warna, dan cat pada model anda.
+Nomad membolehkan anda mengecat permukaan pahatan anda. Daripada menu alat di sebelah kanan, cari alat `Lukis`, dan klik padanya. Di bahagian bawah bar alat kiri, pratonton warna dan bahan semasa akan muncul. Ketuk padanya untuk membuka menu cat, tatal ke bawah ke pemilih warna, pilih warna, dan cat pada model anda.
 
 ![](/videos/gettingstarted_10.mp4)
 
@@ -127,7 +121,7 @@ Anda boleh mencerminkan kedudukan dan susunan semua bar alat; lihat [Cermin bar 
 * `X-Ray` - Paparkan semua objek lain dalam mod x-ray, dan objek semasa secara padu. Tekan lama atau leret ke atas untuk memilih matcap dan warna x-ray, serta objek yang terlibat.
 * `Voxel` - Pintasan untuk butang remesh voxel dalam [Remesh voxel](topology.md#voxel-remesher). Tekan lama atau leret ke atas untuk memaparkan pilihan remesh voxel, seperti resolusi.
 * `Grid` - Togol paparan grid. Tekan lama atau leret ke atas untuk memaparkan pilihan grid, seperti warna dan lekatannya.
-* `Wayar` - Togol tindihan kerangka dawai. Tekan lama atau leret ke atas untuk memaparkan pilihan kerangka dawai.
+* `Kerangka dawai` - Togol tindihan kerangka dawai. Tekan lama atau leret ke atas untuk memaparkan pilihan kerangka dawai.
 * `Pemeriksa` - Togol paparan data tambahan tentang mesh semasa. Secara lalai ia memaparkan UV, tetapi tekan lama atau leret ke atas membolehkan anda memeriksa sifat lain jika ada, dan sama ada ia dipaparkan di latar belakang atau pada mesh.
 * `Log` - Tunjuk atau sembunyikan tetingkap yang mengandungi log nyahpepijat Nomad.
 * `Kumpulan muka` - Togol tindihan kumpulan muka; lihat alat [Kumpulan muka](tools.md#facegroup).
@@ -147,9 +141,6 @@ Mahu mengetahui lebih lanjut tentang mengawal butiran pada pahatan anda? Pergi k
 Mahu bekerja dengan lebih banyak objek? Menggabungkan objek ringkas dan primitif menjadi adegan yang lebih besar? Pergi ke bahagian [Adegan](scene.md).
 
 Mahu mempelajari *segala-galanya* tentang Nomad? Pilihan yang bagus! Manual ini meliputi keseluruhan Nomad, mengandungi banyak tip dan helah, dan mempunyai fungsi carian yang hebat di bahagian atas. Gunakan navigasi di sebelah kiri untuk mengetahui lebih lanjut.
-
-Jika anda lebih suka video, Holger Schönischka telah menghasilkan koleksi besar tip dan helah untuk Nomad di YouTube: https://www.youtube.com/@ProcreateFX/videos
-
 
 ## Mendapatkan bantuan {#getting-help}
 

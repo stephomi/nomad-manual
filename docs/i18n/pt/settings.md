@@ -196,6 +196,15 @@ Define em qual canto fica o navegador.
 
 Mostra informações sobre a memória do sistema, o total de vértices da cena e o número de vértices da seleção atual.
 
+### Cursor XYZ {#stats-cursor}
+Mostra as coordenadas do ponto sob o cursor, no espaço do `Mundo`, no espaço do objeto (`Local`) ou em `Ambos`.
+
+### ![](/icons/ram.webp) Detalhes da memória {#stats-memory}
+Mostra o que usa a memória, por categoria. Veja o painel [Memória](interface.md#memory) para ter a visão completa.
+
+### Toque abre Memória {#stats-memory-tap}
+Toque nas estatísticas de memória para abrir o painel [Memória](interface.md#memory).
+
 ### Posição {#stats-position}
 Define em qual canto ficam as estatísticas.
 

@@ -239,7 +239,7 @@ Il colore dipinto viene moltiplicato con il matcap: se hai un matcap nero o grig
 
 Gli artisti tendono a preferire questa modalità per scolpire, perché permette di concentrarsi sulla forma e sulla geometria.
 
-Toccando la sfera si apre un browser di immagini. Puoi anche aggiungere un tuo matcap: in genere va bene qualsiasi foto, render o persino dipinto di una sfera ritagliata stretta in un quadrato. Online si trovano molte librerie di matcap; una risorsa utile è la [libreria di matcap di nidorx](https://github.com/nidorx/matcaps).
+Toccando la sfera si apre un browser di immagini. Puoi anche aggiungere un tuo matcap: in genere va bene qualsiasi foto, render o persino dipinto di una sfera ritagliata stretta in un quadrato. Funzionano anche i materiali ZBrush (.zmt). Online si trovano molte librerie di matcap; una risorsa utile è la [libreria di matcap di nidorx](https://github.com/nidorx/matcaps).
 
 ### Usa MatCap globale {#matcap-global}
 

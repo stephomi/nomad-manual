@@ -1,20 +1,23 @@
 # ![](/icons/open.webp) Filer {#files}
 
-I menyn Filer kan du spara och öppna Nomad-projekt, importera och exportera 3d-modeller, exportera renderade bilder och länka Nomad till andra appar. Den har tre flikar: `Filer`, `Rendera` och `Länk`.
+I menyn Filer kan du spara och öppna Nomad-projekt, importera och exportera 3d-modeller, exportera renderade bilder och länka Nomad till andra appar. Den har fyra flikar: `Filer`, `Rendera`, `Vridbord` och `Länk`.
 
 ![](/images/file_menu.webp)
 
-## Projekt {#project}
+## Aktuellt projekt {#project}
 ![](/images/file_project.webp)
 
 Miniatyren högst upp visar det aktuella projektet, med filstorlek, automatisk sparning och sparad historik bredvid. Tryck på miniatyren för att öppna en liten bläddrare med dina projekt, och tryck sedan på ett projekt för att få en meny där du kan öppna, lägga till, skriva över, klona, byta namn på eller radera det.
 
 När projektet har ändringar som inte sparats än visas `Osparade ändringar!` under miniatyren.
 
-### Omfång {#scope}
-På datorn väljer du var dina projekt sparas:
-* `Intern` - Standardvalet, samma som på mobilen. Projekten sparas bara i Nomads huvudmapp.
-* `På plats` - När du öppnar ett projekt utanför Nomad-mappen skriver sparningen över originalfilen. Automatisk sparning fungerar inte för de här externa projekten.
+### Nya projekt {#scope}
+På datorn och iOS väljer du var dina nya projekt sparas. Nomad frågar också första gången du sparar, och du kan ändra det här senare:
+* `Nomad` - Projekten sparas i Nomad-mappen och listas i menyn Filer.
+* `Dator` - (Dator) Fungerar som i de flesta datorprogram: `Spara` öppnar filhanteraren, och ett projekt som du öppnat från datorn sparas tillbaka till samma fil.
+* `Appen Filer` - (iOS) `Spara` frågar var ett nytt projekt ska läggas, till exempel i iCloud Drive eller OneDrive. Ett projekt som du öppnat från appen Filer sparas tillbaka till samma fil.
+
+Med de två sista visas dina `Senaste filer` i stället för projektbläddraren när du trycker på miniatyren. En knapp i listan växlar mellan de här filerna och projekten inne i Nomad.
 
 ### ![](/icons/nomad.webp) Förinställning {#preset}
 Ger tillgång till en samling demor och karaktärsdelar. Välj en, och välj den sedan igen för att antingen `Öppna` den eller `Lägg till i scenen`. Från den här bläddraren kan du också ladda ner gratis modeller från Poly Haven.
@@ -46,10 +49,18 @@ Visar projektbläddraren. När du väljer ett projekt slås dess innehåll ihop 
 Visar projektbläddraren. De projekt du väljer raderas från filsystemet.
 
 ### ![](/icons/new_file.webp) Ny {#new}
-Startar ett nytt projekt. Om det finns osparade ändringar får du bekräfta. I bekräftelsen kan du välja att `Behåll` eller `Återställ` inställningarna för `Bakgrund`, `Miljö`, `MatCap` och `Röntgen`, och välja om det nya projektet ska använda `Spara historik`.
+Startar ett nytt projekt. Om det finns osparade ändringar får du bekräfta. I bekräftelsen finns också:
 
-### ![](/icons/autosave.webp) Automatisk spara... {#auto-save}
-Meny för alternativen för automatisk sparning. Aktivera `Automatisk spara` för att spara ditt projekt i en separat fil med jämna mellanrum. Markeringen på knappen visar om den är påslagen.
+* `Mall` - Vad den nya scenen utgår från. Tryck på miniatyren för att välja `Nomad`, standardscenen, eller en av dina egna mallar. Tryck en gång till på en av dina mallar för att byta namn på eller radera den.
+* `Spara som mall` - Gör om den aktuella scenen till en mall. Nya scener utgår från en kopia av den: objekt, ljuskällor, kamera, bakgrund och efterbehandling.
+* `Spara historik` - Om det nya projektet ska behålla sin ångra-historik när du sparar det.
+
+::: tip
+Om du alltid börjar med att lägga till samma basmesh, ljuskällor eller bakgrund kan du ställa i ordning en scen en gång och spara den som mall.
+:::
+
+### ![](/icons/autosave.webp) Spara automatiskt... {#auto-save}
+Meny för alternativen för automatisk sparning. Aktivera `Spara automatiskt` för att spara ditt projekt i en separat fil med jämna mellanrum. Markeringen på knappen visar om den är påslagen.
 
 Anledningen till att Nomad inte sparar i bakgrunden är att 3d-filer kan vara ganska stora, vilket kan ge en märkbar fördröjning medan du skulpterar.
 
@@ -69,7 +80,9 @@ Om det finns en automatiskt sparad fil för ett projekt läses den in automatisk
 När ett projekt har både en automatisk och en manuell sparning öppnar den här knappen den äldre av de två (`Öppna föråldrad automatisk sparning` eller `Öppna föråldrad manuell sparning`), med dess datum. Praktiskt om den senaste sparningen inte är den du ville ha.
 
 ### ![](/icons/storage.webp) Nyligen raderade... {#recently-deleted}
-Nomad behåller data från projekt som har lämnat projektmappen, och filer som ersatts vid en import, i ett antal dagar innan de raderas för gott. Filer som inte gick att importera ligger kvar tills du raderar dem. Listan visar dem med storlek och datum, så att du kan radera dem en i taget eller med `Radera alla`.
+Nomad behåller data från projekt som har lämnat projektmappen, och filer som ersatts vid en import, i 30 dagar innan de raderas för gott. Filer som inte gick att importera ligger kvar tills du raderar dem. Listan visar dem med storlek och datum.
+
+Tryck på en fil för att importera den igen, eller för att läsa in dess förhandsvisning om den saknar en. `Läs in alla förhandsvisningar` gör det för hela listan. På datorn visar `Utforska` filen i din filhanterare. Du kan radera filerna en i taget eller med `Radera alla`.
 
 ## Importera {#import}
 
@@ -88,10 +101,14 @@ Nomad kan importera de här formaten:
 - glTF (.glb, .gltf)
 - OBJ (.obj)
 - STL (.stl)
+- 3MF (.3mf)
 - PLY (.ply)
 - FBX (.fbx)
-- ZBrush (.ztl, .zpr)
+- ZBrush (.ztl, .zpr, .zbp)
 - USD (.usd, .usdz, .usda, .usdc), på plattformar som har stöd för det
+- SVG (.svg), som en [Form](scene.md#shape)
+
+ZBrush-material (.zmt) importeras som `MatCap`, och alfabilder och VDM från ZBrush-penslar (.zbp) kan läggas i dina penselbibliotek. Hjälpknappen bredvid rubriken `Importera` listar alla format.
 
 ### ![](/icons/cog.webp) Inställningar {#advanced}
 Knappen `Inställningar...` bredvid projektminiatyren visar de viktigaste importalternativen. De här inställningarna sparas inte, och importfönstret visar de alternativ som gäller för filerna du importerar.
@@ -142,6 +159,10 @@ Anger hur färgerna i filen tolkas: `Auto`, `Linjär` eller `sRGB`.
 #### ![](/icons/image.webp) Format {#normal-format-fbx}
 Texturernas format för normal maps: `Auto`, `OpenGL (+Y)` eller `DirectX (-Y)`.
 
+### ZBrush {#zbrush}
+#### Dynamisk indelning {#zbrush-dynamic-subdivision}
+Gör om ZBrushs Dynamic Subdivision till nivåer i [multiresolution](topology.md#multiresolution). Avaktivera det för att bara importera lågpolymesharna och spara minne.
+
 ### USD {#usd}
 #### ![](/icons/paint.webp) Färgrymd {#color-space-usd}
 Anger hur färgerna i filen tolkas: `Auto`, `Linjär` eller `sRGB`.
@@ -178,7 +199,7 @@ Olika filformat har stöd för olika funktioner, så de tillgängliga alternativ
 Klicka här för att exportera geometrin med de valda inställningarna. Knappen visar det valda formatet och en uppskattning av filstorleken. På Android finns knappen `Dela` bredvid, som skickar filen direkt till en annan app.
 
 ### Filformat {#file-format}
-Välj vilket format du vill exportera till: `NOMAD`, `glTF`, `OBJ`, `FBX`, `PLY`, `STL` eller `USD`. NOMAD är Nomads eget format och kan inte öppnas i andra program, så det är främst till för att importera tillbaka till Nomad.
+Välj vilket format du vill exportera till: `NOMAD`, `glTF`, `OBJ`, `FBX`, `PLY`, `STL`, `3MF` eller `USD`. NOMAD är Nomads eget format och kan inte öppnas i andra program, så det är främst till för att importera tillbaka till Nomad.
 
 ### Inkludera {#allvisibleselected}
 Välj vilka objekt som ska exporteras: `Alla`, `Synlig` eller `Vald`. Siffran bredvid varje alternativ visar hur många objekt som kommer att exporteras.
@@ -218,11 +239,11 @@ Kanalerna packas på följande sätt:
 | Maskering   | B        |
 
 
-### Skikt {#layers}
+### Lager {#layers}
 Lager stöds genom morph targets i glTF. Det har officiellt stöd i glTF, så det bör fungera i andra program också.
 Nomad exporterar även färg, grovhet och metallitet per lager, men det ignoreras av andra program.
 
-### Skiktmålning {#layer-painting}
+### Lagermålning {#layer-painting}
 Exporterar målning i lager, som oftast ignoreras av andra program.
 
 ### Ytgrupp {#face-group}
@@ -245,6 +266,20 @@ Bara FBX. `Binär` är mindre men fungerar kanske inte i alla program, `Ascii` �
 
 ### Komprimerad {#compressed}
 Bara FBX. Minskar filstorleken, men exporten och importen blir långsammare.
+
+### 3MF {#3mf}
+3MF är formatet att välja för 3d-utskrift. Till skillnad från STL läser slicerprogrammen modellens verkliga storlek och färger. Lager går förlorade.
+
+* `Enhet` - Den verkliga storleken på en Nomad-enhet: millimeter, centimeter, meter eller tum. Slicerprogrammen använder den för att skala modellen.
+* `Färger` - Vad som ska göras med vertexfärgerna:
+    * `Inga` - Inga färger.
+    * `Vertex` - Behåller målningen som den är. Bambu Studio läser den och väljer själv filamenten.
+    * `Filament` - Reducerar målningen till några få enhetliga färger, för OrcaSlicer, PrusaSlicer och Bambu Studio. `Antal` anger hur många färger som högst ska behållas, och den mest använda färgen blir filament 1.
+* `Slå ihop alla` - Allt blir ett enda objekt. Slicerprogrammet håller då delarna på plats, i stället för att lägga ner var och en på byggplattan.
+
+::: tip
+Med `Filament` bör du måla med enhetliga färger och hårda kanter: mjuka kanter och övertoningar mellan 2 färger får ingen egen färg.
+:::
 
 ### Förinställning {#usd-preset}
 Bara USD. Välj vilken app du exporterar till: `OpenUSD`, `Apple`, `Procreate` eller `Zbrush`. Vissa alternativ finns bara för vissa förinställningar.
@@ -290,7 +325,7 @@ Knappen `Förhandsgranska` bredvid menyns rubrik gör gränssnittet genomskinlig
 Ramar in scenen eller markeringen så att den passar renderingsstorleken. Tryck igen för att växla mellan de två.
 
 ### ![](/icons/map.webp) Höjdkarta {#heightmap}
-Renderar scenen som en höjdkarta i gråskala sedd från kameran, där de närmaste delarna är ljusast. När du aktiverar den byts storleken till `Kvadrat` och markeringen ramas in. En liten list i vyn låter dig justera gradientens `Fokus`.
+Renderar scenen som en höjdkarta i gråskala sedd från kameran, där de närmaste delarna är ljusast. När du aktiverar den byts bildförhållandet till det kvadratiska `1∶1` och markeringen ramas in. En liten list i vyn låter dig justera gradientens `Fokus`.
 
 När `Höjdkarta` är påslagen visas knappen `Spara som alfa` bredvid exportknappen, så att du kan spara renderingen som en ny penselalfa i stället för att exportera en fil.
 
@@ -300,16 +335,31 @@ Aktiverar en alfakanal för renderingen, användbart för att kombinera renderin
 ### ![](/icons/sliders.webp) Visa gränssnitt {#show-interface}
 Tar med Nomads gränssnitt i renderingen.
 
-### Slutlig storlek {#final-size}
-Upplösningen som renderingen ska använda: `Skärm`, `720`, `1080`, `4096`, `Kvadrat` eller `Anpassad`.
+### Bildförhållande {#final-size}
+Bildens form: skärmens bildförhållande, `1∶1`, `4∶3`, `3∶2`, `16∶9` eller ett eget (`x∶x`). Knappen bredvid byter plats på bredden och höjden, för att gå från liggande till stående.
 
-När menyn Filer är aktiv ritas en streckad ram i vyn som visar renderingsområdet, om det inte stämmer med skärmens upplösning.
+Medan menyn är öppen ritas en ram i vyn som visar vad som kommer att renderas, om det inte stämmer med skärmen.
+
+### Upplösning {#render-resolution}
+Storleken på bildens långsida, i pixlar, upp till 8192. Knappen bredvid reglaget listar vanliga storlekar för det bildförhållande du valt.
 
 ### Bredd / Höjd {#render-ratio}
-Med `Anpassad` ställer du in bildens bredd och höjd. Länkknappen mellan de två reglagen behåller proportionerna när du ändrar ett av dem. Med `Kvadrat` kan bara bredden ställas in.
+Med ett eget bildförhållande ställer du in bildens bredd och höjd. Du kan också beskära direkt i vyn: dra i ramens hörn och sidor för att ändra dess storlek, och i knoppen i mitten för att flytta den.
 
 ### ![](/icons/export.webp) Exportera → PNG {#export-png}
-Klicka på den här knappen för att starta renderingen. När den är klar kan du välja hur du vill spara eller dela bilden. För mycket stora storlekar får du bekräfta först: spara ditt projekt innan, ifall enheten får slut på minne.
+Klicka på den här knappen för att starta renderingen, den visar bildens storlek. När den är klar kan du välja hur du vill spara eller dela bilden. För mycket stora storlekar får du bekräfta först, och Nomad varnar dig när storleken kanske inte får plats i enhetens lediga minne: spara ditt projekt innan, ifall enheten får slut på minne.
+
+## ![](/icons/turntable.webp) Vridbord {#turntable}
+
+Exporterar en animering där kameran snurrar runt din scen, redo att dela.
+
+* `Exportera` - Startar exporten. Knappen visar formatet och storleken.
+* `Format` - `MP4` för en video, eller `GIF` för en animerad bild. MP4 ser mycket bättre ut, GIF är begränsat till få färger.
+* `Upplösning` - Storleken på långsidan, i pixlar. Knappen bredvid reglaget listar vanliga storlekar.
+* `Transparent bakgrund` - Bara GIF. En pixel är antingen genomskinlig eller täckande, så kanterna kan se hackiga ut.
+* `Varaktighet` - Hur lång tid ett helt varv tar, från 1 till 4 sekunder.
+* `Maximal bildprovering` - Många av Nomads renderingseffekter av hög kvalitet kommer från att flera bildrutor kombineras. Det här reglaget anger hur många bildrutor som ska kombineras, och kryssrutan slår på eller av det. Högre värden ser bättre ut men tar längre tid att exportera.
+* `Rotationscenter` - Vad kameran roterar runt: `Behåll nuvarande` behåller den aktuella pivoten, `(0, 0, 0)` använder världens mittpunkt, `Scen` scenens mittpunkt.
 
 ## ![](/icons/network.webp) Länk {#link}
 
@@ -324,6 +374,15 @@ Bara på dator. Utbyter mesher med ZBrush på den här datorn. `Skicka` importer
 * `Anslut` - Söker efter enheter i närheten. Tryck sedan på värdens namn för att ansluta till den.
 
 För att länka två Nomad väljer du `Värd` på en enhet och `Anslut` på de andra. För att länka med Blender ska Nomad vara värd: hjälpknappen bredvid rubriken `Länk` visar hur du installerar tillägget Nomad Blender Link.
+
+### Parkopplade enheter {#paired-devices}
+Nyckelknappen listar de enheter och appar som du har godkänt. Ta bort en från listan så frågar Nomad igen nästa gång den ansluter.
+
+### Tillåt AI-appar {#allow-ai-apps}
+Bara på dator. Låter AI-appar på den här datorn styra Nomad via MCP, ett protokoll som många AI-assistenter har stöd för. Ingen inloggning eller nyckel behövs, men Nomad frågar dig en gång innan en app tar kontrollen.
+
+* `MCP` - Kopiera adressen och lägg sedan till den i din AI-app som en HTTP MCP-server.
+* `Kopiera installationsprompt` - Kopierar ett meddelande som du kan skicka till din AI-app, så att den själv ställer in anslutningen.
 
 ### ![](/icons/network.webp) Nätverksport {#network-port}
 Nätverksporten som länken använder. Ändra den bara om en annan app redan använder den.

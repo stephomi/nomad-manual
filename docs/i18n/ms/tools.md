@@ -23,7 +23,7 @@ Alat Nomad diberi kod warna dalam kotak alat (matikan `Alat berwarna` dalam menu
 * <span class=stamp>**Alat cap**</span> (Cap, VDM)
 * <span class=selection>**Alat berasaskan pemilihan**</span>, di mana topeng 2d dilukis dahulu, kemudian satu operasi berlaku (Potong, Pisahkan, Unjur)
 * <span class=creation>**Alat penciptaan**</span> (Tiub, Larik, Masukkan)
-* <span class=transform>**Alat transformasi**</span> (Transformasi, Gizmo, Susun, Lattice)
+* <span class=transform>**Alat transformasi**</span> (Transformasi, Gizmo, Susun, Lattice, Bengkok, Sesuaikan)
 * <span class=misc>**Alat pelbagai**</span> (Kumpulan muka, Sembunyi)
 * <span class=view>**Alat paparan**</span> (Lihat, Ukur, Pilih)
 
@@ -66,9 +66,13 @@ Ketik butang bentuk dalam bar alat kiri (ia memaparkan bentuk semasa, `Laso` sec
 * `Lengkung` - (Unjur sahaja) - Lengkung bebas untuk unjuran
 * `Laluan` - (Unjur sahaja) - Lengkung yang ditentukan oleh titik-titik. Lihat [Penyuntingan bentuk](#shape-editing) di bawah untuk maklumat lanjut.
 * `Garis` - Seret satu garis untuk menentukan segmen satah. Secara lalai ia terus bertindak pada mesh; tukar pilihan `Sunting` jika anda tidak mahu begitu (tekan lama atau leret pada ikon garis)
-* `Jalur` - Jalur di antara dua panduan selari, dengan kecerunan merentasinya. `Lanjutkan` mengekalkan nilai penuh melepasi panduan yang jauh dan bukannya berhenti pada jalur, `Balikkan` menukar panduan tempat kecerunan bermula.
+* `Jalur` - Jalur di antara dua panduan selari, dengan kecerunan merentasinya. `Balikkan` menukar panduan tempat kecerunan bermula, dan `Lanjutkan` menetapkan apa yang berlaku melepasi panduan:
+    * `Lanjutkan: Mati` - Berhenti pada jalur.
+    * `Lanjutkan: Satu sisi` - Sisi yang jauh mendapat nilai penuh.
+    * `Lanjutkan: Kedua-dua` - Sisi yang dekat juga berterusan, dengan nilai di permulaan kecerunan.
 * `Rekt` - Seret satu garis pepenjuru untuk menentukan penjuru bentuk segi empat. Tekan lama atau leret untuk memaparkan pilihan `Sunting`, `Segi empat sama` untuk memaksa bentuk segi empat sama, dan `Berpusat` supaya klik pertama menjadi tengah segi empat.
 * `Elips` - Seret satu garis pepenjuru untuk menentukan saiz elips. Tekan lama atau leret untuk memaparkan pilihan `Sunting`, `Bulat` untuk memaksa bentuk bulatan, dan `Berpusat` supaya klik pertama menjadi tengah elips.
+* `Bentuk` - Seret untuk meletakkan satu bentuk daripada pustaka bentuk anda. Bar alat di bahagian atas port pandangan memaparkan bentuk semasa; ketik bentuk itu untuk memilih yang lain. Ia pustaka yang sama seperti primitif [Bentuk](scene.md#shape), jadi anda boleh mengimport fail SVG anda sendiri.
 * `Balik` - songsangkan topeng bentuk, atau arah alat unjur.
 
 Kebanyakan alat mempunyai pilihan `Sunting` yang menentukan apa yang berlaku apabila anda selesai melukis bentuk:
@@ -84,6 +88,17 @@ Penyuntingan poligon dan penyuntingan lengkung berfungsi dengan cara yang serupa
 * Klik dan seret pada bahagian lengkung atau garis untuk mencipta titik baharu.
 * Untuk memadam satu titik, seret titik itu ke titik jirannya sehingga ia bertukar merah.
 * Ikon tong sampah di penjuru ikon poligon atau laluan akan memadam bentuk itu.
+
+Semasa satu bentuk menunggu untuk disahkan, bar alat di bahagian atas port pandangan mempunyai lebih banyak pilihan. Pilihan ini bergantung pada bentuk:
+
+* Pustaka bentuk - Gantikan bentuk dengan satu daripada pustaka anda.
+* `Sunting` - Buka bentuk dalam [penyunting bentuk](scene.md#shape-editor).
+* Jenis lengkung - Cara lengkung melalui titik-titiknya, lihat [jenis lengkung](stroke.md#bezier).
+* `Skrin` - Sematkan bentuk pada skrin, supaya anda boleh menggerakkan kamera di belakangnya.
+* `Gerak` / `Putar` / `Skala` - Apa yang boleh diubah apabila bentuk diseret dengan 1 atau 2 jari. Contohnya, matikan `Skala` untuk memutar bentuk tanpa mengubah saiznya.
+* `Ofset` - Besarkan atau kecilkan bentuk secara sekata di sepanjang garis luarnya.
+* `Jalur` - Tukarkan garis luar menjadi jalur dengan lebar ini. Pada 0, keseluruhan bentuk diisi.
+* `Sambungan` - Penjuru ofset: nilai negatif menyerongkannya, 0 mengekalkannya tajam, nilai positif membulatkannya.
 
 ### Menu tetapan {#settings-menu}
 
@@ -101,6 +116,7 @@ Banyak alat mempunyai tetapan tambahan dalam menu `Alat`, di menu atas sebelah k
 | ![](/icons/tool_inflate.webp) <br> [Kembang](#inflate) | ![](/icons/tool_nudge.webp)   <br> [Geser](#nudge)     | ![](/icons/tool_stamp.webp)      <br> [Cap](#stamp)            | [VDM](#vdm)                                                  | ![](/icons/tool_clearLayer.webp) <br> [PadamLapisan](#delete-layer) | ![](/icons/tool_tube.webp)    <br> [Tiub](#tube)       |
 | ![](/icons/tool_lathe.webp)   <br> [Larik](#lathe)     | ![](/icons/tool_insert.webp)  <br> [Masukkan](#insert)   | ![](/icons/tool_transform.webp)  <br> [Transformasi](#transform)    | ![](/icons/tool_gizmo.webp)     <br> [Gizmo](#gizmo)         | ![](/icons/tool_faceGroup.webp) <br> [Kumpulan muka](#facegroup) | ![](/icons/tool_hide.webp)    <br> [Sembunyi](#hide)       |
 | ![](/icons/tool_measure.webp) <br> [Ukur](#measure) | [Susun](#arrange)                                      | ![](/icons/tool_remesh.webp)     <br> [Quad Remesher](#quad-remesher) | ![](/icons/tool_select.webp)    <br> [Pilih](#select)       | ![](/icons/tool_lattice.webp)   <br> [Lattice](#lattice)     | ![](/icons/tool_view.webp)    <br> [Lihat](#view)       |
+| ![](/icons/tool_bend.webp)    <br> [Bengkok](#bend)    | ![](/icons/tool_conform.webp) <br> [Sesuaikan](#conform) |                                                                   |                                                         |                                                         |                                                                     |
 
 ------
 
@@ -113,6 +129,10 @@ Alat Tanah liat berguna untuk membina arca anda. `Tolak` akan membuang bahan dar
 Berus standard. `Tolak` akan membuang bahan.
 
 ![](/videos/tool_brush.mp4)
+
+#### Tetapan Berus {#brush-settings}
+
+* `Kekal dalam jejari` - Verteks tidak pernah bergerak melepasi jejari berus, jadi intensiti yang tinggi tidak boleh meninggalkan pancang. Matikannya untuk kesan yang lebih kuat.
 
 ### ![](/icons/tool_move.webp) Alih {#move}
 Kawasan di bawah berus akan melekat pada berus, membolehkan ubah bentuk yang elastik. Pemilihan dikekalkan sepanjang pergerakan, jadi jika anda menggerakkan berus menjauh, kemudian membawanya kembali ke tempat permulaan, anda tidak akan nampak sebarang ubah bentuk.
@@ -174,10 +194,10 @@ Mod sub ialah `Santai`, yang hanya melicinkan rangka dawai tetapi cuba mengekalk
 * `Santai` - Melicinkan sempadan kumpulan muka. Gunakan intensiti melebihi 100% untuk melicinkan sempadan dengan cepat. `Auto` hanya melicinkan jika pratonton kumpulan muka diaktifkan, `Tidak` mematikannya, `Ya` mengaktifkannya. 
 
 ##### Verteks {#vertex}
-* `Kekalkan isipadu` - Melicinkan tanpa mengecutkan permukaan, jadi pelicinan berulang tidak mengempiskan bentuk anda. Butang gear di sebelahnya memuatkan nilai `Mengecilkan` dan `Kembang` yang digunakan untuk ini.
+* `Kekalkan isipadu` - Melicinkan tanpa mengecutkan permukaan, jadi pelicinan berulang tidak mengempiskan bentuk anda.
 * `Kekalkan sempadan` - Bagi mesh dengan tepi terbuka, contohnya satah, penjurunya boleh terlicin. Mengaktifkan pilihan ini akan memastikan verteks pada sempadan mesh tidak bergerak.
-* `Melicinkan stabil` - Cuba menjadikan pelicinan tidak bergantung pada topologi. Ini berfungsi paling baik dengan ketumpatan topologi yang berbeza-beza dan nilai intensiti pelicinan yang tinggi.
 * `Santai` - sama seperti mod alternatif santai dalam bar alat sebelah kiri.
+* `Pelicinan seragam` - Menskalakan pelicinan mengikut saiz setempat poligon, jadi kawasan kasar tidak menjadi licin lebih cepat daripada kawasan padat. Ini berfungsi paling baik dengan ketumpatan topologi yang berbeza-beza dan nilai intensiti pelicinan yang tinggi.
 
 ##### Pewarnaan {#painting}
 * `Pelarasan layar` - Gunakan pilihan ini untuk mendapatkan pelicinan yang tidak bergantung pada topologi, walaupun pada bilangan poligon yang tinggi. `Auto`, `Tidak` atau `Ya`.
@@ -199,6 +219,8 @@ Seperti pemilihan dalam aplikasi lukisan 2d, topeng boleh dilukis dengan berus, 
 Tidak seperti aplikasi lukisan 2d, topeng juga boleh dibuat melalui kumpulan muka, dan topeng boleh digunakan untuk mencipta geometri baharu melalui operasi gaya penyemperitan/pengekstrakan. 
 
 ![](/videos/tool_mask1.mp4)
+
+Apabila anda menopeng dengan bentuk yang kekal boleh disunting, pilihan `Pratonton` dalam tetingkap timbul bentuk memaparkan topeng pada mesh semasa anda melaraskan bentuk itu. Sahkan bentuk untuk mengekalkan topeng.
 
  Satu bar alat akan muncul di bahagian atas port pandangan dengan kawalan tambahan. 
 
@@ -277,6 +299,7 @@ Apabila aktif, bentuk yang diekstrak akan dilicinkan; ia berfungsi lebih baik de
 * `Lurus` - Dinding biasa pada sisi bentuk yang diekstrak.
 * `Serong` - (Ekstrak dengan `Cangkerang` sahaja) Bibir condong pada tepi hadapan. `Serong` menetapkan lebarnya, dalam % `Ketinggian` atau dalam unit dunia (butang di sebelahnya menukarnya), `Bahagian serong` membahagikannya (`Auto` secara lalai), dan satu lengkung membolehkan anda membentuk profilnya.
 * `Profil` - Bentuk dinding dengan lengkung profil, dengan `Lebar` dalam % `Ketinggian` atau dalam unit dunia.
+* `Penjuru` - (`Serong` dan `Profil`) Butang kecil di sebelah lebar memastikan penjuru garis luar kekal tajam di sepanjang bibir, dan bukannya membulatkannya.
 * `Topeng` - Ketinggian mengikut topeng: bahagian topeng yang kabur mendapat ketinggian yang lebih rendah, membolehkan bentuk dengan ketinggian yang lembut dan berbeza-beza.
 * `Bahagian dinding` - Bilangan gelung tepi pada sisi. Dengan `Auto`, Nomad memilih bilangan pembahagian yang menghasilkan poligon segi empat sama sepadan dengan poligon kawasan bertopeng.
 
@@ -295,6 +318,13 @@ Kenakan warna dan sifat bahan. Untuk mengetahui lebih lanjut tentang bahan, anda
 Mod sub ialah `Padam` dan ia membuang cat.
 
 Selain sapuan berus, Lukis juga boleh mengisi bentuk (`Laso`, `Rekt`, `Jalur`...), lihat [Kawalan pemilihan](#selection-controls).
+
+#### Kecerunan cat {#paint-gradient}
+Dengan bentuk, cat boleh berubah merentasi bentuk itu. Tetingkap timbul sapuan mempunyai:
+
+* `Kecerunan` - Lengkung yang menetapkan cara cat memudar merentasi bentuk. Dengan `Jalur`, anda boleh mencerminkan lengkung di sekitar bahagian tengah: sunting satu bahagian, dan bahagian yang lain akan mengikut.
+* `Bahan akhir` - Mengadun kepada bahan kedua, dan bukannya memudar. Butang di sebelah tajuk menyalin bahan cat semasa anda ke dalamnya.
+* `Lanjutkan` - Teruskan melepasi garis luar: permukaan di sekeliling bentuk mendapat bahan akhir.
 
 #### Tetapan Lukis {#paint-settings}
 * `Penapisan lapisan` - Ini berfungsi seperti kunci alpha lapisan dalam Photoshop atau Procreate. Jika anda melukis pada satu lapisan dan pilihan ini diaktifkan, anda hanya boleh mengubah kawasan yang sudah ada cat; kawasan yang belum dicat akan dilindungi. Ia hanya tersedia apabila satu lapisan dipilih.
@@ -404,7 +434,7 @@ Dengan `Isi`:
 ### ![](/icons/tool_split.webp) Pisahkan {#split}
 Serupa dengan alat [Potong](#trim), kecuali Potong membuang pemilihan manakala Pisahkan menyimpan pemilihan sebagai objek baharu.
 
-Mod sub ialah `Bahagi`: setiap kepingan disimpan sebagai objeknya sendiri, jadi bentuk yang bertindih (contohnya dengan simetri) dipotong menjadi bahagian berasingan dan bukannya dicantumkan menjadi satu.
+Mod sub ialah `Bahagi`: setiap kepingan disimpan sebagai objeknya sendiri, jadi bentuk yang bertindih (contohnya dengan simetri) dipotong menjadi bahagian berasingan dan bukannya dicantumkan menjadi satu. Ia hanya tersedia semasa simetri dihidupkan.
 
 #### Tetapan Pisahkan {#split-settings}
 
@@ -470,7 +500,7 @@ Mod sub ialah `Lipatan`, dan ia menolak satu lipatan bahan sepanjang sapuan: bon
 
 Klik dan seret untuk menaikkan satu kawasan arca mengikut bentuk Alpha yang dipilih.
 
-Ini sebenarnya hanyalah [alat Berus](#brush) dengan jenis sapuan ditetapkan kepada `Kunci + jejari`. 
+Ini sebenarnya hanyalah [alat Berus](#brush) dengan [jenis sapuan](stroke.md#stroke) ditetapkan kepada `Jejari sauh`. 
 
 `Tolak` akan menekan cap ke dalam dan bukannya menariknya keluar dari permukaan.
 
@@ -479,8 +509,8 @@ Cap biasanya berfungsi paling baik dengan geometri beresolusi tinggi. Jika anda 
 
 Kedua-dua mod sapuan berguna untuk perkara yang berbeza. 
 
-* `Kunci + jejari` mempunyai *ketinggian* yang tetap; menyeret melaraskan lebar dan putaran cap. Sesuai untuk tekstur kulit yang perlu mempunyai kedalaman/ketinggian yang sama, tetapi putaran dan skala yang berbeza untuk menyembunyikan corak berulang.
-* `Kunci + intensiti` mempunyai *lebar* yang tetap; menyeret melaraskan putaran dan ketinggian cap. Sesuai untuk rivet, yang semuanya mesti sama saiz, tetapi dengan putaran dan ketinggian yang berbeza. 
+* `Jejari sauh` mempunyai *ketinggian* yang tetap; menyeret melaraskan lebar dan putaran cap. Sesuai untuk tekstur kulit yang perlu mempunyai kedalaman/ketinggian yang sama, tetapi putaran dan skala yang berbeza untuk menyembunyikan corak berulang.
+* `Intensiti sauh` mempunyai *lebar* yang tetap; menyeret melaraskan putaran dan ketinggian cap. Sesuai untuk rivet, yang semuanya mesti sama saiz, tetapi dengan putaran dan ketinggian yang berbeza. 
 
 :::
 
@@ -488,7 +518,7 @@ Kedua-dua mod sapuan berguna untuk perkara yang berbeza.
 
 ### ![](/icons/tool_vdm.webp) VDM {#vdm}
 
-Cap peta anjakan vektor (VDM). Tidak seperti alpha, yang hanya boleh menolak permukaan ke atas atau ke bawah, VDM menyimpan bentuk 3d yang lengkap, jadi ia boleh mengecap bahagian yang terjulur seperti telinga, tanduk atau daun yang bergulung. Ia berfungsi seperti [Cap](#stamp), dengan mod sapuan `Kunci + jejari` dan `Kunci + intensiti` yang sama.
+Cap peta anjakan vektor (VDM). Tidak seperti alpha, yang hanya boleh menolak permukaan ke atas atau ke bawah, VDM menyimpan bentuk 3d yang lengkap, jadi ia boleh mengecap bahagian yang terjulur seperti telinga, tanduk atau daun yang bergulung. Ia berfungsi seperti [Cap](#stamp), dengan mod sapuan `Jejari sauh` dan `Intensiti sauh` yang sama.
 
 `Tolak` (`Tukar`) membalikkan kedalaman cap, untuk menekannya ke dalam permukaan seperti acuan.
 
@@ -503,6 +533,9 @@ Butang `Buat` dalam bar alat kiri membolehkan anda membuat cap anda sendiri:
 Elakkan DynTopo semasa mengukir satah VDM, kerana ia merosakkan UV satah dan mengherotkan cap. Jauhkan juga ukiran daripada sempadan satah, jika tidak cap itu akan menunjukkan tepi yang keras.
 :::
 
+#### Tetapan VDM {#vdm-settings}
+
+* `Campuran` - Sejauh mana cap yang bertindih bergabung dengan lancar pada [lapisan](layers.md#layers) aktif. 0% mengekalkan kelim yang tajam, nilai yang lebih tinggi melembutkan peralihan.
 
 ### ![](/icons/tool_clearLayer.webp) PadamLapisan {#delete-layer}
 Alat ini boleh menetapkan semula lapisan secara setempat; anda memerlukan lapisan aktif, jika tidak tiada apa yang akan berlaku. Ia memadam data ukiran lapisan, dan juga catnya apabila pewarnaan diaktifkan.
@@ -528,6 +561,7 @@ Bar alat kiri mempunyai pilihan berikut:
 
 * `Segerak` - Jika tiub semasa ialah instans, dan terdapat nod anak tiub yang berbeza antara instans, ini akan menyegerakkannya semula.
 * `Snap` - Apabila aktif, mod lengkung dan laluan akan melekap pada objek lain semasa anda melukis. Apabila tidak aktif, titik pertama akan melekap, kemudian selebihnya tiub dilukis pada kedalaman itu.
+* `Sesuaikan` - Serapat mana tiub mengikut permukaan apabila ia melekap. Nilai yang lebih rendah mengabaikan bonjolan kecil.
 * `Ofset` - Tetapkan kedalaman lekapan; 0% meletakkan tengah keratan rentas tiub pada permukaan, nilai positif mengangkatnya dari permukaan, nilai negatif merendahkannya. 100% bersamaan dengan jejari tiub.
 * `Lihat` - Tiada mod lukisan, jadi anda boleh menggerakkan kamera dengan bebas.
 * `Lengkung` - Lakar tiub secara bebas. Ia mempunyai menu kecil:
@@ -548,16 +582,28 @@ Apabila satu tiub dipilih, satu bar alat akan muncul di bahagian atas port panda
 * `Muktamadkan` - bake tiub menjadi poligon biasa supaya ia boleh diukir.
 * `Sunting` - paparkan titik lengkung supaya ia boleh dimanipulasi
 * `Cermin` - tambah pengulang cermin sebagai induk lengkung ini
-* `Snap` - lekapkan titik lengkung pada permukaan berdekatan
+* `Snap` - lekapkan lengkung pada permukaan berdekatan. Tetingkap timbul menetapkan apa yang dilakukan oleh lengkung di antara titik-titiknya:
+    * `Titik` - Hanya titik kawalan melekap pada permukaan.
+    * `Normal` - Keseluruhan lengkung kekal pada permukaan, diunjurkan kepadanya sepanjang normal permukaan.
+    * `Pandangan` - Keseluruhan lengkung kekal pada permukaan, diunjurkan kepadanya sepanjang arah pandangan anda semasa melukisnya.
+    * `Keratan` - Lengkung menjadi gelang mengelilingi bentuk, dipotong melalui dua titiknya.
+* `Sesuaikan` - Dengan `Snap`, serapat mana lengkung mengikut permukaan. Nilai yang lebih rendah mengabaikan bonjolan kecil.
 * `Tertutup` - Sambungkan permulaan dan penghujung lengkung untuk membentuk gelung
-* `B-spline` - Togol antara interpolasi Catmull-rom dan B-spline.
+* `Jenis lengkung` - Cara lengkung melalui titik-titiknya: `Catmull-Rom`, `B-spline`, `Serong` atau `Bézier`, lihat [jenis lengkung](stroke.md#bezier).
 * `Tutup` - Bertukar antara penutup di kedua-dua hujung tiub, atau di permulaan atau penghujung sahaja, atau tiada penutup.
 * `Lubang` - Tambah ketebalan pada tiub, menukarkannya menjadi paip. Bertukar antara lubang di kedua-dua hujung, di penghujung sahaja, atau tiada lubang. 
 * `Jejari` - Bertukar antara jejari seragam, jejari di permulaan dan penghujung, atau jejari bagi setiap titik lengkung. Ini disunting dengan pemegang jingga pada lengkung.
-* `Lilitan` - Bertukar antara tiada lilitan, lilitan seragam, lilitan di permulaan dan penghujung, atau lilitan bagi setiap titik lengkung. Ini disunting dengan pemegang merah jambu pada lengkung.
+* `Pintalan` - Bertukar antara tiada pintalan, pintalan seragam, pintalan di permulaan dan penghujung, atau pintalan bagi setiap titik lengkung. Ini disunting dengan pemegang merah jambu pada lengkung.
 * `Profil` - Bertukar antara tiada profil (iaitu profil bulat), profil seragam, profil di permulaan dan penghujung, atau profil bagi setiap titik.
 * `Sunting profil` - Paparkan penyunting profil. Ia berfungsi seperti alat [Penyuntingan bentuk](#shape-editing), boleh menyimpan dan memuatkan pratetap profil, dan mempunyai togol untuk membolehkan anda menyunting profil dalam ruang 3d.
-* `Lingkaran` - Togol menu untuk menambah pulasan lingkaran pada tiub. Menu ini mempunyai pilihan `Sudut lilitan`, `Ofset`, `Skala` dan `Anjak sudut`.
+* `Pilin` - Lilitkan tiub di sekeliling lengkungnya, seperti spring, tali atau jalinan. Tetingkap timbulnya mempunyai:
+    * `Lilitan` - Bilangan pusingan yang dibuatnya di sepanjang lengkung.
+    * `Putaran` - Putar keseluruhan lingkaran mengelilingi lengkung.
+    * `Sebaran` - Jarak antara lingkaran dan lengkung.
+    * `Lembar` - Bilangan lembar. `Rapatkan` menetapkan saiznya supaya lembar-lembar itu rapat antara satu sama lain.
+    * `Tali`, `Reben`, `Jalinan`, `Sarung` - Cara lembar disusun: dipintal bersama, bersebelahan, atau dianyam menjadi jalinan leper atau bulat.
+    * `Teras` - (`Tali` dan `Sarung`) Isi bahagian tengah dengan tiub lurus.
+    * `Kedalaman` dan `Kekerasan` - (`Jalinan` dan `Sarung`) Sejauh mana dan setajam mana lembar-lembar itu melintas di atas dan di bawah satu sama lain.
 * `Pembahagian X` - bilangan pembahagian di sekeliling tiub; contohnya 4 pembahagian akan menghasilkan tiub segi empat. 
 * `Ketumpatan tetap` - apabila aktif, poligon dikekalkan segi empat sama. Apabila dimatikan, anda boleh menetapkan `Pembahagian Y` sepanjang tiub.
 * `...` - Menu tetapan tiub.
@@ -572,8 +618,8 @@ Di bawah bar alat terdapat togol padam titik lengkung. Apabila anda menyeret sat
 
 #### Tetapan Tiub {#tube-settings}
 * `Primitif` - butang untuk mengaktifkan/mematikan UV, atau untuk mengesahkan tiub.
-* `Pembahagian selepas` - pintasan untuk menetapkan tahap multiresolusi sebelum pengesahan.
-* `Pembahagian linear` - pintasan untuk menetapkan tahap pembahagian linear sebelum pengesahan. 
+* `Elak lipatan` - Memampatkan sisi dalam bengkokan yang ketat, supaya tiub tidak melipat ke atas dirinya sendiri.
+* `Pembahagian selepas` - pintasan untuk menetapkan tahap multiresolusi sebelum pengesahan. Setiap tahap kemudiannya mempunyai butang kecil yang menetapkan cara ia dibahagikan, lihat [Pembahagian selepas](scene.md#post-subdivision).
 * `Pembahagian X` - sama seperti Pembahagian X dalam bar alat.
 * `Pembahagian Y` - sama seperti Pembahagian Y dalam bar alat.
 * `Lengkung (Pengulang)` - tukar tiub menjadi [Pengulang Lengkung](scene.md#curve)
@@ -623,15 +669,14 @@ Apabila satu larik dipilih, satu bar alat akan muncul di bahagian atas port pand
 * `Tertutup` - Sambungkan permulaan dan penghujung lengkung untuk membentuk gelung
 * `Tutup` - Jika Tertutup dimatikan, bertukar antara penutup di kedua-dua hujung tiub, atau di permulaan atau penghujung sahaja, atau tiada penutup.
 * `Lubang` - Tambah ketebalan pada larik, menukarkannya menjadi paip. Bertukar antara lubang di kedua-dua hujung, di penghujung sahaja, atau tiada lubang. 
-* `B-spline` - Togol antara interpolasi Catmull-rom dan B-spline.
+* `Jenis lengkung` - Cara lengkung melalui titik-titiknya: `Catmull-Rom`, `B-spline`, `Serong` atau `Bézier`, lihat [jenis lengkung](stroke.md#bezier).
 * `Pembahagian X` - bilangan pembahagian di sekeliling larik; contohnya 4 pembahagian akan menghasilkan larik berprofil segi empat. 
 * `Ketumpatan tetap` - apabila aktif, poligon dikekalkan segi empat sama. Apabila dimatikan, anda boleh menetapkan `Pembahagian Y` sepanjang tiub.
 * `...` - Menu tetapan larik.
 
 #### Tetapan Larik {#lathe-settings}
-* `Primitif` - butang untuk mengaktifkan/mematikan UV, atau untuk mengesahkan tiub.
-* `Pembahagian selepas` - pintasan untuk menetapkan tahap multiresolusi sebelum pengesahan.
-* `Pembahagian linear` - pintasan untuk menetapkan tahap pembahagian linear sebelum pengesahan. 
+* `Primitif` - butang untuk mengaktifkan/mematikan UV, atau untuk mengesahkan larik.
+* `Pembahagian selepas` - pintasan untuk menetapkan tahap multiresolusi sebelum pengesahan. Setiap tahap kemudiannya mempunyai butang kecil yang menetapkan cara ia dibahagikan, lihat [Pembahagian selepas](scene.md#post-subdivision).
 * `Pembahagian X` - sama seperti Pembahagian X dalam bar alat.
 * `Pembahagian Y` - sama seperti Pembahagian Y dalam bar alat.
 * `Lengkung (Pengulang)` - tukar profil lengkung menjadi [Pengulang Lengkung](scene.md#curve)
@@ -639,7 +684,29 @@ Apabila satu larik dipilih, satu bar alat akan muncul di bahagian atas port pand
 ### ![](/icons/tool_insert.webp) Masukkan {#insert}
 Letakkan satu objek pada permukaan objek lain. Cara penggunaannya serupa dengan alat cap, tetapi untuk bentuk 3d yang lengkap.
 
-Jika anda memilih satu primitif daripada bar alat kiri, klik-seret pada mana-mana permukaan akan meletakkan primitif di tempat anda klik, dan seretan menetapkan saiznya. Sebaik sahaja anda selesai menyeret, Masukkan akan bertukar ke mod [Transformasi](#transform).
+Pilih apa yang hendak dimasukkan daripada bar alat di bahagian atas port pandangan, kemudian klik-seret pada mana-mana permukaan: objek diletakkan di tempat anda klik, dan seretan menetapkan saiznya. Semasa anda menyeret, Masukkan menyerahkan kawalan kepada [Transformasi](#transform), jadi butang-butangnya dipaparkan dalam bar alat kiri.
+
+#### Pratetap Masukkan {#insert-presets}
+
+Butang pertama pada bar alat menunjukkan apa yang akan anda masukkan. Ketik butang itu untuk membuka pratetap, yang memuatkan [primitif](scene.md#primitives) dan juga mesh anda sendiri:
+
+* `Simpan sebagai pratetap` - Simpan objek yang dipilih, supaya anda boleh memasukkannya dalam mana-mana projek.
+* Import - Tambah fail mesh daripada peranti anda. Berus `.zbp` ZBrush juga boleh digunakan.
+* `Namakan semula` / `Padam` - Urus pratetap anda sendiri.
+* `Masukkan sebagai instans` - Setiap peletakan mesh simpanan yang sama berkongsi geometrinya: mengukir satu daripadanya mengubah semuanya.
+
+::: tip
+Jika anda biasa dengan ZBrush, mesh yang disimpan berfungsi seperti berus Insert Mesh (IMM).
+:::
+
+#### Bar alat Masukkan {#insert-toolbar}
+
+* `Klona` / `Instans` - Masukkan salinan atau instans objek yang dipilih, dan bukannya pratetap.
+* `Permukaan` / `Verteks` - Lekapkan pada permukaan, atau pada verteks terdekat.
+* `Segerak` - Apabila objek sasaran ialah instans, objek baharu turut ditambah pada semua instans lain.
+* `Terus memasukkan` - Kekal dalam Masukkan selepas setiap peletakan, sedia untuk meletakkan yang seterusnya.
+
+#### Klona dan instans {#insert-clone}
 
 Dalam mod Instans, menyeret akan mencipta dan menggelongsorkan instans baharu di atas permukaan. Saiznya disalin daripada bentuk pertama; dengan cara ini anda boleh meletakkan banyak instans sesuatu objek yang sama saiz di atas permukaan lain.
 
@@ -647,7 +714,7 @@ Anda bukan hanya boleh memasukkan primitif! Pilih *mana-mana* bentuk dalam outli
 
 Jika satu objek mempunyai paksi tersuai, ia akan digunakan sebagai titik sauh. Lihat video di bawah.
 
-Bar alat kiri juga mempunyai `Lihat`, untuk menggerakkan kamera tanpa memasukkan apa-apa, dan `Segerak`: apabila objek sasaran ialah instans, objek baharu turut ditambah pada semua instans lain.
+Pratetap juga mempunyai `Lihat`, untuk menggerakkan kamera tanpa memasukkan apa-apa.
 
 ![](/videos/tool_insert.mp4)
 
@@ -697,7 +764,7 @@ Pemegang dalam port pandangan mempunyai ciri-ciri berikut:
 
 * `Gerak` - Seret pada garis+anak panah untuk bergerak pada X/Y/Z. Seret pada titik berwarna pic di tengah gizmo untuk menganjak secara bebas dalam ruang skrin. Klik pada segi empat merah, hijau, biru untuk menganjak pada satah X/Y/Z.
 * `Putar` - Seret pada bulatan merah/hijau/biru untuk berputar pada X/Y/Z. Seret sfera di dalam bulatan untuk berputar secara bebas.
-* `Skala` - Seret pada titik luar merah/hijau/biru untuk menskala pada X/Y/Z. Seret pada kon luar merah/hijau/biru untuk menskala pada satah X/Y/Z. Seret pada bulatan luar berwarna pic untuk menskala secara seragam.
+* `Skala` - Seret pada kiub luar merah/hijau/biru untuk menskala pada X/Y/Z. Seret pada bebola leper merah/hijau/biru untuk menskala dua paksi sekali gus. Seret pada penjuru jingga untuk menskala secara seragam. Dalam [tetapan](#gizmo-settings), anda boleh memindahkan penjuru ini, atau menggantikannya dengan gelang di sekeliling gizmo.
 
 ![](/images/tool_gizmo.webp)
 
@@ -758,11 +825,16 @@ Hanya aktif semasa `Paksi` dihidupkan; ia menetapkan apa yang berlaku apabila an
 
 ![](/images/tool_gizmo_settings.webp)
 
+* `Berlorek` - lukis anak panah, gelang dan pemegang skala dengan pencahayaan lembut, seperti kiub navigator
 * `Padat` - togol susun atur gizmo untuk meletakkan pemegang tambahan di luar atau di dalam sfera putaran
 * `Saiz Gizmo` - saiz gizmo
 * `Ketebalan` - saiz garisan pada gizmo
 * `Kelegapan` - kelegapan gizmo
-* `Sembunyi semasa interaksi` - togol sama ada gizmo disembunyikan buat sementara semasa diseret
+* `Kelegapan semasa menyeret` - kelegapan pemegang lain semasa anda menyeret salah satu daripadanya. Pada 0%, pemegang itu hilang, supaya anda boleh melihat model anda
+* `Skala dua paksi` - paparkan pemegang yang menskala dua paksi sekali gus. Apabila disembunyikan, penjuru skala seragam terletak lebih dekat dengan gizmo
+* `Skala seragam` - rupa pemegang skala seragam:
+    * `Penjuru` - Pemegang penjuru kecil yang kekal di tempat tetap di sekeliling gizmo. `Kedudukan` memilih penjuru mana daripada 4 penjuru yang dipaparkan.
+    * `Gelang` - Gelang besar di sekeliling gizmo.
 
 -----
 
@@ -827,7 +899,7 @@ Kumpulan muka membolehkan anda menyusun objek anda kepada muka-muka yang berlain
 * `Kumpulan` - Butang ini memaparkan kumpulan muka semasa. Ketik untuk memaparkan kumpulan muka yang tersedia sebagai tampalan dan pilih satu. Ketik pada satu tampalan untuk menamakan semula, menukar warnanya, atau memadamnya. `Buang yang tidak dipakai` memadam tampalan yang tidak digunakan, `Tetapkan semula` membuang semuanya. Ikon tambah membolehkan anda mencipta tampalan baharu.
 * `Titik` - Lukis pada objek untuk menentukan kumpulan muka. Apabila '+ Kumpulan muka' diaktifkan, setiap sapuan baharu akan mencipta kumpulan muka baharu secara automatik, berguna untuk menentukan kawasan dengan pantas. Satu ketikan akan mengisi penuh kawasan yang dipilih. Gelangsar menetapkan jejari titik.
 * `Santai` - Licinkan sempadan kumpulan muka. Sangat berguna untuk menentukan tepi yang kemas untuk quad remesh, atau untuk menentukan panel bagi pemodelan permukaan keras. Gelangsar mengawal jejari dan intensiti operasi santai.
-* Bentuk - Cipta kumpulan muka dengan bentuk dan bukannya berus, melalui `Kunci + jejari`, `Laso`, `Poligon`, `Garis`, `Rekt` dan `Elips`. Lihat [Kawalan pemilihan](#selection-controls) untuk maklumat lanjut.
+* Bentuk - Cipta kumpulan muka dengan bentuk dan bukannya berus, melalui `Jejari sauh`, `Laso`, `Poligon`, `Garis`, `Rekt`, `Elips` dan `Bentuk`. Lihat [Kawalan pemilihan](#selection-controls) untuk maklumat lanjut.
 * `Pilih` - Mod sub. Apabila diaktifkan, ia memilih tampalan tempat sapuan bermula, dan menggunakan tampalan itu untuk sepanjang sapuan. Sangat berguna untuk mengemaskan kawasan kumpulan muka; jika satu kumpulan muka telah melimpah terlalu jauh, aktifkan `Pilih`, mulakan sapuan dari tempat tampalan kumpulan muka itu betul, dan seret hingga ke sempadan untuk menetapkan semula tampalan yang betul.
 
 #### Bar alat atas Kumpulan muka {#facegroup-top-toolbar}
@@ -845,7 +917,10 @@ Satu bar alat di bahagian atas port pandangan mempunyai kawalan tambahan:
 
 #### Tetapan Kumpulan muka {#facegroup-settings}
 
-Menu `Alat` mengekstrak kumpulan muka menjadi objek baharu, dengan pilihan yang sama seperti `Ekstrak` dalam [Tetapan Topeng](#mask-settings). Butang `Kumpulan muka` di bahagian atas memilih kumpulan mana yang diekstrak, dan terdapat gelangsar `Jurang` tambahan: ia menggerakkan setiap sempadan ke dalam di sepanjang permukaan; nilai negatif menggerakkannya ke luar supaya bertindih. Bagi panel yang bersebelahan, gunakan separuh daripada jurang yang dikehendaki.
+Menu `Alat` mengekstrak kumpulan muka menjadi objek baharu, dengan pilihan yang sama seperti `Ekstrak` dalam [Tetapan Topeng](#mask-settings). Butang `Kumpulan muka` di bahagian atas memilih kumpulan mana yang diekstrak, dan terdapat 2 pilihan tambahan:
+
+* `Pisahkan` - Cipta objek berasingan bagi setiap kumpulan muka yang dipilih. Apabila dimatikan, kumpulan muka yang dipilih kekal bergabung menjadi satu objek.
+* `Jurang` - Gerakkan setiap sempadan ke dalam di sepanjang permukaan; nilai negatif menggerakkannya ke luar supaya bertindih. Bagi panel yang bersebelahan, gunakan separuh daripada jurang yang dikehendaki.
 
 ### ![](/icons/tool_hide.webp) Sembunyi {#hide}
 Sembunyikan atau asingkan bahagian objek. 
@@ -982,15 +1057,80 @@ Satu bar alat di bahagian atas port pandangan mempunyai:
 * `Muktamadkan` - Kenakan ubah bentuk pada objek dan buang sangkar.
 * `Tetapkan semula` - Buang sangkar dan ubah bentuknya.
 * `Kelegapan` - Kelegapan paparan sangkar.
+* `Terlindung` - Kelegapan paparan bahagian sangkar yang berada di belakang objek.
 * `Bahagian cermin` - Dengan simetri, bertukar antara bahagian cermin sangkar yang dipaparkan dan boleh dipilih, dengan `Kelegapan` tersendiri untuk bahagian yang tersembunyi.
 * `Titik grid` - Titik sangkar mana yang boleh digerakkan: grid penuh, permukaan dan titik tengah, atau permukaan sahaja.
 * `Kekakuan` - Sejauh mana ubah bentuk itu kaku, daripada licin (0%) hingga tegar dan linear (100%).
-* `Falloff` - Sejauh mana ubah bentuk pudar di luar sangkar.
+* `Pengurangan` - Sejauh mana ubah bentuk pudar di luar sangkar.
 * `Selaras` - Jajarkan sangkar dengan objek, atau dengan dunia.
 * `X`, `Y`, `Z` `Pembahagian` - Bilangan sel sangkar pada setiap paksi. Butang mod di sebelahnya menetapkan hubungan antara mereka: `x = y = z` menggunakan bilangan yang sama pada 3 paksi, `Seragam` mengekalkan jarak yang sama antara titik pada setiap paksi, dan `Tersuai` membolehkan anda menetapkan setiap paksi dengan bebas.
 
 #### Tetapan Lattice {#lattice-settings}
 * `Kelajuan putaran` - Pilihan putaran yang sama seperti alat [Alih](#move-settings), digunakan semasa menyeret titik sangkar.
+
+### ![](/icons/tool_bend.webp) Bengkok {#bend}
+Bengkokkan objek di sepanjang lengkung. Objek meregang di antara 2 hujung lengkung, dan mengikutnya apabila anda menggerakkan titik-titiknya. Sangat sesuai untuk ekor, sesungut, tanduk, atau untuk melengkungkan hiasan yang lurus. Ia juga berfungsi pada primitif, dan bengkokan kekal hidup sehingga anda memuktamadkannya.
+
+Aliran kerja biasa untuk membengkokkan objek adalah seperti berikut:
+
+* Pilih satu objek dan pilih alat Bengkok. Satu lengkung muncul di sepanjang objek.
+* Dengan `Aktifkan` dimatikan, letakkan lengkung di tempat yang sepadan dengan objek. Objek belum bergerak lagi.
+* Hidupkan `Aktifkan`, kemudian gerakkan titik-titik lengkung untuk membengkokkan objek.
+* `Muktamadkan` apabila anda berpuas hati dengan hasilnya.
+
+#### Bar alat Bengkok {#bend-toolbar}
+
+* `Aktifkan` - Bengkokkan objek dengan lengkung. Apabila dimatikan, lengkung bergerak tanpa membengkokkan objek, jadi anda boleh meletakkannya dahulu.
+* `Snap` - Lekapkan lengkung pada objek lain, dengan pilihan `Snap` dan `Sesuaikan` yang sama seperti [Tiub](#tube-top-toolbar).
+* `Jenis lengkung` - Cara lengkung melalui titik-titiknya, lihat [jenis lengkung](stroke.md#bezier).
+
+Semasa `Aktifkan` dimatikan:
+
+* `Tetapkan semula` - Kembalikan lengkung ke tempat lalainya.
+* `Muat automatik` - Letakkan lengkung di sepanjang bahagian tengah objek.
+* `Muat permukaan` - Letakkan lengkung di sepanjang objek, mengikut permukaannya.
+* `Tengah` - Titik yang anda seret diletakkan di tengah objek di bawah penuding, dan bukannya pada permukaannya.
+
+Semasa `Aktifkan` dihidupkan:
+
+* `Muktamadkan` - Kenakan bengkokan pada objek dan buang lengkung.
+* `Tetapkan semula` - Buang bengkokan.
+* ![](/icons/eye_open.webp) - Paparkan atau sembunyikan bengkokan, untuk membandingkannya dengan bentuk asal.
+* `Terbalikkan lengkung` - Tukar ganti 2 hujung lengkung. Ia tidak mengubah bentuk.
+* `Jejari` - Skalakan objek di sepanjang lengkung: satu nilai untuk keseluruhan lengkung, satu bagi setiap hujung, atau satu bagi setiap titik.
+* `Pintalan` - Pintal objek di sepanjang lengkung, dengan pilihan yang sama.
+* `Kelicinan` - Selicin mana bentuk mengikut lengkung. Nilai yang lebih rendah mengikut setiap hirisan dengan rapat untuk tirusan dan cubitan yang lebih tajam, nilai yang lebih tinggi mengadun dengan lebih lembut.
+
+2 butang terakhir tidak dipaparkan untuk primitif:
+
+* `Topeng` - Bahagian yang bertopeng tidak membengkok.
+* `Sembunyi` - Bahagian yang tersembunyi tidak membengkok.
+
+### ![](/icons/tool_conform.webp) Sesuaikan {#conform}
+Seret satu objek ke arah objek lain dan ia membaluti objek itu, dan bukannya menembusinya. Gunakannya untuk memadankan pakaian, tali, perisai atau pembalut pada watak. Ia juga berfungsi pada satah dan permukaan terbuka yang lain. Apabila satu [lapisan](layers.md#layers) dipilih, hasilnya dimasukkan ke dalam lapisan itu.
+
+Bar alat kiri menentukan cara anda menggerakkan objek:
+
+* `Transformasi` - Seret objek secara terus, seperti alat [Transformasi](#transform). Pemegang di sekelilingnya mempunyai titik bulat untuk memutar, dan titik segi empat sama untuk menskala.
+* `Elastik` - Tarik sebahagian objek dengan pengurangan elastik, seperti alat [Elastik](#elastic).
+* `Gizmo` - Gerak, putar dan skala objek dengan gizmo.
+* `Pengurangan` - Gizmo juga, tetapi kesannya pudar mengikut jarak.
+
+#### Bar alat Sesuaikan {#conform-toolbar}
+
+* `Muktamadkan` - Selesai, dan kekalkan bentuk semasa.
+* `Snap` - (`Transformasi` sahaja) Objek mengikut permukaan di bawah jari anda, dan berputar mengikutnya.
+* `Balut` - Tarik mesh ke atas permukaan berdekatan. Ketik sekali lagi untuk menariknya lebih rapat.
+* `Tarik` - Tarik bahagian mesh yang berdekatan ke arah permukaan lain semasa anda menyeret. Pada 0%, mesh hanya berlanggar, tanpa melekat.
+* `Kekakuan` - Sejauh mana objek menentang ubah bentuk. Naikkannya untuk bahagian keras seperti perisai, turunkannya untuk kain.
+* `Perincian` - Sehalus mana objek boleh berubah bentuk. Nilai yang lebih tinggi mengikut bentuk yang lebih kecil, tetapi lebih perlahan.
+* `Pelanggaran diri` - Menghalang objek daripada menembusi dirinya sendiri.
+* `Topeng` - Bahagian yang bertopeng tidak berubah bentuk.
+* `Sembunyi` - Bahagian yang tersembunyi diabaikan.
+
+::: tip
+Tetapan ini digunakan pada seretan anda yang seterusnya. Jika objek tidak membalut dengan cukup rapat, naikkan `Tarik` dan `Perincian`, turunkan `Kekakuan`, kemudian seret sekali lagi atau ketik `Balut`.
+:::
 
 ### ![](/icons/tool_view.webp) Lihat {#view}
 "Alat" ini tidak melakukan apa-apa yang khusus; ia hanyalah cara untuk melihat model tanpa mengubah adegan anda.

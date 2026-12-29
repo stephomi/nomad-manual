@@ -196,6 +196,15 @@ Określa, w którym rogu znajduje się nawigator.
 
 Wyświetla informacje o pamięci systemu, łącznej liczbie wierzchołków w scenie i liczbie wierzchołków bieżącego zaznaczenia.
 
+### Kursor XYZ {#stats-cursor}
+Pokazuje współrzędne punktu pod kursorem: w przestrzeni świata (`Świat`), w przestrzeni obiektu (`Lokalna`) albo w obu (`Obie`).
+
+### ![](/icons/ram.webp) Szczegóły pamięci {#stats-memory}
+Pokazuje, co zajmuje pamięć, z podziałem na kategorie. Pełny obraz znajdziesz w panelu [Pamięć](interface.md#memory).
+
+### Dotknięcie otwiera Pamięć {#stats-memory-tap}
+Stuknij statystyki pamięci, aby otworzyć panel [Pamięć](interface.md#memory).
+
 ### Pozycja {#stats-position}
 Określa, w którym rogu wyświetlane są statystyki.
 

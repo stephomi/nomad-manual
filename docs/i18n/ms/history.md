@@ -18,12 +18,18 @@ Panel ini memaparkan timbunan sejarah: bilangan langkah, nama operasi, objek yan
 Ketik satu entri untuk kembali (atau maju) ke keadaan tersebut. Tekan lama satu entri untuk memadamnya secara kekal bersama semua sejarah yang lebih lama, cara pantas untuk mengosongkan memori apabila anda sudah berpuas hati dengan arca anda.
 
 ### ![](/icons/speed.webp) Main semula {#replay}
-Butang main di bahagian bawah kiri berundur ke akar, kemudian mengulang semula operasi satu demi satu, cara yang seronok untuk melihat arca anda dibina. Gelangsar menetapkan kelajuan dalam operasi sesaat. Ketik butang itu sekali lagi untuk berhenti; buat asal/ulang semula atau ketikan pada satu entri juga menghentikannya.
+Butang main di bahagian bawah kiri berundur ke akar, kemudian mengulang semula operasi satu demi satu, cara yang seronok untuk melihat arca anda dibina. Gelangsar menetapkan kelajuan dalam operasi sesaat, dan `Pelicinan kamera` menjadikan kamera meluncur di antara pandangan dan bukannya melompat ke setiap satu. Nilai yang lebih tinggi memberikan kamera yang lebih tenang.
 
 Sebelum ia bermula, satu tetingkap timbul membolehkan anda memilih:
-* `Terbalikkan` - Buat asal dari keadaan semasa kembali ke akar, bukannya main semula dari akar.
 * `Pulihkan Kamera` - Kamera mengikut operasi yang dimainkan semula, walaupun [Pulihkan Kamera](#restore-camera) dimatikan.
-* `Pelicinan kamera` - Kamera meluncur di antara pandangan dan bukannya melompat ke setiap satu. Nilai yang lebih tinggi memberikan kamera yang lebih tenang.
+* `Terbalikkan` - Buat asal dari keadaan semasa kembali ke akar, bukannya main semula dari akar.
+* `Minimakan Antaramuka` - Sembunyikan antara muka semasa main semula, termasuk kawalan main semula. Sesuai untuk merakam video.
+* `Pemegang` - Paparkan gizmo, pemegang dan tindihan alat dalam port pandangan.
+
+Ketik skrin semasa main semula untuk menjedanya. Anda kemudian boleh:
+* `Sambung` - Teruskan main semula.
+* `Berhenti di sini` - Kekalkan keadaan yang ada pada skrin. Jika anda membuat suntingan selepas itu, semua operasi selepas titik tersebut akan hilang.
+* `Pergi ke akhir` - Lompat ke keadaan yang paling terkini.
 
 ::: warning
 Main semula masih dalam percubaan.

@@ -24,14 +24,18 @@ Los botones de arriba limitan dónde se aplican las operaciones:
 
 ## Suavizado {#smoothing}
 
-* `Conservar volumen` - Suaviza sin encoger la superficie. El botón del engranaje contiene las cantidades de `Encoger` e `Inflar` que se usan para ello.
+Los botones de arriba cambian cómo se comportan los reguladores que hay debajo:
+
 * `Conservar bordes` - Los vértices del borde de la malla (el contorno de un agujero) no se mueven.
-* `Suavizado estable` - Intenta que el suavizado no dependa de la topología. Funciona mejor cuando la densidad de polígonos varía mucho.
+* `Borde afilado` - Los bordes entre [grupos de caras](tools.md#facegroup) solo se deslizan sobre sí mismos, así que cada grupo conserva su contorno.
+* `Uniforme` - Adapta el suavizado al tamaño local de los polígonos, para que las zonas poco densas no se suavicen más rápido que las densas. Úsalo cuando la densidad de polígonos varíe mucho.
+* `Conservar esquinas` - Con `Borde afilado` activado, los bordes se quedan fijos donde giran más de este ángulo, de modo que las esquinas siguen nítidas mientras los lados se suavizan. Actívalo con su casilla.
+
+Después, arrastra un regulador:
+
 * `Suavizar` - Suaviza la superficie. Arrastra a la izquierda para `Enfocar` en su lugar.
-* ![](/icons/group.webp) `Suavizar` - Suaviza los bordes entre [grupos de caras](tools.md#facegroup) y endereza los contornos dentados de los grupos. Arrastra a la izquierda para hacerlos más nítidos.
+* `Conservar volumen` - Suaviza sin encoger la superficie. Arrastra a la izquierda para `Enfocar` en su lugar.
 * `Relajar` - Iguala los polígonos y conserva la forma.
-* ![](/icons/group.webp) `Relajar` - Relaja los polígonos a lo largo de los bordes de los grupos de caras.
-* `Conservar esquinas` - Con `Suavizar` y `Relajar` de los grupos de caras, los bordes se quedan fijos donde giran más de este ángulo, de modo que las esquinas siguen nítidas mientras los lados se suavizan. Actívalo con su casilla.
 
 ## Pulir {#polish}
 
@@ -39,7 +43,9 @@ Aplana la superficie en facetas limpias, como la herramienta [Pulir](tools.md#po
 
 ## Inflar {#inflate}
 
-Empuja la superficie hacia fuera a lo largo de sus normales, o hacia dentro si arrastras a la izquierda. `Normal (Relajar)` relaja los polígonos a la vez para que no se estiren; desactívalo con su casilla.
+* `Inflar` - Empuja la superficie hacia fuera a lo largo de sus normales, o hacia dentro si arrastras a la izquierda.
+* `Globo` - Infla de una forma más redonda y suave, como si soplaras aire dentro del objeto. Arrastra a la izquierda para encogerlo: las partes finas, como los brazos, se encogen más despacio que los volúmenes grandes, así que aguantan más tiempo. Necesita que `Normal (Relajar)` esté activado.
+* `Normal (Relajar)` - Suaviza la dirección en la que se mueve la superficie, para que los detalles pequeños no salgan disparados en todas direcciones. Súbelo para un resultado más uniforme, o desactívalo con su casilla.
 
 ## Ajustes de color {#color-adjustments}
 

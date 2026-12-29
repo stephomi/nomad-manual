@@ -67,8 +67,8 @@ Esta opção exige o modo de sombreamento [Iluminado (PBR)](shading.md#pbr).
 
 A iluminação global simula como a luz rebate entre as superfícies; por exemplo, uma parede vermelha projeta vermelho sobre um objeto branco próximo. Isso pode aumentar muito o realismo de uma renderização quando usado junto com a oclusão ambiente e os reflexos. Assim como os reflexos, exige o modo de sombreamento [Iluminado (PBR)](shading.md#pbr).
 
-`Intensidade` - A intensidade da iluminação global.
-
+* `Intensidade` - A intensidade da iluminação global.
+* `Rebatimento no verso` - Deixa a luz rebater no verso dos objetos em primeiro plano. Desative se as cores do lado iluminado de um objeto vazarem para a sombra dele.
 
 
 | SSGI desligado             | SSGI ligado               |
@@ -215,7 +215,8 @@ Um efeito de nitidez parecido com o do Photoshop ou de apps de edição de fotos
 Simula a pixel art dos jogos retrô. Este efeito substitui a [Resolução da renderização](#resolution-multiplier).
 
 * `Controle deslizante` - tamanho dos pixels
-* `Permitir amostragem de quadros` - se aparecerem muitos pixels pretos, tente ativar esta opção. Sem ela, o efeito pixel art desliga a [amostragem de quadros](#max-frame-sampling).
+* `Níveis de cor` - reduz a imagem a alguns degraus de cor chapada, como as paletas limitadas dos consoles antigos. O valor é o número de degraus de cada um dos canais vermelho, verde e azul. Use a caixa de seleção para ativá-lo.
+* `Pontilhamento` (_só com níveis de cor_) - mistura os pixels vizinhos em um padrão para esconder as faixas entre 2 degraus de cor. Em 0%, os degraus ficam chapados.
 
 | Pixel desligado             | Pixel ligado               |
 | :-------------------------: | :------------------------: |

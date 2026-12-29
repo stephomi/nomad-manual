@@ -67,8 +67,8 @@ Sie erfordert den Shading-Modus [PBR](shading.md#pbr).
 
 Die globale Illumination simuliert, wie Licht zwischen Oberflächen hin- und hergeworfen wird: Eine rote Wand wirft zum Beispiel einen roten Schimmer auf ein weißes Objekt in ihrer Nähe. Zusammen mit Ambient Occlusion und Reflexionen kann das den Realismus eines Renderings enorm steigern. Wie die Reflexionen erfordert sie den Shading-Modus [PBR](shading.md#pbr).
 
-`Stärke` - Die Intensität der globalen Illumination.
-
+* `Stärke` - Die Intensität der globalen Illumination.
+* `Rückseitenreflexion` - Lässt Licht von der Rückseite der Objekte im Vordergrund zurückwerfen. Schalten Sie die Option aus, wenn Farben von der beleuchteten Seite eines Objekts durch seinen Schatten hindurchscheinen.
 
 
 | SSGI aus                   | SSGI an                   |
@@ -215,7 +215,8 @@ Ein Schärfungseffekt, ähnlich wie in Photoshop oder in Fotobearbeitungs-Apps.
 Simuliert die Pixel-Art alter Videospiele. Dieser Effekt setzt die [Render-Auflösung](#resolution-multiplier) außer Kraft.
 
 * `Regler` - Größe der Pixel
-* `Frame Sampling zulassen` - wenn Sie viele schwarze Pixel erhalten, schalten Sie diese Option ein. Ohne sie schaltet der Pixel-Art-Effekt das [Frame Sampling](#max-frame-sampling) aus.
+* `Farbstufen` - reduziert das Bild auf wenige flache Farbstufen, wie die begrenzten Paletten alter Konsolen. Der Wert ist die Anzahl der Stufen für jeden der Kanäle Rot, Grün und Blau. Aktivieren Sie es über das Kontrollkästchen.
+* `Dithering` (_nur mit Farbstufen_) - mischt benachbarte Pixel in einem Muster, um die Streifen zwischen 2 Farbstufen zu verbergen. Bei 0 % bleiben die Stufen flach.
 
 | Pixel-Art aus               | Pixel-Art an               |
 | :-------------------------: | :------------------------: |

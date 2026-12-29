@@ -85,9 +85,9 @@ Make the object semi-transparent by discarding some pixels in a random fashion.
 
 ### ![](/icons/material_shadow_catcher.webp) Shadow Catcher {#shadow-catcher}
 
-Make the object invisible, and only recieve shadows from lights. Useful to combine nomad renders with other images, usually on a plane. The color swatch sets the color of the shadow.
+Make the object invisible, and only receive shadows from lights. Useful to combine nomad renders with other images, usually on a plane. The color swatch sets the color of the shadow.
 
-There must be a light casting shadows in the scene, otherwise the shadow catcher does nothing. The `Metalness → 0%` and `Metalness → 100%` buttons repaint the object: fully metallic, the shadow catcher can also reflect the scene when the [Reflection (SSR)](postprocess.md#reflection-ssr) post process is enabled.
+It requires the PBR shading mode, and there must be a light casting shadows in the scene, otherwise the shadow catcher does nothing. The `Metalness → 0%` and `Metalness → 100%` buttons repaint the object: fully metallic, the shadow catcher can also reflect the scene when the [Reflection (SSR)](postprocess.md#reflection-ssr) post process is enabled.
 
 ::: tip
 
@@ -166,7 +166,7 @@ The slider of each row sets how strongly its texture is applied, from not at all
 
 `Displacement` sets how far the displacement map pushes the surface. Its `Apply` button moves the vertices by the displacement, then removes the map. The result goes into the active layer.
 
-The palette button next to the title opens the material presets of the [painting](painting.md) menu: tap one to copy its textures onto the object. On desktop, imported images sync with their original file when you switch back to Nomad, and a sync button next to the title reloads them.
+The palette button next to the title opens the material presets of the [painting](painting.md#material-presets) menu: tap one to apply it to the selected objects. A preset saved from here holds the whole material of the object (material type, settings and textures), so you can reuse it on another object. The emissive texture is not included. On desktop, imported images sync with their original file when you switch back to Nomad, and a sync button next to the title reloads them.
 
 Clicking on a texture slot will bring up a selector. After a texture has been assigned to a material slot, clicking again will bring up a texture panel:
 
@@ -174,7 +174,7 @@ Clicking on a texture slot will bring up a selector. After a texture has been as
 
 ![](/images/material_texture_panel.webp)
 
-The panel shows the image size and a preview of the texture.
+The panel shows the image size and a preview of the texture. The three buttons above the preview pick what it shows: the image itself, the image with the [Transform](#transform) applied, or a 3d shape with the material. Drag the 3d shape to rotate it.
 
 ### ![](/icons/open.webp) Open {#open}
 Select another texture. On desktop, `Explore` shows the image file in your file browser.

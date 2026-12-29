@@ -59,16 +59,16 @@ Drag like a regular paint stroke.
 The brush alpha is rolled out along the stroke, like a patterned paint roller: it repeats end to end and follows the direction of the stroke. Useful for making fabric stitches. 
 ![](/videos/stroke_roll.mp4) 
 
-### ![](/icons/radius.webp) Lock + radius {#lock-radius}
+### ![](/icons/radius.webp) Anchor radius {#lock-radius}
 Stamp a brush stroke with fixed **_height_**. Drag will set the scale and rotation.
 ![](/videos/stroke_lock_radius.mp4) 
 
-### ![](/icons/normal.webp) Lock + intensity {#lock-intensity}
+### ![](/icons/normal.webp) Anchor intensity {#lock-intensity}
 Stamp a brush stroke with fixed **_radius_**. Drag will set height and rotation.
 ![](/videos/stroke_lock_intensity.mp4) 
 
 ::: tip
-The `Lock + radius` and `Lock + intensity` modes ignore the [Pressure](#pressure) settings, since the drag already sets the size and strength.
+The `Anchor radius` and `Anchor intensity` modes ignore the [Pressure](#pressure) settings, since the drag already sets the size and strength.
 :::
 
 ![](/images/stroke_strokemodemove.webp)
@@ -86,11 +86,21 @@ Will select what is inside the brush radius when the brush is started, and keep 
 ![](/videos/stroke_grab.mp4) 
 
 
-### ![](/icons/radius.webp) Lock + radius (drag) {#lock-radius-drag}
+### ![](/icons/radius.webp) Anchor radius (drag) {#lock-radius-drag}
 The user radius is ignored, and is set dynamically based on how far the stroke is dragged away from the starting point. A small distance=small radius, a larger distance = bigger radius. Useful for blocking in organic rubbery shapes.
 ![](/videos/stroke_lockradius_drag.mp4) 
 
 Some other tools list their own stroke types here, for example `Relax`, `Smooth` and `Smudge` for the smoothing tools, or shapes such as `Lasso` and `Curve` for the selection-based tools. They are described with each [tool](tools.md).
+
+### ![](/icons/cog.webp) Side bar {#side-bar}
+
+The cog button of the `Stroke` title sets how the left side bar shows the strokes of the current tool, for the tools that have several:
+
+* `Hidden` - No stroke button. Pick the stroke from this menu.
+* `One button` - A single button opens the list of strokes.
+* `All strokes` - One button per stroke. Radius and intensity move into each stroke's popup.
+
+Each tool keeps its own choice. `Apply to all tools` uses the layout of the current tool everywhere, and the popup also lists the other tools, so you can set them without switching.
 
 
 ### Adjust spacing intensity {#adjust-spacing-intensity}
@@ -199,7 +209,7 @@ Enabling `Scaling Y` will allow you to stretch the alpha vertically. The first s
 
 The alpha texture will be rotated to follow the direction of the stroke. You can add a rotation offset, and if the lock icon is enabled, the texture will stay locked to this rotation relative to the screen.
 
-The pen button next to it rotates the alpha when you roll your stylus (barrel roll), with the `Lock + radius` and `Lock + intensity` strokes while the rotation is unlocked. It only works with stylus hardware that supports it.
+The pen button next to it rotates the alpha when you roll your stylus (barrel roll), with the `Anchor radius` and `Anchor intensity` strokes while the rotation is unlocked. It only works with stylus hardware that supports it.
 
 ### Tiling {#tiling}
 ![](/images/stroke_tiling.webp) 
@@ -250,14 +260,22 @@ When selected, the user can draw their own falloff curves. The editor works the 
 ### ![](/icons/curve_bevel.webp) Bevel {#bevel}
 The points are joined by straight lines, with rounded corners whose size depends on each point's sharpness. Handy for flat-topped brushes with a clean bevel at the edge.
 
+### ![](/icons/curve_bezier.webp) Bézier {#bezier}
+Each point has handles that you drag to shape the curve on both sides of it, like the pen tool of a vector drawing app. It takes a bit more work than the other types, but gives you full control.
+
 The curve editor has 3 buttons:
 
 | Item     | Icon                        | Description                                  |
 | :------: | :-------------------------: | :------------------------------------------: |
-| Maximize | ![](/icons/maximize.webp)  | Expand the curve editor                      |
+| Expand   | ![](/icons/maximize.webp)  | Expand the curve editor                      |
 | Reset    | ![](/icons/reset.webp)     | Revert the curve to the default state        |
 | Symmetry | ![](/icons/symmetric.webp) | Display the curve as a symmetric 'brush tip' |
 
+### Shift {#shift}
+Push the falloff toward the center or the edge of the brush, without touching the points of the curve. It's a quick way to make a brush tip narrower or wider.
+
+### ![](/icons/falloff_dome.webp) Dome {#dome}
+The button next to the `Shift` slider rounds the tip of the falloff into a dome instead of a point.
 
 ### Influence {#influence}
 
@@ -359,7 +377,7 @@ By default `Use global settings` is enabled, meaning all brushes will share the 
 
 This curve controls how the brush radius is affected by pressure. The default is a linear relationship, so if your stylus has a smooth response, then the radius change should also feel smooth. That said, many stylii have a non-linear response, which you can compensate for with this curve. For example, if the radius doesn't feel like it gets to its maximum value at high pressure, use a curve preset like 'out-pow3', with a bend that aims up, to increase radius earlier.
 
-This dialog is similar to the falloff curve display, you can use a preset by tapping on the curve window, or draw your own curves with the `Catmull-Rom`, `B-spline` and `Bevel` modes.
+This dialog is similar to the falloff curve display, you can use a preset by tapping on the curve window, or draw your own curves with the `Catmull-Rom`, `B-spline`, `Bevel` and `Bézier` modes.
 
 If you want constant radius, disable this section.
 

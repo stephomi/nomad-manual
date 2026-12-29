@@ -9,13 +9,7 @@ Nomad lấy cảm hứng từ các ứng dụng điêu khắc trên máy tính n
 Nếu đây là lần đầu bạn điêu khắc 3d, nắm được vài điều cơ bản sẽ rất có ích.
 
 ::: tip Thích xem video hơn?
-YouTube giờ có RẤT nhiều video hướng dẫn cho người mới bắt đầu, đây là vài đường dẫn hay:
-
-* [Nomad Sculpt Crash Course của Dave Reed](https://www.youtube.com/watch?v=69m86ICy2Q4)
-* [Nomad Sculpt Beginner tutorial của Small Robot Studio](https://www.youtube.com/watch?v=J644wXoTiww)
-* [Loạt video NOMAD FOR BEGINNERS của SouthernGFX](https://www.youtube.com/watch?v=bEh0WxRoOmg)
-
-Bạn nên ghé kênh chính của những tác giả này, họ thường xuyên đăng hướng dẫn mới.
+YouTube có RẤT nhiều video hướng dẫn cho người mới bắt đầu, xem danh sách trong [Tài nguyên cộng đồng](index.md#community-resources).
 :::
 
 ## Tác phẩm điêu khắc đầu tiên {#your-first-sculpt}
@@ -77,7 +71,7 @@ Với các cài đặt này, bạn có thể điều khiển camera hoàn toàn 
 
 ## Thêm màu {#add-color}
 
-Nomad cho phép bạn vẽ màu lên bề mặt tác phẩm. Trong menu công cụ bên phải, tìm công cụ `Vẽ` và nhấn vào. Một quả cầu màu sẽ xuất hiện trên thanh công cụ bên trái. Nhấn vào đó để mở bộ chọn màu. Chọn một màu rồi vẽ lên mô hình.
+Nomad cho phép bạn vẽ màu lên bề mặt tác phẩm. Trong menu công cụ bên phải, tìm công cụ `Vẽ` và nhấn vào. Ở cuối thanh công cụ bên trái sẽ xuất hiện bản xem trước của màu và vật liệu hiện tại. Chạm vào đó để mở menu sơn, cuộn xuống bộ chọn màu, chọn một màu rồi vẽ lên mô hình.
 
 ![](/videos/gettingstarted_10.mp4)
 
@@ -147,9 +141,6 @@ Bạn muốn tìm hiểu thêm về cách kiểm soát chi tiết trên tác ph�
 Bạn muốn làm việc với nhiều đối tượng hơn? Kết hợp các đối tượng đơn giản và hình cơ bản thành một cảnh lớn hơn? Hãy đến phần [Cảnh](scene.md).
 
 Bạn muốn biết *mọi thứ* về Nomad? Lựa chọn tuyệt vời! Hướng dẫn này bao quát toàn bộ Nomad, có rất nhiều mẹo hay, và có chức năng tìm kiếm rất tiện ở phía trên. Dùng thanh điều hướng bên trái để tìm hiểu thêm.
-
-Nếu bạn thích video, Holger Schönischka đã làm một bộ sưu tập khổng lồ các mẹo cho Nomad trên YouTube: https://www.youtube.com/@ProcreateFX/videos
-
 
 ## Nhận trợ giúp {#getting-help}
 

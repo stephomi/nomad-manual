@@ -67,8 +67,8 @@ Tùy chọn này cần chế độ tô bóng [Chiếu sáng (PBR)](shading.md#pb
 
 Chiếu sáng toàn cục mô phỏng cách ánh sáng nảy qua lại giữa các bề mặt, chẳng hạn một bức tường đỏ sẽ hắt sắc đỏ lên vật thể màu trắng ở gần. Khi dùng cùng tắc sáng môi trường và phản chiếu, nó có thể tăng đáng kể độ chân thực của ảnh render. Giống như phản chiếu, nó cần chế độ tô bóng [Chiếu sáng (PBR)](shading.md#pbr).
 
-`Độ mạnh` - Cường độ của chiếu sáng toàn cục.
-
+* `Độ mạnh` - Cường độ của chiếu sáng toàn cục.
+* `Dội sáng mặt sau` - Cho phép ánh sáng dội lại từ mặt sau của các đối tượng ở tiền cảnh. Hãy tắt nó nếu màu từ phía được chiếu sáng của một đối tượng lem qua bóng của nó.
 
 
 | Tắt SSGI                   | Bật SSGI                  |
@@ -215,7 +215,8 @@ Hiệu ứng làm sắc nét giống như trong Photoshop hay các ứng dụng 
 Mô phỏng phong cách pixel art của game cổ điển. Hiệu ứng này ghi đè lên [Độ phân giải render](#resolution-multiplier).
 
 * `Thanh trượt` - kích thước của điểm ảnh
-* `Cho phép lấy mẫu khung hình` - nếu bạn thấy nhiều điểm ảnh đen, hãy thử bật tùy chọn này. Khi tắt, hiệu ứng pixel art sẽ tắt [lấy mẫu khung hình](#max-frame-sampling).
+* `Số mức màu` - giảm ảnh xuống còn vài bậc màu phẳng, như bảng màu hạn chế của các máy chơi game cũ. Giá trị là số bậc cho mỗi kênh đỏ, xanh lá và xanh dương. Dùng ô đánh dấu của nó để bật.
+* `Dithering` (_chỉ với số mức màu_) - trộn các điểm ảnh lân cận theo một họa tiết để che các dải giữa 2 bậc màu. Ở 0% các bậc vẫn phẳng.
 
 | Tắt pixel                   | Bật pixel                  |
 | :-------------------------: | :------------------------: |

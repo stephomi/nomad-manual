@@ -9,13 +9,7 @@ Nomad terinspirasi dari aplikasi pahat desktop seperti ZBrush dan Blender, denga
 Jika ini pertama kalinya Anda memahat 3d, ada baiknya Anda mengenal beberapa dasarnya.
 
 ::: tip Lebih suka video?
-Di YouTube sekarang ada BANYAK sekali video tutorial untuk pemula, berikut beberapa tautan yang bagus:
-
-* [Nomad Sculpt Crash Course oleh Dave Reed](https://www.youtube.com/watch?v=69m86ICy2Q4)
-* [Tutorial pemula Nomad Sculpt oleh Small Robot Studio](https://www.youtube.com/watch?v=J644wXoTiww)
-* [Seri NOMAD FOR BEGINNERS oleh SouthernGFX](https://www.youtube.com/watch?v=bEh0WxRoOmg)
-
-Saluran utama para kreator ini layak Anda kunjungi, mereka sering mengunggah tutorial baru.
+Di YouTube ada BANYAK sekali video tutorial untuk pemula, lihat daftarnya di [Sumber daya komunitas](index.md#community-resources).
 :::
 
 ## Pahatan pertama Anda {#your-first-sculpt}
@@ -77,7 +71,7 @@ Dengan pengaturan tersebut, Anda bisa mengendalikan kamera sepenuhnya dengan pen
 
 ## Menambahkan warna {#add-color}
 
-Nomad memungkinkan Anda mewarnai permukaan pahatan. Dari menu alat di sebelah kanan, cari alat `Melukis`, lalu klik. Di bilah alat kiri akan muncul sebuah bola berwarna. Klik bola itu untuk membuka pemilih warna. Pilih sebuah warna, lalu lukis di atas model Anda.
+Nomad memungkinkan Anda mewarnai permukaan pahatan. Dari menu alat di sebelah kanan, cari alat `Melukis`, lalu klik. Di bagian bawah bilah alat kiri akan muncul pratinjau warna dan material saat ini. Ketuk pratinjau itu untuk membuka menu lukis, gulir ke bawah ke pemilih warna, pilih sebuah warna, lalu lukis di atas model Anda.
 
 ![](/videos/gettingstarted_10.mp4)
 
@@ -147,9 +141,6 @@ Ingin belajar lebih banyak tentang mengatur tingkat detail pahatan Anda? Kunjung
 Ingin bekerja dengan lebih banyak objek? Menggabungkan objek sederhana dan primitif menjadi adegan yang lebih besar? Kunjungi bagian [Adegan](scene.md).
 
 Ingin mempelajari *segala hal* tentang Nomad? Pilihan yang bagus! Manual ini mencakup seluruh fitur Nomad, berisi banyak tips dan trik, dan punya fungsi pencarian yang bagus di bagian atas. Gunakan navigasi di sebelah kiri untuk mempelajari lebih lanjut.
-
-Jika Anda lebih suka video, Holger Schönischka telah membuat koleksi besar tips dan trik Nomad di YouTube: https://www.youtube.com/@ProcreateFX/videos
-
 
 ## Mendapatkan bantuan {#getting-help}
 

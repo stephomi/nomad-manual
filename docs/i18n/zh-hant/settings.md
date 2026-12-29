@@ -196,6 +196,15 @@
 
 顯示系統記憶體、場景總頂點數，以及目前選取物件的頂點數等資訊。
 
+### 游標 XYZ {#stats-cursor}
+顯示游標下方那個點的座標：以 `世界` 空間、物件空間（`本地`），或 `兩者` 顯示。
+
+### ![](/icons/ram.webp) 記憶體詳細資訊 {#stats-memory}
+依類別顯示記憶體用在哪裡。完整資訊請參考[記憶體](interface.md#memory)面板。
+
+### 點按開啟記憶體 {#stats-memory-tap}
+點一下記憶體狀態資訊，即可開啟[記憶體](interface.md#memory)面板。
+
 ### 位置 {#stats-position}
 設定場景狀態要放在哪個角落。
 

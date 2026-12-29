@@ -48,7 +48,7 @@ Tüm kareler biriktirildikten sonra görüntüye bir gürültü giderici uygular
 
 ## Önayar tarayıcısı {#preset-browser}
 ![](/images/postprocess_presets.webp)
-`Süreç sonrası işlemler` başlığının altındaki görsele tıklamak bir süreç sonrası işlem önayarları koleksiyonu gösterir. Mevcut ayarlarınızdan bir önayar oluşturmak için `Yeni` seçeneğini kullanın. Yerleşik önayarlar yalnızca klonlanabilir: kendi önayarınızı tanımlamak için birini seçin, `Klonlama` düğmesine tıklayın ve değişikliklerinizi yapın. Bir önayarda henüz kaydedilmemiş değişiklikler varsa `Kaydedilmemiş değişiklikler!` gösterilir; kaydetmek için önayar görseline tıklayın, önayar tarayıcısının içine tekrar tıklayın ve `Kaydet` seçeneğini seçin.
+`Süreç sonrası işlemler` başlığının altındaki görsele tıklamak bir süreç sonrası işlem önayarları koleksiyonu gösterir. Mevcut ayarlarınızdan bir önayar oluşturmak için `Yeni` seçeneğini kullanın. Yerleşik önayarlar yalnızca klonlanabilir: kendi önayarınızı tanımlamak için birini seçin, `Klonla` düğmesine tıklayın ve değişikliklerinizi yapın. Bir önayarda henüz kaydedilmemiş değişiklikler varsa `Kaydedilmemiş değişiklikler!` gösterilir; kaydetmek için önayar görseline tıklayın, önayar tarayıcısının içine tekrar tıklayın ve `Kaydet` seçeneğini seçin.
 
 ## Kısayol çubuğu {#shortcut-bar}
 Süreç sonrası işlemler etkinken, menünün altındaki bir çubuk tüm efektleri listeler (`SSR`, `SSGI`, `SSAO`, `DoF`, `Parlama`...). Bölümüne atlamak için birine dokunun. Kapalı efektler gri görünür; böylece çubuk, geçerli önayarın ne yaptığının hızlı bir özeti işlevini de görür.
@@ -67,8 +67,8 @@ Bu seçenek [Aydınlatılmış (PBR)](shading.md#pbr) gölgelendirme modunu gere
 
 Küresel aydınlanma, ışığın yüzeyler arasında nasıl sektiğini simüle eder; örneğin kırmızı bir duvar yakındaki beyaz bir nesneye kırmızı yansıtır. Ortam oklüzyonu ve yansımalarla birlikte kullanıldığında bir işlemenin gerçekçiliğini büyük ölçüde artırabilir. Yansımalar gibi, [Aydınlatılmış (PBR)](shading.md#pbr) gölgelendirme modunu gerektirir.
 
-`Şiddet` - Küresel aydınlanmanın yoğunluğu.
-
+* `Şiddet` - Küresel aydınlanmanın yoğunluğu.
+* `Arka yüz sekmesi` - Işığın ön plandaki nesnelerin arkasından da sekmesine izin verir. Bir nesnenin aydınlık tarafındaki renkler gölgesine sızıyorsa kapatın.
 
 
 | SSGI kapalı                   | SSGI açık                   |
@@ -215,7 +215,8 @@ Photoshop'takine veya fotoğraf düzenleme uygulamalarındakine benzer bir keski
 Retro oyunların piksel sanatını simüle eder. Bu efekt [İşleme Çözünürlüğü](#resolution-multiplier) ayarını geçersiz kılar.
 
 * `Kaydırıcı` - piksellerin büyüklüğü
-* `Kare örneklemeye izin ver` - çok sayıda siyah piksel görüyorsanız bunu açmayı deneyin. Bu seçenek kapalıyken pixel art efekti [kare örneklemeyi](#max-frame-sampling) kapatır.
+* `Renk seviyeleri` - eski konsolların sınırlı paletleri gibi, görüntüyü birkaç düz renk basamağına indirger. Değer; kırmızı, yeşil ve mavi kanallarının her biri için basamak sayısıdır. Açmak için onay kutusunu kullanın.
+* `Renk Taklidi` (_yalnızca renk seviyeleriyle_) - 2 renk basamağı arasındaki bantları gizlemek için komşu pikselleri bir desenle karıştırır. %0'da basamaklar düz kalır.
 
 | Piksel kapalı                   | Piksel açık                   |
 | :-------------------------: | :------------------------: |

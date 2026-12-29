@@ -122,7 +122,7 @@ Vrátí všechny možnosti rozložení na výchozí hodnoty.
 Karta Zkratky určuje, která rychlá tlačítka se zobrazí kolem viewportu, a umožňuje vytvořit si vlastní plovoucí panely nástrojů.
 
 ### Boční panel {#side-bar}
-Rychlá tlačítka nástrojů v dolní části levého bočního panelu: `Hladit`, `Maska`, `Skrýt`, `SkupinaPovrch` a `Gizmo`. Přetažením změníte jejich pořadí.
+Rychlá tlačítka nástrojů v dolní části levého bočního panelu: `Hladit`, `Maska`, `Skrýt`, `Skupina ploch` a `Gizmo`. Přetažením změníte jejich pořadí.
 
 ### Spodní lišta {#add-shortcuts-bottom}
 ![](/images/interface_shortcuts.webp)
@@ -134,9 +134,9 @@ Klepnutím na zkratku ji přidáte do spodní lišty, nebo ji z ní odeberete. T
 * `Rentgen` - Dočasně zprůhlední všechny ostatní objekty, plný zůstane jen vybraný. Dalším stiskem obnovíte výchozí materiály.
 * `Voxel` - Přesíťuje aktuální objekt s naposledy použitým voxelovým rozlišením. Dlouhým stiskem nebo tahem nahoru zobrazíte posuvník rozlišení a přepínač ostrých hran.
 * `Mřížka` - Přepne mřížku zobrazení. Dlouhým stiskem nebo tahem nahoru můžete změnit barvu a krytí mřížky.
-* `Drát` - Přepne překryv drátového modelu. Dlouhým stiskem nebo tahem nahoru můžete změnit barvu a krytí drátového modelu.
+* `Drátový model` - Přepne překryv drátového modelu. Dlouhým stiskem nebo tahem nahoru můžete změnit barvu a krytí drátového modelu.
 * `Kontrola` - zobrazí vlastnosti sítě, jako jsou UV, zapečené textury a další, na pozadí Nomadu.
-* `SkupinaPovrch` - Přepne překryv skupin ploch, více v části [Nástroje->Skupina ploch](tools.md#facegroup)
+* `Skupina ploch` - Přepne překryv skupin ploch, více v části [Nástroje->Skupina ploch](tools.md#facegroup)
 
 K dispozici jsou i další často používané zkratky: `Obrys`, `Projekce` (perspektivní nebo ortografická), `MatCap`, `DynTopo` a tlačítka [multirezoluce](topology.md#multiresolution) `Poddělení`, `Opačný` a úrovně.
 
@@ -189,10 +189,10 @@ Každý řádek je jedna operace: přepínači `Prst`, `Stylus` a `Myš` zvolít
 * `Sochařit` - Sochání štětci. Nástroje, které mají vlastní řádek níže, se řídí tím řádkem.
 * `Vybrat objekt` - Klepnutím na objekt ho vyberete.
 * `Výběr materiálu` - Dlouhým stiskem na plátně převezmete barvu nebo materiál pod kurzorem. Funguje jen tehdy, když má aktuální štětec zapnuté malování.
-* `Na dotek` - Zkratky klepnutím u nástrojů jako Maska, Skrýt a SkupinaPovrch (viz níže).
+* `Na dotek` - Zkratky klepnutím u nástrojů jako Maska, Skrýt a Skupina ploch (viz níže).
 * `Barva` - Nástroje Malovat a Rozmazat.
 * `Maska` - Nástroj Maska.
-* `Plocha` - Nástroje Skrýt a SkupinaPovrch.
+* `Plocha` - Nástroje Skrýt a Skupina ploch.
 * `Vytvořit` - Nástroje Trubka, Soustruh a Vložit.
 * `Řez` - Nástroje Oříznout, Rozdělit a Projekt.
 * `Vybrat` - Nástroje Vybrat a Měřit.
@@ -217,31 +217,29 @@ Podržte ukazatel na konci tahu v klidu a tah se přichytí na rovnou čáru neb
 ### ![](/icons/stylus.webp) Použijte extra vstupní vzorky {#use-extra-input-samples}
 Použije dodatečné vstupní vzorky, které hlásí zařízení. Vypněte to, pokud jsou vaše tahy zubaté nebo se tlak chová nesprávně. Na iOS se tato možnost nezobrazuje.
 
-### ![](/icons/tool_mask.webp) Maska {#mask}
+### Na pozadí {#smooth}
+Zvolte nástroje, pro které to platí: `Hladit`, `Maska`, `Skrýt` a `Skupina ploch`. Podržte zkratku nebo tlačítko nástroje a tažením z pozadí nakreslete laso. `Hladit` ho kreslí nástrojem [Vybrat](tools.md#select).
 
-![](/images/interface_gesture_mask.webp)
+Když je volba vypnutá, tažení začne [tah mimo objekt](#allow-air-stroke), pokud je povolený, jinak pohne kamerou. Každá [vazba klávesy](#context-menu) může mít toto nastavení vlastní.
 
-`Zkratky jedním dotykem` - Zapne následující zkratky jedním klepnutím, aniž byste museli držet tlačítko masky. Umožní tato gesta:
+### Zkratky jedním dotykem {#mask}
+Zkratky nástrojů `Maska` a `Skrýt` použijete jediným klepnutím, aniž byste museli držet jejich tlačítko.
+
+S nástrojem Maska:
 * klepnutím na pozadí masku invertujete
 * klepnutím na maskovanou oblast masku rozostříte
 * klepnutím na nemaskovanou oblast masku zaostříte
 
-#### Dlouhý stisk {#toggle-mask-selmask}
-![](/images/interface_gesture_togglemask.webp)
+#### ![](/icons/tool_hide.webp) Skrýt {#hide}
+S nástrojem Skrýt:
+* klepnutím na pozadí invertujete skryté plochy
+* klepnutím na síť skryjete část, na kterou jste klepli
 
-Dlouhý stisk s nástrojem Maska přepíná mezi štětcem masky a lasem (SelMask):
-* `Dlouhý stisk - Sochařit` - Dlouze stiskněte a pokračujte v tažení: tah se nakreslí druhým režimem a na konci tahu se vrátí ten předchozí.
-* `Dlouhý stisk - Přepnout` - Dlouze stiskněte a pusťte bez pohybu, čímž přepnete mezi oběma režimy.
+### Dlouhý stisk + tažení {#toggle-mask-selmask}
+Zvolte nástroje, pro které to platí: `Hladit`, `Maska` a `Skrýt`. Dlouze stiskněte a pokračujte v tažení: `Maska` a `Skrýt` přepnou mezi štětcem a lasem, `Hladit` přepne na nástroj [Vybrat](tools.md#select). Na konci tahu se vrátí ten předchozí.
 
-### ![](/icons/tool_smooth.webp) Hladit {#smooth}
-`Dlouhý stisk - Laso` - Dlouhý stisk s nástrojem Hladit přepne na dobu výběrového tahu na nástroj Vybrat.
-
-### ![](/icons/tool_hide.webp) Skrýt {#hide}
-![](/images/interface_gesture_hide.webp)
-
-`Zkratky jedním dotykem` zapne u nástroje Skrýt tyto zkratky:
-* Klepnutím na skupinu ploch ji skryjete
-* Klepnutím do prázdného prostoru invertujete skryté polygony
+### Dlouhý stisk + uvolnění {#long-press-release}
+Zvolte nástroje, pro které to platí: `Maska` a `Skrýt`. Dlouze stiskněte a pusťte bez pohybu, čímž přepnete mezi štětcem a lasem a zůstanete u něj.
 
 ### ![](/icons/finger3.webp) Tři prsty {#three-fingers}
 ![](/images/interface_gesture_threefingers.webp)
@@ -269,6 +267,8 @@ Na Macu `Dva prsty` určuje, co dělají dva prsty na trackpadu. Sevření prst�
 * `Vypnuto` - Posouvání dvěma prsty přibližuje, jako kolečko myši. Prsty se nečtou jednotlivě.
 * `Posun` - Dva prsty posouvají pohled a zvednutím jednoho z nich pohled otáčíte. Stejně jako na tabletu.
 * `Otáčení` - Dva prsty otáčejí pohled a zvednutím jednoho z nich pohled posouváte.
+
+`Editor křivky` určuje, co dělá posouvání dvěma prsty v editorech křivek a tvarů: `Přiblížení` jako kolečko myši, nebo `Posun`.
 
 ### Přístupnost {#accessibility}
 
@@ -312,7 +312,7 @@ Ikona ![](/icons/more.webp) za každou vazbou otevře kontextovou nabídku:
 
 Pod nimi mají některé vazby další možnosti:
 
-* `Režim kláves` - U zkratek nástrojů a rychlých zkratek (Maska, Hladit, Gizmo, Skrýt, SkupinaPovrch, Přidat/Odebrat) určuje, jak stisk klávesy přepíná nástroje. `Auto` použije výchozí nastavení z možností [Rozšířené](#advanced).
+* `Režim kláves` - U zkratek nástrojů a rychlých zkratek (Maska, Hladit, Gizmo, Skrýt, Skupina ploch, Přidat/Odebrat) určuje, jak stisk klávesy přepíná nástroje. `Auto` použije výchozí nastavení z možností [Rozšířené](#advanced).
   * `Držet` - Držte klávesu, chcete-li nástroj použít, a pusťte ji, chcete-li se vrátit k předchozímu nástroji.
   * `Přepnout` - Jedním stiskem nástroj přepnete.
   * `Rychlý stisk` - Podržením nástroj použijete dočasně, rychlým stiskem se na něj přepnete.
@@ -335,7 +335,7 @@ Ve spodní části nabídky Vazby je nabídka ozubeného kolečka s pokročilým
 
 ![](/images/interface_bindings_advanced.webp)
 
-* `Rychlé zkratky` - Výchozí `Režim kláves` a `Návrat po uvolnění` pro zkratky Maska, Hladit, Gizmo, Skrýt, SkupinaPovrch a Přidat/Odebrat.
+* `Rychlé zkratky` - Výchozí `Režim kláves` a `Návrat po uvolnění` pro zkratky Maska, Hladit, Gizmo, Skrýt, Skupina ploch a Přidat/Odebrat.
 * `Nástrojové zkratky` - Výchozí `Režim kláves` a `Přepnout předchozí nástroj` pro zkratky nástrojů. S `Přepnout předchozí nástroj` můžete jednou klávesou neustále přepínat mezi dvěma nástroji.
 * `Okno zkratek` - `Režim kláves` zkratek, které zobrazují plovoucí okna.
 * `Překlopit zoom Y` - Obrátí svislý směr tažení při přibližování pomocí vazby.
@@ -380,13 +380,7 @@ Když je zapnuto, můžete nastavit, kolik snímků za sekundu bude Nomad vykres
 Ostatní možnosti rozhraní, které tu dřív byly, jsou teď na kartě [Rozhraní](#interface).
 
 ### ![](/icons/turntable.webp) Otočný stůl {#gif-turntable}
-Nomad umí exportovat animovaný gif s otočným stolem. Kvůli omezením formátu gif je kvalita nízká. Lepší bývá nahrávání obrazovky.
-
-* `Doba trvání` - jak dlouho v sekundách bude otočný stůl trvat
-* `Maximální vzorkování rámců` - Mnoho vysoce kvalitních efektů vykreslování Nomadu vzniká skládáním několika snímků dohromady. Tento posuvník nastaví, kolik snímků se složí, a jeho zaškrtávací pole ho zapíná nebo vypíná.
-* `Střed otáčení` - kolem čeho se kamera otáčí: `Zachovat aktuální` ponechá aktuální otočný bod, `(0, 0, 0)` použije střed světa, `Scéna` střed scény.
-* `Průhledné pozadí` - Použije pro gif průhlednost. Gif podporuje jen 1bitovou průhlednost, takže okraje mohou být ošklivě zubaté.
-* `Exportovat (GIF)` - spustí export gifu.
+Export otočného stolu se přesunul na vlastní kartu v nabídce Soubory, viz [Otočný stůl](files.md#turntable).
 
 ### ![](/icons/postprocess.webp) Postproces {#post-process}
 * `Filtr` - Ladicí možnost
@@ -406,7 +400,17 @@ Nomad umí exportovat animovaný gif s otočným stolem. Kvůli omezením formá
 * `Záznamy` - Otevře okno se záznamy
 * `Zaznamenávat události` - Zapisuje události ukazatele (prst, stylus, myš) do okna záznamů, abyste mohli prozkoumat problémy se vstupem.
 * `FPS` - přidá do statistik viewportu počítadlo snímků za sekundu.
+* `Paměť` - otevře panel [Paměť](#memory).
 * `Okno hodnocení aplikace` - Ladicí možnost, na iOS a Androidu.
+
+### ![](/icons/ram.webp) Paměť {#memory}
+Panel, který ukazuje, co využívá paměť vašeho zařízení: scéna, historie, textury, render... Vyplatí se do něj podívat, když vás Nomad upozorní na nedostatek paměti. Otevřete ho také klepnutím na [statistiky](settings.md#stats-memory-tap) paměti ve viewportu.
+
+* `Časová osa` - Jak se využití paměti měnilo v čase. Klepnutím na graf se podíváte na dřívější okamžik.
+* `Rozpis` - Mapa paměti, kde větší bloky zabírají víc. Najetím na blok zobrazíte podrobnosti.
+* `Pozastavit` - Zastaví aktualizace, abyste si vše mohli prohlédnout zblízka.
+* `Zobrazit podrobnosti ve statistikách` - Zobrazí kategorie i ve [statistikách](settings.md#stats-memory) ve viewportu.
+* `Zobrazit FPS` - Zobrazí počet snímků za sekundu.
 
 ### ![](/icons/image.webp) Vlastní ikony {#custom-icons}
 Nahradí ikony Nomadu vašimi vlastními soubory png.

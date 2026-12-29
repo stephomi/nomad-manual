@@ -23,7 +23,7 @@ Narzędzia Nomada są w przyborniku oznaczone kolorami (wyłącz `Kolorowe narz�
 * <span class=stamp>**Narzędzia stemplujące**</span> (Stempel, VDM)
 * <span class=selection>**Narzędzia oparte na zaznaczeniu**</span>, w których najpierw rysujesz maskę 2d, a potem wykonywana jest operacja (Przytnij, Podziel, Rzutuj)
 * <span class=creation>**Narzędzia tworzenia**</span> (Rura, Bryła obrotowa, Wstaw)
-* <span class=transform>**Narzędzia przekształcania**</span> (Przekształcenie, Gizmo, Rozmieść, Krata)
+* <span class=transform>**Narzędzia przekształcania**</span> (Przekształcenie, Gizmo, Rozmieść, Krata, Wygięcie, Dopasowanie)
 * <span class=misc>**Narzędzia różne**</span> (Grupa powierzchni, Ukryj)
 * <span class=view>**Narzędzia widoku**</span> (Wyświetl, Zmierz, Wybierz)
 
@@ -66,9 +66,13 @@ Stuknij przycisk kształtu na lewym pasku narzędzi (pokazuje bieżący kształt
 * `Krzywa` - (tylko Rzutuj) Odręczna krzywa do rzutowania.
 * `Ścieżka` - (tylko Rzutuj) Krzywa wyznaczona przez punkty. Więcej informacji znajdziesz niżej, w sekcji [Edycja kształtu](#shape-editing).
 * `Linia` - Przeciągnij linię, aby wyznaczyć płaski przekrój. Domyślnie operacja wykona się na siatce od razu. Jeśli tego nie chcesz, zmień opcję `Edytuj` (przytrzymaj ikonę linii lub przesuń po niej palcem).
-* `Pas` - Pasek między dwiema równoległymi prowadnicami, z gradientem w poprzek. `Rozszerz` zachowuje pełną wartość także za dalszą prowadnicą, zamiast kończyć się na pasie, a `Odwróć` zamienia prowadnicę, od której zaczyna się gradient.
+* `Pas` - Pasek między dwiema równoległymi prowadnicami, z gradientem w poprzek. `Odwróć` zamienia prowadnicę, od której zaczyna się gradient, a `Rozszerz` określa, co dzieje się za prowadnicami:
+    * `Rozszerz: wył.` - Kończy się na pasie.
+    * `Rozszerz: jedna` - Dalsza strona dostaje pełną wartość.
+    * `Rozszerz: obie` - Bliższa strona też jest przedłużona, z wartością z początku gradientu.
 * `Prostokąt` - Przeciągnij linię po przekątnej, aby wyznaczyć narożniki prostokąta. Przytrzymaj lub przesuń palcem, aby pokazać opcję `Edytuj`, `Kwadrat`, aby wymusić kwadrat, oraz `Wyśrodkowany`, aby pierwsze kliknięcie wyznaczało środek prostokąta.
 * `Elipsa` - Przeciągnij linię po przekątnej, aby wyznaczyć rozmiar elipsy. Przytrzymaj lub przesuń palcem, aby pokazać opcję `Edytuj`, `Okrąg`, aby wymusić okrąg, oraz `Wyśrodkowana`, aby pierwsze kliknięcie wyznaczało środek elipsy.
+* `Kształt` - Przeciągnij, aby umieścić kształt z biblioteki kształtów. Pasek u góry widoku pokazuje bieżący kształt, stuknij go, aby wybrać inny. To ta sama biblioteka co w prymitywie [Kształt](scene.md#shape), więc możesz importować własne pliki SVG.
 * `Odwróć` - Odwraca maskę kształtu albo kierunek narzędzia Rzutuj.
 
 Większość narzędzi ma opcję `Edytuj`, która decyduje, co się dzieje po narysowaniu kształtu:
@@ -84,6 +88,17 @@ Edycja wielokąta i edycja krzywej działają podobnie:
 * Kliknij i przeciągnij odcinek krzywej lub linii, aby dodać nowe punkty.
 * Aby usunąć punkt, przeciągnij go na sąsiedni, aż zrobi się czerwony.
 * Ikona kosza w rogu ikony wielokąta lub ścieżki usuwa kształt.
+
+Gdy kształt czeka na zatwierdzenie, pasek u góry widoku zawiera więcej opcji. Zależą one od kształtu:
+
+* Biblioteka kształtów - Zastępuje kształt innym z twojej biblioteki.
+* `Edytuj` - Otwiera kształt w [edytorze kształtu](scene.md#shape-editor).
+* Typ krzywej - Jak krzywa przechodzi przez swoje punkty, zobacz [typy krzywych](stroke.md#bezier).
+* `Ekran` - Przypina kształt do ekranu, więc możesz poruszać kamerą za nim.
+* `Przenieś` / `Obróć` / `Skala` - Co może zmieniać przeciąganie kształtu 1 lub 2 palcami. Wyłącz na przykład `Skala`, aby obracać kształt bez zmiany rozmiaru.
+* `Odsunięcie` - Równomiernie powiększa lub zmniejsza kształt wzdłuż jego konturu.
+* `Pas` - Zamienia kontur w pasek o tej szerokości. Przy 0 cały kształt jest wypełniony.
+* `Łączenie` - Narożniki odsunięcia: wartość ujemna je fazuje, 0 pozostawia je ostre, a wartość dodatnia je zaokrągla.
 
 ### Menu ustawień {#settings-menu}
 
@@ -101,6 +116,7 @@ Wiele narzędzi ma dodatkowe ustawienia, które znajdziesz w menu `Narzędzie`, 
 | ![](/icons/tool_inflate.webp) <br> [Napełnij](#inflate) | ![](/icons/tool_nudge.webp)   <br> [Przesuń](#nudge)     | ![](/icons/tool_stamp.webp)      <br> [Stempel](#stamp)            | [VDM](#vdm)                                                  | ![](/icons/tool_clearLayer.webp) <br> [Us. warstwę](#delete-layer) | ![](/icons/tool_tube.webp)    <br> [Rura](#tube)       |
 | ![](/icons/tool_lathe.webp)   <br> [Bryła obrotowa](#lathe)     | ![](/icons/tool_insert.webp)  <br> [Wstaw](#insert)   | ![](/icons/tool_transform.webp)  <br> [Przekształcenie](#transform)    | ![](/icons/tool_gizmo.webp)     <br> [Gizmo](#gizmo)         | ![](/icons/tool_faceGroup.webp) <br> [Grupa powierzchni](#facegroup) | ![](/icons/tool_hide.webp)    <br> [Ukryj](#hide)       |
 | ![](/icons/tool_measure.webp) <br> [Zmierz](#measure) | [Rozmieść](#arrange)                                      | ![](/icons/tool_remesh.webp)     <br> [Quad Remesher](#quad-remesher) | ![](/icons/tool_select.webp)    <br> [Wybierz](#select)       | ![](/icons/tool_lattice.webp)   <br> [Krata](#lattice)     | ![](/icons/tool_view.webp)    <br> [Wyświetl](#view)       |
+| ![](/icons/tool_bend.webp)    <br> [Wygięcie](#bend)       | ![](/icons/tool_conform.webp) <br> [Dopasowanie](#conform) |                                                                   |                                                         |                                                         |                                                                     |
 
 ------
 
@@ -113,6 +129,10 @@ Narzędzie Glina przydaje się do budowania bryły rzeźby. `Odejmij` usuwa mate
 Standardowy pędzel. `Odejmij` usuwa materiał.
 
 ![](/videos/tool_brush.mp4)
+
+#### Ustawienia pędzla {#brush-settings}
+
+* `Zostań w promieniu` - Wierzchołki nigdy nie wychodzą poza promień pędzla, więc wysoka intensywność nie zostawia kolców. Wyłącz tę opcję, aby uzyskać silniejszy efekt.
 
 ### ![](/icons/tool_move.webp) Przenieś {#move}
 Obszar pod pędzlem przykleja się do pędzla, co pozwala na elastyczne odkształcanie. Zaznaczenie jest zachowywane przez cały ruch, więc jeśli odsuniesz pędzel, a potem wrócisz nim do punktu startu, nie zobaczysz żadnego odkształcenia.
@@ -174,10 +194,10 @@ Tryb alternatywny to `Złagodź`: wygładza tylko siatkę krawędzi, starając s
 * `Złagodź` - Wygładza granice grup powierzchni. Ustaw intensywność powyżej 100%, aby szybko wygładzić granice. `Auto` wygładza tylko wtedy, gdy podgląd grup powierzchni jest włączony, `Nie` wyłącza tę funkcję, a `Tak` ją włącza.
 
 ##### Wierzchołek {#vertex}
-* `Zachowaj objętość` - Wygładza bez kurczenia powierzchni, więc wielokrotne wygładzanie nie spłaszcza twoich kształtów. Przycisk z kołem zębatym obok skrywa używane do tego wartości `Pomniejsz` i `Napełnij`.
+* `Zachowaj objętość` - Wygładza bez kurczenia powierzchni, więc wielokrotne wygładzanie nie spłaszcza twoich kształtów.
 * `Zachowaj granicę` - W siatkach z otwartymi krawędziami, np. w płaszczyźnie, wygładzanie może zaokrąglić narożniki. Ta opcja utrzymuje wierzchołki na brzegu siatki w miejscu.
-* `Stabilne wygładzanie` - Stara się, by wygładzanie nie zależało od topologii. Działa najlepiej przy zróżnicowanej gęstości siatki i wysokiej intensywności wygładzania.
 * `Złagodź` - To samo co tryb alternatywny Złagodź na lewym pasku narzędzi.
+* `Równomierne wygładzanie` - Skaluje wygładzanie według lokalnego rozmiaru wielokątów, więc rzadkie obszary nie wygładzają się szybciej niż gęste. Działa najlepiej przy zróżnicowanej gęstości siatki i wysokiej intensywności wygładzania.
 
 ##### Malowanie {#painting}
 * `Wygładzanie ekranu` - Użyj tej opcji, aby wygładzanie nie zależało od topologii, nawet przy dużej liczbie wielokątów. `Auto`, `Nie` lub `Tak`.
@@ -199,6 +219,8 @@ Podobnie jak zaznaczenia w programach do malowania 2d, maski możesz malować p�
 W odróżnieniu od programów do malowania 2d maski możesz też tworzyć z grup powierzchni, a za ich pomocą tworzyć nową geometrię, np. przez wytłaczanie lub wyodrębnianie.
 
 ![](/videos/tool_mask1.mp4)
+
+Gdy maskujesz kształtem, który pozostaje edytowalny, opcja `Podgląd` w okienku kształtów pokazuje maskę na siatce podczas dopasowywania kształtu. Zatwierdź go, aby zachować maskę.
 
  U góry widoku pojawia się pasek z dodatkowymi przyciskami.
 
@@ -242,7 +264,7 @@ Przytrzymując przycisk szybkiego maskowania na lewym pasku narzędzi, możesz w
 Ustawienia maski służą głównie do tworzenia geometrii z maski. Karty u góry wybierają operację: [Wyodrębnij](#extract), [Podziel](#split-mask) lub [Wyryj](#carve). Opcje pod nimi zmieniają się zależnie od operacji.
 
 * `Podgląd` - Pokazuje, jak będzie wyglądać nowa geometria, gdy zmieniasz ustawienia.
-* `X-Ray` - Które obiekty są rysowane w trybie prześwietlenia podczas podglądu: `Brak`, `Nie zaznaczony`, `Wybrane` lub `Wszystkie`.
+* `Prześwietlenie` - Które obiekty są rysowane w trybie prześwietlenia podczas podglądu: `Brak`, `Nie zaznaczony`, `Wybrane` lub `Wszystkie`.
 
 ##### Wyodrębnij {#extract}
 * `Wyodrębnij` - Tworzy wyodrębnioną geometrię jako nowy obiekt.
@@ -277,6 +299,7 @@ Gdy włączone, wygładza wyodrębniony kształt. Działa lepiej przy większej 
 * `Proste` - Zwykłe ścianki po bokach wyodrębnionego kształtu.
 * `Faza` - (tylko Wyodrębnij z opcją `Powłoka`) Skośne obrzeże na przedniej krawędzi. `Faza` ustawia jego szerokość w % wartości `Wysokość` lub w jednostkach świata (przełącza je przycisk obok), `Podziały fazy` je dzielą (domyślnie `Auto`), a krzywa pozwala nadać mu profil.
 * `Profil` - Kształtuje ścianki krzywą profilu, o szerokości `Szerokość` w % wartości `Wysokość` lub w jednostkach świata.
+* `Narożniki` - (`Faza` i `Profil`) Mały przycisk obok szerokości zachowuje ostre narożniki konturu wzdłuż obrzeża, zamiast je zaokrąglać.
 * `Maska` - Wysokość podąża za maską: rozmyte fragmenty maski dostają mniejszą wysokość, co pozwala tworzyć miękkie kształty o zmiennej wysokości.
 * `Podziały ścianki` - Liczba pętli krawędzi na bokach. Przy opcji `Auto` Nomad dobiera liczbę podziałów tak, by powstały kwadratowe wielokąty pasujące do wielokątów zamaskowanego obszaru.
 
@@ -295,6 +318,13 @@ Nakłada kolor i właściwości materiału. Więcej o materiałach przeczytasz w
 Tryb alternatywny to `Wymaż`: usuwa farbę.
 
 Oprócz pociągnięć pędzlem Farba potrafi też wypełniać kształty (`Lasso`, `Prostokąt`, `Pas`...), zobacz [Sterowanie zaznaczeniem](#selection-controls).
+
+#### Gradient farby {#paint-gradient}
+Przy malowaniu kształtami farba może zmieniać się w obrębie kształtu. Okienko pociągnięć zawiera:
+
+* `Gradient` - Krzywa, która określa, jak farba zanika w poprzek kształtu. Przy opcji `Pas` możesz odbić krzywą względem środka: edytujesz jedną połowę, a druga podąża za nią.
+* `Materiał końcowy` - Przechodzi w drugi materiał, zamiast zanikać. Przycisk obok tytułu kopiuje do niego bieżący materiał malowania.
+* `Rozszerz` - Sięga dalej, poza kontur: powierzchnia wokół kształtu dostaje materiał końcowy.
 
 #### Ustawienia narzędzia Farba {#paint-settings}
 * `Filtrowanie warstwy` - Działa jak blokada przezroczystości warstwy w Photoshopie czy Procreate. Gdy malujesz na warstwie z włączoną tą opcją, możesz zmieniać tylko miejsca, gdzie farba już jest, a niepomalowane obszary są chronione. Opcja jest dostępna tylko wtedy, gdy zaznaczona jest warstwa.
@@ -336,7 +366,7 @@ Płaski to w rzeczywistości to samo narzędzie co `Spłaszcz`, ale z włączon�
 ![](/videos/tool_planar.mp4)
 
 ### ![](/icons/tool_polish.webp) Poleruj {#polish}
-Kolejny członek rodziny Spłaszcz, ustawiony tak, by polerować powierzchnie do czystych płaszczyzn. To samo narzędzie co `Spłaszcz`, ale z innymi domyślnymi ustawieniami w menu [Pociągnięcie](stroke.md): włączone są `Ślad pociągnięcia pędzla`, `Filtr normalnych obszaru` i `Maskowanie głębokości`.
+Kolejny członek rodziny Spłaszcz, ustawiony tak, by polerować powierzchnie do czystych płaszczyzn. To samo narzędzie co `Spłaszcz`, ale z innymi domyślnymi ustawieniami w menu [Pociągnięcie](stroke.md): włączone są `Ślad pociągnięcia pędzla`, `Filtr normalnych obszaru` i `Filtr głębokości`.
 
 Tryb alternatywny to `Wypełnij`, tak jak w narzędziu Spłaszcz.
 
@@ -404,7 +434,7 @@ Przy metodzie `Wypełnij`:
 ### ![](/icons/tool_split.webp) Podziel {#split}
 Działa podobnie jak [Przytnij](#trim), z tą różnicą, że Przytnij odrzuca zaznaczenie, a Podziel zachowuje je jako nowy obiekt.
 
-Tryb alternatywny to `Podziel`: każdy kawałek zostaje osobnym obiektem, więc nachodzące na siebie kształty (np. przy symetrii) są cięte na osobne części, zamiast łączyć się w jedną.
+Tryb alternatywny to `Podziel`: każdy kawałek zostaje osobnym obiektem, więc nachodzące na siebie kształty (np. przy symetrii) są cięte na osobne części, zamiast łączyć się w jedną. Jest dostępny tylko przy włączonej symetrii.
 
 #### Ustawienia narzędzia Podziel {#split-settings}
 
@@ -470,7 +500,7 @@ Tryb alternatywny to `Fałda`: przepycha fałdę materiału wzdłuż pociągnię
 
 Kliknij i przeciągnij, aby wypiętrzyć fragment rzeźby w kształcie wybranej alfy.
 
-To po prostu [narzędzie Pędzel](#brush) z typem pociągnięcia ustawionym na `Blokada + promień`.
+To po prostu [narzędzie Pędzel](#brush) z [typem pociągnięcia](stroke.md#stroke) ustawionym na `Zakotwiczony promień`.
 
 `Odejmij` wciska stempel w powierzchnię, zamiast go z niej wyciągać.
 
@@ -479,8 +509,8 @@ Stempel zwykle działa najlepiej na geometrii o wysokiej rozdzielczości. Jeśli
 
 Dwa tryby pociągnięcia przydają się do różnych rzeczy.
 
-* `Blokada + promień` ma stałą *wysokość*, a przeciąganie zmienia szerokość i obrót stempla. Dobre do tekstur skóry, które muszą mieć tę samą głębokość/wysokość, ale różne obroty i skale, żeby ukryć powtarzający się wzór.
-* `Blokada + intensywność` ma stałą *szerokość*, a przeciąganie zmienia obrót i wysokość stempla. Dobre do nitów, które muszą mieć ten sam rozmiar, ale różne obroty i wysokości.
+* `Zakotwiczony promień` ma stałą *wysokość*, a przeciąganie zmienia szerokość i obrót stempla. Dobre do tekstur skóry, które muszą mieć tę samą głębokość/wysokość, ale różne obroty i skale, żeby ukryć powtarzający się wzór.
+* `Zakotwiczona intensywność` ma stałą *szerokość*, a przeciąganie zmienia obrót i wysokość stempla. Dobre do nitów, które muszą mieć ten sam rozmiar, ale różne obroty i wysokości.
 
 :::
 
@@ -488,7 +518,7 @@ Dwa tryby pociągnięcia przydają się do różnych rzeczy.
 
 ### ![](/icons/tool_vdm.webp) VDM {#vdm}
 
-Odciska wektorową mapę przemieszczeń (VDM). W odróżnieniu od alfy, która może tylko wypchnąć powierzchnię w górę lub w dół, VDM przechowuje pełny kształt 3d, więc może odcisnąć nawisy, takie jak uszy, rogi czy zawinięte liście. Działa jak [Stempel](#stamp), z tymi samymi trybami pociągnięcia `Blokada + promień` i `Blokada + intensywność`.
+Odciska wektorową mapę przemieszczeń (VDM). W odróżnieniu od alfy, która może tylko wypchnąć powierzchnię w górę lub w dół, VDM przechowuje pełny kształt 3d, więc może odcisnąć nawisy, takie jak uszy, rogi czy zawinięte liście. Działa jak [Stempel](#stamp), z tymi samymi trybami pociągnięcia `Zakotwiczony promień` i `Zakotwiczona intensywność`.
 
 `Odejmij` (`Odwróć`) odwraca głębokość stempla, aby wcisnąć go w powierzchnię jak formę.
 
@@ -496,13 +526,16 @@ Samą mapę VDM wybierasz w menu [Alfa](stroke.md#alpha), które ma też suwak `
 
 Przycisk `Utwórz` na lewym pasku narzędzi pozwala tworzyć własne stemple:
 
-* `Nowy VDM...` - Dodaje płaszczyznę przygotowaną do rzeźbienia VDM. Wyrzeźb na niej swój kształt, a potem wypal go przez `Topologia -> Zastosuj -> VDM`: Nomad doda nowy stempel do biblioteki VDM i go wybierze.
+* `Nowy VDM...` - Dodaje płaszczyznę przygotowaną do rzeźbienia VDM. Wyrzeźb na niej swój kształt, a potem wypal go przez `Topologia -> Wypal -> VDM`: Nomad doda nowy stempel do biblioteki VDM i go wybierze.
 * `Przechwyć VDM` - (eksperymentalne) Przeciągnij po powierzchni modelu, aby pobrać ten fragment i zamienić go w stempel VDM. `Tolerancja` płynnie spłaszcza brzeg przechwyconego obszaru.
 
 ::: tip
 Nie używaj DynTopo podczas rzeźbienia na płaszczyźnie VDM: psuje to UV płaszczyzny i zniekształca stempel. Trzymaj też rzeźbę z dala od brzegu płaszczyzny, inaczej stempel będzie miał ostrą krawędź.
 :::
 
+#### Ustawienia VDM {#vdm-settings}
+
+* `Mieszanie` - Jak płynnie nakładające się stemple łączą się na aktywnej [warstwie](layers.md#layers). 0% zostawia ostrą granicę, a wyższe wartości zmiękczają przejście.
 
 ### ![](/icons/tool_clearLayer.webp) Usuń warstwę {#delete-layer}
 To narzędzie pozwala lokalnie zresetować warstwy. Potrzebujesz aktywnej warstwy, inaczej nic się nie stanie. Wymazuje wyrzeźbione dane warstwy, a przy włączonym malowaniu także jej farbę.
@@ -528,6 +561,7 @@ Lewy pasek narzędzi ma następujące opcje:
 
 * `Synchronizacja` - Jeśli bieżąca rura ma instancje, a obiekty podrzędne rury różnią się między instancjami, ta opcja ponownie je synchronizuje.
 * `Przyciągnij` - Gdy włączone, w trybach krzywej i ścieżki rysowana rura przyciąga się do innych obiektów. Gdy wyłączone, przyciąga się tylko pierwszy punkt, a reszta rury jest rysowana na tej samej głębokości.
+* `Dopasowanie` - Jak ściśle rura podąża za powierzchnią, gdy się do niej przyciąga. Niższe wartości ignorują małe wypukłości.
 * `Przesunięcie` - Ustala głębokość przyciągania: przy 0% środek przekroju rury przyciąga się do powierzchni, wartości dodatnie unoszą ją nad powierzchnię, a ujemne obniżają. 100% odpowiada promieniowi rury.
 * `Widok` - Brak trybu rysowania, więc możesz swobodnie poruszać kamerą.
 * `Krzywa` - Odręczne szkicowanie rury. Ma małe rozwijane menu:
@@ -548,16 +582,28 @@ Gdy rura jest zaznaczona, u góry widoku pojawia się pasek z dodatkowymi przyci
 * `Zatwierdź` - Zamienia rurę w zwykłe wielokąty, aby można ją było rzeźbić.
 * `Edytuj` - Pokazuje punkty krzywej, aby można było nimi manipulować.
 * `Lustro` - Dodaje powtarzacz lustrzany jako rodzica tej krzywej.
-* `Przyciągnij` - Przyciąga punkty krzywej do pobliskich powierzchni.
+* `Przyciągnij` - Przyciąga krzywą do pobliskich powierzchni. Okienko określa, co krzywa robi między swoimi punktami:
+    * `Punkty` - Tylko punkty kontrolne przyciągają się do powierzchni.
+    * `Normalna` - Cała krzywa leży na powierzchni, dociskana do niej wzdłuż normalnej powierzchni.
+    * `Widok` - Cała krzywa leży na powierzchni, dociskana do niej wzdłuż kierunku, z którego patrzyłeś podczas rysowania.
+    * `Przekrój` - Krzywa staje się pierścieniem wokół kształtu, przecinającym go przez jej dwa punkty.
+* `Dopasowanie` - Przy włączonej opcji `Przyciągnij` określa, jak ściśle krzywa podąża za powierzchnią. Niższe wartości ignorują małe wypukłości.
 * `Zamknięty` - Łączy początek i koniec krzywej w pętlę.
-* `B-splajn` - Przełącza między interpolacją Catmull-Rom a B-splajn.
+* `Typ krzywej` - Jak krzywa przechodzi przez swoje punkty: `Catmull-Rom`, `B-splajn`, `Faza` lub `Bézier`, zobacz [typy krzywych](stroke.md#bezier).
 * `Zakończenie` - Przełącza kolejno: zakończenia na obu końcach rury, tylko na początku lub tylko na końcu, albo brak zakończeń.
 * `Otwór` - Nadaje rurze grubość, zamieniając ją w rurkę z otworem. Przełącza kolejno: otwór na obu końcach, tylko na końcu albo brak otworów.
 * `Promień` - Przełącza kolejno: jednolity promień, promień na początku i na końcu albo promień dla każdego punktu krzywej. Edytujesz je pomarańczowymi uchwytami na krzywej.
 * `Skręt` - Przełącza kolejno: brak skrętu, jednolity skręt, skręt na początku i na końcu albo skręt dla każdego punktu krzywej. Edytujesz je różowymi uchwytami na krzywej.
 * `Profil` - Przełącza kolejno: brak profilu (czyli profil okrągły), jednolity profil, profil na początku i na końcu albo profil dla każdego punktu.
 * `Edycja profilu` - Pokazuje edytor profilu. Działa podobnie jak [edycja kształtu](#shape-editing), pozwala zapisywać i wczytywać ustawienia wstępne profilu i ma przełącznik, który pozwala edytować profil w przestrzeni 3d.
-* `Spirala` - Pokazuje menu, które dodaje do rury spiralny skręt. Menu ma opcje `Kąt skrętu`, `Przesunięcie`, `Skala` i `Przesunięcie kąta`.
+* `Spirala` - Owija rurę wokół jej krzywej jak sprężynę, linę lub warkocz. Okienko zawiera:
+    * `Nawinięcie` - Ile obrotów wykonuje wzdłuż krzywej.
+    * `Obrót` - Obraca całą spiralę wokół krzywej.
+    * `Rozstaw` - Odległość między spiralą a krzywą.
+    * `Sploty` - Liczba splotów. `Ściśnij` dobiera ich rozmiar tak, by do siebie przylegały.
+    * `Lina`, `Wstążka`, `Warkocz`, `Rękaw` - Jak ułożone są sploty: skręcone razem, obok siebie albo splecione w płaski lub okrągły warkocz.
+    * `Rdzeń` - (`Lina` i `Rękaw`) Wypełnia środek prostą rurą.
+    * `Głębokość` i `Twardość` - (`Warkocz` i `Rękaw`) Jak daleko i jak ostro sploty przechodzą nad sobą i pod sobą.
 * `Podział X` - Liczba podziałów wokół rury; na przykład 4 podziały dają rurę o kwadratowym przekroju.
 * `Stała gęstość` - Gdy włączone, utrzymuje kwadratowe wielokąty. Gdy wyłączone, pozwala ustawić `Podział Y` wzdłuż długości rury.
 * `...` - Menu ustawień rury.
@@ -572,8 +618,8 @@ Pod paskiem jest przełącznik usuwania punktów krzywej. Gdy przeciągasz punkt
 
 #### Ustawienia rury {#tube-settings}
 * `Prymityw` - Przyciski do włączania i wyłączania UV oraz do zatwierdzania rury.
-* `Podział następczy` - Skrót do ustawienia poziomu wielokrotnej rozdzielczości przed zatwierdzeniem.
-* `Podział liniowy` - Skrót do ustawienia poziomu podziału liniowego przed zatwierdzeniem.
+* `Unikaj zagięć` - Ściska wewnętrzną stronę ciasnych zakrętów, aby rura nie zachodziła sama na siebie.
+* `Podział następczy` - Skrót do ustawienia poziomu wielokrotnej rozdzielczości przed zatwierdzeniem. Każdy poziom ma potem mały przycisk, który określa sposób podziału, zobacz [Podział następczy](scene.md#post-subdivision).
 * `Podział X` - To samo co `Podział X` na pasku.
 * `Podział Y` - To samo co `Podział Y` na pasku.
 * `Krzywa (Powtarzacz)` - Zamienia rurę w [powtarzacz krzywej](scene.md#curve).
@@ -623,15 +669,14 @@ Gdy bryła obrotowa jest zaznaczona, u góry widoku pojawia się pasek z dodatko
 * `Zamknięty` - Łączy początek i koniec krzywej w pętlę.
 * `Zakończenie` - Gdy opcja Zamknięty jest wyłączona, przełącza kolejno: zakończenia na obu końcach, tylko na początku lub tylko na końcu, albo brak zakończeń.
 * `Otwór` - Nadaje bryle grubość, zamieniając ją w rurkę z otworem. Przełącza kolejno: otwór na obu końcach, tylko na końcu albo brak otworów.
-* `B-splajn` - Przełącza między interpolacją Catmull-Rom a B-splajn.
+* `Typ krzywej` - Jak krzywa przechodzi przez swoje punkty: `Catmull-Rom`, `B-splajn`, `Faza` lub `Bézier`, zobacz [typy krzywych](stroke.md#bezier).
 * `Podział X` - Liczba podziałów wokół bryły; na przykład 4 podziały dają bryłę o kwadratowym przekroju.
 * `Stała gęstość` - Gdy włączone, utrzymuje kwadratowe wielokąty. Gdy wyłączone, pozwala ustawić `Podział Y` wzdłuż długości profilu.
 * `...` - Menu ustawień bryły obrotowej.
 
 #### Ustawienia bryły obrotowej {#lathe-settings}
 * `Prymityw` - Przyciski do włączania i wyłączania UV oraz do zatwierdzania bryły.
-* `Podział następczy` - Skrót do ustawienia poziomu wielokrotnej rozdzielczości przed zatwierdzeniem.
-* `Podział liniowy` - Skrót do ustawienia poziomu podziału liniowego przed zatwierdzeniem.
+* `Podział następczy` - Skrót do ustawienia poziomu wielokrotnej rozdzielczości przed zatwierdzeniem. Każdy poziom ma potem mały przycisk, który określa sposób podziału, zobacz [Podział następczy](scene.md#post-subdivision).
 * `Podział X` - To samo co `Podział X` na pasku.
 * `Podział Y` - To samo co `Podział Y` na pasku.
 * `Krzywa (Powtarzacz)` - Zamienia profil krzywej w [powtarzacz krzywej](scene.md#curve).
@@ -639,7 +684,29 @@ Gdy bryła obrotowa jest zaznaczona, u góry widoku pojawia się pasek z dodatko
 ### ![](/icons/tool_insert.webp) Wstaw {#insert}
 Umieszcza obiekt na powierzchni innego obiektu. W użyciu przypomina narzędzie Stempel, ale dla pełnych kształtów 3d.
 
-Jeśli wybierzesz prymityw na lewym pasku narzędzi, kliknięcie i przeciągnięcie po dowolnej powierzchni umieści prymityw w miejscu kliknięcia, a przeciągnięcie ustali jego rozmiar. Gdy skończysz przeciągać, Wstaw przełączy się w tryb [Przekształcenie](#transform).
+Wybierz, co chcesz wstawić, na pasku u góry widoku, a potem kliknij i przeciągnij po dowolnej powierzchni: obiekt pojawi się w miejscu kliknięcia, a przeciągnięcie ustali jego rozmiar. Podczas przeciągania Wstaw przekazuje sterowanie narzędziu [Przekształcenie](#transform), więc na lewym pasku narzędzi widać jego przyciski.
+
+#### Ustawienia wstępne narzędzia Wstaw {#insert-presets}
+
+Pierwszy przycisk paska pokazuje, co zostanie wstawione. Stuknij go, aby otworzyć ustawienia wstępne, które zawierają zarówno [prymitywy](scene.md#primitives), jak i twoje własne siatki:
+
+* `Zapisz jako ustawienie wstępne` - Zapisuje zaznaczony obiekt, aby można go było wstawić w dowolnym projekcie.
+* Import - Dodaje pliki siatek z urządzenia. Pędzle ZBrush `.zbp` też działają.
+* `Zmień nazwę` / `Usuń` - Zarządzanie własnymi ustawieniami wstępnymi.
+* `Wstawiaj jako instancje` - Kolejne wstawienia tej samej zapisanej siatki mają wspólną geometrię: rzeźbienie jednej zmienia wszystkie.
+
+::: tip
+Jeśli znasz ZBrush, zapisana siatka działa jak pędzel Insert Mesh (IMM).
+:::
+
+#### Pasek narzędzia Wstaw {#insert-toolbar}
+
+* `Klonuj` / `Instancja` - Wstawia kopię lub instancję zaznaczonego obiektu zamiast ustawienia wstępnego.
+* `Powierzchnia` / `Wierzchołek` - Przyciąga do powierzchni albo do najbliższego wierzchołka.
+* `Synchronizacja` - Gdy obiekt docelowy ma instancje, nowy obiekt jest dodawany także do wszystkich pozostałych instancji.
+* `Wstawiaj dalej` - Po każdym wstawieniu zostajesz w narzędziu Wstaw, gotowy umieścić następny obiekt.
+
+#### Klonowanie i instancje {#insert-clone}
 
 W trybie instancji przeciąganie tworzy nową instancję i przesuwa ją po powierzchni. Rozmiar jest kopiowany z pierwszego kształtu, dzięki czemu możesz rozmieścić na innych powierzchniach wiele instancji obiektu o tym samym rozmiarze.
 
@@ -647,7 +714,7 @@ Nie musisz wstawiać wyłącznie prymitywów! Zaznacz *dowolny* kształt na liś
 
 Jeśli obiekt ma własny punkt obrotu, służy on jako punkt zaczepienia. Zobacz film poniżej.
 
-Lewy pasek narzędzi ma też przycisk `Widok`, aby poruszać kamerą bez wstawiania czegokolwiek, oraz `Synchronizacja`: gdy obiekt docelowy ma instancje, nowy obiekt jest dodawany także do wszystkich pozostałych instancji.
+Wśród ustawień wstępnych jest też `Widok`, aby poruszać kamerą bez wstawiania czegokolwiek.
 
 ![](/videos/tool_insert.mp4)
 
@@ -697,7 +764,7 @@ Uchwyt w widoku ma następujące funkcje:
 
 * `Przenieś` - Przeciągnij linię ze strzałką, aby przesuwać wzdłuż X/Y/Z. Przeciągnij brzoskwiniową kropkę na środku gizmo, aby przesuwać swobodnie w przestrzeni ekranu. Kliknij czerwony, zielony lub niebieski kwadrat, aby przesuwać w płaszczyznach X/Y/Z.
 * `Obróć` - Przeciągnij czerwony, zielony lub niebieski okrąg, aby obracać wokół X/Y/Z. Przeciągnij kulę wewnątrz okręgów, aby obracać swobodnie.
-* `Skala` - Przeciągnij zewnętrzne czerwone, zielone lub niebieskie kropki, aby skalować wzdłuż X/Y/Z. Przeciągnij zewnętrzne czerwone, zielone lub niebieskie stożki, aby skalować w płaszczyznach X/Y/Z. Przeciągnij zewnętrzny brzoskwiniowy okrąg, aby skalować jednolicie.
+* `Skala` - Przeciągnij zewnętrzne czerwone, zielone lub niebieskie sześciany, aby skalować wzdłuż X/Y/Z. Przeciągnij czerwone, zielone lub niebieskie spłaszczone kulki, aby skalować w dwóch osiach naraz. Przeciągnij pomarańczowy narożnik, aby skalować jednolicie. W [ustawieniach](#gizmo-settings) możesz przenieść ten narożnik albo zastąpić go pierścieniem wokół gizmo.
 
 ![](/images/tool_gizmo.webp)
 
@@ -758,11 +825,16 @@ Działa tylko wtedy, gdy `Pkt obrotu` jest włączony. Ustala, co się dzieje, g
 
 ![](/images/tool_gizmo_settings.webp)
 
+* `Cieniowany` - Rysuje strzałki, pierścienie i uchwyty skalowania z miękkim oświetleniem, jak kostkę nawigacyjną.
 * `Kompaktowy` - Przełącza układ gizmo: dodatkowe uchwyty są na zewnątrz lub wewnątrz kuli obrotu.
 * `Rozmiar widżetu` - Rozmiar gizmo.
 * `Grubość` - Grubość linii gizmo.
 * `Krycie` - Krycie gizmo.
-* `Ukryj przy interakcji` - Czy gizmo ma być chwilowo ukrywane podczas przeciągania.
+* `Krycie podczas przeciągania` - Krycie pozostałych uchwytów, gdy przeciągasz jeden z nich. Przy 0% znikają, więc dobrze widać model.
+* `Skala w dwóch osiach` - Pokazuje uchwyty, które skalują w dwóch osiach naraz. Gdy są ukryte, narożnik jednolitego skalowania znajduje się bliżej gizmo.
+* `Jednolite skalowanie` - Wygląd uchwytu jednolitego skalowania:
+    * `Narożnik` - Małe uchwyty narożne, które pozostają w stałym miejscu wokół gizmo. `Pozycja` wybiera, które z 4 narożników są widoczne.
+    * `Pierścień` - Duży pierścień wokół gizmo.
 
 -----
 
@@ -827,7 +899,7 @@ Grupy powierzchni pozwalają podzielić obiekt na ściany w różnych kolorach. 
 * `Grupa` - Przycisk pokazuje bieżącą grupę powierzchni. Stuknij go, aby wyświetlić dostępne grupy powierzchni jako próbki i wybrać jedną. Stuknij próbkę, aby zmienić jej nazwę, kolor albo ją usunąć. `Usuń nieużywane` usuwa nieużywane próbki, a `Wyzeruj` usuwa je wszystkie. Ikona plusa tworzy nowe próbki.
 * `Kropka` - Maluj po obiekcie, aby wyznaczać grupy powierzchni. Gdy włączona jest opcja „+ Grupa powierzchni”, każde nowe pociągnięcie automatycznie tworzy nową grupę powierzchni, co przydaje się do szybkiego wyznaczania obszarów. Stuknięcie wypełnia wybrany obszar. Suwak ustawia promień kropki.
 * `Złagodź` - Wygładza granice grup powierzchni. Bardzo przydatne do wyznaczania czystych krawędzi przed przebudową na czworokąty albo paneli przy modelowaniu twardych powierzchni. Suwaki ustawiają promień i intensywność łagodzenia.
-* Kształty - Tworzenie grup powierzchni kształtami zamiast pędzlem: `Blokada + promień`, `Lasso`, `Wielokąt`, `Linia`, `Prostokąt` i `Elipsa`. Więcej informacji znajdziesz w sekcji [Sterowanie zaznaczeniem](#selection-controls).
+* Kształty - Tworzenie grup powierzchni kształtami zamiast pędzlem: `Zakotwiczony promień`, `Lasso`, `Wielokąt`, `Linia`, `Prostokąt`, `Elipsa` i `Kształt`. Więcej informacji znajdziesz w sekcji [Sterowanie zaznaczeniem](#selection-controls).
 * `Wybierz` - Tryb alternatywny. Gdy włączony, wybiera próbkę z miejsca, w którym zaczyna się pociągnięcie, i stosuje ją przez resztę pociągnięcia. Bardzo przydatne przy porządkowaniu obszarów grup powierzchni: jeśli grupa rozlała się za daleko, włącz `Wybierz`, zacznij pociągnięcie tam, gdzie grupa jest poprawna, i przeciągnij do granicy, aby przypisać właściwą grupę.
 
 #### Górny pasek narzędzia Grupa powierzchni {#facegroup-top-toolbar}
@@ -845,7 +917,10 @@ Pasek u góry widoku zawiera dodatkowe przyciski:
 
 #### Ustawienia narzędzia Grupa powierzchni {#facegroup-settings}
 
-Menu `Narzędzie` wyodrębnia grupy powierzchni do nowych obiektów, z tymi samymi opcjami co `Wyodrębnij` w [ustawieniach maski](#mask-settings). Przycisk `Grupa powierzchni` u góry wybiera, które grupy są wyodrębniane, a dodatkowy suwak `Szczelina` przesuwa każdą granicę do środka wzdłuż powierzchni; wartość ujemna przesuwa ją na zewnątrz, tworząc zakładkę. Przy sąsiadujących panelach użyj połowy żądanej szczeliny.
+Menu `Narzędzie` wyodrębnia grupy powierzchni do nowych obiektów, z tymi samymi opcjami co `Wyodrębnij` w [ustawieniach maski](#mask-settings). Przycisk `Grupa powierzchni` u góry wybiera, które grupy są wyodrębniane, a do tego są 2 dodatkowe opcje:
+
+* `Rozdziel` - Tworzy osobny obiekt dla każdej wybranej grupy powierzchni. Gdy wyłączone, wybrane grupy powierzchni pozostają scalone w jeden obiekt.
+* `Szczelina` - Przesuwa każdą granicę do środka wzdłuż powierzchni; wartość ujemna przesuwa ją na zewnątrz, tworząc zakładkę. Przy sąsiadujących panelach użyj połowy żądanej szczeliny.
 
 ### ![](/icons/tool_hide.webp) Ukryj {#hide}
 Ukrywa lub izoluje fragmenty obiektu.
@@ -982,6 +1057,7 @@ Pasek u góry widoku zawiera:
 * `Zatwierdź` - Stosuje odkształcenie do obiektu i usuwa klatkę.
 * `Wyzeruj` - Usuwa klatkę i jej odkształcenie.
 * `Krycie` - Krycie wyświetlanej klatki.
+* `Zasłonięte` - Krycie tych części klatki, które są za obiektem.
 * `Strona lustrzana` - Przy symetrii przełącza, która lustrzana strona klatki jest pokazywana i może być wybierana, z osobnym `Krycie` dla ukrytej strony.
 * `Punkty siatki` - Które punkty klatki można przesuwać: pełną siatkę, powierzchnię i punkt środkowy albo tylko powierzchnię.
 * `Sztywność` - Jak sztywne jest odkształcenie, od gładkiego (0%) do sztywnego i liniowego (100%).
@@ -991,6 +1067,70 @@ Pasek u góry widoku zawiera:
 
 #### Ustawienia kraty {#lattice-settings}
 * `Szybkość obrotu` - Te same opcje obrotu co w narzędziu [Przenieś](#move-settings), używane przy przeciąganiu punktów klatki.
+
+### ![](/icons/tool_bend.webp) Wygięcie {#bend}
+Wygina obiekt wzdłuż krzywej. Obiekt rozciąga się między 2 końcami krzywej i podąża za nią, gdy przesuwasz jej punkty. Świetne do ogonów, macek i rogów albo do wygięcia prostego ornamentu. Działa też na prymitywach, a wygięcie pozostaje edytowalne, dopóki go nie zatwierdzisz.
+
+Typowe wyginanie wygląda tak:
+
+* Zaznacz obiekt i wybierz narzędzie Wygięcie. Wzdłuż obiektu pojawia się krzywa.
+* Przy wyłączonej opcji `Aktywuj` ustaw krzywą tak, by pasowała do obiektu. Obiekt jeszcze się nie rusza.
+* Włącz `Aktywuj`, a potem przesuwaj punkty krzywej, aby wyginać obiekt.
+* Użyj `Zatwierdź`, gdy wynik ci się podoba.
+
+#### Pasek narzędzia Wygięcie {#bend-toolbar}
+
+* `Aktywuj` - Wygina obiekt krzywą. Gdy wyłączone, krzywa porusza się bez wyginania obiektu, więc możesz ją najpierw ustawić.
+* `Przyciągnij` - Przyciąga krzywą do innych obiektów, z tymi samymi opcjami `Przyciągnij` i `Dopasowanie` co narzędzie [Rura](#tube-top-toolbar).
+* `Typ krzywej` - Jak krzywa przechodzi przez swoje punkty, zobacz [typy krzywych](stroke.md#bezier).
+
+Gdy opcja `Aktywuj` jest wyłączona:
+
+* `Wyzeruj` - Przywraca krzywą na domyślne miejsce.
+* `Auto dopasowanie` - Układa krzywą wzdłuż środka obiektu.
+* `Do powierzchni` - Układa krzywą wzdłuż obiektu, po jego powierzchni.
+* `Środkowa pozycja` - Przeciągane punkty trafiają do środka obiektu pod wskaźnikiem, a nie na jego powierzchnię.
+
+Gdy opcja `Aktywuj` jest włączona:
+
+* `Zatwierdź` - Stosuje wygięcie do obiektu i usuwa krzywą.
+* `Wyzeruj` - Usuwa wygięcie.
+* ![](/icons/eye_open.webp) - Pokazuje lub ukrywa wygięcie, aby porównać je z oryginałem.
+* `Odwróć krzywą` - Zamienia 2 końce krzywej miejscami. Nie zmienia to kształtu.
+* `Promień` - Skaluje obiekt wzdłuż krzywej: jedna wartość dla całej krzywej, po jednej dla każdego końca albo po jednej dla każdego punktu.
+* `Skręt` - Skręca obiekt wzdłuż krzywej, z tymi samymi możliwościami.
+* `Płynność` - Jak płynnie kształt podąża za krzywą. Niższe wartości ściśle podążają za każdym przekrojem, co daje ostrzejsze zwężenia i przewężenia, a wyższe łączą je łagodniej.
+
+2 ostatnie przyciski nie pojawiają się przy prymitywach:
+
+* `Maska` - Zamaskowane części się nie wyginają.
+* `Ukryj` - Ukryte części się nie wyginają.
+
+### ![](/icons/tool_conform.webp) Dopasowanie {#conform}
+Przeciągnij obiekt na inne, a owinie się wokół nich, zamiast przez nie przenikać. Używaj go, aby dopasować do postaci ubrania, paski, zbroję lub bandaż. Działa też na płaszczyznach i innych otwartych powierzchniach. Gdy zaznaczona jest [warstwa](layers.md#layers), wynik trafia do tej warstwy.
+
+Lewy pasek narzędzi wybiera sposób poruszania obiektem:
+
+* `Przekształcenie` - Przeciągaj obiekt bezpośrednio, jak w narzędziu [Przekształcenie](#transform). Uchwyt wokół niego ma okrągłą kropkę do obracania i kwadratową do skalowania.
+* `Elastyczne` - Ciągnie część obiektu z elastycznym zanikaniem, jak narzędzie [Elastyczne](#elastic).
+* `Gizmo` - Przesuwa, obraca i skaluje obiekt za pomocą gizmo.
+* `Zanikanie` - To samo gizmo, ale jego działanie słabnie wraz z odległością.
+
+#### Pasek narzędzia Dopasowanie {#conform-toolbar}
+
+* `Zatwierdź` - Kończy i zachowuje bieżący kształt.
+* `Przyciągnij` - (tylko `Przekształcenie`) Obiekt podąża za powierzchnią pod palcem i obraca się razem z nią.
+* `Owiń` - Przyciąga siatkę do pobliskich powierzchni. Stuknij ponownie, aby przyciągnąć ją bliżej.
+* `Przyciąganie` - Podczas przeciągania ciągnie pobliskie części siatki w stronę innych powierzchni. Przy 0% siatka tylko się z nimi zderza, bez przywierania.
+* `Sztywność` - Jak bardzo obiekt opiera się odkształceniu. Zwiększ ją dla twardych części, takich jak zbroja, a zmniejsz dla tkanin.
+* `Szczegół` - Jak dokładnie obiekt może się odkształcać. Wyższe wartości podążają za mniejszymi kształtami, ale działają wolniej.
+* `Kolizja własna` - Nie pozwala obiektowi przenikać przez samego siebie.
+* `Maska` - Zamaskowane części się nie odkształcają.
+* `Ukryj` - Ukryte części są ignorowane.
+
+::: tip
+Ustawienia działają od następnego przeciągnięcia. Jeśli obiekt nie owija się wystarczająco ciasno, zwiększ `Przyciąganie` i `Szczegół`, zmniejsz `Sztywność`, a potem przeciągnij jeszcze raz lub stuknij `Owiń`.
+:::
 
 ### ![](/icons/tool_view.webp) Wyświetl {#view}
 To „narzędzie” nie robi nic szczególnego: to po prostu sposób na oglądanie modelu bez zmieniania sceny.

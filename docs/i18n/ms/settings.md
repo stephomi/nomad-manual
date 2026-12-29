@@ -196,6 +196,15 @@ Tetapkan penjuru tempat navigator berada.
 
 Paparkan maklumat tentang memori sistem anda, jumlah verteks dalam adegan, dan bilangan verteks dalam pilihan semasa.
 
+### Kursor XYZ {#stats-cursor}
+Tunjukkan koordinat titik di bawah kursor, dalam ruang `Dunia`, dalam ruang objek (`Tempatan`), atau `Kedua-dua`.
+
+### ![](/icons/ram.webp) Butiran memori {#stats-memory}
+Tunjukkan apa yang menggunakan memori, mengikut kategori. Lihat panel [Memori](interface.md#memory) untuk gambaran penuh.
+
+### Ketik membuka Memori {#stats-memory-tap}
+Ketik statistik memori untuk membuka panel [Memori](interface.md#memory).
+
 ### Kedudukan {#stats-position}
 Tetapkan penjuru tempat statistik berada.
 

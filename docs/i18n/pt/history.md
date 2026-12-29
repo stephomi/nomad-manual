@@ -18,12 +18,18 @@ Este painel mostra a pilha do histórico: o número de etapas, o nome da operaç
 Toque em uma entrada para voltar (ou avançar) até aquele estado. Mantenha uma entrada pressionada para apagar definitivamente ela e todo o histórico mais antigo: um jeito rápido de liberar memória quando você estiver satisfeito com a escultura.
 
 ### ![](/icons/speed.webp) Reproduzir {#replay}
-O botão de play no canto inferior esquerdo volta até a raiz e depois refaz as operações uma a uma, um jeito divertido de ver sua escultura sendo construída. O controle define a velocidade em operações por segundo. Toque no botão de novo para parar; desfazer/refazer ou tocar em uma entrada também interrompe a reprodução.
+O botão de play no canto inferior esquerdo volta até a raiz e depois refaz as operações uma a uma, um jeito divertido de ver sua escultura sendo construída. O controle define a velocidade em operações por segundo, e `Suavização da câmera` faz a câmera deslizar entre as vistas em vez de pular de uma para outra. Valores mais altos deixam a câmera mais calma.
 
 Antes de começar, uma janela permite escolher:
-* `Inverter` - Desfaz do estado atual até a raiz, em vez de reproduzir a partir da raiz.
 * `Restaurar câmera` - A câmera acompanha as operações reproduzidas, mesmo com [Restaurar câmera](#restore-camera) desativado.
-* `Suavização da câmera` - A câmera desliza entre as vistas em vez de pular de uma para outra. Valores mais altos deixam a câmera mais calma.
+* `Inverter` - Desfaz do estado atual até a raiz, em vez de reproduzir a partir da raiz.
+* `IU compacta` - Esconde a interface durante a reprodução, inclusive os controles de reprodução. Ótimo para gravar um vídeo.
+* `Manipuladores` - Mostra o gizmo, os manipuladores e as sobreposições das ferramentas na viewport.
+
+Toque na tela durante a reprodução para pausá-la. Depois você pode:
+* `Continuar` - Continua a reprodução.
+* `Parar aqui` - Mantém o estado que está na tela. Se você fizer uma edição depois, todas as operações posteriores a esse ponto são perdidas.
+* `Ir para o final` - Pula para o estado mais recente.
 
 ::: warning
 A reprodução é experimental.

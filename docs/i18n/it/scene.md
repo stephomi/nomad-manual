@@ -213,13 +213,14 @@ L'interruttore `UV` accanto al titolo Primitiva attiva le UV sulle primitive. Le
 | Icosaedro              | ![](/icons/icosahedron.webp)             | -                                                                                                               |
 | Sfera UV               | ![](/icons/circle.webp)                  | Una sfera con una disposizione irregolare dei poligoni, vedi l'[avviso più sotto](#uv-sphere)                   |
 | Piano                  | ![](/icons/rectangle.webp)               | È un semplice piano; nota che è l'unica primitiva non chiusa                                                    |
-| Testo                  | ![](/icons/text.webp)                    | Testo 3d, con carattere, stile, allineamento, profondità e piega. `Unisci lettere` fonde le lettere che si toccano |
+| Testo                  | ![](/icons/text.webp)                    | Testo 3d, vedi [Testo](#text)                                                                                   |
+| Forma                  | ![](/icons/star.webp)                    | Una forma 2d o un file SVG trasformati in un oggetto 3d, vedi [Forma](#shape)                                   |
 | Tubo                   | ![](/icons/tube.webp)                    | vedi [Tubo](tools#tube)                                                                                         |
 | Lathe                  | ![](/icons/lathe.webp)                   | vedi [Lathe](tools#lathe)                                                                                       |
 | Triplanare             | ![](/icons/triplanar.webp)               | vedi [Triplanare](#triplanar)                                                                                   |
 | VDM                    | ![](/icons/vdm.webp)                     | Un piano pronto per scolpire un timbro di vector displacement: include le UV ed è rivolto verso la fotocamera   |
 | Raccoglitore di ombre  | ![](/icons/material_shadow_catcher.webp) | vedi [Raccoglitore di ombre](#shadow-catcher)                                                                   |
-| Testa                  | ![](/icons/face.webp)                    | Una testa semplice, con un livello per passare da maschile a femminile                                          |
+| Testa                  | ![](/icons/head.webp)                    | Una testa che puoi modellare e mettere in posa, vedi [Testa](#head)                                             |
 
 ::: tip
 Se ti chiedi cosa sia la mesh di base all'avvio di Nomad: è anch'essa un parallelepipedo suddiviso.
@@ -242,7 +243,8 @@ Quando crei una primitiva, compare una barra degli strumenti per controllarne i 
 Alcune primitive hanno opzioni aggiuntive nella barra:
 
 * `Sfera` La sfera è costruita come un cubo suddiviso, perché è meglio per scolpire, ma così non è perfettamente rotonda. Questa opzione avvicina la forma a una sfera perfetta. Anche l'icosaedro ha questa opzione.
-* `Estremità` Attiva o disattiva i tappi alle estremità di una forma: per esempio un cilindro può avere i tappi sopra, sotto, su entrambi i lati o su nessuno.
+* `Estremità` Attiva o disattiva i tappi alle estremità di una forma: per esempio un cilindro può avere i tappi sopra, sotto, su entrambi i lati o su nessuno. Vedi [Estremità e lato](#cap-and-side).
+* `Lato` Su un cilindro, un testo o una forma, dà alle pareti un profilo personalizzato. Vedi [Estremità e lato](#cap-and-side).
 * `Apertura` Crea un'apertura che attraversa il centro della forma. Passa ciclicamente da nessuna apertura, a un'apertura con un solo raggio, a un'apertura con raggi diversi sopra e sotto.
 * `Raggio` Sceglie se un cilindro ha un solo raggio, o raggi diversi sopra e sotto.
 * `Disco` Sceglie se un piano è una forma a 4 lati o un cerchio.
@@ -267,8 +269,31 @@ La maggior parte dei parametri delle primitive si spiega da sé, e alcuni sono c
 * `UV` Il piccolo pulsante UV in cima al menu attiva o disattiva la creazione delle coordinate UV
 * `Conferma` Il piccolo pulsante di conferma trasforma la primitiva in un oggetto normale, così puoi scolpirla e dipingerla.
 * `Facce max` Imposta un limite massimo al numero di poligoni dell'oggetto, per evitare che il dispositivo vada in crash.
-* `Post-suddivisione` Applica il numero di suddivisioni scelto, tramite la sezione multirisoluzione del menu Topologia. Combinata con poche divisioni di topologia, serve a creare primitive levigate con angoli morbidi. Per esempio, con le divisioni di topologia di un parallelepipedo a 2 e la post-suddivisione a 4, ottieni un parallelepipedo dagli angoli arrotondati.
-* `Suddivisione lineare` Imposta quanti livelli di suddivisione lineare usare prima della normale suddivisione levigata. Serve a controllare quanto sono netti o morbidi gli angoli delle superfici suddivise. Per esempio, imposta le divisioni di topologia di un parallelepipedo a 2 e la post-suddivisione a 4, poi prova a variare la suddivisione lineare tra 0 e 4: gli angoli del parallelepipedo passeranno da morbidi a netti.
+* `Post-suddivisione` Suddivide la primitiva, vedi [più sotto](#post-subdivision).
+
+### Post-suddivisione {#post-subdivision}
+
+Applica il numero di suddivisioni scelto, tramite la sezione multirisoluzione del menu Topologia. Combinata con poche divisioni di topologia, serve a creare primitive levigate con angoli morbidi. Per esempio, con le divisioni di topologia di un parallelepipedo a 2 e la post-suddivisione a 4, ottieni un parallelepipedo dagli angoli arrotondati.
+
+Sotto il cursore, ogni livello ha un proprio piccolo pulsante. Toccalo per far passare quel livello da levigato a `Lineare` o a `Bordo netto`, oppure trascina sui pulsanti per impostare più livelli in una volta sola. I pulsanti sottostanti agiscono su tutti i livelli:
+
+* `Lineare` - Suddivide senza levigare, quindi la forma resta la stessa. Usalo sui primi livelli per mantenere gli angoli più netti: sul parallelepipedo dell'esempio, ogni livello che passi a `Lineare` rende gli angoli meno arrotondati.
+* `Bordo netto` - Mantiene netti i bordi tra i [gruppi di facce](tools.md#facegroup), e leviga il resto.
+* `Mantieni triangoli` - Divide i triangoli in triangoli, invece che in quad. Disponibile quando la primitiva ha dei triangoli.
+
+### Estremità e lato {#cap-and-side}
+
+Il popup `Estremità` chiude le estremità di un cilindro, un tubo, un lathe, un testo o una forma:
+
+* `Rotondità` - Arrotonda il bordo dell'estremità. Attiva il pulsante dello smusso per avere invece uno smusso dritto o personalizzato, e usa la curva per dargli forma.
+* `Limita sovrapposizione` - Il piccolo pulsante accanto alla dimensione dello smusso ferma lo smusso prima che i suoi bordi si scontrino. Disattivalo per spingere lo smusso intero oltre le parti strette.
+
+Il popup `Lato` dà forma alle pareti tra le 2 estremità, su un cilindro, un testo o una forma:
+
+* `Dritto` - Pareti semplici.
+* `Profilo` - Le pareti seguono una curva di profilo. `Larghezza` imposta fin dove arrivano, un valore negativo va nell'altra direzione. La rotondità delle estremità richiede un lato dritto, quindi viene disattivata.
+
+Puoi salvare un profilo e usarlo su altri oggetti. Attiva `Sincronizza` per un profilo, e le sue modifiche aggiorneranno anche gli altri oggetti che lo usano con `Sincronizza` attivo.
 
 ### Topologia {#topology}
 
@@ -291,6 +316,89 @@ Poi puoi usare il cursore `Suddivisione complessiva` per aumentare il numero di 
 Anche se non è adatta per scolpire in generale, è utile per gli occhi: se ruoti la sfera in modo che i poli si trovino sulla pupilla, la disposizione dei poligoni si presta naturalmente a dipingere e scolpire l'iride e la pupilla.
 :::
 
+
+### ![](/icons/text.webp) Testo {#text}
+Scrivi un testo 3d, appoggialo in piano su un punto, o fagli seguire una curva. La barra degli strumenti contiene:
+
+* `Aggancio` - Aggancia il testo agli altri oggetti. `Conforma` imposta quanto ne segue da vicino la superficie: valori più bassi ignorano i piccoli rilievi e lo appiattiscono fino a renderlo rigido.
+* `Punto` / `Curva` - Posiziona il testo con un solo punto, o lungo una curva che puoi modificare.
+* `Chiuso` e `Tipo di curva` - (solo `Curva`) Le stesse opzioni del [Tubo](tools.md#tube-top-toolbar).
+* `Estremità` e `Lato` - Vedi [Estremità e lato](#cap-and-side).
+* `Raggio`, `Profondità`, `Torsione` - La dimensione, lo spessore e la torsione del testo. Su una curva, `Raggio` e `Torsione` possono cambiare lungo il percorso.
+* `Modifica testo` - Cambia il testo.
+* `Carattere` - Scegli un carattere.
+* `Stile` - `Normale`, `Grassetto`, `Corsivo` o `Grassetto corsivo`.
+* `Inclinazione` - Inclina le lettere, come un corsivo. Funziona con qualsiasi carattere.
+* `Piega` / `Rigido` - Piega le lettere lungo la curva, o mantiene dritta ogni lettera. Con `Piega`, alza `Ventaglio` per aprire le lettere a ventaglio dove una curva stretta le schiaccerebbe insieme.
+* `Allineamento` - Allinea il testo a sinistra, al centro o a destra.
+* `Scostamento` e `Linea di base` - Fa scorrere il testo lungo la curva, o lo allontana da essa.
+* `Spaziatura` - Lo spazio tra le lettere.
+* `A capo` - Manda a capo le parole a una certa `Larghezza`; le parole più larghe restano intere. Un secondo cursore `Spaziatura` imposta la distanza tra le righe.
+
+Nel [menu della primitiva](#primitive-menu), `Unisci lettere` fonde le lettere che si toccano in un unico pezzo senza giunture.
+
+### ![](/icons/star.webp) Forma {#shape}
+Trasforma una forma 2d in un oggetto 3d: una stella, un logo, un ornamento, o qualsiasi cosa tu disegni o importi come file SVG. Ha le stesse opzioni di posizionamento, estremità, lato e piega del [Testo](#text), e in più:
+
+* Libreria di forme - Scegli un'altra forma. Il pulsante più importa i tuoi file SVG, e `Nuovo` salva la forma attuale nella libreria. Tieni premuta una forma per aggiungerla a quella attuale, invece di sostituirla.
+* `Modifica` - Apre l'[editor di forme](#shape-editor).
+
+::: tip
+Disegna il tuo logo o motivo in una qualsiasi app vettoriale 2d, esportalo come SVG e importalo in Nomad. Puoi usare le tue forme anche con strumenti come [Rifila](tools.md#trim) e [Maschera](tools.md#mask), vedi [Controlli di selezione](tools.md#selection-controls).
+:::
+
+#### Editor di forme {#shape-editor}
+Modifica le curve della forma su un canvas 2d: l'oggetto 3d si aggiorna man mano. Tocca una curva per selezionarla, poi trascinane i punti. I pulsanti attorno al canvas sono:
+
+* `Cerchio` / `Quadrato` / libreria - Aggiunge una curva alla forma.
+* `Clona` / `Elimina` - Duplica o elimina la curva selezionata.
+* `Apertura` - La curva taglia tutte le forme sotto di essa, invece di essere riempita.
+* `Sovrapposizioni` - Come si riempiono le curve di una forma dove si sovrappongono. Con `Taglia`, la sovrapposizione è vuota, quindi una curva dentro un'altra crea un'apertura. Con `Riempi`, le curve si sommano.
+* `Ordine` - L'elenco delle forme, da davanti a dietro.
+    * Tieni premuta una riga, poi trascinala per riordinare.
+    * Rilascia una curva sulla metà superiore di una riga per raggrupparla con quella riga.
+    * Tocca un gruppo per spostarlo, ruotarlo o scalarlo nel suo insieme.
+* `X` / `Y` - Modifica con uno specchio in tempo reale.
+* `Centro` - Centra l'intera forma.
+* `Gizmo` - Mostra una cornice attorno alla curva selezionata per spostarla, ruotarla e scalarla.
+* `Tieni` - Se attivo, tieni premuto un punto, poi trascina per cambiarne la nitidezza. Su una maniglia Bézier, sposta la maniglia senza quella opposta.
+* `Unisci` - Se attivo, un punto che trascini sul punto vicino si fonde con esso.
+* `Semplifica` - Rimuove i punti non necessari. Alza la `Tolleranza` per rimuoverne di più, utile per i file SVG con troppi punti.
+* `Vertice` / `Griglia` - Aggancia agli altri punti, o alla griglia.
+* `Unisci forme` - Fonde le forme che si sovrappongono in un unico contorno. Se disattivato, ogni forma resta un pezzo separato, ma le aperture tagliano comunque tutte le forme sotto di esse.
+* `Mostra nel viewport` - Permette di modificare le curve anche direttamente sull'oggetto 3d.
+
+Ogni curva ha il proprio tipo. Le curve `Bézier` hanno delle maniglie, vedi [Bézier](stroke.md#bezier).
+
+### ![](/icons/head.webp) Testa {#head}
+Una testa umana che puoi modellare e mettere in posa prima di scolpirci sopra. È un modo rapido per iniziare un personaggio, o per studiare proporzioni ed espressioni.
+
+Puoi trascinare la testa direttamente nel viewport. La barra degli strumenti sceglie cosa fa il trascinamento:
+
+* `Forma` - Trascina orecchie, naso, mascella, mento, guance, sopracciglia, occhi, labbra, cranio o collo per cambiare le proporzioni.
+* `Posa` - Trascina il viso per creare espressioni, e trascina la testa o il collo per girarla, farla annuire o inclinarla.
+
+Gli altri controlli sono:
+
+* `Femmina` / `Maschio` - Scorri a sinistra per una testa femminile, a destra per una testa maschile.
+* `Casuale` (`Forma`) - Sceglie a caso un'altra testa, in base all'impostazione `Femmina` / `Maschio` attuale. La posa resta.
+* `Ripristina` (`Forma`) - Torna alla testa media.
+* `Pose` - Le tue espressioni e pose della testa, vedi [più sotto](#head-poses).
+* `Casuale` (`Posa`) - Sceglie a caso un'altra espressione. Con `Gira la testa`, la testa viene anche girata, fatta annuire e inclinata.
+* `Ripristina` (`Posa`) - Rimuove l'espressione e la rotazione della testa. La testa mantiene i suoi lineamenti.
+* `Cursori` - Regola la testa con dei cursori, in 3 schede: `Forma`, `Espressione` e `Testa e occhi`.
+* `Simmetria` - Modifica entrambi i lati insieme. Disattivala per volti asimmetrici: il lato sinistro e quello destro hanno allora i propri cursori.
+* `Zone` - Colora le parti della testa che puoi trascinare. Tieni premuto il pulsante per cambiare l'`Opacità delle zone`, e l'`Opacità della guida`, la forma che mostra dove puoi trascinare.
+
+#### Pose {#head-poses}
+Salva espressioni e pose della testa, e ritrovale con un tocco. Il popup parte con alcune espressioni comuni, come `Gioia`, `Tristezza`, `Rabbia`, `Sorpresa`, `Paura` e `Disgusto`.
+
+* ![](/icons/plus.webp) - Salva la posa attuale. Poi puoi aggiornare, rinominare, eliminare o riordinare le tue pose nell'elenco.
+* `Intensità` - Regola la forza dell'espressione attuale, fino al 150% per esagerarla.
+
+::: tip
+Quando confermi la testa, ogni posa salvata diventa un [livello](layers.md#layers). Scolpisci il tuo personaggio sulla testa neutra, poi combina le espressioni con i cursori dei livelli.
+:::
 
 ### ![](/icons/triplanar.webp) Triplanare {#triplanar}
 Questa primitiva è speciale: per modellarne la geometria si usa lo [strumento Maschera](tools.md#mask).
@@ -344,10 +452,10 @@ Gli oggetti messi come figli di questo nodo possono essere ripetuti come istanze
 Crea una curva: i figli di questo nodo vengono ripetuti lungo la curva. Quando è selezionato, offre questi controlli:
 * `Curva` - modifica la curva: aggiungi punti alla curva e sposta i punti sulla curva.
 * `Mostra` - mostra o nasconde la curva e i suoi punti.
-* `Aggancio` - aggancia i punti della curva ad altra geometria.
+* `Aggancio` - aggancia la curva ad altra geometria, con le stesse opzioni del [Tubo](tools.md#tube-top-toolbar).
 * `Simm` - modifica la curva in modo simmetrico.
 * `Chiuso` - unisce l'inizio e la fine della curva, oppure la lascia aperta.
-* `B-spline` - fa seguire alle istanze la curva esattamente, oppure usa un'interpolazione b-spline, che dà risultati più morbidi.
+* `Tipo di curva` - come la curva passa per i suoi punti, vedi i [tipi di curva](stroke.md#bezier).
 * `Deforma` - piega ogni copia lungo la curva, così le copie si congiungono alle vicine (`Morbido` ne piega i lati perché si congiungano senza angolo).
 * `Allinea` - ruota le copie per seguire la direzione della curva.
 * `Pivot` - il pivot delle copie: la curva stessa (`Se stessa`) o i suoi figli.
@@ -382,7 +490,7 @@ I figli di questo nodo vengono copiati sulla superficie di un oggetto: una copia
 * Ogni - una copia ogni N facce, spigoli o vertici. `Casuale` li sceglie invece a caso, e `Rimescola` estrae un'altra serie casuale.
 * Spaziatura - quando distribuisci, la distanza minima tra due copie.
 * Allinea - le copie poggiano sulla superficie seguendone la normale, invece di mantenere l'orientamento dell'originale.
-* Aggancia - proietta l'originale sul punto più vicino della superficie, e le copie lo seguono.
+* Ripristina figlio - rimette il primo figlio sulla superficie, in piedi lungo la normale. La sua dimensione viene mantenuta, e gli altri figli lo seguono.
 * Adatta dimensione, Inclina - scalano e deformano le copie secondo la forma di ogni faccia.
 * Deforma - piega ogni copia sulla sua faccia, o lungo il suo spigolo, così le copie vicine si congiungono senza spazi.
 

@@ -213,13 +213,14 @@ Nút bật/tắt `UVs` bên cạnh tiêu đề Hình cơ bản sẽ bật UV cho
 | Khối hai mươi mặt | ![](/icons/icosahedron.webp)          | -                                                                                                               |
 | Quả cầu UV     | ![](/icons/circle.webp)                  | Một quả cầu có bố cục đa giác không đều, xem [Cảnh báo bên dưới](#uv-sphere)                                    |
 | Mặt phẳng      | ![](/icons/rectangle.webp)               | Một mặt phẳng đơn giản, lưu ý đây là hình cơ bản duy nhất không khép kín                                        |
-| Văn bản        | ![](/icons/text.webp)                    | Chữ 3d, với phông chữ, kiểu chữ, căn lề, độ sâu và độ uốn cong. `Gộp chữ cái` hợp nhất các chữ cái chạm nhau    |
+| Văn bản        | ![](/icons/text.webp)                    | Chữ 3d, xem [Văn bản](#text)                                                                                    |
+| Hình           | ![](/icons/star.webp)                    | Một hình 2d hoặc một tệp SVG được biến thành đối tượng 3d, xem [Hình](#shape)                                   |
 | Ống            | ![](/icons/tube.webp)                    | xem [Ống](tools#tube)                                                                                           |
 | Tiện           | ![](/icons/lathe.webp)                   | xem [Tiện](tools#lathe)                                                                                         |
 | Triplanar      | ![](/icons/triplanar.webp)               | xem [Triplanar](#triplanar)                                                                                     |
 | VDM            | ![](/icons/vdm.webp)                     | Một mặt phẳng được thiết lập sẵn để điêu khắc dấu vector displacement: nó có UV và hướng về phía máy ảnh        |
 | Bộ bắt bóng    | ![](/icons/material_shadow_catcher.webp) | xem [Bộ bắt bóng](#shadow-catcher)                                                                              |
-| Đầu            | ![](/icons/face.webp)                    | Một chiếc đầu đơn giản, với một lớp để chuyển đổi giữa nam/nữ                                                   |
+| Đầu            | ![](/icons/head.webp)                    | Một chiếc đầu mà bạn có thể nắn hình và tạo dáng, xem [Đầu](#head)                                              |
 
 ::: tip
 Nếu bạn thắc mắc lưới gốc khi mở Nomad là gì: đó cũng là một hộp đã được phân chia.
@@ -242,7 +243,8 @@ Khi một hình cơ bản được tạo, một thanh công cụ sẽ xuất hi�
 Mỗi loại hình cơ bản sẽ có thêm tùy chọn riêng trên thanh công cụ:
 
 * `Quả cầu` Quả cầu được dựng từ một khối lập phương đã phân chia, vì cách này tốt hơn cho điêu khắc, nhưng cũng có nghĩa là nó không tròn hoàn hảo. Tùy chọn này ép hình dạng gần với một quả cầu hoàn hảo hơn. Khối hai mươi mặt cũng có tùy chọn này.
-* `Nắp` Bật/tắt nắp ở hai đầu của hình, ví dụ hình trụ có thể có nắp ở trên, ở dưới, cả hai, hoặc không có.
+* `Nắp` Bật/tắt nắp ở hai đầu của hình, ví dụ hình trụ có thể có nắp ở trên, ở dưới, cả hai, hoặc không có. Xem [Nắp và mặt bên](#cap-and-side).
+* `Mặt bên` Trên hình trụ, văn bản hoặc hình, đặt một biên dạng tùy chỉnh cho thành bên. Xem [Nắp và mặt bên](#cap-and-side).
 * `Lỗ` Bật/tắt việc tạo một lỗ xuyên qua tâm của hình. Tùy chọn này lần lượt chuyển giữa không có lỗ, lỗ với một bán kính duy nhất, hoặc lỗ với bán kính khác nhau ở trên và dưới.
 * `Bán kính` Chọn hình trụ có một bán kính duy nhất, hay bán kính khác nhau ở trên và dưới.
 * `Đĩa` Chọn mặt phẳng là hình 4 cạnh hay hình tròn.
@@ -267,8 +269,31 @@ Phần lớn thông số của hình cơ bản đều dễ hiểu, và có một
 * `UVs` Nút UVs nhỏ ở đầu menu bật/tắt việc tạo tọa độ UV
 * `Hoàn tất` Nút hoàn tất nhỏ sẽ bake hình cơ bản thành một đối tượng thông thường để có thể điêu khắc và vẽ.
 * `Mặt tối đa` Đặt giới hạn trên cho số đa giác của đối tượng để tránh làm thiết bị bị treo.
-* `Hậu phân chia` Áp dụng số lần phân chia đã chọn từ phần đa phân giải của menu Tô pô. Có thể dùng để tạo hình cơ bản mượt, bo góc mềm khi kết hợp với số phân chia tô pô thấp. Ví dụ, đặt số phân chia tô pô của hộp là 2 và hậu phân chia là 4 sẽ tạo ra một hộp có góc bo mượt.
-* `Phân khu tuyến tính` Đặt số cấp phân chia tuyến tính dùng trước khi áp dụng phân chia mượt thông thường. Có thể dùng để điều chỉnh độ sắc hay mềm của các góc trên bề mặt phân chia. Ví dụ, đặt số phân chia tô pô của hộp là 2, hậu phân chia là 4, rồi thử thay đổi phân chia tuyến tính từ 0 đến 4. Các góc của hộp sẽ chuyển từ mềm sang sắc.
+* `Hậu phân chia` Phân chia hình cơ bản, xem [bên dưới](#post-subdivision).
+
+### Hậu phân chia {#post-subdivision}
+
+Thêm số lần phân chia đã chọn từ phần đa phân giải của menu Tô pô. Có thể dùng để tạo hình cơ bản mượt, bo góc mềm khi kết hợp với số phân chia tô pô thấp. Ví dụ, đặt số phân chia tô pô của hộp là 2 và hậu phân chia là 4 sẽ tạo ra một hộp có góc bo mượt.
+
+Bên dưới thanh trượt, mỗi cấp có một nút nhỏ riêng. Chạm vào nút để chuyển cấp đó giữa mượt, `Tuyến tính` và `Biên sắc nét`, hoặc kéo ngang qua các nút để đặt nhiều cấp cùng lúc. Các nút bên dưới tác động lên mọi cấp:
+
+* `Tuyến tính` - Phân chia mà không làm mượt, nên hình dạng giữ nguyên. Dùng nó ở những cấp đầu để giữ các góc sắc hơn: với chiếc hộp ở trên, mỗi cấp bạn chuyển sang `Tuyến tính` sẽ làm các góc bớt tròn.
+* `Biên sắc nét` - Giữ đường biên giữa các [nhóm mặt](tools.md#facegroup) sắc nét, và làm mượt phần còn lại.
+* `Giữ tam giác` - Chia tam giác thành các tam giác, thay vì tứ giác. Có sẵn khi hình cơ bản có tam giác.
+
+### Nắp và mặt bên {#cap-and-side}
+
+Cửa sổ bật lên `Nắp` đóng hai đầu của hình trụ, ống, khối tiện, văn bản hoặc hình:
+
+* `Độ tròn` - Bo tròn cạnh của nắp. Bật nút vát để có đường vát thẳng hoặc tùy chỉnh thay vào đó, và dùng đường cong để tạo hình cho nó.
+* `Giới hạn chồng lấn` - Nút nhỏ bên cạnh kích thước vát dừng đường vát trước khi các cạnh của nó va vào nhau. Tắt nó để đẩy toàn bộ đường vát vượt qua những chỗ hẹp.
+
+Cửa sổ bật lên `Mặt bên` tạo hình cho thành bên giữa 2 nắp, trên hình trụ, văn bản hoặc hình:
+
+* `Thẳng` - Thành bên phẳng.
+* `Biên dạng` - Thành bên đi theo một đường cong biên dạng. `Chiều rộng` đặt khoảng cách chúng vươn ra, giá trị âm thì đi theo chiều ngược lại. Độ tròn của nắp cần thành bên thẳng, nên nó sẽ bị tắt.
+
+Bạn có thể lưu một biên dạng và dùng nó cho đối tượng khác. Bật `Đồng bộ` cho một biên dạng, và các chỉnh sửa trên nó cũng sẽ cập nhật những đối tượng khác dùng nó với `Đồng bộ` đang bật.
 
 ### Cấu trúc {#topology}
 
@@ -291,6 +316,89 @@ Sau đó bạn có thể dùng thanh trượt `Phân chia tổng thể` để t�
 Dù không hợp để điêu khắc nói chung, nó lại rất hữu ích cho mắt: nếu bạn xoay quả cầu sao cho hai cực nằm ở con ngươi, bố cục đa giác sẽ tự nhiên phù hợp để vẽ và điêu khắc mống mắt và con ngươi.
 :::
 
+
+### ![](/icons/text.webp) Văn bản {#text}
+Viết chữ 3d, đặt nó nằm phẳng trên một điểm, hoặc cho nó đi theo một đường cong. Thanh công cụ có:
+
+* `Snap` - Bám văn bản lên các đối tượng khác. `Bám bề mặt` đặt mức độ văn bản đi sát theo bề mặt của chúng, giá trị thấp hơn sẽ bỏ qua những chỗ gồ nhỏ và phẳng dần cho đến khi cứng hẳn.
+* `Điểm` / `Đường cong` - Đặt văn bản bằng một điểm duy nhất, hoặc dọc theo một đường cong mà bạn có thể chỉnh sửa.
+* `Đóng` và `Loại đường cong` - (Chỉ với `Đường cong`) Các tùy chọn giống như của [Ống](tools.md#tube-top-toolbar).
+* `Nắp` và `Mặt bên` - Xem [Nắp và mặt bên](#cap-and-side).
+* `Bán kính`, `Độ sâu`, `Xoắn` - Kích thước, độ dày và độ xoắn của văn bản. Trên đường cong, `Bán kính` và `Xoắn` có thể thay đổi dọc đường đi.
+* `Sửa văn bản` - Thay đổi văn bản.
+* `Phông chữ` - Chọn một phông chữ.
+* `Kiểu` - `Thường`, `Đậm`, `Nghiêng` hoặc `Đậm nghiêng`.
+* `Độ nghiêng` - Làm nghiêng các chữ cái, như kiểu chữ nghiêng. Nó hoạt động với mọi phông chữ.
+* `Uốn` / `Cứng` - Uốn các chữ cái theo đường cong, hoặc giữ mỗi chữ cái thẳng. Với `Uốn`, tăng `Quạt` để xòe các chữ cái ra như chiếc quạt ở những chỗ đường cong gắt sẽ ép chúng lại với nhau.
+* `Căn lề` - Căn văn bản sang trái, vào giữa hoặc sang phải.
+* `Độ lệch` và `Đường cơ sở` - Trượt văn bản dọc theo đường cong, hoặc ra xa đường cong.
+* `Khoảng cách` - Khoảng trống giữa các chữ cái.
+* `Ngắt dòng` - Xuống dòng khi các từ đạt đến một `Chiều rộng`, những từ dài hơn được giữ nguyên. Thanh trượt `Khoảng cách` thứ hai đặt khoảng cách giữa các dòng.
+
+Trong [menu hình cơ bản](#primitive-menu), `Gộp chữ cái` hợp nhất các chữ cái chạm nhau thành một khối liền mạch.
+
+### ![](/icons/star.webp) Hình {#shape}
+Biến một hình 2d thành đối tượng 3d: một ngôi sao, một logo, một họa tiết trang trí, hoặc bất cứ thứ gì bạn vẽ hay nhập dưới dạng tệp SVG. Nó có các tùy chọn vị trí, nắp, mặt bên và uốn giống như [Văn bản](#text), cộng thêm:
+
+* Thư viện hình - Chọn một hình khác. Nút dấu cộng nhập các tệp SVG của riêng bạn, và `Mới` lưu hình hiện tại vào thư viện. Nhấn lâu vào một hình để thêm nó vào hình hiện tại, thay vì thay thế.
+* `Chỉnh sửa` - Mở [trình sửa hình](#shape-editor).
+
+::: tip
+Vẽ logo hoặc họa tiết của bạn trong bất kỳ ứng dụng vector 2d nào, xuất nó thành SVG rồi nhập vào Nomad. Bạn cũng có thể dùng các hình của mình với những công cụ như [Cắt](tools.md#trim) và [Mặt nạ](tools.md#mask), xem [Điều khiển vùng chọn](tools.md#selection-controls).
+:::
+
+#### Trình sửa hình {#shape-editor}
+Chỉnh sửa các đường cong của hình trên một khung vẽ 2d, đối tượng 3d sẽ cập nhật theo khi bạn làm. Chạm vào một đường cong để chọn nó, rồi kéo các điểm của nó. Các nút quanh khung vẽ gồm có:
+
+* `Hình tròn` / `Hình vuông` / thư viện - Thêm một đường cong vào hình.
+* `Nhân bản` / `Xóa` - Nhân đôi hoặc xóa đường cong đang chọn.
+* `Lỗ` - Đường cong cắt mọi hình nằm dưới nó, thay vì được lấp đầy.
+* `Chồng lấn` - Cách các đường cong của một hình được lấp đầy ở chỗ chúng chồng lên nhau. Với `Cắt`, phần chồng lấn để trống, nên một đường cong nằm trong đường cong khác sẽ tạo thành lỗ. Với `Lấp đầy`, các đường cong được cộng lại.
+* `Thứ tự` - Danh sách các hình, từ trước ra sau.
+    * Giữ một hàng, rồi kéo để sắp xếp lại.
+    * Thả một đường cong lên nửa trên của một hàng để nhóm nó với hàng đó.
+    * Chạm vào một nhóm để di chuyển, xoay hoặc thu phóng cả nhóm.
+* `X` / `Y` - Chỉnh sửa với phản chiếu trực tiếp.
+* `Giữa` - Đưa toàn bộ hình vào giữa.
+* `Gizmo` - Hiện một khung quanh đường cong đang chọn để di chuyển, xoay và thu phóng nó.
+* `Giữ` - Khi bật, nhấn lâu vào một điểm rồi kéo để thay đổi độ sắc của nó. Trên một tay nắm Bézier, nó di chuyển tay nắm đó mà không kéo theo tay nắm đối diện.
+* `Gộp` - Khi bật, một điểm được kéo lên điểm bên cạnh sẽ hợp nhất với điểm đó.
+* `Đơn giản hóa` - Xóa những điểm không cần thiết. Tăng `Dung sai` để xóa nhiều hơn, hữu ích với các tệp SVG có quá nhiều điểm.
+* `Đỉnh` / `Lưới` - Bám vào các điểm khác, hoặc vào lưới.
+* `Gộp hình` - Hợp nhất các hình chồng lên nhau thành một đường viền duy nhất. Khi tắt, mỗi hình vẫn là một mảnh riêng, còn các lỗ vẫn cắt mọi hình nằm dưới chúng.
+* `Hiển thị trong viewport` - Chỉnh sửa các đường cong ngay trên đối tượng 3d nữa.
+
+Mỗi đường cong có loại riêng. Các đường cong `Bézier` có tay nắm, xem [Bézier](stroke.md#bezier).
+
+### ![](/icons/head.webp) Đầu {#head}
+Một chiếc đầu người mà bạn có thể nắn hình và tạo dáng trước khi điêu khắc lên nó. Đây là cách nhanh để bắt đầu một nhân vật, hoặc để nghiên cứu tỷ lệ và biểu cảm.
+
+Bạn có thể kéo chiếc đầu ngay trong khung nhìn. Thanh công cụ chọn tác dụng của thao tác kéo:
+
+* `Hình dạng` - Kéo tai, mũi, hàm, cằm, má, lông mày, mắt, môi, hộp sọ hoặc cổ để thay đổi tỷ lệ.
+* `Tư thế` - Kéo khuôn mặt để tạo biểu cảm, và kéo đầu hoặc cổ để quay, gật hoặc nghiêng.
+
+Các điều khiển khác là:
+
+* `Nữ` / `Nam` - Trượt sang trái để có đầu nữ, sang phải để có đầu nam.
+* `Ngẫu nhiên` (`Hình dạng`) - Chọn ngẫu nhiên một chiếc đầu khác, phù hợp với thiết lập `Nữ` / `Nam` hiện tại. Tư thế được giữ nguyên.
+* `Đặt lại` (`Hình dạng`) - Quay về chiếc đầu trung bình.
+* `Các tư thế` - Các biểu cảm và tư thế đầu của bạn, xem [bên dưới](#head-poses).
+* `Ngẫu nhiên` (`Tư thế`) - Chọn ngẫu nhiên một biểu cảm khác. Với `Quay đầu`, nó cũng quay, gật và nghiêng đầu.
+* `Đặt lại` (`Tư thế`) - Bỏ biểu cảm và góc xoay của đầu. Chiếc đầu giữ nguyên các đường nét.
+* `Thanh trượt` - Chỉnh chiếc đầu bằng thanh trượt, trong 3 thẻ: `Hình dạng`, `Biểu cảm` và `Đầu và mắt`.
+* `Đối xứng` - Chỉnh cả hai bên cùng lúc. Tắt nó để có khuôn mặt không đều: khi đó bên trái và bên phải có thanh trượt riêng.
+* `Vùng` - Tô màu những phần của đầu mà bạn có thể kéo. Giữ nút để thay đổi `Độ mờ vùng`, và `Độ mờ gợi ý` của hình cho biết chỗ bạn có thể kéo.
+
+#### Các tư thế {#head-poses}
+Lưu các biểu cảm và tư thế đầu, rồi quay lại chúng chỉ bằng một lần chạm. Cửa sổ bật lên có sẵn vài biểu cảm thông dụng, như `Vui vẻ`, `Buồn`, `Giận dữ`, `Ngạc nhiên`, `Sợ hãi` và `Ghê tởm`.
+
+* ![](/icons/plus.webp) - Lưu tư thế hiện tại. Sau đó bạn có thể cập nhật, đổi tên, xóa hoặc sắp xếp lại các tư thế trong danh sách.
+* `Độ mạnh` - Tăng giảm biểu cảm hiện tại, tối đa 150% để cường điệu nó.
+
+::: tip
+Khi bạn hoàn tất chiếc đầu, mỗi tư thế đã lưu trở thành một [lớp](layers.md#layers). Hãy điêu khắc nhân vật trên chiếc đầu trung tính, rồi hòa trộn các biểu cảm bằng thanh trượt của lớp.
+:::
 
 ### ![](/icons/triplanar.webp) Triplanar {#triplanar}
 Hình cơ bản này đặc biệt ở chỗ bạn nên dùng [công cụ Mặt nạ](tools.md#mask) trên nó để tạo hình.
@@ -344,10 +452,10 @@ Khi các đối tượng được đặt làm con của nút này, chúng có th
 Tạo một đường cong, các mục con của nút này sẽ được lặp lại dọc theo đường cong. Khi được chọn, nút này có các điều khiển:
 * `Đường cong` - chỉnh sửa đường cong: thêm điểm vào đường cong và di chuyển các điểm trên đó.
 * `Hiển thị` - hiện hoặc ẩn đường cong và các điểm của nó.
-* `Snap` - bám các điểm của đường cong vào hình khối khác.
+* `Snap` - bám đường cong vào hình khối khác, với các tùy chọn giống như của [Ống](tools.md#tube-top-toolbar).
 * `Đối Xứng` - chỉnh sửa đường cong theo đối xứng.
 * `Đóng` - chuyển đường cong giữa dạng nối điểm đầu với điểm cuối, hoặc dạng hở.
-* `B-spline` - chọn để các thực thể đi đúng theo đường cong, hoặc dùng nội suy b-spline cho kết quả mượt hơn.
+* `Loại đường cong` - cách đường cong đi qua các điểm của nó, xem [các loại đường cong](stroke.md#bezier).
 * `Uốn theo mặt` - uốn từng bản sao theo đường cong, để các bản sao khớp với bản bên cạnh (`Mượt` uốn hai bên của chúng để chúng gặp nhau mà không tạo góc).
 * `Căn chỉnh` - xoay các bản sao theo hướng của đường cong.
 * `Trục xoay` - trục xoay của các bản sao: chính đường cong (`Đường cong`) hoặc các mục con của nó.
@@ -382,7 +490,7 @@ Các mục con của nút này được sao chép lên bề mặt của một đ
 * Mỗi - một bản sao cứ mỗi N mặt, cạnh hoặc đỉnh. `Ngẫu nhiên` chọn chúng một cách ngẫu nhiên, và `Xáo trộn` tạo một bộ ngẫu nhiên khác.
 * Khoảng cách - khi rải, khoảng cách tối thiểu giữa hai bản sao.
 * Căn chỉnh - các bản sao đứng trên bề mặt, theo pháp tuyến của nó, thay vì giữ hướng của bản gốc.
-* Bám - chiếu bản gốc lên điểm gần nhất trên bề mặt, các bản sao sẽ đi theo.
+* Đặt lại mục con - đưa mục con đầu tiên trở lại bề mặt, đứng theo pháp tuyến. Kích thước của nó được giữ nguyên, và các mục con khác sẽ đi theo.
 * Khớp kích thước, Xiên - thu phóng và kéo giãn các bản sao theo hình dạng của từng mặt.
 * Uốn theo mặt - uốn từng bản sao theo mặt của nó, hoặc dọc theo cạnh của nó, để các bản sao kề nhau khớp liền không có khe hở.
 

@@ -69,7 +69,7 @@ Przyciskiem `Malowanie błyszczące` możesz przemalować model z chropowatości
 
 W grę wchodzą 2 różne chropowatości: jedna określa, jak rozmyte jest odbicie na powierzchni, a druga steruje wnętrzem (refrakcją).  
 Ponieważ jednak Nomad ma tylko jeden malowany kanał chropowatości, chropowatość wnętrza i powierzchni ma tę samą wartość.  
-Aby uzyskać różne wartości (na przykład lizak o gładkiej powierzchni, ale rozmytym wnętrzu), użyj suwaków `Powierzchni` i `Wnętrza` w sekcji `Nadpisz chropowatość`, aby zastąpić malowaną chropowatość.
+Aby uzyskać różne wartości (na przykład lizak o gładkiej powierzchni, ale rozmytym wnętrzu), użyj suwaków `Powierzchnia` i `Wnętrze`, aby zastąpić malowaną chropowatość. Znajdują się pod nagłówkiem `Połysk | Chropowatość`: niskie wartości dają połysk, a wysokie chropowatość.
 
 ![](/videos/refraction.mp4)
 
@@ -87,7 +87,7 @@ Sprawia, że obiekt jest półprzezroczysty, losowo pomijając część pikseli.
 
 Sprawia, że obiekt jest niewidoczny i tylko przyjmuje cienie od świateł. Przydaje się do łączenia renderów z Nomad z innymi obrazami, zwykle na płaszczyźnie. Próbka koloru ustawia kolor cienia.
 
-W scenie musi być światło rzucające cienie, w przeciwnym razie łapacz cienia nic nie robi. Przyciski `Metaliczność → 0%` i `Metaliczność → 100%` przemalowują obiekt: w pełni metaliczny łapacz cienia może też odbijać scenę, gdy włączony jest efekt postprocessingu [Odbicie (SSR)](postprocess.md#reflection-ssr).
+Wymaga trybu cieniowania PBR, a w scenie musi być światło rzucające cienie, w przeciwnym razie łapacz cienia nic nie robi. Przyciski `Metaliczność → 0%` i `Metaliczność → 100%` przemalowują obiekt: w pełni metaliczny łapacz cienia może też odbijać scenę, gdy włączony jest efekt postprocessingu [Odbicie (SSR)](postprocess.md#reflection-ssr).
 
 ::: tip
 
@@ -166,7 +166,7 @@ Suwak każdego wiersza określa, jak mocno stosowana jest jego tekstura, od wcal
 
 `Przemieszczenie` określa, jak daleko mapa przemieszczenia wypycha powierzchnię. Jego przycisk `Zastosuj` przesuwa wierzchołki o wartość przemieszczenia, a potem usuwa mapę. Wynik trafia do aktywnej warstwy.
 
-Przycisk palety obok tytułu otwiera ustawienia wstępne materiałów z menu [Malowanie](painting.md): stuknij jedno z nich, aby skopiować jego tekstury na obiekt. Na komputerze importowane obrazy synchronizują się z oryginalnym plikiem, gdy wracasz do Nomad, a przycisk synchronizacji obok tytułu wczytuje je ponownie.
+Przycisk palety obok tytułu otwiera ustawienia wstępne materiałów z menu [Malowanie](painting.md#material-presets): stuknij jedno z nich, aby zastosować je do zaznaczonych obiektów. Ustawienie wstępne zapisane stąd zawiera cały materiał obiektu (typ materiału, ustawienia i tekstury), więc możesz użyć go ponownie na innym obiekcie. Tekstura emisji nie jest zapisywana. Na komputerze importowane obrazy synchronizują się z oryginalnym plikiem, gdy wracasz do Nomad, a przycisk synchronizacji obok tytułu wczytuje je ponownie.
 
 Kliknięcie gniazda tekstury otwiera selektor. Gdy tekstura jest już przypisana do gniazda materiału, kolejne kliknięcie otwiera panel tekstury:
 
@@ -174,7 +174,7 @@ Kliknięcie gniazda tekstury otwiera selektor. Gdy tekstura jest już przypisana
 
 ![](/images/material_texture_panel.webp)
 
-Panel pokazuje rozmiar obrazu i podgląd tekstury.
+Panel pokazuje rozmiar obrazu i podgląd tekstury. Trzy przyciski nad podglądem wybierają, co ma być widoczne: sam obraz, obraz z zastosowanym [przekształceniem](#transform) albo kształt 3d z tym materiałem. Przeciągnij kształt 3d, aby go obrócić.
 
 ### ![](/icons/open.webp) Otwórz {#open}
 Wybiera inną teksturę. Na komputerze `Eksploruj` pokazuje plik obrazu w przeglądarce plików.

@@ -69,7 +69,7 @@ Bạn có thể dùng nút `Sơn bóng` để vẽ lại mô hình với độ n
 
 Có 2 loại độ nhám khác nhau cùng tác động: một loại quyết định độ nhòe của phản chiếu trên bề mặt, loại kia quyết định phần bên trong (khúc xạ).  
 Tuy nhiên, vì Nomad chỉ có một kênh vẽ độ nhám, cả độ nhám bên trong lẫn bên ngoài sẽ dùng chung một giá trị.  
-Để có hai giá trị khác nhau (ví dụ một cây kẹo mút có bề mặt sắc nét nhưng bên trong nhòe), bạn dùng các thanh trượt `Bề mặt` và `Nội thất` trong `Ghi đè độ gồ ghề` để ghi đè độ nhám đã vẽ.
+Để có hai giá trị khác nhau (ví dụ một cây kẹo mút có bề mặt sắc nét nhưng bên trong nhòe), bạn dùng các thanh trượt `Bề mặt` và `Nội thất` để ghi đè độ nhám đã vẽ. Chúng nằm dưới tiêu đề `Độ bóng | Độ nhám`: giá trị thấp thì bóng, giá trị cao thì nhám.
 
 ![](/videos/refraction.mp4)
 
@@ -87,7 +87,7 @@ Làm đối tượng bán trong suốt bằng cách bỏ đi một số điểm 
 
 Làm đối tượng trở nên vô hình, chỉ nhận bóng đổ từ các đèn. Hữu ích khi ghép ảnh render từ Nomad với các hình ảnh khác, thường dùng trên một mặt phẳng. Ô màu đặt màu của bóng.
 
-Trong cảnh phải có một đèn đổ bóng, nếu không Bộ bắt bóng sẽ không làm gì cả. Các nút `Độ kim loại → 0%` và `Độ kim loại → 100%` vẽ lại đối tượng: khi hoàn toàn bằng kim loại, Bộ bắt bóng còn có thể phản chiếu cảnh nếu hiệu ứng hậu kỳ [Phản chiếu (SSR)](postprocess.md#reflection-ssr) được bật.
+Nó cần chế độ tô bóng PBR, và trong cảnh phải có một đèn đổ bóng, nếu không Bộ bắt bóng sẽ không làm gì cả. Các nút `Độ kim loại → 0%` và `Độ kim loại → 100%` vẽ lại đối tượng: khi hoàn toàn bằng kim loại, Bộ bắt bóng còn có thể phản chiếu cảnh nếu hiệu ứng hậu kỳ [Phản chiếu (SSR)](postprocess.md#reflection-ssr) được bật.
 
 ::: tip
 
@@ -166,7 +166,7 @@ Thanh trượt của mỗi hàng đặt mức áp kết cấu, từ hoàn toàn 
 
 `Dịch chuyển` đặt khoảng cách mà bản đồ dịch chuyển đẩy bề mặt đi. Nút `Áp dụng` của nó di chuyển các đỉnh theo độ dịch chuyển, rồi gỡ bản đồ đi. Kết quả được ghi vào lớp đang hoạt động.
 
-Nút bảng màu cạnh tiêu đề mở các vật liệu thiết lập sẵn của menu [Sơn](painting.md): chạm vào một mẫu để chép kết cấu của nó lên đối tượng. Trên máy tính, các ảnh đã nhập sẽ đồng bộ với tệp gốc khi bạn quay lại Nomad, và một nút đồng bộ cạnh tiêu đề sẽ tải lại chúng.
+Nút bảng màu cạnh tiêu đề mở các vật liệu thiết lập sẵn của menu [Sơn](painting.md#material-presets): chạm vào một mẫu để áp nó cho các đối tượng được chọn. Một thiết lập sẵn được lưu từ đây chứa toàn bộ vật liệu của đối tượng (loại vật liệu, cài đặt và kết cấu), nên bạn có thể dùng lại nó trên đối tượng khác. Kết cấu phát sáng không được bao gồm. Trên máy tính, các ảnh đã nhập sẽ đồng bộ với tệp gốc khi bạn quay lại Nomad, và một nút đồng bộ cạnh tiêu đề sẽ tải lại chúng.
 
 Nhấn vào một ô kết cấu sẽ mở bộ chọn. Sau khi đã gán kết cấu cho một ô vật liệu, nhấn lần nữa sẽ mở bảng kết cấu:
 
@@ -174,7 +174,7 @@ Nhấn vào một ô kết cấu sẽ mở bộ chọn. Sau khi đã gán kết 
 
 ![](/images/material_texture_panel.webp)
 
-Bảng hiển thị kích thước ảnh và bản xem trước của kết cấu.
+Bảng hiển thị kích thước ảnh và bản xem trước của kết cấu. Ba nút phía trên bản xem trước chọn nội dung hiển thị: chính ảnh đó, ảnh sau khi áp [Biến Đổi](#transform), hoặc một hình 3d mang vật liệu. Kéo hình 3d để xoay nó.
 
 ### ![](/icons/open.webp) Mở {#open}
 Chọn một kết cấu khác. Trên máy tính, `Khám phá` hiển thị tệp ảnh trong trình duyệt tệp của bạn.

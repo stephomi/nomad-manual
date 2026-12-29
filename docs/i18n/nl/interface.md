@@ -217,31 +217,29 @@ Houd de aanwijzer aan het einde van een streek stil om hem om te zetten in een r
 ### ![](/icons/stylus.webp) Extra invoersamples gebruiken {#use-extra-input-samples}
 Gebruik de extra invoersamples die het apparaat doorgeeft. Schakel dit uit als je streken hoekig zijn of de druk niet goed werkt. Deze optie wordt niet getoond op iOS.
 
-### ![](/icons/tool_mask.webp) Masker {#mask}
+### Op achtergrond {#smooth}
+Kies de gereedschappen waarvoor het geldt: `Gladstrijken`, `Masker`, `Verbergen` en `Vlakkengroep`. Houd de sneltoets of de knop van het gereedschap ingedrukt en sleep vanaf de achtergrond om een lasso te tekenen. `Gladstrijken` tekent die met het gereedschap [Selecteren](tools.md#select).
 
-![](/images/interface_gesture_mask.webp)
+Staat het uit, dan begint het slepen een [streek buiten het object](#allow-air-stroke) als dat is toegestaan; anders beweegt het de camera. Elke [sneltoets](#context-menu) kan van deze instelling afwijken.
 
-`Snelle toetsen` - Zet de volgende tiksnelkoppelingen aan zonder dat je de maskerknop ingedrukt hoeft te houden. Je kunt dan:
-* op de achtergrond tikken om het masker om te keren
-* op een gemaskeerd gebied tikken om het masker te vervagen
-* op een niet-gemaskeerd gebied tikken om het masker te verscherpen
+### Snelkoppelingen met één tik {#mask}
+Gebruik de snelkoppelingen van `Masker` en `Verbergen` met één tik, zonder dat je hun knop ingedrukt hoeft te houden.
 
-#### Lang indrukken {#toggle-mask-selmask}
-![](/images/interface_gesture_togglemask.webp)
+Met het Masker-gereedschap:
+* tik op de achtergrond om het masker om te keren
+* tik op een gemaskeerd gebied om het masker te vervagen
+* tik op een niet-gemaskeerd gebied om het masker te verscherpen
 
-Lang indrukken met het Masker-gereedschap wisselt tussen het maskerpenseel en de lasso (SelMask):
-* `Lang indrukken - Beeldhouwen` - Houd lang ingedrukt en blijf slepen: de streek wordt in de andere modus getekend, en aan het einde van de streek komt de vorige modus terug.
-* `Lang indrukken - Wisselen` - Houd lang ingedrukt en laat los zonder te bewegen om tussen de twee te wisselen.
+#### ![](/icons/tool_hide.webp) Verbergen {#hide}
+Met het Verbergen-gereedschap:
+* tik op de achtergrond om de verborgen vlakken om te keren
+* tik op de mesh om het aangetikte deel te verbergen
 
-### ![](/icons/tool_smooth.webp) Gladstrijken {#smooth}
-`Lang indrukken - Lasso` - Lang indrukken met het Gladstrijken-gereedschap schakelt over naar het Selecteren-gereedschap zolang de selectiestreek duurt.
+### Lang indrukken + slepen {#toggle-mask-selmask}
+Kies de gereedschappen waarvoor het geldt: `Gladstrijken`, `Masker` en `Verbergen`. Houd lang ingedrukt en blijf slepen: `Masker` en `Verbergen` wisselen tussen het penseel en de lasso, `Gladstrijken` schakelt over naar het gereedschap [Selecteren](tools.md#select). Aan het einde van de streek komt de vorige modus terug.
 
-### ![](/icons/tool_hide.webp) Verbergen {#hide}
-![](/images/interface_gesture_hide.webp)
-
-`Snelle toetsen` zet de volgende snelkoppelingen aan voor het Verbergen-gereedschap:
-* Tik op een vlakkengroep om haar te verbergen
-* Tik in een lege ruimte om de verborgen polygonen om te keren
+### Lang indrukken + loslaten {#long-press-release}
+Kies de gereedschappen waarvoor het geldt: `Masker` en `Verbergen`. Houd lang ingedrukt en laat los zonder te bewegen om tussen het penseel en de lasso te wisselen en daar te blijven.
 
 ### ![](/icons/finger3.webp) Drie vingers {#three-fingers}
 ![](/images/interface_gesture_threefingers.webp)
@@ -269,6 +267,8 @@ Op een Mac bepaal je met `Twee vingers` wat twee vingers op het trackpad doen. K
 * `Uit` - Scrollen met twee vingers zoomt, zoals het muiswiel. De vingers worden niet afzonderlijk gelezen.
 * `Verschuiven` - Twee vingers verschuiven de weergave, en als je er één optilt, draai je eromheen. Net als op een tablet.
 * `Draaien` - Twee vingers draaien om de weergave heen, en als je er één optilt, verschuif je.
+
+`Curve-editor` bepaalt wat scrollen met twee vingers doet in de curve- en vormeditors: `Zoomen`, zoals het muiswiel, of `Pannen`.
 
 ### Toegankelijkheid {#accessibility}
 
@@ -380,16 +380,10 @@ Staat het aan, dan stel je zelf in hoeveel beelden per seconde Nomad rendert.
 De andere interface-opties die hier vroeger stonden, vind je nu in het tabblad [Interface](#interface).
 
 ### ![](/icons/turntable.webp) Draaitafel {#gif-turntable}
-Nomad kan een geanimeerde gif van een draaitafel exporteren. Door de beperkingen van het gif-formaat is de kwaliteit laag. Een schermopname is meestal een betere methode.
-
-* `Duur` - hoeveel seconden de draaitafel duurt
-* `Max frame sampling` - Veel van de renderingeffecten van hoge kwaliteit in Nomad ontstaan door meerdere beelden te combineren. Deze schuifregelaar bepaalt hoeveel beelden er worden gecombineerd, en het selectievakje zet het aan of uit.
-* `Rotatiecentrum` - waar de camera omheen draait: `Huidige behouden` behoudt het huidige draaipunt, `(0, 0, 0)` gebruikt het midden van de wereld, `Scène` het midden van de scène.
-* `Transparante achtergrond` - Gebruik de transparante optie voor gifs. Let op: gifs ondersteunen alleen 1-bit transparantie, dus de randen kunnen flink gekarteld zijn.
-* `Export (GIF)` - start het exporteren van de gif.
+De export van de draaitafel is verhuisd naar een eigen tabblad in het menu Bestanden, zie [Draaitafel](files.md#turntable).
 
 ### ![](/icons/postprocess.webp) Nabewerking {#post-process}
-* `Filtering` - Debugoptie
+* `Filteren` - Debugoptie
 * `Formaat` - Debugoptie
 * `Buffers hergebruiken` - Debugoptie
 
@@ -406,7 +400,17 @@ Nomad kan een geanimeerde gif van een draaitafel exporteren. Door de beperkingen
 * `Logboeken` - Open een logboekvenster
 * `Gebeurtenissen loggen` - Schrijf je aanwijzergebeurtenissen (vinger, stylus, muis) naar het logboekvenster, om problemen met invoer te onderzoeken.
 * `FPS` - voeg een teller voor beelden per seconde toe aan de statistieken in de viewport.
+* `Geheugen` - open het paneel [Geheugen](#memory).
 * `Appbeoordelingsvenster` - Debugoptie, op iOS en Android.
+
+### ![](/icons/ram.webp) Geheugen {#memory}
+Een paneel dat toont wat het geheugen van je apparaat gebruikt: de scène, de geschiedenis, de texturen, de render... Kijk hier als Nomad waarschuwt dat er weinig geheugen over is. Je kunt het ook openen door in de viewport op de [geheugenstatistiek](settings.md#stats-memory-tap) te tikken.
+
+* `Tijdlijn` - Hoe het geheugen in de loop van de tijd veranderde. Tik op de grafiek om een eerder moment te bekijken.
+* `Uitsplitsing` - Een kaart van het geheugen, waarin grotere blokken meer gebruiken. Houd de aanwijzer boven een blok om de details te zien.
+* `Pauze` - Stopt het bijwerken, zodat je alles rustig kunt bekijken.
+* `Details tonen in statistieken` - Toont de categorieën ook in de [statistieken](settings.md#stats-memory) in de viewport.
+* `FPS tonen` - Toont het aantal beelden per seconde.
 
 ### ![](/icons/image.webp) Aangepaste iconen {#custom-icons}
 Vervang de pictogrammen van Nomad door je eigen png-bestanden.

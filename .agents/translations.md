@@ -7,11 +7,15 @@ To see what the next sync has to translate:
 git diff $(git log -1 --format=%H -- .agents/translations.md) -- docs/*.md
 ```
 
-Last sync: 2026-11-19, all 22 locales, all pages, retranslated from scratch (not a diff). UI labels
-now follow the app's own translations (`.agents/labels.py`), and each locale has its theme strings
-in `docs/.vitepress/locales/<locale>.json`. Next syncs go back to the diff.
+Last sync: 2026-12-27, all 22 locales, from the diff (17 pages). It also added a few late English
+edits that the previous sync had missed: finish the English text before starting the locales, and
+compare the pages again if it changes during the sync.
 
-Choices made during that pass, to keep in later syncs:
+Last full retranslation: 2026-11-19. UI labels follow the app's own translations
+(`.agents/labels.py`), and each locale has its theme strings in
+`docs/.vitepress/locales/<locale>.json`.
+
+Choices to keep in later syncs:
 - Address form follows the app's help texts: formal in de, cs, ru, tr, id, zh (您), ja (です/ます);
   informal elsewhere (tu, tú, du, je, ty...).
 - `pt` is Brazilian Portuguese, like the app.

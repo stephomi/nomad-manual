@@ -144,9 +144,11 @@ Resposta curta: sim. Resposta longa: não diretamente, mas há várias formas de
 * Depois da selagem, exportar um OBJ também exporta as texturas, que podem ser levadas para um aplicativo como o Procreate para pintar diretamente nelas.
 
 ### Posso gravar um vídeo de mesa giratória? {#video}
-Não está nos planos por enquanto: o iOS tem um [recurso de gravação de tela](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) muito fácil de usar.
+Sim, a aba `Mesa giratória` do [menu Arquivo](files.md#turntable) exporta um vídeo MP4 ou um GIF animado da sua cena.
 
-No iOS, deslize para baixo a partir do canto superior esquerdo e toque no botão de gravar. Aparece uma contagem regressiva de 3 segundos: feche o menu deslizando para mostrar o Nomad e use a mesa giratória. Quando terminar, deslize para baixo de novo a partir do canto superior direito e toque outra vez no botão de gravar. Edite o vídeo na biblioteca de fotos para cortar as sobras do começo e do fim.
+Para gravar outra coisa, como a sua sessão de escultura, use o gravador de tela do seu aparelho. O iOS tem um [recurso de gravação de tela](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) muito fácil de usar.
+
+No iOS, deslize para baixo a partir do canto superior direito e toque no botão de gravar. Aparece uma contagem regressiva de 3 segundos: feche o menu deslizando para mostrar o Nomad. Quando terminar, deslize para baixo de novo a partir do canto superior direito e toque outra vez no botão de gravar. Edite o vídeo na biblioteca de fotos para cortar as sobras do começo e do fim.
 
 ### Você pode colocar [recurso-favorito] como um botão principal? {#interface}
 Sim, agora a barra de ferramentas de baixo pode ser personalizada no menu [Interface](interface.md#shortcuts), e também é possível criar barras de ferramentas flutuantes.
@@ -164,7 +166,7 @@ Não, mas está nos planos. Por enquanto, você pode aparentar formas entre si e
 Você pode usar até 4 luzes no celular e no tablet, e até 6 no computador. É uma limitação do motor de renderização em tempo real do Nomad. Dá para simular mais luzes com objetos emissivos e a iluminação global do pós-processamento, como mostra [este tutorial](https://www.youtube.com/watch?v=QhrUGH7CuUA)
 
 ### Dá para importar as ferramentas do ZBrush? {#zbrush-import}
-Não, o ZBrush usa um formato proprietário. Você deve conseguir extrair os mapas de alfa e usá-los no Nomad.
+Sim, o Nomad importa ferramentas (.ztl) e projetos (.zpr) do ZBrush. Ele também pode importar os alfas e os VDMs dos pincéis (.zbp), e os materiais (.zmt) como matcaps. Veja [Importar](files.md#import).
 
 ### Por que as cores não ficam iguais às que eu pintei? Por que não consigo branco na renderização? {#paint-pbr}
 Imagine tirar uma foto de uma folha de papel, de uma luminária de mesa e do sol. As câmeras e telas mais antigas deixam tudo simplesmente "branco". Os sistemas mais modernos conseguem mostrar a diferença entre o branco refletido pelo papel, a luz emitida pela luminária e o brilho intenso do sol.

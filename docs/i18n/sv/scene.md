@@ -213,13 +213,14 @@ Knappen `UVs` bredvid rubriken Primitiv aktiverar UV:er på primitiver. UV:er (o
 | Ikosaeder      | ![](/icons/icosahedron.webp)             | -                                                                                                               |
 | UV-sfär        | ![](/icons/circle.webp)                  | En sfär med ojämn polygonlayout, se [Varning nedan](#uv-sphere)                                                 |
 | Plan           | ![](/icons/rectangle.webp)               | Ett enkelt plan, observera att det är den enda primitiven som inte är sluten                                    |
-| Text           | ![](/icons/text.webp)                    | 3d-text, med typsnitt, stil, justering, djup och böjning. `Sammanfoga bokstäver` smälter ihop bokstäver som rör vid varandra |
+| Text           | ![](/icons/text.webp)                    | 3d-text, se [Text](#text)                                                                                       |
+| Form           | ![](/icons/star.webp)                    | En 2d-form eller en SVG-fil som görs om till ett 3d-objekt, se [Form](#shape)                                   |
 | Rör            | ![](/icons/tube.webp)                    | se [Rör](tools#tube)                                                                                            |
 | Svarv          | ![](/icons/lathe.webp)                   | se [Svarv](tools#lathe)                                                                                         |
 | Triplanar      | ![](/icons/triplanar.webp)               | se [Triplanar](#triplanar)                                                                                      |
 | VDM            | ![](/icons/vdm.webp)                     | Ett plan förberett för att skulptera en stämpel med vektorförskjutning: det har UV:er och är vänt mot kameran     |
 | Skuggfångare   | ![](/icons/material_shadow_catcher.webp) | se [Skuggfångare](#shadow-catcher)                                                                              |
-| Huvud          | ![](/icons/face.webp)                    | Ett enkelt huvud med ett lager för att blanda mellan man och kvinna                                             |
+| Huvud          | ![](/icons/head.webp)                    | Ett huvud som du kan forma och posera, se [Huvud](#head)                                                        |
 
 ::: tip
 Om du undrar vad grundmeshen är när du startar Nomad: det är också en indelad box.
@@ -242,7 +243,8 @@ När en primitiv har skapats dyker ett verktygsfält upp där du styr dess param
 Olika primitiver har extra alternativ i verktygsfältet:
 
 * `Sfär` Sfären är uppbyggd som en indelad kub, eftersom det är bättre för skulptering, men det betyder att den inte är helt rund. Det här alternativet tvingar formen närmare en perfekt sfär. Ikosaedern har också det här alternativet.
-* `Hätta` Slår på eller av ändlock på en form, till exempel kan en cylinder ha lock upptill, nedtill, båda eller inget.
+* `Lock` Slår på eller av ändlock på en form, till exempel kan en cylinder ha lock upptill, nedtill, båda eller inget. Se [Lock och sida](#cap-and-side).
+* `Sida` Ger väggarna på en cylinder, en text eller en form en egen profil. Se [Lock och sida](#cap-and-side).
 * `Hål` Slår på eller av ett hål genom mitten av en form. Växlar mellan inget hål, ett hål med en enda radie och ett hål med olika radie upptill och nedtill.
 * `Radie` Väljer om en cylinder ska ha en enda radie eller olika radie upptill och nedtill.
 * `Skiva` Väljer om ett plan ska vara fyrsidigt eller runt.
@@ -267,8 +269,31 @@ De flesta parametrar för primitiver förklarar sig själva, och några vanliga 
 * `UVs` Den lilla knappen UVs högst upp i menyn slår på eller av skapandet av UV-koordinater
 * `Slutför` Den lilla slutför-knappen bakar in primitiven i ett vanligt objekt så att den går att skulptera och måla på.
 * `Max. ytor` Sätter en övre gräns för antalet polygoner i objektet så att din enhet inte kraschar.
-* `Postdelning` Använder det valda antalet indelningar från avsnittet Multiresolution i menyn Topologi. Tillsammans med få indelningar i topologin kan du göra utjämnade primitiver med mjuka hörn. Om du till exempel sätter en box topologiindelningar till 2 och postindelningen till 4 får du en box med mjuka hörn.
-* `Linjär indelning` Anger hur många nivåer linjär indelning som används innan vanlig mjuk indelning tar vid. Med det styr du hur skarpa eller mjuka hörnen blir på de indelade ytorna. Sätt till exempel en box topologiindelningar till 2 och postindelningen till 4, och prova sedan att ändra den linjära indelningen mellan 0 och 4. Boxens hörn går från mjuka till skarpa.
+* `Postdelning` Delar in primitiven, se [nedan](#post-subdivision).
+
+### Postdelning {#post-subdivision}
+
+Lägger till det valda antalet indelningar från avsnittet Multiresolution i menyn Topologi. Tillsammans med få indelningar i topologin kan du göra utjämnade primitiver med mjuka hörn. Om du till exempel sätter en box topologiindelningar till 2 och postdelningen till 4 får du en box med mjuka hörn.
+
+Under reglaget har varje nivå sin egen lilla knapp. Tryck på den för att växla nivån mellan mjuk, `Linjär` och `Skarp gräns`, eller dra över knapparna för att ställa in flera nivåer på en gång. Knapparna under dem gäller alla nivåer:
+
+* `Linjär` - Delar in utan utjämning, så att formen förblir densamma. Använd det på de första nivåerna för att behålla skarpare hörn: på boxen ovan blir hörnen mindre rundade för varje nivå du växlar till `Linjär`.
+* `Skarp gräns` - Håller gränserna mellan [ytgrupper](tools.md#facegroup) skarpa och jämnar ut resten.
+* `Behåll trianglar` - Delar trianglar i trianglar i stället för fyrhörningar. Finns när primitiven har trianglar.
+
+### Lock och sida {#cap-and-side}
+
+Popup-fönstret `Lock` stänger ändarna på en cylinder, ett rör, en svarv, en text eller en form:
+
+* `Rundhet` - Rundar av lockets kant. Slå på fasningsknappen för att få en rak eller egen fasning i stället, och använd kurvan för att forma den.
+* `Begränsa överlapp` - Den lilla knappen bredvid fasningens storlek stoppar fasningen innan dess kanter krockar. Stäng av den för att trycka hela fasningen förbi smala partier.
+
+Popup-fönstret `Sida` formar väggarna mellan de 2 locken, på en cylinder, en text eller en form:
+
+* `Rak` - Släta väggar.
+* `Profil` - Väggarna följer en profilkurva. `Bredd` anger hur långt ut de går, ett negativt värde går åt andra hållet. Lockens rundhet kräver en rak sida, så den stängs av.
+
+Du kan spara en profil och använda den på andra objekt. Slå på `Synka` för en profil, så uppdaterar ändringar i den även de andra objekt som använder den med `Synka` på.
 
 ### Topologi {#topology}
 
@@ -291,6 +316,89 @@ Sedan kan du höja antalet polygoner med reglaget `Total indelning`.
 Den passar inte för vanlig skulptering, men är användbar till ögon: om du roterar sfären så att polerna hamnar vid pupillen passar polygonlayouten naturligt för att måla och skulptera iris och pupill.
 :::
 
+
+### ![](/icons/text.webp) Text {#text}
+Skriv 3d-text, lägg den platt på en punkt eller låt den följa en kurva. Verktygsfältet har:
+
+* `Snap` - Fäster texten på andra objekt. `Formanpassa` anger hur nära den följer deras yta, lägre värden ignorerar små bulor och plattar ut texten mot stel.
+* `Punkt` / `Kurva` - Placerar texten med en enda punkt, eller längs en kurva som du kan redigera.
+* `Stängd` och `Kurvtyp` - (Bara `Kurva`) Samma alternativ som för [Rör](tools.md#tube-top-toolbar).
+* `Lock` och `Sida` - Se [Lock och sida](#cap-and-side).
+* `Radie`, `Djup`, `Vridning` - Textens storlek, tjocklek och vridning. På en kurva kan `Radie` och `Vridning` ändras längs vägen.
+* `Redigera text` - Ändrar texten.
+* `Typsnitt` - Väljer ett typsnitt.
+* `Stil` - `Normal`, `Fet`, `Kursiv` eller `Fet kursiv`.
+* `Lutning` - Lutar bokstäverna, som kursiv stil. Det fungerar med alla typsnitt.
+* `Böj` / `Styv` - Böjer bokstäverna längs kurvan, eller håller varje bokstav rak. Med `Böj` kan du höja `Solfjäder` för att sprida bokstäverna som en solfjäder där en snäv kurva annars skulle trycka ihop dem.
+* `Inriktning` - Justerar texten till vänster, mitten eller höger.
+* `Förskjutning` och `Baslinje` - Flyttar texten längs kurvan, eller bort från den.
+* `Mellanrum` - Avståndet mellan bokstäverna.
+* `Radbryt` - Bryter raderna vid en viss `Bredd`, bredare ord hålls ihop. Ett andra `Mellanrum`-reglage ställer in avståndet mellan raderna.
+
+I [primitivens meny](#primitive-menu) smälter `Sammanfoga bokstäver` ihop bokstäver som rör vid varandra till ett sömlöst stycke.
+
+### ![](/icons/star.webp) Form {#shape}
+Gör om en 2d-form till ett 3d-objekt: en stjärna, en logotyp, ett ornament, eller vad som helst som du ritar eller importerar som SVG-fil. Den har samma alternativ för placering, hätta, sida och böjning som [Text](#text), plus:
+
+* Formbibliotek - Välj en annan form. Plusknappen importerar dina egna SVG-filer, och `Ny` sparar den aktuella formen i biblioteket. Håll fingret på en form för att lägga till den i den aktuella, i stället för att ersätta den.
+* `Redigera` - Öppnar [formredigeraren](#shape-editor).
+
+::: tip
+Rita din logotyp eller ditt mönster i valfri vektorapp för 2d, exportera som SVG och importera i Nomad. Du kan också använda dina former med verktyg som [Beskär](tools.md#trim) och [Mask](tools.md#mask), se [Markeringskontroller](tools.md#selection-controls).
+:::
+
+#### Formredigerare {#shape-editor}
+Redigera formens kurvor på en 2d-yta, 3d-objektet uppdateras medan du arbetar. Tryck på en kurva för att välja den och dra sedan i dess punkter. Knapparna runt ytan har:
+
+* `Cirkel` / `Kvadrat` / bibliotek - Lägger till en kurva i formen.
+* `Klona` / `Radera` - Duplicerar eller raderar den valda kurvan.
+* `Hål` - Kurvan skär ut varje form under den, i stället för att fyllas.
+* `Överlappningar` - Hur kurvorna i en form fylls där de överlappar. Med `Klipp ut` blir överlappningen tom, så en kurva inuti en annan gör ett hål. Med `Fyll` läggs kurvorna ihop.
+* `Ordning` - Listan med former, från främst till bakerst.
+    * Håll fingret på en rad och dra den för att ändra ordningen.
+    * Släpp en kurva på övre halvan av en rad för att gruppera den med den raden.
+    * Tryck på en grupp för att flytta, rotera eller skala den som en helhet.
+* `X` / `Y` - Redigera med direkt spegling.
+* `Mitten` - Centrerar hela formen.
+* `Gizmo` - Visar en ram runt den valda kurvan för att flytta, rotera och skala den.
+* `Håll` - När det är på håller du fingret på en punkt och drar för att ändra dess skärpa. På ett Bézier-handtag flyttar det handtaget utan det motsatta.
+* `Sammanfoga` - När det är på slås en punkt som du drar till sin granne ihop med den.
+* `Förenkla` - Tar bort punkterna som inte behövs. Höj `Tolerans` för att ta bort fler, praktiskt för SVG-filer med för många punkter.
+* `Vertex` / `Rutnät` - Fäster mot de andra punkterna, eller mot rutnätet.
+* `Sammanfoga former` - Smälter ihop överlappande former till en enda kontur. När det är av förblir varje form en egen del, medan hål fortfarande skär ut varje form under dem.
+* `Visa i viewport` - Redigera kurvorna direkt på 3d-objektet också.
+
+Varje kurva har sin egen typ. `Bézier`-kurvor har handtag, se [Bézier](stroke.md#bezier).
+
+### ![](/icons/head.webp) Huvud {#head}
+Ett människohuvud som du kan forma och posera innan du skulpterar på det. Det är ett snabbt sätt att börja på en karaktär, eller att studera proportioner och ansiktsuttryck.
+
+Du kan dra i huvudet direkt i vyn. Verktygsfältet väljer vad draget gör:
+
+* `Form` - Dra i öronen, näsan, käken, hakan, kinderna, ögonbrynen, ögonen, läpparna, kraniet eller halsen för att ändra proportionerna.
+* `Pose` - Dra i ansiktet för att posera uttryck, och dra i huvudet eller halsen för att vrida, nicka eller luta.
+
+De andra kontrollerna är:
+
+* `Kvinna` / `Man` - Dra åt vänster för ett kvinnligt huvud, åt höger för ett manligt.
+* `Slumpmässig` (`Form`) - Väljer ett annat slumpmässigt huvud, som stämmer med den aktuella inställningen för `Kvinna` / `Man`. Posen behålls.
+* `Återställ` (`Form`) - Går tillbaka till det genomsnittliga huvudet.
+* `Poser` - Dina uttryck och huvudposer, se [nedan](#head-poses).
+* `Slumpmässig` (`Pose`) - Väljer ett annat slumpmässigt uttryck. Med `Vrid huvudet` vrids, nickar och lutar även huvudet.
+* `Återställ` (`Pose`) - Tar bort uttrycket och huvudets rotation. Huvudet behåller sina drag.
+* `Reglage` - Ställ in huvudet med reglage, i 3 flikar: `Form`, `Uttryck` och `Huvud och ögon`.
+* `Symmetri` - Redigerar båda sidorna på en gång. Stäng av det för ojämna ansikten: vänster och höger sida får då egna reglage.
+* `Zoner` - Färgar de delar av huvudet som du kan dra i. Håll knappen intryckt för att ändra `Zonernas opacitet`, och `Hjälpformens opacitet` för formen som visar var du kan dra.
+
+#### Poser {#head-poses}
+Spara uttryck och huvudposer, och återgå till dem med ett tryck. Popup-fönstret börjar med några vanliga uttryck, som `Glad`, `Ledsen`, `Arg`, `Förvånad`, `Rädd` och `Äcklad`.
+
+* ![](/icons/plus.webp) - Sparar den aktuella posen. Du kan sedan uppdatera, byta namn på, radera eller ändra ordningen på dina poser i listan.
+* `Styrka` - Skalar det aktuella uttrycket, upp till 150% för att överdriva det.
+
+::: tip
+När du slutför huvudet blir varje sparad pose ett [lager](layers.md#layers). Skulptera din karaktär på det neutrala huvudet och blanda sedan uttrycken med lagerreglagen.
+:::
 
 ### ![](/icons/triplanar.webp) Triplanar {#triplanar}
 Det speciella med den här primitiven är att du formar geometrin med [maskverktyget](tools.md#mask).
@@ -344,16 +452,16 @@ När objekt görs till barn till den här noden kan de instansieras i ett rutnä
 Skapar en kurva, och barnen till den här noden upprepas längs kurvan. När den är markerad har den reglage för:
 * `Kurva` - redigerar kurvan: lägg till punkter på kurvan och flytta punkter på den.
 * `Visa` - visar eller döljer kurvan och dess punkter.
-* `Snap` - fäster kurvans punkter mot annan geometri.
+* `Snap` - fäster kurvan mot annan geometri, med samma alternativ som för [Rör](tools.md#tube-top-toolbar).
 * `Sym` - redigerar kurvan symmetriskt.
 * `Stängd` - väljer om kurvan ska förena start och slut, eller vara en öppen kurva.
-* `B-spline` - väljer om instanserna ska följa kurvan exakt, eller använda B-spline-interpolering som ger mjukare resultat.
+* `Kurvtyp` - hur kurvan går genom sina punkter, se [kurvtyper](stroke.md#bezier).
 * `Forma efter ytan` - böjer varje kopia längs kurvan så att kopiorna möter sina grannar (`Mjuk` böjer deras sidor så att de möts utan vinkel).
 * `Justera` - roterar kopiorna så att de följer kurvans riktning.
 * `Pivot` - kopiornas pivot: själva kurvan (`Själv`) eller dess barn.
 * `Antal` - antalet instanser. Lägesknappen bredvid växlar till `Avstånd`: ett fast avstånd mellan kopiorna, och antalet följer kurvans längd.
 * `Radie` - reglage på varje kurvpunkt som anger instansernas skala.
-* `Twist` - reglage på varje kurvpunkt som anger instansernas vridning.
+* `Vridning` - reglage på varje kurvpunkt som anger instansernas vridning.
 * `Växla` - vänder varannan kopia runt kurvan: 90° för kedjelänkar, 180° för löv eller blixtlåständer, runt den `Axel` du väljer.
 * `Spiral...` - lindar kopiorna runt kurvan, i flera strängar (rep, fläta, band...).
 * `Randomisera...` - ger kopiorna slumpmässiga variationer; varje rad kan i stället lägga till samma mängd för varje kopia.
@@ -382,7 +490,7 @@ Barnen till den här noden kopieras ut på ytan av ett objekt: en kopia per yta,
 * Varje - en kopia var N:te yta, kant eller vertex. `Slumpmässig` väljer dem slumpmässigt i stället, och `Blanda om` drar ett nytt slumpmässigt urval.
 * Mellanrum - vid spridning, minsta avståndet mellan två kopior.
 * Rikta - kopiorna står på ytan och följer dess normal, i stället för att behålla originalets orientering.
-* Fäst - projicerar originalet på närmaste punkt på ytan, och kopiorna följer med.
+* Återställ barn - lägger tillbaka det första barnet på ytan, stående längs normalen. Dess storlek behålls, och de andra barnen följer med.
 * Anpassa storlek, Skevhet - skalar och sträcker kopiorna efter formen på varje yta.
 * Forma efter ytan - böjer varje kopia över sin yta, eller längs sin kant, så att intilliggande kopior möts utan glipor.
 

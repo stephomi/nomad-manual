@@ -45,7 +45,7 @@ Posisi, rotasi (dalam derajat), dan skala objek, pada X, Y, dan Z. Dua tombol di
 
 Baris `Miring` juga muncul jika objeknya miring, misalnya setelah skala yang tidak seragam pada induk yang diputar.
 
-### Skala Uniform {#uniform-scale}
+### Skala seragam {#uniform-scale}
 
 Jika diaktifkan, skalanya berupa satu nilai, sama untuk ketiga sumbu. Matikan untuk menskalakan X, Y, dan Z secara terpisah.
 

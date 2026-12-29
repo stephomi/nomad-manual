@@ -134,10 +134,10 @@ Nomad dirancang untuk tablet, tetapi juga bekerja dengan baik di ponsel. Memahat
 
 ## Deformer inflate atau peak {#inflate-or-peak-deformer}
 
-Banyak aplikasi 3d punya deformer inflate, yang mendorong semua verteks sepanjang normalnya sejauh jumlah yang bisa diatur. Meskipun Nomad saat ini belum punya deformer, perilaku ini bisa ditiru dengan kuas kembung:
+Banyak aplikasi 3d punya deformer inflate, yang mendorong semua verteks sepanjang normalnya sejauh jumlah yang bisa diatur. Di Nomad, gunakan penggeser `Kembung` atau `Balon` di [menu Operasi](./operation.md#inflate). Ini juga bisa dilakukan dengan kuas kembung, yang memungkinkan Anda membidik satu area saja:
 
 * Pilih kuas kembung
-* Dari [menu Goresan](./stroke.md#stroke), ubah metode goresan ke `Kunci + jari-jari`
+* Dari [menu Goresan](./stroke.md#stroke), ubah metode goresan ke `Jari-jari jangkar`
 * Buat jari-jari kuas lebih besar dari pahatan Anda, dan mundurkan kamera dari pahatan jika perlu.
 * Klik lalu seret sebuah goresan di permukaan objek Anda; jika jari-jarinya lebih besar dari objek, seluruh bentuk akan menggembung secara merata sejauh jumlah yang tetap.
 * Sesuaikan intensitas kuas untuk mengatur seberapa besar penggembungannya
@@ -154,7 +154,7 @@ Voxel remesh sangat bagus untuk membuat poligon yang merata, tetapi terkadang me
 
 ![](/videos/tip_pimples_before.mp4)
 
-Untuk memperbaikinya lewat sculpting, coba opsi `Pelembutan stabil` di pengaturan penghalus. Opsi ini bisa menangani susunan topologi voxel remesh yang tidak merata, dan memberi hasil yang bersih.
+Untuk memperbaikinya lewat sculpting, coba opsi `Penghalusan seragam` di pengaturan penghalus. Opsi ini bisa menangani susunan topologi voxel remesh yang tidak merata, dan memberi hasil yang bersih.
 
 ![](/videos/tip_pimples_stable_smooth.mp4)
 

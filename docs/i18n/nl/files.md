@@ -1,20 +1,23 @@
 # ![](/icons/open.webp) Bestanden {#files}
 
-In het menu Bestanden sla je Nomad-projecten op en open je ze, importeer en exporteer je 3d-modellen, exporteer je gerenderde afbeeldingen en koppel je Nomad aan andere apps. Het heeft drie tabbladen: `Bestanden`, `Render` en `Koppeling`.
+In het menu Bestanden sla je Nomad-projecten op en open je ze, importeer en exporteer je 3d-modellen, exporteer je gerenderde afbeeldingen en koppel je Nomad aan andere apps. Het heeft vier tabbladen: `Bestanden`, `Render`, `Draaitafel` en `Koppeling`.
 
 ![](/images/file_menu.webp)
 
-## Project {#project}
+## Huidig project {#project}
 ![](/images/file_project.webp)
 
 De miniatuur bovenaan toont het huidige project, met daarnaast de bestandsgrootte, de automatische opslag en de opgeslagen geschiedenis. Tik op de miniatuur om een kleine browser met je projecten te openen, en tik dan op een project voor een menu waarmee je het kunt openen, toevoegen, overschrijven, klonen, hernoemen of verwijderen.
 
 Heeft het project wijzigingen die nog niet zijn opgeslagen, dan staat `Niet-opgeslagen wijzigingen!` onder de miniatuur.
 
-### Bereik {#scope}
-Op desktop kies je waar je projecten worden opgeslagen:
-* `Intern` - De standaard, net als op mobiel. Projecten worden alleen in de hoofdmap van Nomad opgeslagen.
-* `Oorspronkelijk bestand` - Als je een project van buiten de Nomad-map opent, overschrijft opslaan het originele bestand. Automatisch opslaan werkt niet voor deze externe projecten.
+### Nieuwe projecten {#scope}
+Op desktop en iOS kies je waar je nieuwe projecten worden opgeslagen. Nomad vraagt er ook naar als je voor het eerst opslaat, en je kunt het hier later wijzigen:
+* `Nomad` - Projecten worden in de Nomad-map opgeslagen en staan in de lijst van het menu Bestanden.
+* `Computer` - (Desktop) Werkt zoals de meeste desktop-apps: `Opslaan` opent de bestandsverkenner, en een project dat je vanaf je computer opent, wordt weer in hetzelfde bestand opgeslagen.
+* `Bestanden-app` - (iOS) `Opslaan` vraagt waar een nieuw project moet komen, bijvoorbeeld in iCloud Drive of OneDrive. Een project dat je vanuit de Bestanden-app opent, wordt weer in hetzelfde bestand opgeslagen.
+
+Bij de laatste 2 opties toont een tik op de miniatuur je `Recente bestanden` in plaats van de projectbrowser. Met een knop in de lijst wissel je tussen deze bestanden en de projecten in Nomad.
 
 ### ![](/icons/nomad.webp) Preset {#preset}
 Een verzameling demo's en onderdelen voor personages. Selecteer er een en selecteer hem nog eens om te kiezen tussen `Openen` en `Toevoegen aan scène`. Vanuit deze browser kun je ook gratis modellen van Poly Haven downloaden.
@@ -46,7 +49,15 @@ Opent de projectbrowser; als je een project selecteert, wordt de inhoud ervan sa
 Opent de projectbrowser; de projecten die je selecteert, worden van het bestandssysteem verwijderd.
 
 ### ![](/icons/new_file.webp) Nieuw {#new}
-Begint een nieuw project. Zijn er niet-opgeslagen wijzigingen, dan word je om bevestiging gevraagd. In die bevestiging kun je de instellingen voor `Achtergrond`, `Omgeving`, `MatCap` en `X-Ray` `Behouden` of `Herstellen`, en kiezen of het nieuwe project `Geschiedenis opslaan` gebruikt.
+Begint een nieuw project. Zijn er niet-opgeslagen wijzigingen, dan word je om bevestiging gevraagd. In die bevestiging vind je ook:
+
+* `Sjabloon` - Waarmee de nieuwe scène begint. Tik op de miniatuur om `Nomad`, de standaardscène, of een van je eigen sjablonen te kiezen. Tik nog eens op een eigen sjabloon om het te hernoemen of te verwijderen.
+* `Opslaan als sjabloon` - Maakt van de huidige scène een sjabloon. Nieuwe scènes beginnen met een kopie ervan: objecten, lichten, camera, achtergrond en nabewerking.
+* `Geschiedenis opslaan` - Of het nieuwe project zijn ongedaan-maakgeschiedenis bewaart als je het opslaat.
+
+::: tip
+Begin je altijd met het toevoegen van dezelfde basismesh, lichten of achtergrond, richt dan één keer een scène in en sla die op als sjabloon.
+:::
 
 ### ![](/icons/autosave.webp) Automatisch opslaan... {#auto-save}
 Menu met de opties voor automatisch opslaan. Zet `Automatisch opslaan` aan om je project op vaste tijden in een apart bestand op te slaan. De badge op de knop laat zien of het aan staat.
@@ -69,7 +80,9 @@ Bestaat er een automatisch opgeslagen bestand voor een project, dan wordt dat au
 Heeft een project zowel een automatische als een handmatige opslag, dan opent deze knop de oudste van de twee (`Verouderde automatische opslag openen` of `Verouderde handmatige opslag openen`), met de datum erbij. Handig als de laatste opslag niet de versie is die je wilde.
 
 ### ![](/icons/storage.webp) Recent verwijderd... {#recently-deleted}
-Nomad bewaart de gegevens van projecten die uit de projectenmap zijn verdwenen, en van bestanden die door een import zijn vervangen, een aantal dagen voordat ze definitief worden verwijderd. Bestanden waarvan de import is mislukt, blijven staan tot je ze zelf verwijdert. Deze lijst toont ze met hun grootte en datum, zodat je ze een voor een kunt verwijderen of allemaal tegelijk met `Alles verwijderen`.
+Nomad bewaart de gegevens van projecten die uit de projectenmap zijn verdwenen, en van bestanden die door een import zijn vervangen, 30 dagen voordat ze definitief worden verwijderd. Bestanden waarvan de import is mislukt, blijven staan tot je ze zelf verwijdert. Deze lijst toont ze met hun grootte en datum.
+
+Tik op een bestand om het opnieuw te importeren, of om het voorbeeld te laden als het er geen heeft. `Alle voorbeelden laden` doet dat voor de hele lijst. Op desktop toont `Verken` het bestand in je bestandsbeheerder. Je kunt de bestanden een voor een verwijderen of allemaal tegelijk met `Alles verwijderen`.
 
 ## Importeren {#import}
 
@@ -88,10 +101,14 @@ Nomad kan deze formaten importeren:
 - glTF (.glb, .gltf)
 - OBJ (.obj)
 - STL (.stl)
+- 3MF (.3mf)
 - PLY (.ply)
 - FBX (.fbx)
-- ZBrush (.ztl, .zpr)
+- ZBrush (.ztl, .zpr, .zbp)
 - USD (.usd, .usdz, .usda, .usdc), op platforms die het ondersteunen
+- SVG (.svg), als [Vorm](scene.md#shape)
+
+ZBrush-materialen (.zmt) worden geïmporteerd als `MatCap`, en de alpha's en VDM's van ZBrush-penselen (.zbp) kunnen naar je penseelbibliotheken. De helpknop naast de titel `Importeren` toont alle formaten.
 
 ### ![](/icons/cog.webp) Instellingen {#advanced}
 De knop `Instellingen...` naast de projectminiatuur toont de belangrijkste importopties. Deze instellingen worden niet bewaard, en het importvenster toont de opties die gelden voor de bestanden die je importeert.
@@ -142,6 +159,10 @@ Bepaalt hoe de kleuren uit het bestand worden gelezen: `Auto`, `Lineair` of `sRG
 #### ![](/icons/image.webp) Formaat {#normal-format-fbx}
 Het formaat van de normal maps in de texturen: `Auto`, `OpenGL (+Y)` of `DirectX (-Y)`.
 
+### ZBrush {#zbrush}
+#### Dynamische onderverdeling {#zbrush-dynamic-subdivision}
+Zet de Dynamic Subdivision van ZBrush om in niveaus van [multiresolutie](topology.md#multiresolution). Zet het uit om alleen de lowpolymeshes te importeren en geheugen te besparen.
+
 ### USD {#usd}
 #### ![](/icons/paint.webp) Kleurruimte {#color-space-usd}
 Bepaalt hoe de kleuren uit het bestand worden gelezen: `Auto`, `Lineair` of `sRGB`.
@@ -178,7 +199,7 @@ Elk bestandsformaat ondersteunt andere functies, dus welke opties beschikbaar zi
 Tik hierop om de geometrie met de gekozen instellingen te exporteren. De knop toont het gekozen formaat en een schatting van de bestandsgrootte. Op Android stuurt een knop `Delen` ernaast het bestand direct naar een andere app.
 
 ### Bestandsformaat {#file-format}
-Kies het exportformaat: `NOMAD`, `glTF`, `OBJ`, `FBX`, `PLY`, `STL` of `USD`. NOMAD is het eigen formaat van Nomad; het laadt niet in andere software en is dus vooral bedoeld om weer in Nomad te importeren.
+Kies het exportformaat: `NOMAD`, `glTF`, `OBJ`, `FBX`, `PLY`, `STL`, `3MF` of `USD`. NOMAD is het eigen formaat van Nomad; het laadt niet in andere software en is dus vooral bedoeld om weer in Nomad te importeren.
 
 ### Inclusief {#allvisibleselected}
 Kies welke objecten worden geëxporteerd: `Alles`, `Zichtbaar` of `Geselecteerd`. Het getal naast elke optie laat zien hoeveel objecten er worden geëxporteerd.
@@ -246,6 +267,20 @@ Alleen FBX. `Binair` is kleiner maar werkt misschien niet in elke applicatie, `A
 ### Gecomprimeerd {#compressed}
 Alleen FBX. Maakt het bestand kleiner, maar exporteren en importeren worden trager.
 
+### 3MF {#3mf}
+3MF is het formaat om te kiezen voor 3d-printen. Anders dan bij STL lezen slicers de echte grootte en de kleuren van je model. Lagen gaan verloren.
+
+* `Eenheid` - De echte grootte van één Nomad-eenheid: millimeters, centimeters, meters of inches. Slicers gebruiken die om het model te schalen.
+* `Kleuren` - Wat er met de vertexkleuren gebeurt:
+    * `Geen` - Geen kleuren.
+    * `Vertex` - Behoudt het schilderwerk zoals het is. Bambu Studio leest het en kiest zelf de filamenten.
+    * `Filamenten` - Brengt het schilderwerk terug tot een paar effen kleuren, voor OrcaSlicer, PrusaSlicer en Bambu Studio. `Aantal` bepaalt hoeveel kleuren er maximaal overblijven, en de meest gebruikte kleur wordt filament 1.
+* `Alles samenvoegen` - Alles wordt één object. De slicer houdt de onderdelen dan op hun plek, in plaats van elk onderdeel apart op het printbed te zetten.
+
+::: tip
+Schilder met `Filamenten` in effen kleuren met harde randen: zachte randen en overgangen tussen 2 kleuren krijgen geen eigen kleur.
+:::
+
 ### Preset {#usd-preset}
 Alleen USD. Kies de app waarvoor je exporteert: `OpenUSD`, `Apple`, `Procreate` of `Zbrush`. Sommige opties zijn alleen bij bepaalde presets beschikbaar.
 
@@ -290,7 +325,7 @@ De knop `Voorbeeld` naast de menutitel maakt de interface doorzichtig, zodat je 
 Kadreert de scène of de selectie zodat die in het renderformaat past. Tik nog eens om tussen de twee te wisselen.
 
 ### ![](/icons/map.webp) Hoogtekaart {#heightmap}
-Rendert de scène als een grijswaarden-hoogtekaart, gezien vanuit de camera, waarbij de dichtstbijzijnde delen het helderst zijn. Zet je dit aan, dan schakelt het formaat naar `Vierkant` en wordt de selectie gekadreerd. Met een balkje in de viewport stel je de `Focus` van de overgang bij.
+Rendert de scène als een grijswaarden-hoogtekaart, gezien vanuit de camera, waarbij de dichtstbijzijnde delen het helderst zijn. Zet je dit aan, dan schakelt de verhouding naar het vierkante `1∶1` en wordt de selectie gekadreerd. Met een balkje in de viewport stel je de `Focus` van de overgang bij.
 
 Staat `Hoogtekaart` aan, dan verschijnt naast de exportknop een knop `Opslaan als alfa`, waarmee je de render als nieuwe penseel-alpha opslaat in plaats van een bestand te exporteren.
 
@@ -300,16 +335,31 @@ Geeft de render een alfakanaal, handig om de render in 2d-programma's met andere
 ### ![](/icons/sliders.webp) Interface tonen {#show-interface}
 Neemt de interface van Nomad op in de render.
 
-### Definitieve grootte {#final-size}
-De resolutie van de render: `Scherm`, `720`, `1080`, `4096`, `Vierkant` of `Aangepast`.
+### Verhouding {#final-size}
+De vorm van de afbeelding: de verhouding van je scherm, `1∶1`, `4∶3`, `3∶2`, `16∶9` of aangepast (`x∶x`). De knop ernaast wisselt de breedte en de hoogte om, zodat je van liggend naar staand gaat.
 
-Als het menu Bestanden actief is, toont de viewport een gestippeld kader om het rendergebied aan te geven als dat niet overeenkomt met de schermresolutie.
+Zolang het menu open is, toont een kader in de viewport wat er wordt gerenderd, als dat niet overeenkomt met het scherm.
+
+### Resolutie {#render-resolution}
+De grootte van de lange zijde van de afbeelding, in pixels, tot 8192. De knop naast de schuifregelaar toont gangbare formaten voor de verhouding die je hebt gekozen.
 
 ### Breedte / Hoogte {#render-ratio}
-Met `Aangepast` stel je de breedte en hoogte van de afbeelding in. De koppelknop tussen de twee schuiven behoudt de verhouding als je er een van verandert. Met `Vierkant` kun je alleen de breedte instellen.
+Met de aangepaste verhouding stel je de breedte en hoogte van de afbeelding in. Je kunt ook direct in de viewport bijsnijden: sleep aan de hoeken en zijden van het kader om de grootte te wijzigen, en aan de knop in het midden om het te verplaatsen.
 
 ### ![](/icons/export.webp) Exporteren → PNG {#export-png}
-Tik op deze knop om het renderen te starten. Als het klaar is, kies je hoe je de afbeelding opslaat of deelt. Bij heel grote formaten wordt eerst om bevestiging gevraagd: sla je project vooraf op, voor het geval je apparaat zonder geheugen komt te zitten.
+Tik op deze knop om het renderen te starten; hij toont de grootte van de afbeelding. Als het klaar is, kies je hoe je de afbeelding opslaat of deelt. Bij heel grote formaten wordt eerst om bevestiging gevraagd, en Nomad waarschuwt je als het formaat misschien niet in het resterende geheugen van je apparaat past: sla je project vooraf op, voor het geval je apparaat zonder geheugen komt te zitten.
+
+## ![](/icons/turntable.webp) Draaitafel {#turntable}
+
+Exporteer een animatie waarin de camera om je scène draait, klaar om te delen.
+
+* `Exporteren` - Start de export. De knop toont het formaat en de grootte.
+* `Formaat` - `MP4` voor een video, of `GIF` voor een geanimeerde afbeelding. MP4 ziet er veel beter uit; GIF is beperkt tot een klein aantal kleuren.
+* `Resolutie` - De grootte van de lange zijde, in pixels. De knop naast de schuifregelaar toont gangbare formaten.
+* `Transparante achtergrond` - Alleen GIF. Een pixel is óf doorzichtig óf dekkend, dus de randen kunnen er gekarteld uitzien.
+* `Duur` - Hoelang een volledige draai duurt, van 1 tot 4 seconden.
+* `Max. frame-sampling` - Veel van de renderingeffecten van hoge kwaliteit in Nomad ontstaan door meerdere beelden te combineren. Deze schuifregelaar bepaalt hoeveel beelden er worden gecombineerd, en het selectievakje zet het aan of uit. Hogere waarden zien er beter uit, maar het exporteren duurt langer.
+* `Rotatiecentrum` - Waar de camera omheen draait: `Huidige behouden` behoudt het huidige draaipunt, `(0, 0, 0)` gebruikt het midden van de wereld, `Scène` het midden van de scène.
 
 ## ![](/icons/network.webp) Koppeling {#link}
 
@@ -324,6 +374,15 @@ Alleen op desktop. Wisselt meshes uit met ZBrush op deze computer. `Verzenden` i
 * `Deelnemen` - Zoekt naar apparaten in de buurt; tik dan op de naam van de host om deel te nemen.
 
 Om twee keer Nomad te koppelen, kies je `Host` op het ene apparaat en `Deelnemen` op de andere. Om met Blender te koppelen moet Nomad de host zijn: de helpknop naast de titel `Koppeling` laat zien hoe je de extensie Nomad Blender Link installeert.
+
+### Gekoppelde apparaten {#paired-devices}
+De sleutelknop toont de apparaten en apps die je hebt geaccepteerd. Verwijder je er een uit de lijst, dan vraagt Nomad bij de volgende verbinding opnieuw om toestemming.
+
+### AI-apps toestaan {#allow-ai-apps}
+Alleen op desktop. Laat AI-apps op deze computer Nomad bedienen via MCP, een protocol dat veel AI-assistenten ondersteunen. Je hebt geen account of sleutel nodig, maar Nomad vraagt het je één keer voordat een app de bediening overneemt.
+
+* `MCP` - Kopieert het adres. Voeg het daarna in je AI-app toe als HTTP-MCP-server.
+* `Installatieprompt kopiëren` - Kopieert een bericht dat je naar je AI-app kunt sturen, zodat die de verbinding zelf instelt.
 
 ### ![](/icons/network.webp) Netwerkpoort {#network-port}
 De netwerkpoort die de koppeling gebruikt. Verander hem alleen als een andere app hem al gebruikt.

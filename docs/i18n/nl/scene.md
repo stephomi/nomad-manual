@@ -213,13 +213,14 @@ Met de schakelaar `UVs` naast de titel Primitief krijgen primitieven UV's. UV's 
 | Icosaëder      | ![](/icons/icosahedron.webp)             | -                                                                                                               |
 | UV-bol         | ![](/icons/circle.webp)                  | Een bol met een ongelijkmatige indeling van polygonen, zie de [waarschuwing hieronder](#uv-sphere)              |
 | Vlak           | ![](/icons/rectangle.webp)               | Een eenvoudig vlak; let op: dit is het enige primitief dat niet gesloten is                                     |
-| Tekst          | ![](/icons/text.webp)                    | 3d-tekst, met een lettertype, een stijl, een uitlijning, een diepte en een buiging. `Letters samenvoegen` laat letters die elkaar raken samensmelten |
+| Tekst          | ![](/icons/text.webp)                    | 3d-tekst, zie [Tekst](#text)                                                                                    |
+| Vorm           | ![](/icons/star.webp)                    | Een 2d-vorm of SVG-bestand, omgezet naar een 3d-object, zie [Vorm](#shape)                                      |
 | Buis           | ![](/icons/tube.webp)                    | zie [Buis](tools#tube)                                                                                          |
 | Draaibank      | ![](/icons/lathe.webp)                   | zie [Draaibank](tools#lathe)                                                                                    |
 | Triplanar      | ![](/icons/triplanar.webp)               | zie [Triplanar](#triplanar)                                                                                     |
 | VDM            | ![](/icons/vdm.webp)                     | Een vlak dat klaarstaat om een vector-displacementstempel te boetseren: het heeft UV's en staat naar de camera gericht |
 | Schaduw Vanger | ![](/icons/material_shadow_catcher.webp) | zie [Schaduw Vanger](#shadow-catcher)                                                                           |
-| Hoofd          | ![](/icons/face.webp)                    | Een eenvoudig hoofd met een laag om te mengen tussen man en vrouw                                               |
+| Hoofd          | ![](/icons/head.webp)                    | Een hoofd dat je kunt vormen en poseren, zie [Hoofd](#head)                                                     |
 
 ::: tip
 Vraag je je af wat de basismesh is waarmee Nomad opstart? Dat is ook een onderverdeelde doos.
@@ -242,7 +243,8 @@ Zodra je een primitief hebt gemaakt, verschijnt er een werkbalk om de parameters
 Sommige primitieven hebben extra opties op de werkbalk:
 
 * `Bol` De bol is opgebouwd als onderverdeelde kubus, omdat dat beter boetseert, maar daardoor is hij niet perfect rond. Deze optie brengt de vorm dichter bij een perfecte bol. De icosaëder heeft deze optie ook.
-* `Deksel` Zet eindkappen op een vorm aan of uit; een cilinder kan bijvoorbeeld een kap aan de boven- of onderkant hebben, aan beide kanten, of geen.
+* `Deksel` Zet eindkappen op een vorm aan of uit; een cilinder kan bijvoorbeeld een kap aan de boven- of onderkant hebben, aan beide kanten, of geen. Zie [Deksel en zijkant](#cap-and-side).
+* `Zijkant` Geef de wanden van een cilinder, een tekst of een vorm een eigen profiel. Zie [Deksel en zijkant](#cap-and-side).
 * `Gat` Maak een gat door het midden van een vorm. Je wisselt tussen geen gat, een gat met één straal, of een gat met een andere straal boven en onder.
 * `Radius` Kies of een cilinder één straal heeft, of een andere straal aan de boven- en onderkant.
 * `Schijf` Kies of een vlak vierhoekig of rond is.
@@ -267,8 +269,31 @@ De meeste parameters van primitieven spreken voor zich, en een paar zijn voor al
 * `UVs` Met de kleine knop UVs bovenaan het menu zet je het aanmaken van UV-coördinaten aan of uit
 * `Voltooien` Met de kleine knop Voltooien zet je het primitief om naar een gewoon object, zodat je het kunt boetseren en beschilderen.
 * `Max. vlakken` Stel een bovengrens in voor het aantal polygonen in het object, zodat je apparaat niet vastloopt.
-* `Naderhand onderverdelen` Pas het gekozen aantal subdivisies toe uit het onderdeel Multiresolutie van het topologiemenu. Samen met een lage verdeling in de topologie kun je zo gladde primitieven met zachte hoeken maken. Zet je bijvoorbeeld de topologieverdeling van een doos op 2 en het naderhand onderverdelen op 4, dan krijg je een doos met afgeronde hoeken.
-* `Lineaire subdivisie` Stel in hoeveel lineaire subdivisieniveaus er worden gebruikt vóór de gewone, gladde subdivisie. Zo bepaal je hoe scherp of zacht de hoeken van het onderverdeelde oppervlak worden. Zet bijvoorbeeld de topologieverdeling van een doos op 2 en het naderhand onderverdelen op 4, en verander dan de lineaire subdivisie tussen 0 en 4. De hoeken van de doos gaan van zacht naar scherp.
+* `Naderhand onderverdelen` Verdeel het primitief verder onder, zie [hieronder](#post-subdivision).
+
+### Naderhand onderverdelen {#post-subdivision}
+
+Pas het gekozen aantal subdivisies toe uit het onderdeel Multiresolutie van het topologiemenu. Samen met een lage verdeling in de topologie kun je zo gladde primitieven met zachte hoeken maken. Zet je bijvoorbeeld de topologieverdeling van een doos op 2 en het naderhand onderverdelen op 4, dan krijg je een doos met afgeronde hoeken.
+
+Onder de schuifregelaar heeft elk niveau zijn eigen kleine knop. Tik erop om dat niveau te wisselen tussen glad, `Lineair` en `Scherpe grens`, of sleep over de knoppen om meerdere niveaus tegelijk in te stellen. De knoppen daaronder werken op alle niveaus:
+
+* `Lineair` - Onderverdelen zonder glad te strijken, zodat de vorm gelijk blijft. Gebruik het op de eerste niveaus om de hoeken scherper te houden: bij de doos hierboven maakt elk niveau dat je op `Lineair` zet de hoeken minder rond.
+* `Scherpe grens` - Houdt de grenzen tussen [vlakkengroepen](tools.md#facegroup) scherp en maakt de rest glad.
+* `Behoud driehoeken` - Splitst driehoeken in driehoeken, in plaats van in quads. Beschikbaar als het primitief driehoeken heeft.
+
+### Deksel en zijkant {#cap-and-side}
+
+De pop-up `Deksel` sluit de uiteinden van een cilinder, een buis, een draaibankvorm, een tekst of een vorm:
+
+* `Rondheid` - Rond de rand van het deksel af. Zet de afschuiningsknop aan om in plaats daarvan een rechte of eigen afschuining te krijgen, en geef die vorm met de curve.
+* `Overlap begrenzen` - De kleine knop naast de grootte van de afschuining stopt de afschuining voordat de randen elkaar raken. Zet hem uit om de volledige afschuining door te zetten voorbij smalle delen.
+
+De pop-up `Zijkant` geeft de wanden tussen de 2 deksels vorm, bij een cilinder, een tekst of een vorm:
+
+* `Recht` - Gewone wanden.
+* `Profiel` - De wanden volgen een profielcurve. `Breedte` bepaalt hoe ver ze gaan; een negatieve waarde gaat de andere kant op. De rondheid van de deksels heeft een rechte zijkant nodig en staat dan dus uit.
+
+Je kunt een profiel opslaan en voor andere objecten gebruiken. Zet `Synchroniseren` aan voor een profiel, en als je het bewerkt, veranderen ook de andere objecten mee die het met `Synchroniseren` aan gebruiken.
 
 ### Topologie {#topology}
 
@@ -291,6 +316,89 @@ Daarna kun je met de schuifregelaar `Naderhand onderverdelen` het aantal polygon
 Al is hij niet geschikt om in het algemeen te boetseren, voor ogen is hij wel handig: draai je de bol zo dat de polen bij de pupil liggen, dan past de indeling van de polygonen vanzelf goed bij het schilderen en boetseren van iris en pupil.
 :::
 
+
+### ![](/icons/text.webp) Tekst {#text}
+Schrijf 3d-tekst, leg die plat op een punt, of laat hem een curve volgen. De werkbalk heeft:
+
+* `Snap` - Laat de tekst vastklikken aan andere objecten. `Conformeren` bepaalt hoe nauw de tekst hun oppervlak volgt; lagere waarden negeren kleine oneffenheden en maken de tekst vlakker, tot hij star is.
+* `Punt` / `Kromme` - Plaats de tekst met één punt, of langs een curve die je kunt bewerken.
+* `Gesloten` en `Curvetype` - (alleen `Kromme`) Dezelfde opties als bij de [Buis](tools.md#tube-top-toolbar).
+* `Deksel` en `Zijkant` - Zie [Deksel en zijkant](#cap-and-side).
+* `Radius`, `Diepte`, `Draai` - De grootte, de dikte en de draaiing van de tekst. Op een curve kunnen `Radius` en `Draai` onderweg veranderen.
+* `Tekst bewerken` - Verander de tekst.
+* `Lettertype` - Kies een lettertype.
+* `Stijl` - `Standaard`, `Vet`, `Cursief` of `Vet cursief`.
+* `Helling` - Laat de letters overhellen, zoals bij cursief. Het werkt met elk lettertype.
+* `Buigen` / `Star` - Buig de letters mee met de curve, of houd elke letter recht. Verhoog bij `Buigen` de `Waaier` om de letters als een waaier te spreiden waar een krappe curve ze tegen elkaar zou drukken.
+* `Uitlijning` - Lijn de tekst links, in het midden of rechts uit.
+* `Verschuiving` en `Basislijn` - Schuif de tekst langs de curve, of ervan af.
+* `Tussenruimte` - De ruimte tussen de letters.
+* `Tekstterugloop` - Breek de woorden af op een nieuwe regel bij een bepaalde `Breedte`; bredere woorden blijven heel. Een tweede schuifregelaar `Tussenruimte` bepaalt de afstand tussen de regels.
+
+In het [menu van het primitief](#primitive-menu) laat `Letters samenvoegen` letters die elkaar raken samensmelten tot één naadloos geheel.
+
+### ![](/icons/star.webp) Vorm {#shape}
+Maak van een 2d-vorm een 3d-object: een ster, een logo, een ornament, of alles wat je tekent of als SVG-bestand importeert. Het heeft dezelfde opties voor plaatsing, deksel, zijkant en buiging als [Tekst](#text), plus:
+
+* Vormenbibliotheek - Kies een andere vorm. De plusknop importeert je eigen SVG-bestanden, en `Nieuw` slaat de huidige vorm op in de bibliotheek. Houd een vorm lang ingedrukt om hem aan de huidige toe te voegen, in plaats van die te vervangen.
+* `Bewerk` - Open de [vormeditor](#shape-editor).
+
+::: tip
+Teken je logo of patroon in een willekeurige 2d-vectorapp, exporteer het als SVG en importeer het in Nomad. Je kunt je vormen ook gebruiken met gereedschappen als [Trimmen](tools.md#trim) en [Masker](tools.md#mask), zie [Selectieknoppen](tools.md#selection-controls).
+:::
+
+#### Vormeditor {#shape-editor}
+Bewerk de curves van de vorm op een 2d-canvas; het 3d-object verandert meteen mee. Tik op een curve om haar te selecteren en sleep dan haar punten. De knoppen rond het canvas zijn:
+
+* `Cirkel` / `Vierkant` / bibliotheek - Voeg een curve toe aan de vorm.
+* `Klonen` / `Verwijderen` - Dupliceer of verwijder de geselecteerde curve.
+* `Gat` - De curve snijdt uit elke vorm eronder, in plaats van gevuld te worden.
+* `Overlappingen` - Hoe de curves van een vorm worden gevuld waar ze elkaar overlappen. Met `Uitsnijden` blijft de overlap leeg, zodat een curve binnen een andere een gat maakt. Met `Vullen` worden de curves bij elkaar opgeteld.
+* `Volgorde` - De lijst met vormen, van voor naar achter.
+    * Houd een rij ingedrukt en sleep haar om de volgorde te wijzigen.
+    * Laat een curve los op de bovenste helft van een rij om haar met die rij te groeperen.
+    * Tik op een groep om haar als geheel te verplaatsen, te draaien of te schalen.
+* `X` / `Y` - Bewerk met een live spiegeling.
+* `Midden` - Centreer de hele vorm.
+* `Gizmo` - Toon een kader rond de geselecteerde curve om haar te verplaatsen, te draaien en te schalen.
+* `Vasthouden` - Staat dit aan, houd dan een punt lang ingedrukt en sleep om de scherpte ervan te veranderen. Bij een Bézier-greep verplaats je zo de greep zonder de tegenoverliggende.
+* `Samenvoegen` - Staat dit aan, dan smelt een punt dat je op zijn buurpunt sleept daarmee samen.
+* `Vereenvoudigen` - Verwijder de punten die niet nodig zijn. Verhoog de `Tolerantie` om er meer te verwijderen, handig voor SVG-bestanden met te veel punten.
+* `Vertex` / `Raster` - Laat punten vastklikken aan de andere punten, of aan het raster.
+* `Vormen samenvoegen` - Laat overlappende vormen samensmelten tot één omtrek. Staat dit uit, dan blijft elke vorm een apart deel, maar gaten snijden nog steeds uit elke vorm eronder.
+* `In viewport tonen` - Bewerk de curves ook direct op het 3d-object.
+
+Elke curve heeft haar eigen type. `Bézier`-curves hebben grepen, zie [Bézier](stroke.md#bezier).
+
+### ![](/icons/head.webp) Hoofd {#head}
+Een menselijk hoofd dat je kunt vormen en poseren voordat je erop boetseert. Zo begin je snel aan een personage, of bestudeer je verhoudingen en gezichtsuitdrukkingen.
+
+Je kunt in de viewport direct aan het hoofd slepen. Op de werkbalk kies je wat het slepen doet:
+
+* `Vorm` - Sleep aan de oren, neus, kaak, kin, wangen, wenkbrauwen, ogen, lippen, schedel of hals om de verhoudingen te veranderen.
+* `Pose` - Sleep aan het gezicht om uitdrukkingen te maken, en aan het hoofd of de hals om te draaien, te knikken of te kantelen.
+
+De andere knoppen zijn:
+
+* `Vrouw` / `Man` - Schuif naar links voor een vrouwelijk hoofd, naar rechts voor een mannelijk hoofd.
+* `Willekeurig` (`Vorm`) - Kies een willekeurig ander hoofd dat past bij de huidige instelling `Vrouw` / `Man`. De pose blijft behouden.
+* `Herstellen` (`Vorm`) - Ga terug naar het gemiddelde hoofd.
+* `Poses` - Je uitdrukkingen en hoofdhoudingen, zie [hieronder](#head-poses).
+* `Willekeurig` (`Pose`) - Kies een willekeurige andere uitdrukking. Met `Hoofd draaien` draait, knikt en kantelt het hoofd ook mee.
+* `Herstellen` (`Pose`) - Verwijder de uitdrukking en de draaiing van het hoofd. Het hoofd behoudt zijn gelaatstrekken.
+* `Schuifregelaars` - Stel het hoofd in met schuifregelaars, in 3 tabbladen: `Vorm`, `Uitdrukking` en `Hoofd en ogen`.
+* `Symmetrie` - Bewerk beide kanten tegelijk. Zet het uit voor ongelijke gezichten: de linker- en rechterkant krijgen dan hun eigen schuifregelaars.
+* `Zones` - Kleur de delen van het hoofd waaraan je kunt slepen. Houd de knop ingedrukt om de `Dekking van zones` te veranderen, en de `Dekking van hulpvorm`: die van de vorm die laat zien waar je kunt slepen.
+
+#### Poses {#head-poses}
+Sla uitdrukkingen en hoofdhoudingen op en ga er met één tik naar terug. De pop-up begint met een paar veelvoorkomende uitdrukkingen, zoals `Blij`, `Verdrietig`, `Boos`, `Verrast`, `Bang` en `Walging`.
+
+* ![](/icons/plus.webp) - Sla de huidige pose op. Daarna kun je je poses in de lijst bijwerken, hernoemen, verwijderen of van volgorde veranderen.
+* `Sterkte` - Schaal de huidige uitdrukking, tot 150% om haar te overdrijven.
+
+::: tip
+Als je het hoofd voltooit, wordt elke opgeslagen pose een [laag](layers.md#layers). Boetseer je personage op het neutrale hoofd en meng daarna de uitdrukkingen met de schuifregelaars van de lagen.
+:::
 
 ### ![](/icons/triplanar.webp) Triplanar {#triplanar}
 Dit primitief is bijzonder: je gebruikt het [Masker-gereedschap](tools.md#mask) erop om de geometrie vorm te geven.
@@ -344,10 +452,10 @@ Objecten die je als kind onder dit knooppunt zet, kunnen als instanties in een r
 Dit maakt een curve; de kinderen van dit knooppunt worden langs de curve herhaald. Als het geselecteerd is, heeft het regelaars voor:
 * `Kromme` - bewerk de curve: voeg punten toe aan de curve en verplaats punten op de curve.
 * `Tonen` - toon of verberg de curve en haar punten.
-* `Snap` - laat de punten van de curve vastklikken aan andere geometrie.
+* `Snap` - laat de curve vastklikken aan andere geometrie, met dezelfde opties als de [Buis](tools.md#tube-top-toolbar).
 * `Sym` - bewerk de curve symmetrisch.
 * `Gesloten` - verbind het begin en het einde van de curve, of laat haar open.
-* `B-spline` - laat de instanties de curve precies volgen, of gebruik B-spline-interpolatie voor een vloeiender resultaat.
+* `Curvetype` - hoe de curve door haar punten loopt, zie [curvetypes](stroke.md#bezier).
 * `Vervormen` - buig elke kopie langs de curve, zodat de kopieën op hun buren aansluiten (`Vloeiend` buigt hun zijkanten zodat ze zonder hoek op elkaar aansluiten).
 * `Uitlijnen` - draai de kopieën mee met de richting van de curve.
 * `Draaipunt` - het draaipunt van de kopieën: de curve zelf (`Zelf`) of haar kinderen.
@@ -382,7 +490,7 @@ De kinderen van dit knooppunt worden op het oppervlak van een object gekopieerd:
 * Elke - één kopie per N vlakken, randen of vertices. `Willekeurig` kiest ze in plaats daarvan willekeurig, en `Herschikken` trekt een nieuwe willekeurige set.
 * Tussenruimte - bij het verspreiden de minimale afstand tussen twee kopieën.
 * Uitlijnen - de kopieën staan op het oppervlak en volgen de normaal ervan, in plaats van de oriëntatie van het origineel te behouden.
-* Vastklikken - projecteer het origineel op het dichtstbijzijnde punt van het oppervlak; de kopieën volgen.
+* Kind herstellen - zet het eerste kind terug op het oppervlak, rechtop langs de normaal. De grootte blijft behouden, en de andere kinderen volgen.
 * Grootte aanpassen, Scheef - schaal de kopieën en rek ze uit naar de vorm van elk vlak.
 * Vervormen - buig elke kopie op haar vlak, of langs haar rand, zodat naburige kopieën zonder kieren op elkaar aansluiten.
 

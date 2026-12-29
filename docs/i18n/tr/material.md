@@ -69,7 +69,7 @@ Modelinizi pürüzlüğü ve metalikliği 0 olacak şekilde yeniden boyamak içi
 
 İşin içinde 2 farklı pürüzlük vardır: biri yüzeydeki yansımanın ne kadar bulanık olacağını, diğeri ise iç kısmın (kırılmanın) bulanıklığını belirler.  
 Ancak Nomad'da yalnızca tek bir pürüzlük boyama kanalı olduğu için, iç ve dış pürüzlük aynı değeri paylaşır.  
-Farklı değerler elde etmek için (örneğin yüzeyi keskin ama içi bulanık bir lolipop), boyanmış pürüzlüğü geçersiz kılmak üzere `Pürüzlülüğü geçersiz kıl` altındaki `Yüzey` ve `İç alan` kaydırıcılarını kullanırsınız.
+Farklı değerler elde etmek için (örneğin yüzeyi keskin ama içi bulanık bir lolipop), boyanmış pürüzlüğü geçersiz kılmak üzere `Yüzey` ve `İç alan` kaydırıcılarını kullanırsınız. Bunlar `Parlaklık | Pürüzlük` başlığının altındadır: düşük değerler parlak, yüksek değerler pürüzlüdür.
 
 ![](/videos/refraction.mp4)
 
@@ -87,7 +87,7 @@ Bazı pikselleri rastgele atarak nesneyi yarı saydam yapar.
 
 Nesneyi görünmez yapar ve yalnızca ışıklardan gelen gölgeleri almasını sağlar. Nomad işlemelerini, genellikle bir düzlem üzerinde, başka görsellerle birleştirmek için kullanışlıdır. Renk örneği gölgenin rengini belirler.
 
-Sahnede gölge oluşturan bir ışık olmalıdır; aksi halde gölge yakalayıcı hiçbir şey yapmaz. `Metaliklik seviyesi → %0` ve `Metaliklik seviyesi → %100` düğmeleri nesneyi yeniden boyar: tamamen metalik olduğunda, [Yansıma (SSR)](postprocess.md#reflection-ssr) süreç sonrası işlemi etkinse gölge yakalayıcı sahneyi de yansıtabilir.
+PBR gölgelendirme modunu gerektirir ve sahnede gölge oluşturan bir ışık olmalıdır; aksi halde gölge yakalayıcı hiçbir şey yapmaz. `Metaliklik seviyesi → %0` ve `Metaliklik seviyesi → %100` düğmeleri nesneyi yeniden boyar: tamamen metalik olduğunda, [Yansıma (SSR)](postprocess.md#reflection-ssr) süreç sonrası işlemi etkinse gölge yakalayıcı sahneyi de yansıtabilir.
 
 ::: tip
 
@@ -136,7 +136,7 @@ Sahnenizde gölge oluşturması gerekmeyen büyük bir nesne varsa (örneğin b�
 ### ![](/icons/shadow_receive.webp) Gölge al {#recieve-shadows}
 Diğer nesnelerin gölgelerinin bu nesnenin üzerine çizilip çizilmeyeceği.
 
-### ![](/icons/wireframe.webp) Genel taslak {#wireframe}
+### ![](/icons/wireframe.webp) Tel kafes {#wireframe}
 Bkz. [genel seçenek](settings.md#wireframe).  
 `Otomatik` değeri genel seçeneği kullanır.
 
@@ -165,7 +165,7 @@ Her satırın kaydırıcısı, dokusunun ne kadar güçlü uygulanacağını, hi
 
 `Yer Değiştirme`, yer değiştirme haritasının yüzeyi ne kadar uzağa iteceğini belirler. `Uygula` düğmesi verteksleri yer değiştirme kadar taşır, ardından haritayı kaldırır. Sonuç etkin katmana gider.
 
-Başlığın yanındaki palet düğmesi, [boya](painting.md) menüsünün malzeme önayarlarını açar: dokularını nesneye kopyalamak için birine dokunun. Masaüstünde, Nomad'a geri döndüğünüzde içe aktarılan görseller orijinal dosyalarıyla senkronize edilir; başlığın yanındaki bir senkronizasyon düğmesi de onları yeniden yükler.
+Başlığın yanındaki palet düğmesi, [boya](painting.md#material-presets) menüsünün malzeme önayarlarını açar: seçili nesnelere uygulamak için birine dokunun. Buradan kaydedilen bir önayar nesnenin malzemesinin tamamını (malzeme türü, ayarlar ve dokular) içerir; böylece onu başka bir nesnede yeniden kullanabilirsiniz. Yayıcı doku dâhil değildir. Masaüstünde, Nomad'a geri döndüğünüzde içe aktarılan görseller orijinal dosyalarıyla senkronize edilir; başlığın yanındaki bir senkronizasyon düğmesi de onları yeniden yükler.
 
 Bir doku yuvasına tıklamak bir seçici açar. Bir malzeme yuvasına doku atandıktan sonra tekrar tıklamak bir doku paneli açar:
 
@@ -173,10 +173,10 @@ Bir doku yuvasına tıklamak bir seçici açar. Bir malzeme yuvasına doku atand
 
 ![](/images/material_texture_panel.webp)
 
-Panel, görselin boyutunu ve dokunun bir önizlemesini gösterir.
+Panel, görselin boyutunu ve dokunun bir önizlemesini gösterir. Önizlemenin üstündeki üç düğme neyin gösterileceğini seçer: görselin kendisi, [Dönüştür](#transform) uygulanmış görsel ya da malzemeyi taşıyan 3d bir şekil. 3d şekli döndürmek için sürükleyin.
 
 ### ![](/icons/open.webp) Aç {#open}
-Başka bir doku seçer. Masaüstünde `Keşfet`, görsel dosyasını dosya tarayıcınızda gösterir.
+Başka bir doku seçer. Masaüstünde `Gözat`, görsel dosyasını dosya tarayıcınızda gösterir.
 
 ### ![](/icons/circle_cross.webp) Yok {#none}
 Dokuyu kaldırır.

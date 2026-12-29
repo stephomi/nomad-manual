@@ -10,7 +10,7 @@ Topoloji derken hem yüz sayısını hem de noktaların (verteksler) birbirine n
 Özellikle ince detaylar şekillendirmek veya boyamak istiyorsanız topolojiyi göz önünde tutmanız önemlidir.
 
 ::: tip Topolojinizi nasıl takip edersiniz?
-[Genel taslak](settings.md#wireframe) görünümünü açabilir ya da kısaca [Yumuşak gölgelendirme](settings.md#smooth-shading) seçeneğini kapatabilirsiniz.
+[Tel kafes](settings.md#wireframe) görünümünü açabilir ya da kısaca [Yumuşak gölgelendirme](settings.md#smooth-shading) seçeneğini kapatabilirsiniz.
 :::
 
 ![](/images/topology_top.webp)
@@ -111,8 +111,8 @@ Alt bölümleme varsayılan olarak tüm keskin kenarları yumuşatır. Kenarlar�
 ### En yüksek seviyeyi göster {#show-highest-level}
 Daha düşük bir seviyede şekillendirirken en yüksek seviyeyi tüm detaylarıyla gösterir. Büyük değişiklikler yaparken nihai sonucu görmek için kullanışlıdır.
 
-### Genel taslak: Yalnızca seviye 0 {#wireframe-level-0-only}
-[Genel taslak](settings.md#wireframe) açıkken yalnızca en düşük seviyenin tel kafesini gösterir. Yüksek seviyelerin yoğun tel kafesi şekli görmeyi zorlaştırabilir.
+### Tel kafes: Yalnızca seviye 0 {#wireframe-level-0-only}
+[Tel kafes](settings.md#wireframe) açıkken yalnızca en düşük seviyenin tel kafesini gösterir. Yüksek seviyelerin yoğun tel kafesi şekli görmeyi zorlaştırabilir.
 
 
 ## ![](/icons/voxel.webp) Voksel {#voxel-remesher}
@@ -148,9 +148,9 @@ Voksel yeniden örgüleme için daha düşük çoklu çözünürlük seviyeleri 
 
 Ayrıca yüksek çözünürlüklerde daha hızlı çalışır ve daha az bellek kullanır. Ancak düşük çözünürlük ve çok sayıda seviyeyle detay kaybedersiniz.
 
-::: tip İpucu: Çoklu çözünürlük oluşturma ve stabil düzleştirme
+::: tip İpucu: Çoklu çözünürlük oluşturma ve düzgün yumuşatma
 
-Bu seçenek bazen geometride yumuşatılması zor 'döngüler' oluşturup küçük sivilceler gibi kabarıklıklara yol açabilir. Böyle olursa, Pürüzsüzleştir aracının seçeneklerinde 'Stabil düzleştirme' seçeneğini açın. 
+Bu seçenek bazen geometride yumuşatılması zor 'döngüler' oluşturup küçük sivilceler gibi kabarıklıklara yol açabilir. Böyle olursa, [Pürüzsüzleştir](tools.md#smooth) aracının seçeneklerinde `Düzgün yumuşatma` seçeneğini açın. 
 
 :::
 
@@ -663,6 +663,6 @@ Düzlemde DinTopo kullanmaktan kaçının; UV'lerini bozar ve damga çarpık ç�
 :::
 
 ## ![](/icons/dot.webp) Primitif {#primitive}
-Seçili primitifin parametreleri. Bunların çoğuna primitif görünüm araç çubuğundaki `…` düğmesinden de ulaşılabilir.
+Seçili primitifin parametreleri. Primitif görünüm araç çubuğundaki `…` düğmesi, araç çubuğunda ve tutamaklarda bulunmayan seçenekleri içeren daha kısa bir sürümünü açar.
 
 ![](/images/topology_primitive_screenshot.webp)

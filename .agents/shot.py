@@ -29,6 +29,7 @@ MANUAL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOMAD = os.path.dirname(os.path.dirname(MANUAL))
 CURRENT = os.path.join(NOMAD, "tmp/ai/current")
 PROBE = 20  # GUI points scrolled to find which rows of a panel scroll (its body)
+FADE = 24   # GUI points of shadow at the bottom of a panel that can still scroll
 
 
 def fail(msg):
@@ -107,16 +108,18 @@ def panel_shot(folder, steps, title, pad):
         fail("could not find the scrolling part of panel '%s'" % title)
     body_top, body_bottom = y + (moved[0] - shift) / scale, y + (moved[-1] + 1) / scale
 
-    step = body_bottom - body_top - 10
+    # the bottom of the body fades out until the panel is scrolled to its end: cut above the fade
+    cut = body_bottom - FADE
+    step = cut - body_top - 2 * FADE
     positions = [0.0]
     while positions[-1] < smax:
         positions.append(min(positions[-1] + step, smax))
-    pieces = [crop(scrolled(0), capture["path"] + ".0.png", (x, y - pad, w, body_bottom - y + pad), scale)]
+    pieces = [crop(scrolled(0), capture["path"] + ".0.png", (x, y - pad, w, cut - y + pad), scale)]
     for k in range(1, len(positions)):
         delta = positions[k] - positions[k - 1]
         path = scrolled(positions[k])
-        pieces.append(crop(path, path + ".crop.png", (x, body_bottom - delta, w, delta), scale))
-    pieces.append(crop(path, path + ".foot.png", (x, body_bottom, w, bottom + pad - body_bottom), scale))
+        pieces.append(crop(path, path + ".crop.png", (x, cut - delta, w, delta), scale))
+    pieces.append(crop(path, path + ".foot.png", (x, cut, w, bottom + pad - cut), scale))
     send(folder, [{"do": "scroll", "id": panel["id"], "to": 0}])
     return pieces
 

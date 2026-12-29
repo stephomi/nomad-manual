@@ -213,13 +213,14 @@ Przełącznik `UV` obok tytułu Prymityw włącza UV w prymitywach. UV (często 
 | Dwudziestościan | ![](/icons/icosahedron.webp)            | -                                                                                                               |
 | Kula UV        | ![](/icons/circle.webp)                  | Kula o nierównym układzie wielokątów, patrz [ostrzeżenie poniżej](#uv-sphere)                                   |
 | Płaszczyzna    | ![](/icons/rectangle.webp)               | Prosta płaszczyzna; to jedyny prymityw, który nie jest zamknięty                                                |
-| Tekst          | ![](/icons/text.webp)                    | Tekst 3d z czcionką, stylem, wyrównaniem, głębokością i wygięciem. `Scal litery` łączy stykające się litery     |
+| Tekst          | ![](/icons/text.webp)                    | Tekst 3d, patrz [Tekst](#text)                                                                                  |
+| Kształt        | ![](/icons/star.webp)                    | Kształt 2d lub plik SVG zamieniony w obiekt 3d, patrz [Kształt](#shape)                                         |
 | Rura           | ![](/icons/tube.webp)                    | patrz [Rura](tools#tube)                                                                                        |
 | Bryła obrotowa | ![](/icons/lathe.webp)                   | patrz [Bryła obrotowa](tools#lathe)                                                                             |
 | Trzypłaszczyznowy | ![](/icons/triplanar.webp)            | patrz [Trzypłaszczyznowy](#triplanar)                                                                           |
 | VDM            | ![](/icons/vdm.webp)                     | Płaszczyzna przygotowana do rzeźbienia stempla wektorowej mapy przemieszczeń: ma UV i jest zwrócona do kamery    |
 | Łapacz cienia  | ![](/icons/material_shadow_catcher.webp) | patrz [Łapacz cienia](#shadow-catcher)                                                                          |
-| Głowa          | ![](/icons/face.webp)                    | Prosta głowa z warstwą do płynnego przejścia między męską a żeńską                                              |
+| Głowa          | ![](/icons/head.webp)                    | Głowa, którą możesz kształtować i pozować, patrz [Głowa](#head)                                                 |
 
 ::: tip
 Jeśli zastanawiasz się, czym jest siatka bazowa po uruchomieniu Nomada: to również podzielony sześcian.
@@ -242,7 +243,8 @@ Po utworzeniu prymitywu pojawia się pasek narzędzi do sterowania jego parametr
 Różne prymitywy mają na pasku dodatkowe opcje:
 
 * `Kula` Kula jest zbudowana z podzielonego sześcianu, bo lepiej się go rzeźbi, ale przez to nie jest idealnie okrągła. Ta opcja przybliża kształt do idealnej kuli. Dwudziestościan też ma tę opcję.
-* `Zakończenie` Włącza lub wyłącza zamknięcia końców kształtu, np. walec może mieć zamknięcie na górze, na dole, oba lub żadne.
+* `Zakończenie` Włącza lub wyłącza zamknięcia końców kształtu, np. walec może mieć zamknięcie na górze, na dole, oba lub żadne. Zobacz [Zakończenie i bok](#cap-and-side).
+* `Bok` W walcu, tekście lub kształcie nadaje ściankom własny profil. Zobacz [Zakończenie i bok](#cap-and-side).
 * `Otwór` Tworzy otwór przez środek kształtu. Przełącza między brakiem otworu, otworem o jednym promieniu i otworem o różnych promieniach na górze i na dole.
 * `Promień` Określa, czy walec ma jeden promień, czy różne promienie na górze i na dole.
 * `Dysk` Określa, czy płaszczyzna ma kształt czworokąta, czy koła.
@@ -267,8 +269,31 @@ Większość parametrów prymitywów nie wymaga wyjaśnień, a kilka jest wspól
 * `UV` Mały przycisk UV na górze menu włącza tworzenie współrzędnych UV
 * `Zatwierdź` Mały przycisk zatwierdzania zamienia prymityw w zwykły obiekt, który można rzeźbić i malować.
 * `Maks. liczba powierzchni` Górny limit liczby wielokątów obiektu, który chroni urządzenie przed awarią.
-* `Podział następczy` Stosuje wybraną liczbę podziałów z sekcji wielokrotnej rozdzielczości menu Topologia. W połączeniu z niewielką liczbą podziałów topologii pozwala tworzyć wygładzone prymitywy o miękkich narożnikach. Na przykład sześcian z podziałem topologii 2 i podziałem następczym 4 będzie miał gładkie narożniki.
-* `Podział liniowy` Ile poziomów podziału liniowego zastosować przed zwykłym gładkim podziałem. Pozwala kontrolować, jak ostre lub miękkie są narożniki podzielonych powierzchni. Na przykład ustaw podział topologii sześcianu na 2, podział następczy na 4 i zmieniaj podział liniowy od 0 do 4. Narożniki sześcianu przejdą od miękkich do ostrych.
+* `Podział następczy` Dzieli prymityw na mniejsze wielokąty, zobacz [poniżej](#post-subdivision).
+
+### Podział następczy {#post-subdivision}
+
+Dodaje wybraną liczbę podziałów z sekcji wielokrotnej rozdzielczości menu Topologia. W połączeniu z niewielką liczbą podziałów topologii pozwala tworzyć wygładzone prymitywy o miękkich narożnikach. Na przykład sześcian z podziałem topologii 2 i podziałem następczym 4 będzie miał gładkie narożniki.
+
+Pod suwakiem każdy poziom ma własny mały przycisk. Stuknij go, aby przełączać ten poziom między podziałem gładkim, `Liniowy` i `Ostre brzegi`, albo przeciągnij po przyciskach, aby ustawić kilka poziomów naraz. Przyciski poniżej działają na wszystkie poziomy:
+
+* `Liniowy` - Dzieli bez wygładzania, więc kształt się nie zmienia. Użyj go na pierwszych poziomach, aby narożniki były ostrzejsze: w sześcianie z przykładu powyżej każdy poziom przełączony na `Liniowy` sprawia, że narożniki są mniej zaokrąglone.
+* `Ostre brzegi` - Zachowuje ostre granice między [grupami powierzchni](tools.md#facegroup), a resztę wygładza.
+* `Zachowaj trójkąty` - Dzieli trójkąty na trójkąty zamiast na czworokąty. Dostępne, gdy prymityw ma trójkąty.
+
+### Zakończenie i bok {#cap-and-side}
+
+Okienko `Zakończenie` zamyka końce walca, rury, bryły obrotowej, tekstu lub kształtu:
+
+* `Zaokrąglenie` - Zaokrągla krawędź zakończenia. Włącz przycisk fazy, aby zamiast tego uzyskać prostą lub własną fazę, i użyj krzywej, aby nadać jej kształt.
+* `Ogranicz nakładanie` - Mały przycisk obok rozmiaru fazy zatrzymuje ją, zanim jej krawędzie się zetkną. Wyłącz go, aby zastosować pełną fazę także na wąskich elementach.
+
+Okienko `Bok` kształtuje ścianki między 2 zakończeniami w walcu, tekście lub kształcie:
+
+* `Proste` - Zwykłe ścianki.
+* `Profil` - Ścianki podążają za krzywą profilu. `Szerokość` określa, jak daleko sięgają, a wartość ujemna kieruje je w drugą stronę. Zaokrąglenie zakończeń wymaga prostego boku, więc jest wtedy wyłączone.
+
+Możesz zapisać profil i użyć go na innych obiektach. Włącz dla profilu `Synchronizuj`, a jego zmiany będą aktualizować także inne obiekty, które go używają z włączoną opcją `Synchronizuj`.
 
 ### Topologia {#topology}
 
@@ -291,6 +316,89 @@ Liczbę wielokątów zwiększysz potem suwakiem `Podział ogólny`.
 Choć Kula UV nie nadaje się do zwykłego rzeźbienia, przydaje się na oczy: jeśli obrócisz ją tak, by biegun wypadał na źrenicy, układ wielokątów naturalnie pasuje do malowania i rzeźbienia tęczówki i źrenicy.
 :::
 
+
+### ![](/icons/text.webp) Tekst {#text}
+Napisz tekst 3d, umieść go płasko na kropce albo poprowadź wzdłuż krzywej. Pasek narzędzi zawiera:
+
+* `Przyciągnij` - Przyciąga tekst do innych obiektów. `Dopasowanie` określa, jak ściśle podąża on za ich powierzchnią: niższe wartości ignorują małe wypukłości i coraz bardziej spłaszczają tekst, aż będzie sztywny.
+* `Kropka` / `Krzywa` - Umieszcza tekst za pomocą jednego punktu albo wzdłuż krzywej, którą możesz edytować.
+* `Zamknięty` i `Typ krzywej` - (Tylko `Krzywa`) Te same opcje co w narzędziu [Rura](tools.md#tube-top-toolbar).
+* `Zakończenie` i `Bok` - Zobacz [Zakończenie i bok](#cap-and-side).
+* `Promień`, `Głębokość`, `Skręt` - Rozmiar, grubość i skręcenie tekstu. Na krzywej `Promień` i `Skręt` mogą się zmieniać na jej długości.
+* `Edytuj tekst` - Zmienia tekst.
+* `Czcionka` - Wybiera czcionkę.
+* `Styl` - `Normalny`, `Pogrubiony`, `Kursywa` lub `Pogrubiona kursywa`.
+* `Pochylenie` - Pochyla litery jak kursywa. Działa z każdą czcionką.
+* `Wygięcie` / `Sztywne` - Wygina litery wzdłuż krzywej albo zostawia każdą literę prostą. Przy opcji `Wygięcie` zwiększ `Wachlarz`, aby rozłożyć litery jak wachlarz tam, gdzie ciasna krzywa by je ścisnęła.
+* `Wyrównanie` - Wyrównuje tekst do lewej, do środka lub do prawej.
+* `Przesunięcie` i `Linia bazowa` - Przesuwają tekst wzdłuż krzywej albo oddalają go od niej.
+* `Odstępy` - Odstęp między literami.
+* `Zawijaj` - Zawija słowa na szerokości ustawionej suwakiem `Szerokość`, a szersze słowa pozostają w całości. Drugi suwak `Odstępy` ustala odległość między wierszami.
+
+W [menu prymitywu](#primitive-menu) opcja `Scal litery` łączy stykające się litery w jedną spójną bryłę.
+
+### ![](/icons/star.webp) Kształt {#shape}
+Zamienia kształt 2d w obiekt 3d: gwiazdę, logo, ornament albo cokolwiek, co narysujesz lub zaimportujesz jako plik SVG. Ma te same opcje umieszczania, zakończeń, boków i wyginania co [Tekst](#text), a do tego:
+
+* Biblioteka kształtów - Wybiera inny kształt. Przycisk plusa importuje twoje własne pliki SVG, a `Nowy` zapisuje bieżący kształt w bibliotece. Przytrzymaj kształt, aby dodać go do bieżącego, zamiast go zastępować.
+* `Edytuj` - Otwiera [edytor kształtu](#shape-editor).
+
+::: tip
+Narysuj logo lub wzór w dowolnej aplikacji do grafiki wektorowej 2d, wyeksportuj go jako SVG i zaimportuj do Nomad. Swoich kształtów możesz też używać w narzędziach takich jak [Przytnij](tools.md#trim) i [Maska](tools.md#mask), zobacz [Sterowanie zaznaczeniem](tools.md#selection-controls).
+:::
+
+#### Edytor kształtu {#shape-editor}
+Edytuj krzywe kształtu na płótnie 2d, a obiekt 3d aktualizuje się na bieżąco. Stuknij krzywą, aby ją zaznaczyć, a potem przeciągaj jej punkty. Przyciski wokół płótna to:
+
+* `Okrąg` / `Kwadrat` / biblioteka - Dodaje krzywą do kształtu.
+* `Klonuj` / `Usuń` - Duplikuje lub usuwa zaznaczoną krzywą.
+* `Otwór` - Krzywa wycina wszystkie kształty pod nią, zamiast być wypełniona.
+* `Nakładanie` - Jak wypełniane są krzywe kształtu tam, gdzie się nakładają. Przy opcji `Wytnij` część wspólna jest pusta, więc krzywa wewnątrz innej tworzy otwór. Przy opcji `Wypełnij` krzywe się sumują.
+* `Kolejność` - Lista kształtów, od przodu do tyłu.
+    * Przytrzymaj wiersz i przeciągnij, aby zmienić kolejność.
+    * Upuść krzywą na górną połowę wiersza, aby zgrupować ją z tym wierszem.
+    * Stuknij grupę, aby przesuwać, obracać lub skalować ją jako całość.
+* `X` / `Y` - Edycja z odbiciem lustrzanym na żywo.
+* `Środek` - Wyśrodkowuje cały kształt.
+* `Gizmo` - Pokazuje wokół zaznaczonej krzywej ramkę, którą ją przesuniesz, obrócisz i przeskalujesz.
+* `Przytrzymaj` - Gdy włączone, przytrzymaj punkt, a potem przeciągnij, aby zmienić jego ostrość. W przypadku uchwytu Béziera przesuwa uchwyt bez przeciwległego.
+* `Scal` - Gdy włączone, punkt przeciągnięty na sąsiedni łączy się z nim.
+* `Uprość` - Usuwa niepotrzebne punkty. Zwiększ wartość `Tolerancja`, aby usunąć ich więcej. Przydaje się przy plikach SVG ze zbyt dużą liczbą punktów.
+* `Wierzchołek` / `Siatka` - Przyciąga do innych punktów albo do siatki.
+* `Scal kształty` - Łączy nakładające się kształty w jeden kontur. Gdy wyłączone, każdy kształt pozostaje osobną częścią, a otwory nadal wycinają wszystkie kształty pod nimi.
+* `Pokaż w widoku` - Pozwala edytować krzywe także bezpośrednio na obiekcie 3d.
+
+Każda krzywa ma własny typ. Krzywe `Bézier` mają uchwyty, zobacz [Bézier](stroke.md#bezier).
+
+### ![](/icons/head.webp) Głowa {#head}
+Ludzka głowa, którą możesz ukształtować i upozować, zanim zaczniesz na niej rzeźbić. To szybki sposób na rozpoczęcie postaci albo na naukę proporcji i mimiki.
+
+Możesz przeciągać głowę bezpośrednio w widoku. Pasek narzędzi określa, co robi przeciąganie:
+
+* `Kształt` - Przeciągaj uszy, nos, szczękę, podbródek, policzki, brwi, oczy, usta, czaszkę lub szyję, aby zmienić proporcje.
+* `Poza` - Przeciągaj twarz, aby ustawić mimikę, a głowę lub szyję, aby ją obrócić, pochylić lub przechylić na bok.
+
+Pozostałe przyciski to:
+
+* `Kobieta` / `Mężczyzna` - Przesuń w lewo, aby uzyskać głowę kobiecą, a w prawo, aby męską.
+* `Losowo` (`Kształt`) - Losuje inną głowę, zgodną z bieżącym ustawieniem `Kobieta` / `Mężczyzna`. Poza się nie zmienia.
+* `Wyzeruj` (`Kształt`) - Wraca do przeciętnej głowy.
+* `Pozy` - Twoje wyrazy twarzy i pozy głowy, zobacz [poniżej](#head-poses).
+* `Losowo` (`Poza`) - Losuje inny wyraz twarzy. Z opcją `Obróć głowę` także obraca, pochyla i przechyla głowę.
+* `Wyzeruj` (`Poza`) - Usuwa wyraz twarzy i obrót głowy. Głowa zachowuje swoje rysy.
+* `Suwaki` - Pozwala ustawić głowę suwakami, w 3 zakładkach: `Kształt`, `Wyraz twarzy` i `Głowa i oczy`.
+* `Symetria` - Edytuje obie strony naraz. Wyłącz ją, aby tworzyć niesymetryczne twarze: lewa i prawa strona mają wtedy własne suwaki.
+* `Strefy` - Koloruje części głowy, które możesz przeciągać. Przytrzymaj przycisk, aby zmienić `Krycie stref` oraz `Krycie wskazówki`, czyli kształtu pokazującego, gdzie możesz przeciągać.
+
+#### Pozy {#head-poses}
+Zapisuj wyrazy twarzy i pozy głowy, a potem wracaj do nich jednym stuknięciem. Okienko zawiera na początek kilka typowych wyrazów twarzy, takich jak `Radość`, `Smutek`, `Złość`, `Zaskoczenie`, `Strach` i `Obrzydzenie`.
+
+* ![](/icons/plus.webp) - Zapisuje bieżącą pozę. Swoje pozy możesz potem aktualizować, usuwać, zmieniać ich nazwy i kolejność na liście.
+* `Siła` - Skaluje bieżący wyraz twarzy, nawet do 150%, aby go przerysować.
+
+::: tip
+Gdy zatwierdzisz głowę, każda zapisana poza staje się [warstwą](layers.md#layers). Wyrzeźb postać na neutralnej głowie, a potem łącz wyrazy twarzy suwakami warstw.
+:::
 
 ### ![](/icons/triplanar.webp) Trzypłaszczyznowy {#triplanar}
 Ten prymityw jest wyjątkowy: jego geometrię kształtujesz [narzędziem Maska](tools.md#mask).
@@ -344,10 +452,10 @@ Obiekty podrzędne tego węzła mogą być powielane jako instancje w układzie 
 Tworzy krzywą, wzdłuż której powtarzane są obiekty podrzędne tego węzła. Gdy węzeł jest zaznaczony, ma te ustawienia:
 * `Krzywa` - edycja krzywej: dodawanie i przesuwanie jej punktów.
 * `Pokaż` - pokazuje lub ukrywa krzywą i jej punkty.
-* `Przyciągnij` - przyciąga punkty krzywej do innej geometrii.
+* `Przyciągnij` - przyciąga krzywą do innej geometrii, z tymi samymi opcjami co narzędzie [Rura](tools.md#tube-top-toolbar).
 * `Sym` - edytuje krzywą symetrycznie.
 * `Zamknięty` - łączy początek z końcem albo pozostawia krzywą otwartą.
-* `B-splajn` - instancje podążają dokładnie za krzywą albo używają interpolacji B-splajn, która daje gładsze wyniki.
+* `Typ krzywej` - jak krzywa przechodzi przez swoje punkty, zobacz [typy krzywych](stroke.md#bezier).
 * `Dopasuj kształt` - wygina każdą kopię wzdłuż krzywej, tak by stykała się z sąsiednimi (`Płynne` wygina ich boki, by stykały się bez kąta).
 * `Wyrównaj` - obraca kopie zgodnie z kierunkiem krzywej.
 * `Pkt obrotu` - punkt obrotu kopii: sama krzywa (`Sama krzywa`) lub jej obiekty podrzędne.
@@ -382,7 +490,7 @@ Obiekty podrzędne tego węzła są kopiowane na powierzchnię obiektu: jedna ko
 * Co - jedna kopia co N ścian, krawędzi lub wierzchołków. `Losowo` wybiera je losowo, a `Przetasuj` losuje inny zestaw.
 * Odstępy - przy rozsiewaniu minimalna odległość między dwiema kopiami.
 * Wyrównaj - kopie stoją na powierzchni zgodnie z jej normalną, zamiast zachować orientację oryginału.
-* Przyciągnij - rzutuje oryginał na najbliższy punkt powierzchni, a kopie podążają za nim.
+* Resetuj obiekt podrzędny - umieszcza pierwszy obiekt podrzędny z powrotem na powierzchni, ustawiony wzdłuż normalnej. Jego rozmiar się nie zmienia, a pozostałe obiekty podrzędne podążają za nim.
 * Dopasuj rozmiar, Ścinanie - skalują i rozciągają kopie do kształtu każdej ściany.
 * Dopasuj kształt - wygina każdą kopię na jej ścianie lub wzdłuż jej krawędzi, by sąsiednie kopie stykały się bez przerw.
 
@@ -417,7 +525,7 @@ Tworzy światło środowiskowe, które oświetla scenę obrazem otaczającym ją
 ### ![](/icons/spotlight.webp) Stożkowe {#spot}
 Tworzy światło stożkowe z ustawieniami szerokości i miękkości stożka.
 
-### ![](/icons/light.webp) Wielokierunkowe {#point}
+### ![](/icons/light.webp) Punktowe {#point}
 Tworzy światło punktowe, świecące we wszystkich kierunkach.
 
 ## ![](/icons/cog.webp) Zaawansowane {#advanced}

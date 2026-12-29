@@ -51,7 +51,7 @@ Menerapkan denoiser pada gambar setelah semua frame terkumpul. Ini memungkinkan 
 Mengklik gambar di bawah judul `Pemrosesan pasca` akan menampilkan kumpulan preset pemrosesan pasca. Gunakan `Baru` untuk membuat preset dari pengaturan Anda saat ini. Preset bawaan hanya bisa dikloning: untuk membuat preset sendiri, pilih salah satu, klik `Kloning`, lalu lakukan perubahan. Jika sebuah preset memiliki perubahan yang belum disimpan, preset itu menampilkan `Perubahan yang tidak disimpan!`; untuk menyimpan, klik gambar preset, klik lagi di dalam penjelajah preset, lalu pilih `Simpan`.
 
 ## Bilah pintasan {#shortcut-bar}
-Saat pemrosesan pasca diaktifkan, sebuah bilah di bagian bawah menu mencantumkan setiap efek (`SSR`, `SSGI`, `SSAO`, `DoF`, `Kembang`...). Ketuk salah satunya untuk melompat ke bagiannya. Efek yang dimatikan tampil abu-abu, sehingga bilah ini juga menjadi ringkasan cepat tentang apa yang dilakukan preset saat ini.
+Saat pemrosesan pasca diaktifkan, sebuah bilah di bagian bawah menu mencantumkan setiap efek (`SSR`, `SSGI`, `SSAO`, `DoF`, `Bloom`...). Ketuk salah satunya untuk melompat ke bagiannya. Efek yang dimatikan tampil abu-abu, sehingga bilah ini juga menjadi ringkasan cepat tentang apa yang dilakukan preset saat ini.
 
 ## ![](/icons/postprocess_ssr.webp) Refleksi (SSR) {#reflection-ssr}
 Dengan opsi ini, objek bisa memantulkan objek lain di adegan, selama objek-objek tersebut terlihat di layar.
@@ -67,8 +67,8 @@ Opsi ini memerlukan mode shading [Terang (PBR)](shading.md#pbr).
 
 Pencahayaan global menyimulasikan bagaimana cahaya memantul di antara permukaan, misalnya dinding merah akan memantulkan warna merah ke objek putih di dekatnya. Ini bisa sangat meningkatkan realisme render jika dipakai bersama oklusi ambien dan refleksi. Seperti refleksi, efek ini memerlukan mode shading [Terang (PBR)](shading.md#pbr).
 
-`Kekuatan` - Intensitas pencahayaan global. 
-
+* `Kekuatan` - Intensitas pencahayaan global.
+* `Pantulan sisi belakang` - Membiarkan cahaya memantul dari sisi belakang objek yang ada di latar depan. Matikan jika warna dari sisi objek yang terang merembes ke bayangannya.
 
 
 | SSGI mati                  | SSGI aktif                |
@@ -112,7 +112,7 @@ Cukup ketuk model Anda untuk mengubah titik fokus.
 | ![](/images/dof_off.webp) | ![](/images/dof_near.webp) | ![](/images/dof_far.webp) |
 
 
-## ![](/icons/sun.webp) Kembang {#bloom}
+## ![](/icons/sun.webp) Bloom {#bloom}
 Efek bloom membuat area terang di adegan Anda berpendar.
 
 * `Intensitas` - kekuatan efek.
@@ -215,7 +215,8 @@ Efek penajaman yang mirip dengan yang ada di Photoshop atau aplikasi pengolah fo
 Menyimulasikan seni piksel game retro. Efek ini menimpa [Resolusi render](#resolution-multiplier).
 
 * `Penggeser` - ukuran piksel
-* `Izinkan pengambilan sampel bingkai` - jika muncul banyak piksel hitam, coba aktifkan opsi ini. Tanpa opsi ini, efek seni piksel mematikan [pengambilan sampel frame](#max-frame-sampling).
+* `Tingkat warna` - menyederhanakan gambar menjadi beberapa tingkat warna datar, seperti palet terbatas pada konsol lama. Nilainya adalah jumlah tingkat untuk masing-masing kanal merah, hijau, dan biru. Aktifkan dengan kotak centangnya.
+* `Dithering` (_hanya dengan tingkat warna_) - mencampur piksel yang bersebelahan dalam sebuah pola untuk menyamarkan garis batas antara 2 tingkat warna. Pada 0%, tingkatannya tetap datar.
 
 | Piksel mati                 | Piksel aktif               |
 | :-------------------------: | :------------------------: |

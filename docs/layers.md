@@ -33,31 +33,54 @@ If using layers for blendshapes/morph targets, there is extra layer functionalit
 
 The title shows the name of the selected object. Layers aren't available on primitives, so validate the primitive first.
 
-Press `Add layer` to create a new layer. `Merge layers` merges every layer into the base mesh, the number next to its icon is how many layers there are.
-
-Each layer has a name, a slider to control it's strength/factor, and option buttons. Tap a layer to make it the active one: sculpting and painting go into that layer. Tap `Base` to work on the base mesh again.
-
-### ![](/icons/sort_right.webp) Expand list {#ui-expand-list}
-
-By default, the layer list only shows the visibility, blend mode and strength of each layer, and the active layer is expanded with its full controls. The arrow on the left of the title expands the full controls for every layer.
-
-![](/images/layers_expand.webp)
+Each layer is a single row: its name, a slider to control its strength/factor, and a few buttons. Tap a layer to make it the active one: sculpting and painting go into that layer. Tap `Base` to work on the base mesh again.
 
 ### Options {#options}
 
+The icons at the top of the menu act on the active layer. They stay in place when you scroll through a long list:
+
+| Action       | Icon                            | Description                                         |
+| :----------: | :-----------------------------: | :-------------------------------------------------  |
+| Add          | ![](/icons/plus.webp)          | Create a new layer. If the active layer is in a [group](#groups), the new one goes into the same group |
+| Delete       | ![](/icons/trash.webp)         | Delete the layer                                    |
+| Clone        | ![](/icons/clone.webp)         | Duplicate the layer                                 |
+| Rename       | ![](/icons/pencil.webp)        | Edit the layer name                                 |
+| Group        | ![](/icons/folder.webp)        | Put the layer in a new [group](#groups)             |
+| Ungroup      | ![](/icons/folder_remove.webp) | Remove the group of the active layer. Its layers are kept |
+| Merge down   | ![](/icons/merge_down.webp)    | Merge the layer with the lower layer (or base mesh) |
+| Merge layers | ![](/icons/merge.webp)         | Merge every layer into the base mesh                |
+
+Each layer row has its own buttons:
+
 | Action       | Icon                         | Description                                         |
 | :----------: | :--------------------------: | :-------------------------------------------------  |
-| Visible      | ![](/icons/eye_open.webp)   | Show/hide the layer                                 |
 | Blend Mode   | ![](/icons/opacity.webp)    | The photoshop style blending mode. The 4 icons display the modes for Color, Roughness, Metalness, Opacity.                                 |
-| Edit Name    | ![](/icons/pencil.webp)     | Edit the layer name                                 |
-| Delete       | ![](/icons/trash.webp)      | Delete the layer                                    |
-| Duplicate    | ![](/icons/clone.webp)      | Duplicate the layer                                 |
-| Merge Down   | ![](/icons/merge_down.webp) | Merge the layer with the lower layer (or base mesh) |
+| Visible      | ![](/icons/eye_open.webp)   | Show/hide the layer                                 |
 | More         | ![](/icons/more.webp)       | [More...](#more) options                            |
 
-When a layer isn't expanded, `Edit Name`, `Delete`, `Duplicate` and `Merge Down` are found in its [More...](#more) menu.
-
 To move a layer to another part of the layer stack, press and hold on its name, then drag.
+
+### ![](/icons/sort_right.webp) Search and fold {#ui-expand-list}
+
+The title has 2 buttons for long lists: the magnifying glass filters the layers by name, and the arrow folds or unfolds all the [groups](#groups) at once.
+
+### ![](/icons/folder.webp) Groups {#groups}
+
+Put layers in a group to hide or fade them together. Select a layer and tap `Group` to create one, then press and hold on the other layers and drag them inside.
+
+The group row works like a layer row: it has a name, an eye to show or hide everything inside, and a slider. The slider multiplies the strength of its layers, so a layer at 100% in a group at 50% shows at half strength. Tap the arrow next to the group to fold it.
+
+The trash button of the group row deletes the group and all its layers. To keep the layers, use `Ungroup` instead.
+
+### ![](/icons/link.webp) Exclusive {#exclusive}
+
+The link button on the group row appears when the group has at least 2 layers. When it's on, the layers of the group share 100%: raising one lowers the others, so together they never go over 100%. A line joins the sliders that are linked.
+
+::: tip
+`Exclusive` is made for blending between poses or facial expressions. Sculpt a smile and a frown on 2 layers, group them, and you can go from one to the other without ever adding the 2 on top of each other.
+
+The [Head primitive](scene.md#head) can create such layers for you, one for each saved pose.
+:::
 
 ### Base {#base}
 
@@ -69,7 +92,7 @@ The 3 dots button of the `Base` row moves the paint of the base mesh into a new 
 
 ### ![](/icons/more.webp) More... {#more}
 
-The 'More...' button will show extra options for the current layer, in two tabs: the settings (cog icon), and the extraction (cube icon).
+The 'More...' button will show extra options for the layer, in two tabs: the settings (cog icon), and the extraction (cube icon). The settings tab also has the `Rename`, `Delete`, `Clone` and `Merge down` buttons, so you can use them on a layer without selecting it first.
 
 ![](/images/layers_more.webp) 
 
@@ -117,7 +140,7 @@ When enabled, will preview the extract settings for this layer (see the next sec
 
 ![](/videos/layer_shell.mp4)
 
-The `Extract` button will duplicate the contents of the layer into a new object, usually with a user specifed thickness set by the next section.
+The `Extract` button will duplicate the contents of the layer into a new object, usually with a user specified thickness set by the next section.
 
 `Closing action` determines how the duplication is done:
 
@@ -141,6 +164,8 @@ The plus/minus next to this value will set the direction of the extrusion:
 
 This section is visible when the closing action is `Shell`. 
 
+Pick the shape of the walls: `Straight`, `Bevel` for a sloped rim, or `Profile` to draw them with a curve. They work like the [Sides](tools.md#edge-loop-side) of the mask extraction.
+
 `Wall divisions` sets the number of divisions along the shell sides. With its `Auto` toggle on, Nomad calculates the number of edge loops to create square polygons.
 
 #### Smoothness {#smoothness}
@@ -157,7 +182,7 @@ The `Advanced` button at the bottom of the menu appears once the object has laye
 
 #### Keep top layers details {#keep-top-layers-details}
 
-Ensure that small details on higher layers remain visible when large changes are made to lower changes. While you sculpt, the deformation coming from the top layers is ignored, but their details stay visible. It only works well if those top layers hold relatively small details. Turning it on asks for a confirmation first.
+Ensure that small details on higher layers remain visible when large changes are made to lower layers. While you sculpt, the deformation coming from the top layers is ignored, but their details stay visible. It only works well if those top layers hold relatively small details. Turning it on asks for a confirmation first.
 
 By default if you sculpt small wrinkles on a layer, then go and make large changes to the base layer, the wrinkles will be lost. Enabling this toggle will allow those small details to always float above the lower large changes. In the following video, see how the wrinkle detail gets removed by default, but remains visible when 'keep top layers details' is enabled:
 

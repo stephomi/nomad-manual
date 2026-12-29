@@ -134,10 +134,10 @@ Nomad är gjort för surfplattor, men fungerar bra på telefoner också. Det kan
 
 ## Uppblåsnings- eller toppdeformerare {#inflate-or-peak-deformer}
 
-Många 3d-appar har en uppblåsningsdeformerare (inflate), som trycker ut alla vertices längs deras normal med en mängd du kan styra. Nomad saknar deformerare just nu, men det går att efterlikna det här beteendet med penseln Blås upp:
+Många 3d-appar har en uppblåsningsdeformerare (inflate), som trycker ut alla vertices längs deras normal med en mängd du kan styra. I Nomad använder du reglagen `Blås upp` eller `Ballong` i [menyn Operation](./operation.md#inflate). Det går också att göra det med penseln Blås upp, som låter dig rikta in dig på ett visst område:
 
 * Välj penseln Blås upp
-* I menyn [Penseldrag](./stroke.md#stroke), ändra penseldragsmetoden till `Lås + radie`
+* I menyn [Penseldrag](./stroke.md#stroke), ändra penseldragsmetoden till `Förankrad radie`
 * Gör penselns radie större än din skulptur, och zooma ut kameran från skulpturen om det behövs.
 * Klicka och dra ett penseldrag på objektets yta. När radien är större än objektet blåses hela formen upp jämnt med en fast mängd.
 * Justera penselns intensitet för att styra hur mycket den blåses upp
@@ -154,7 +154,7 @@ Voxel-omnätning är utmärkt för att få jämnt fördelade polygoner, men skap
 
 ![](/videos/tip_pimples_before.mp4)
 
-För att åtgärda det genom att skulptera, prova alternativet `Stabil utjämning` i utjämningsinställningarna. Det klarar den ojämna topologin från voxel-omnätningen och ger rena resultat.
+För att åtgärda det genom att skulptera, prova alternativet `Enhetlig utjämning` i utjämningsinställningarna. Det klarar den ojämna topologin från voxel-omnätningen och ger rena resultat.
 
 ![](/videos/tip_pimples_stable_smooth.mp4)
 

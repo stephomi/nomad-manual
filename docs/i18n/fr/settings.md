@@ -196,6 +196,15 @@ Choisit dans quel coin se trouve le navigateur.
 
 Affiche des informations sur la mémoire du système, le nombre total de sommets de la scène, et le nombre de sommets de la sélection actuelle.
 
+### Curseur XYZ {#stats-cursor}
+Affiche les coordonnées du point sous le curseur, dans l'espace du monde (`Global`), dans l'espace de l'objet (`Local`), ou `Les deux`.
+
+### ![](/icons/ram.webp) Détails mémoire {#stats-memory}
+Affiche ce qui utilise la mémoire, par catégorie. Voir le panneau [Mémoire](interface.md#memory) pour une vue complète.
+
+### Un appui ouvre Mémoire {#stats-memory-tap}
+Touchez les statistiques de mémoire pour ouvrir le panneau [Mémoire](interface.md#memory).
+
 ### Position {#stats-position}
 Choisit dans quel coin se trouvent les statistiques.
 

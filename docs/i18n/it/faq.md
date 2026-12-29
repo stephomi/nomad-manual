@@ -144,9 +144,11 @@ Risposta breve: sì. Risposta lunga: non direttamente, ma ci sono diversi modi p
 * Dopo il bake, esportando un OBJ vengono esportate anche le texture, che puoi portare in un'app come Procreate per dipingerci sopra direttamente.
 
 ### Posso registrare un video su piattaforma girevole? {#video}
-Per ora non è previsto, ma iOS ha una [funzione di registrazione dello schermo](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) molto facile da usare.
+Sì, la scheda `Piattaforma girevole` del [menu File](files.md#turntable) esporta un video MP4 o una GIF animata della tua scena.
 
-Su iOS, scorri verso il basso dall'angolo in alto a sinistra e tocca il pulsante di registrazione. Parte un conto alla rovescia di 3 secondi: chiudi il menu per tornare a Nomad e usa la funzione piattaforma girevole. Quando hai finito, scorri di nuovo verso il basso dall'angolo in alto a destra e tocca di nuovo il pulsante di registrazione. Modifica il filmato dalla libreria Foto per togliere le parti in eccesso all'inizio e alla fine del video.
+Per registrare altro, per esempio la tua sessione di scultura, usa il registratore dello schermo del tuo dispositivo. iOS ha una [funzione di registrazione dello schermo](https://support.apple.com/en-au/guide/ipad/ipaddf78ce08/ipados) molto facile da usare.
+
+Su iOS, scorri verso il basso dall'angolo in alto a destra e tocca il pulsante di registrazione. Parte un conto alla rovescia di 3 secondi: chiudi il menu per tornare a Nomad. Quando hai finito, scorri di nuovo verso il basso dall'angolo in alto a destra e tocca di nuovo il pulsante di registrazione. Modifica il filmato dalla libreria Foto per togliere le parti in eccesso all'inizio e alla fine del video.
 
 ### Puoi aggiungere [la-mia-funzione-preferita] come pulsante principale? {#interface}
 Sì: ora puoi personalizzare la barra degli strumenti in basso dal menu [Interfaccia](interface.md#shortcuts), e puoi creare barre degli strumenti fluttuanti.
@@ -164,7 +166,7 @@ No, ma è in programma. Per ora puoi imparentare le forme tra loro e modificare 
 Puoi usare fino a 4 luci su mobile e fino a 6 su desktop. È un limite del motore di rendering in tempo reale di Nomad. Puoi aggirarlo usando oggetti emissivi e l'illuminazione globale del post processing, come mostrato in [questo tutorial](https://www.youtube.com/watch?v=QhrUGH7CuUA)
 
 ### Si possono importare gli strumenti di ZBrush? {#zbrush-import}
-No, ZBrush usa un formato proprietario. Dovresti però riuscire a estrarre le mappe alfa e usarle in Nomad.
+Sì, Nomad importa gli strumenti (.ztl) e i progetti (.zpr) di ZBrush. Può importare anche gli alfa e i VDM dei pennelli (.zbp), e i materiali (.zmt) come matcap. Vedi [Importa](files.md#import).
 
 ### Perché i colori non corrispondono a quelli che ho dipinto? Perché non riesco a ottenere il bianco nel render? {#paint-pbr}
 Immagina di fotografare un foglio di carta, poi una lampada da scrivania, poi il sole. Le fotocamere e gli schermi più vecchi li renderebbero tutti semplicemente "bianchi". I sistemi più moderni sanno mostrare la differenza tra il bianco riflesso della carta, la luce emessa da una lampada e la luminosità estrema del sole.

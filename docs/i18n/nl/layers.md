@@ -33,31 +33,54 @@ Gebruik je lagen voor blendshapes/morph targets, dan vind je extra laagfuncties 
 
 De titel toont de naam van het geselecteerde object. Lagen zijn niet beschikbaar voor primitieven, dus valideer de primitief eerst.
 
-Druk op `Laag toevoegen` om een nieuwe laag te maken. `Lagen Samenvoegen` voegt alle lagen samen in de basismesh; het getal naast het icoon geeft aan hoeveel lagen er zijn.
-
-Elke laag heeft een naam, een schuifregelaar voor de sterkte/factor, en optieknoppen. Tik op een laag om hem actief te maken: sculpten en schilderen gaan dan naar die laag. Tik op `Basis` om weer aan de basismesh te werken.
-
-### ![](/icons/sort_right.webp) Lijst uitvouwen {#ui-expand-list}
-
-Standaard toont de lagenlijst alleen de zichtbaarheid, de mengmodus en de sterkte van elke laag, en is alleen de actieve laag uitgevouwen met al zijn bedieningselementen. Met de pijl links van de titel vouw je alle bedieningselementen van elke laag uit.
-
-![](/images/layers_expand.webp)
+Elke laag is één rij: de naam, een schuifregelaar voor de sterkte/factor, en een paar knoppen. Tik op een laag om hem actief te maken: sculpten en schilderen gaan dan naar die laag. Tik op `Basis` om weer aan de basismesh te werken.
 
 ### Opties {#options}
 
+De iconen bovenaan het menu werken op de actieve laag. Ze blijven op hun plek als je door een lange lijst scrolt:
+
+| Actie        | Icoon                           | Beschrijving                                        |
+| :----------: | :-----------------------------: | :-------------------------------------------------  |
+| Toevoegen    | ![](/icons/plus.webp)          | Maakt een nieuwe laag. Zit de actieve laag in een [groep](#groups), dan komt de nieuwe in dezelfde groep |
+| Verwijderen  | ![](/icons/trash.webp)         | Verwijdert de laag                                  |
+| Klonen       | ![](/icons/clone.webp)         | Dupliceert de laag                                  |
+| Hernoem      | ![](/icons/pencil.webp)        | Wijzigt de naam van de laag                         |
+| Groep        | ![](/icons/folder.webp)        | Zet de laag in een nieuwe [groep](#groups)          |
+| Groep opheffen | ![](/icons/folder_remove.webp) | Verwijdert de groep van de actieve laag. De lagen erin blijven behouden |
+| Samenvoegen naar beneden | ![](/icons/merge_down.webp) | Voegt de laag samen met de laag eronder (of met de basismesh) |
+| Lagen samenvoegen | ![](/icons/merge.webp)    | Voegt alle lagen samen in de basismesh              |
+
+Elke laagrij heeft ook eigen knoppen:
+
 | Actie        | Icoon                        | Beschrijving                                        |
 | :----------: | :--------------------------: | :-------------------------------------------------  |
-| Zichtbaar    | ![](/icons/eye_open.webp)   | Toont of verbergt de laag                           |
 | Mengmodus    | ![](/icons/opacity.webp)    | Mengmodus zoals in Photoshop. De 4 iconen tonen de modi voor kleur, ruwheid, metaalheid en dekking. |
-| Hernoem      | ![](/icons/pencil.webp)     | Wijzigt de naam van de laag                         |
-| Verwijderen  | ![](/icons/trash.webp)      | Verwijdert de laag                                  |
-| Klonen       | ![](/icons/clone.webp)      | Dupliceert de laag                                  |
-| Samenvoegen naar beneden | ![](/icons/merge_down.webp) | Voegt de laag samen met de laag eronder (of met de basismesh) |
+| Zichtbaar    | ![](/icons/eye_open.webp)   | Toont of verbergt de laag                           |
 | Meer         | ![](/icons/more.webp)       | [Meer...](#more) opties                             |
 
-Is een laag niet uitgevouwen, dan vind je `Hernoem`, `Verwijderen`, `Klonen` en `Samenvoegen naar beneden` in het menu [Meer...](#more).
-
 Om een laag naar een andere plek in de lagenstapel te verplaatsen, houd je de naam ingedrukt en sleep je hem.
+
+### ![](/icons/sort_right.webp) Zoeken en invouwen {#ui-expand-list}
+
+De titel heeft 2 knoppen voor lange lijsten: het vergrootglas filtert de lagen op naam, en de pijl vouwt alle [groepen](#groups) tegelijk in of uit.
+
+### ![](/icons/folder.webp) Groepen {#groups}
+
+Zet lagen in een groep om ze samen te verbergen of af te zwakken. Selecteer een laag en tik op `Groep` om er een te maken, houd daarna de andere lagen ingedrukt en sleep ze erin.
+
+De groepsrij werkt als een laagrij: ze heeft een naam, een oog om alles erin te tonen of te verbergen, en een schuifregelaar. Die vermenigvuldigt de sterkte van de lagen erin: een laag op 100% in een groep op 50% is dus op halve sterkte te zien. Tik op de pijl naast de groep om haar in te vouwen.
+
+De prullenbakknop van de groepsrij verwijdert de groep met al haar lagen. Wil je de lagen houden, gebruik dan `Groep opheffen`.
+
+### ![](/icons/link.webp) Exclusief {#exclusive}
+
+De koppelknop op de groepsrij verschijnt als de groep minstens 2 lagen heeft. Staat hij aan, dan delen de lagen van de groep samen 100%: verhoog je er een, dan gaan de andere omlaag, zodat ze samen nooit boven de 100% uitkomen. Een lijn verbindt de schuifregelaars die gekoppeld zijn.
+
+::: tip
+`Exclusief` is bedoeld om te mengen tussen poses of gezichtsuitdrukkingen. Sculpt een glimlach en een frons op 2 lagen, groepeer ze, en je gaat van de ene naar de andere zonder dat de 2 ooit bij elkaar worden opgeteld.
+
+De [primitief Hoofd](scene.md#head) kan zulke lagen voor je maken, één voor elke opgeslagen pose.
+:::
 
 ### Basis {#base}
 
@@ -69,7 +92,7 @@ De knop met de 3 puntjes in de rij `Basis` verplaatst het schilderwerk van de ba
 
 ### ![](/icons/more.webp) Meer... {#more}
 
-De knop 'Meer...' toont extra opties voor de huidige laag, verdeeld over twee tabbladen: de instellingen (tandwielicoon) en het extraheren (kubusicoon).
+De knop 'Meer...' toont extra opties voor de laag, verdeeld over twee tabbladen: de instellingen (tandwielicoon) en het extraheren (kubusicoon). Het tabblad met instellingen heeft ook de knoppen `Hernoem`, `Verwijderen`, `Klonen` en `Samenvoegen naar beneden`, zodat je ze op een laag kunt gebruiken zonder hem eerst te selecteren.
 
 ![](/images/layers_more.webp) 
 
@@ -84,7 +107,7 @@ Met de offset maak je van een laag met bobbels een laag met holtes, of van een g
 ![](/videos/layer_happysad.mp4)
 
 
-Een symmetrische laag kun je klonen en daarna met LaagVerwijderen opsplitsen in een linker- en rechtervorm:
+Een symmetrische laag kun je klonen en daarna met het gereedschap [`LaagVerwijderen`](tools.md#delete-layer) opsplitsen in een linker- en rechtervorm:
 ![](/videos/layer_leftright.mp4)
 
 Lagen met een negatieve offset kun je bakken naar lege lagen om nieuwe positieve vormen te maken.
@@ -141,6 +164,8 @@ Met de plus/min naast deze waarde stel je de richting van de extrusie in:
 
 Deze sectie is zichtbaar wanneer de sluitingsactie `Schil` is.
 
+Kies de vorm van de wanden: `Recht`, `Afschuining` voor een schuine rand, of `Profiel` om ze met een curve te tekenen. Ze werken zoals de [Zijden](tools.md#edge-loop-side) bij het extraheren met een masker.
+
 `Wandverdelingen` bepaalt het aantal verdelingen langs de zijkanten van de schil. Staat de schakelaar `Auto` aan, dan berekent Nomad het aantal randlussen zodat de polygonen vierkant worden.
 
 #### Gladheid {#smoothness}
@@ -157,7 +182,7 @@ De knop `Geavanceerd` onderaan het menu verschijnt zodra het object lagen heeft.
 
 #### Details bovenste lagen behouden {#keep-top-layers-details}
 
-Zorgt dat kleine details op hogere lagen zichtbaar blijven wanneer je grote veranderingen aanbrengt op lagere lagen. Tijdens het sculpten wordt de vervorming uit de bovenste lagen genegeerd, maar hun details blijven zichtbaar. Dit werkt alleen goed als die bovenste lagen vrij kleine details bevatten.
+Zorgt dat kleine details op hogere lagen zichtbaar blijven wanneer je grote veranderingen aanbrengt op lagere lagen. Tijdens het sculpten wordt de vervorming uit de bovenste lagen genegeerd, maar hun details blijven zichtbaar. Dit werkt alleen goed als die bovenste lagen vrij kleine details bevatten. Als je dit aanzet, wordt eerst om een bevestiging gevraagd.
 
 Sculpt je standaard kleine rimpels op een laag en breng je daarna grote veranderingen aan op de basislaag, dan gaan de rimpels verloren. Met deze schakelaar blijven die kleine details altijd boven de grote veranderingen eronder zweven. In de volgende video zie je hoe het rimpeldetail standaard verdwijnt, maar zichtbaar blijft als 'Details bovenste lagen behouden' aanstaat:
 

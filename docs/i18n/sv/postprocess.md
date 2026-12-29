@@ -42,7 +42,7 @@ Förbättrar kvaliteten på efterbehandlingseffekterna, på bekostnad av prestan
 
 Använder dithering på pixlarna för att minska bandningsartefakter (till exempel i övertoningar eller vinjetter). Det bör oftast vara aktiverat, men kan stängas av för särskilda ändamål (t.ex. export av djupkartor eller andra dataspecifika ändamål).
 
-### ![](/icons/denoise.webp) Dämpa ljud (oidn) {#oidn}
+### ![](/icons/denoise.webp) Brusreducering (oidn) {#oidn}
 
 Tillämpar en brusreducering på bilden när alla bildrutor har samlats ihop. Det gör att du kan använda betydligt färre samplingar. Brusreducering kräver mycket av processorn, så aktivera den bara om bilden är brusig. Den finns inte på alla enheter.
 
@@ -51,7 +51,7 @@ Tillämpar en brusreducering på bilden när alla bildrutor har samlats ihop. De
 Om du klickar på bilden under rubriken `Efterbehandling` visas en samling förinställningar för efterbehandling. Använd `Ny` för att skapa en förinställning från dina nuvarande inställningar. De inbyggda förinställningarna kan bara klonas: för att skapa en egen väljer du en, klickar på `Klona` och gör dina ändringar. När en förinställning har ändringar som inte har sparats visas `Osparade ändringar!`; för att spara klickar du på förinställningens bild, klickar igen inne bland förinställningarna och väljer `Spara`.
 
 ## Genvägsfält {#shortcut-bar}
-När efterbehandlingen är aktiverad listar ett fält längst ned i menyn alla effekter (`SSR`, `SSGI`, `SSAO`, `DoF`, `Blomma`...). Tryck på en för att hoppa till dess avsnitt. Effekter som är avstängda är gråade, så fältet är också en snabb sammanfattning av vad den aktuella förinställningen gör.
+När efterbehandlingen är aktiverad listar ett fält längst ned i menyn alla effekter (`SSR`, `SSGI`, `SSAO`, `DoF`, `Bloom`...). Tryck på en för att hoppa till dess avsnitt. Effekter som är avstängda är gråade, så fältet är också en snabb sammanfattning av vad den aktuella förinställningen gör.
 
 ## ![](/icons/postprocess_ssr.webp) Reflektion (SSR) {#reflection-ssr}
 Med det här alternativet kan objekt spegla andra objekt i scenen, så länge objekten syns på skärmen.
@@ -67,8 +67,8 @@ Alternativet kräver skuggningsläget [Upplyst (PBR)](shading.md#pbr).
 
 Global belysning simulerar hur ljuset studsar mellan ytor, t.ex. kastar en röd vägg rött ljus på ett vitt objekt i närheten. Det kan öka realismen i en rendering enormt när det används tillsammans med ambient occlusion och reflektioner. Precis som reflektioner kräver det skuggningsläget [Upplyst (PBR)](shading.md#pbr).
 
-`Styrka` - Den globala belysningens intensitet.
-
+* `Styrka` - Den globala belysningens intensitet.
+* `Studs från baksidor` - Låter ljuset studsa mot baksidan av objekten i förgrunden. Stäng av det om färger från den belysta sidan av ett objekt läcker igenom dess skugga.
 
 
 | SSGI av                    | SSGI på                   |
@@ -112,7 +112,7 @@ Tryck bara på din modell för att ändra fokuspunkten.
 | ![](/images/dof_off.webp) | ![](/images/dof_near.webp) | ![](/images/dof_far.webp) |
 
 
-## ![](/icons/sun.webp) Blomma {#bloom}
+## ![](/icons/sun.webp) Bloom {#bloom}
 Bloom får de ljusa delarna av scenen att glöda.
 
 * `Intensitet` - effektens styrka.
@@ -215,7 +215,8 @@ En skärpningseffekt som liknar den i Photoshop eller fotoappar.
 Simulerar pixelgrafik från gamla spel. Den här effekten åsidosätter [Renderupplösning](#resolution-multiplier).
 
 * `Reglage` - pixlarnas storlek
-* `Tillåt bildrutesampling` - om du får många svarta pixlar, prova att slå på det här. Utan det stänger pixelkonsteffekten av [bildprovningen](#max-frame-sampling).
+* `Färgnivåer` - reducerar bilden till några få enhetliga färgsteg, som de begränsade paletterna på gamla konsoler. Värdet är antalet steg för var och en av de röda, gröna och blå kanalerna. Slå på det med dess kryssruta.
+* `Dithering` (_bara med färgnivåer_) - blandar intilliggande pixlar i ett mönster för att dölja banden mellan 2 färgsteg. Vid 0% förblir stegen enhetliga.
 
 | Pixel av                    | Pixel på                   |
 | :-------------------------: | :------------------------: |

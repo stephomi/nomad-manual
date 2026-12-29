@@ -239,7 +239,7 @@ La couleur peinte est multipliée par le matcap : avec un matcap noir ou gris, p
 
 Les artistes préfèrent souvent ce mode pour sculpter, car il permet de se concentrer sur la forme et la géométrie elles-mêmes.
 
-Toucher la sphère ouvre un navigateur d'images. Vous pouvez aussi ajouter vos propres matcaps : en général, n'importe quelle photo, rendu, ou même peinture d'une sphère, recadrée au plus près dans un carré, fera l'affaire. De nombreuses bibliothèques de matcaps sont disponibles en ligne ; une ressource utile est la [bibliothèque de matcaps nidorx](https://github.com/nidorx/matcaps).
+Toucher la sphère ouvre un navigateur d'images. Vous pouvez aussi ajouter vos propres matcaps : en général, n'importe quelle photo, rendu, ou même peinture d'une sphère, recadrée au plus près dans un carré, fera l'affaire. Les matériaux ZBrush (.zmt) fonctionnent aussi. De nombreuses bibliothèques de matcaps sont disponibles en ligne ; une ressource utile est la [bibliothèque de matcaps nidorx](https://github.com/nidorx/matcaps).
 
 ### Utiliser le MatCap global {#matcap-global}
 

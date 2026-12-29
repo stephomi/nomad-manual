@@ -14,7 +14,7 @@ Nomad vrstvy používá i pro modelování. Vrstva může uchovávat jemné deta
 
 V tomto případě se změny uložené ve vrstvě čistě sčítají, takže na pořadí vrstev nezáleží, jako je tomu u malby.
 
-Vrstvy lze částečně mazat nástrojem [SmazatVrstva](tools.md#delete-layer) a lze z nich také vytvářet masky podle různých informací, které vrstva uchovává.
+Vrstvy lze částečně mazat nástrojem [Smazat vrstvu](tools.md#delete-layer) a lze z nich také vytvářet masky podle různých informací, které vrstva uchovává.
 
 ![](/videos/layer.mp4)
 
@@ -33,31 +33,54 @@ Pokud vrstvy používáte jako blendshapes/morph targets, najdete další funkce
 
 V nadpisu je název vybraného objektu. Vrstvy nejsou dostupné u primitiv, takže primitivum nejdřív potvrďte.
 
-Novou vrstvu vytvoříte tlačítkem `Přidat vrstvu`. `Sloučit vrstvy` sloučí všechny vrstvy do základní sítě; číslo vedle ikony udává, kolik vrstev máte.
-
-Každá vrstva má název, posuvník pro nastavení její síly (faktoru) a tlačítka s možnostmi. Klepnutím na vrstvu z ní uděláte aktivní vrstvu: modelování i malování se ukládá do ní. Klepnutím na `Základ` budete znovu pracovat na základní síti.
-
-### ![](/icons/sort_right.webp) Rozbalit seznam {#ui-expand-list}
-
-Ve výchozím stavu seznam vrstev u každé vrstvy ukazuje jen viditelnost, režim prolnutí a sílu, a aktivní vrstva je rozbalená se všemi ovládacími prvky. Šipka vlevo od nadpisu rozbalí všechny ovládací prvky u každé vrstvy.
-
-![](/images/layers_expand.webp)
+Každá vrstva je jeden řádek: její název, posuvník pro nastavení její síly (faktoru) a několik tlačítek. Klepnutím na vrstvu z ní uděláte aktivní vrstvu: modelování i malování se ukládá do ní. Klepnutím na `Základ` budete znovu pracovat na základní síti.
 
 ### Možnosti {#options}
 
+Ikony v horní části nabídky působí na aktivní vrstvu. Zůstávají na místě, i když posouváte dlouhým seznamem:
+
+| Akce           | Ikona                           | Popis                                               |
+| :------------: | :-----------------------------: | :-------------------------------------------------  |
+| Přidat         | ![](/icons/plus.webp)          | Vytvoří novou vrstvu. Pokud je aktivní vrstva ve [skupině](#groups), nová vrstva se přidá do stejné skupiny |
+| Smazat         | ![](/icons/trash.webp)         | Smaže vrstvu                                        |
+| Klonovat       | ![](/icons/clone.webp)         | Duplikuje vrstvu                                    |
+| Přejmenovat    | ![](/icons/pencil.webp)        | Upraví název vrstvy                                 |
+| Skupina        | ![](/icons/folder.webp)        | Vloží vrstvu do nové [skupiny](#groups)             |
+| Zrušit skupinu | ![](/icons/folder_remove.webp) | Odstraní skupinu aktivní vrstvy. Její vrstvy zůstanou |
+| Sloučit dolů   | ![](/icons/merge_down.webp)    | Sloučí vrstvu s vrstvou pod ní (nebo se základní sítí) |
+| Sloučit vrstvy | ![](/icons/merge.webp)         | Sloučí všechny vrstvy do základní sítě              |
+
+Každý řádek vrstvy má vlastní tlačítka:
+
 | Akce           | Ikona                        | Popis                                               |
 | :------------: | :--------------------------: | :-------------------------------------------------  |
-| Viditelný      | ![](/icons/eye_open.webp)   | Zobrazí nebo skryje vrstvu                          |
 | Režim prolnutí | ![](/icons/opacity.webp)    | Režim prolnutí ve stylu Photoshopu. 4 ikony ukazují režimy pro barvu, drsnost, kovovost a krytí.                                 |
-| Přejmenovat    | ![](/icons/pencil.webp)     | Upraví název vrstvy                                 |
-| Smazat         | ![](/icons/trash.webp)      | Smaže vrstvu                                        |
-| Klonovat       | ![](/icons/clone.webp)      | Duplikuje vrstvu                                    |
-| Sloučit dolů   | ![](/icons/merge_down.webp) | Sloučí vrstvu s vrstvou pod ní (nebo se základní sítí) |
+| Viditelný      | ![](/icons/eye_open.webp)   | Zobrazí nebo skryje vrstvu                          |
 | Více           | ![](/icons/more.webp)       | Možnosti [Více...](#more)                           |
 
-Když vrstva není rozbalená, najdete `Přejmenovat`, `Smazat`, `Klonovat` a `Sloučit dolů` v její nabídce [Více...](#more).
-
 Chcete-li vrstvu přesunout jinam v zásobníku vrstev, podržte prst na jejím názvu a táhněte.
+
+### ![](/icons/sort_right.webp) Hledání a sbalení {#ui-expand-list}
+
+V nadpisu jsou 2 tlačítka pro dlouhé seznamy: lupa filtruje vrstvy podle názvu a šipka sbalí nebo rozbalí všechny [skupiny](#groups) naráz.
+
+### ![](/icons/folder.webp) Skupiny {#groups}
+
+Vrstvy vložte do skupiny, když je chcete skrýt nebo zeslabit společně. Vyberte vrstvu a klepnutím na `Skupina` skupinu vytvořte, pak podržte prst na dalších vrstvách a přetáhněte je dovnitř.
+
+Řádek skupiny funguje jako řádek vrstvy: má název, oko pro zobrazení nebo skrytí všeho uvnitř a posuvník. Posuvník násobí sílu vrstev ve skupině, takže vrstva na 100 % ve skupině na 50 % se zobrazí s poloviční silou. Klepnutím na šipku vedle skupiny ji sbalíte.
+
+Tlačítko koše v řádku skupiny smaže skupinu i všechny její vrstvy. Chcete-li vrstvy zachovat, použijte místo toho `Zrušit skupinu`.
+
+### ![](/icons/link.webp) Výhradní {#exclusive}
+
+Tlačítko řetězu v řádku skupiny se objeví, když skupina obsahuje alespoň 2 vrstvy. Když je zapnuté, vrstvy skupiny se dělí o 100 %: zvýšením jedné se ostatní sníží, takže dohromady nikdy nepřekročí 100 %. Propojené posuvníky spojuje čára.
+
+::: tip
+`Výhradní` je určené pro prolínání mezi pózami nebo výrazy obličeje. Vymodelujte úsměv a zamračení do 2 vrstev, seskupte je a můžete přecházet z jednoho do druhého, aniž by se oba výrazy někdy sečetly.
+
+[Primitivum Hlava](scene.md#head) vám takové vrstvy umí vytvořit, jednu pro každou uloženou pózu.
+:::
 
 ### Základ {#base}
 
@@ -69,7 +92,7 @@ Tlačítko se třemi tečkami v řádku `Základ` přesune malbu základní sít
 
 ### ![](/icons/more.webp) Více... {#more}
 
-Tlačítko „Více...“ zobrazí další možnosti aktuální vrstvy, ve dvou kartách: nastavení (ikona ozubeného kola) a extrakce (ikona krychle).
+Tlačítko „Více...“ zobrazí další možnosti vrstvy, ve dvou kartách: nastavení (ikona ozubeného kola) a extrakce (ikona krychle). Karta nastavení má také tlačítka `Přejmenovat`, `Smazat`, `Klonovat` a `Sloučit dolů`, takže je můžete použít na vrstvu, aniž byste ji nejdřív vybrali.
 
 ![](/images/layers_more.webp) 
 
@@ -84,7 +107,7 @@ Pomocí offsetu můžete z vrstvy hrbolů udělat vrstvu prohlubní, nebo z úsm
 ![](/videos/layer_happysad.mp4)
 
 
-Symetrickou vrstvu můžete naklonovat a pak ji nástrojem SmazatVrstva rozdělit na levý a pravý tvar:
+Symetrickou vrstvu můžete naklonovat a pak ji nástrojem [`Smazat vrstvu`](tools.md#delete-layer) rozdělit na levý a pravý tvar:
 ![](/videos/layer_leftright.mp4)
 
 Vrstvy se záporným faktorem offsetu lze vypéct do prázdných vrstev a získat tak nové kladné tvary.
@@ -141,6 +164,8 @@ Plus/minus vedle této hodnoty nastavuje směr vytažení:
 
 Tato část je vidět, když je uzavírací akce `Kryt`. 
 
+Zvolte tvar stěn: `Rovné`, `Zkosení` pro šikmý lem, nebo `Profil`, kdy je nakreslíte křivkou. Fungují jako [Boky](tools.md#edge-loop-side) u extrakce masky.
+
 `Dělení stěny` nastavuje počet dělení podél boků krytu. Se zapnutým přepínačem `Auto` Nomad dopočítá počet smyček hran tak, aby vznikly čtvercové polygony.
 
 #### Hladkost {#smoothness}
@@ -157,7 +182,7 @@ Tlačítko `Rozšířené` dole v nabídce se objeví, jakmile má objekt vrstvy
 
 #### Zachovat detaily horních vrstev {#keep-top-layers-details}
 
-Zajistí, že malé detaily ve vyšších vrstvách zůstanou vidět, i když v nižších vrstvách provedete velké změny. Během modelování se deformace z horních vrstev ignoruje, ale jejich detaily zůstanou vidět. Dobře to funguje jen tehdy, když horní vrstvy obsahují poměrně malé detaily.
+Zajistí, že malé detaily ve vyšších vrstvách zůstanou vidět, i když v nižších vrstvách provedete velké změny. Během modelování se deformace z horních vrstev ignoruje, ale jejich detaily zůstanou vidět. Dobře to funguje jen tehdy, když horní vrstvy obsahují poměrně malé detaily. Při zapnutí se nejprve zobrazí žádost o potvrzení.
 
 Ve výchozím stavu se stane, že když do vrstvy vymodelujete drobné vrásky a pak provedete velké změny v základní vrstvě, vrásky se ztratí. Zapnutím tohoto přepínače budou malé detaily vždy „plout“ nad velkými změnami pod nimi. V následujícím videu se podívejte, jak se detail vrásek ve výchozím stavu ztratí, ale se zapnutým „Zachovat detaily horních vrstev“ zůstane vidět:
 

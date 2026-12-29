@@ -148,9 +148,9 @@ Crea livelli di multirisoluzione più bassi per il remeshing voxel. Se usi la sc
 
 È anche più veloce e usa meno memoria alle alte risoluzioni. Però con una risoluzione bassa e molti livelli perderai dettagli.
 
-::: tip Consiglio: Crea multirisoluzione e levigatura stabile
+::: tip Consiglio: Crea multirisoluzione e levigatura uniforme
 
-Questa opzione a volte crea dei "loop" nella geometria difficili da levigare, che producono piccoli brufoli. Se succede, attiva `Levigatura stabile` nelle opzioni dello strumento Leviga.
+Questa opzione a volte crea dei "loop" nella geometria difficili da levigare, che producono piccoli brufoli. Se succede, attiva `Levigatura uniforme` nelle opzioni dello strumento [Leviga](tools.md#smooth).
 
 :::
 
@@ -661,6 +661,6 @@ Evita DynTopo sul piano: ne rovina le UV e il timbro viene fuori distorto. Scolp
 :::
 
 ## ![](/icons/dot.webp) Primitiva {#primitive}
-I parametri della primitiva selezionata. Quasi tutti sono disponibili anche dal pulsante `…` della barra degli strumenti della primitiva nel viewport.
+I parametri della primitiva selezionata. Il pulsante `…` della barra degli strumenti della primitiva nel viewport ne apre una versione più corta, con le opzioni che la barra e le maniglie non hanno.
 
 ![](/images/topology_primitive_screenshot.webp)

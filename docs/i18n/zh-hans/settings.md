@@ -196,6 +196,15 @@
 
 显示系统内存、整个场景的顶点总数以及当前所选对象的顶点数等信息。
 
+### 光标 XYZ {#stats-cursor}
+显示光标下方那个点的坐标：以 `世界` 空间、对象空间（`本地`），或 `两者` 显示。
+
+### ![](/icons/ram.webp) 内存详情 {#stats-memory}
+按类别显示内存用在了哪里。完整信息请参见[内存](interface.md#memory)面板。
+
+### 点按打开内存 {#stats-memory-tap}
+点按内存状态信息，即可打开[内存](interface.md#memory)面板。
+
 ### 位置 {#stats-position}
 设置状态信息位于哪个角落。
 

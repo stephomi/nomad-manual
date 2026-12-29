@@ -54,7 +54,7 @@ Ist diese Option aktiviert, ist die Skalierung ein einziger Wert, der auf allen 
 Größe und Mittelpunkt der Bounding Box der Auswahl, in Welteinheiten. Sind mehrere Objekte ausgewählt, umfasst sie alle.
 
 * `Größe` - Breite, Höhe und Tiefe. Ist die Verknüpfungsschaltfläche aktiv, skaliert das Ändern einer Größe die beiden anderen um denselben Faktor, sodass die Proportionen erhalten bleiben.
-* `Zentriert` - Der Mittelpunkt der Bounding Box. Die Zielschaltfläche verschiebt die Auswahl so, dass ihr Mittelpunkt im Weltursprung liegt.
+* `Mitte` - Der Mittelpunkt der Bounding Box. Die Zielschaltfläche verschiebt die Auswahl so, dass ihr Mittelpunkt im Weltursprung liegt.
 
 ::: tip
 Mit `Größe` geben Sie einem Objekt am schnellsten eine reale Größe, zum Beispiel vor einem 3d-Druck: Stellen Sie die gewünschte Höhe ein, und die Verknüpfung behält die Proportionen bei.

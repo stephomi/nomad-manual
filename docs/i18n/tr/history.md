@@ -18,12 +18,18 @@ Bu panel geçmiş yığınını gösterir: adım numarasını, işlemin adını,
 Bir girişe dokunarak o duruma geri (ya da ileri) atlayabilirsiniz. Bir girişe uzun basmak, o girişi ve ondan eski tüm geçmişi kalıcı olarak siler; heykelinizden memnun kaldığınızda bellek boşaltmanın hızlı bir yoludur.
 
 ### ![](/icons/speed.webp) Yeniden oynat {#replay}
-Sol alttaki oynat düğmesi önce başlangıca geri sarar, ardından işlemleri tek tek yeniden uygular; heykelinizin adım adım oluşmasını izlemenin eğlenceli bir yolu. Kaydırıcı, hızı saniyedeki işlem sayısı olarak belirler. Durdurmak için düğmeye tekrar dokunun; bir geri alma/yineleme ya da bir girişe dokunmak da oynatmayı durdurur.
+Sol alttaki oynat düğmesi önce başlangıca geri sarar, ardından işlemleri tek tek yeniden uygular; heykelinizin adım adım oluşmasını izlemenin eğlenceli bir yolu. Kaydırıcı, hızı saniyedeki işlem sayısı olarak belirler; `Kamera yumuşatma` ise kameranın her görünüme atlamak yerine görünümler arasında süzülerek geçmesini sağlar. Yüksek değerler daha sakin bir kamera hareketi verir.
 
 Oynatma başlamadan önce bir açılır pencere şunları seçmenizi sağlar:
-* `Tersine çevir` - Başlangıçtan yeniden oynatmak yerine, mevcut durumdan başlangıca doğru geri alır.
 * `Kamerayı eski durumuna getir` - [Kamerayı eski durumuna getir](#restore-camera) kapalı olsa bile kamera, yeniden oynatılan işlemleri takip eder.
-* `Kamera yumuşatma` - Kamera her görünüme atlamak yerine görünümler arasında süzülerek geçer. Yüksek değerler daha sakin bir kamera hareketi verir.
+* `Tersine çevir` - Başlangıçtan yeniden oynatmak yerine, mevcut durumdan başlangıca doğru geri alır.
+* `Kullanıcı arayüzünü küçült` - Yeniden oynatma sırasında, oynatma denetimleri dâhil arayüzü gizler. Video kaydetmek için birebirdir.
+* `Tutamaklar` - Görünüm alanında gizmoyu, tutamakları ve araç kaplamalarını gösterir.
+
+Yeniden oynatmayı duraklatmak için ekrana dokunun. Ardından şunları yapabilirsiniz:
+* `Devam et` - Yeniden oynatmayı sürdürür.
+* `Burada dur` - Ekrandaki durumu korur. Sonrasında bir düzenleme yaparsanız o noktadan sonraki tüm işlemler kaybolur.
+* `Sona git` - En son duruma atlar.
 
 ::: warning
 Yeniden oynatma deneysel bir özelliktir.

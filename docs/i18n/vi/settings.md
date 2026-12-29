@@ -196,6 +196,15 @@ Chọn góc màn hình đặt bộ điều hướng.
 
 Hiển thị thông tin về bộ nhớ hệ thống, tổng số đỉnh trong cảnh và số đỉnh của vùng đang chọn.
 
+### Con trỏ XYZ {#stats-cursor}
+Hiện tọa độ của điểm dưới con trỏ, trong không gian của `Thế giới`, trong không gian của đối tượng (`Cục bộ`), hoặc `Cả hai`.
+
+### ![](/icons/ram.webp) Chi tiết bộ nhớ {#stats-memory}
+Hiện những gì đang dùng bộ nhớ, theo từng hạng mục. Xem bảng [Bộ nhớ](interface.md#memory) để có cái nhìn đầy đủ.
+
+### Chạm để mở Bộ nhớ {#stats-memory-tap}
+Chạm vào thống kê bộ nhớ để mở bảng [Bộ nhớ](interface.md#memory).
+
 ### Vị trí {#stats-position}
 Chọn góc màn hình đặt phần thống kê.
 
