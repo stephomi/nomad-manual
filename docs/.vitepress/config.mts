@@ -114,6 +114,26 @@ function searchLocales() {
     return locales
 }
 
+const SITE_URL = 'https://nomadsculpt.com/manual/'
+
+// first sentences of the page, for search engines and link previews
+function getDescription(file: string) {
+    const text = fs.readFileSync(file, 'utf8')
+        .replace(/<!--[\s\S]*?-->/g, '')
+        .replace(/^:::[\s\S]*?^:::\s*$/gm, '')
+        .replace(/^#.*$/gm, '\n')
+        .replace(/!\[[^\]]*]\([^)]*\)/g, '')
+    if (text.includes('[[toc]]')) return ''
+
+    const paragraph = text.split(/\n\s*\n/).map(p => p.trim()).find(p => p && !/^([-*|<]|\d+\.)/.test(p)) || ''
+    const plain = paragraph.replace(/\[([^\]]*)]\([^)]*\)/g, '$1').replace(/[`*]/g, '').replace(/\s+/g, ' ')
+    if (plain.length <= 200) return plain
+
+    const cut = plain.slice(0, 200)
+    const end = Math.max(...['. ', '? ', '! ', '。'].map(mark => cut.lastIndexOf(mark)))
+    return end > 60 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, '') + '…'
+}
+
 // https://vitepress.dev/reference/site-config
 let conf = {
     title: 'Nomad',
@@ -124,6 +144,31 @@ let conf = {
     cleanUrls: IS_MPA ? false : true,
     base: IS_MPA ? './' : '/manual/',
     mpa: IS_MPA,
+
+    sitemap: IS_MPA ? undefined : { hostname: SITE_URL },
+
+    transformPageData(pageData, { siteConfig }) {
+        if (IS_MPA || pageData.isNotFound) return
+
+        const url = SITE_URL + pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+        // the home page is a list of links, the introduction of Getting Started describes it better
+        const source = pageData.filePath.replace(/(^|\/)index\.md$/, '$1gettingstarted.md')
+        const description = getDescription(path.join(siteConfig.srcDir, source)) ||
+            `${pageData.title} - Nomad Sculpt Manual`
+
+        pageData.description = description
+        pageData.frontmatter.head = [
+            ...(pageData.frontmatter.head ?? []),
+            ['link', { rel: 'canonical', href: url }],
+            ['meta', { property: 'og:type', content: 'article' }],
+            ['meta', { property: 'og:site_name', content: 'Nomad Sculpt Manual' }],
+            ['meta', { property: 'og:title', content: pageData.title }],
+            ['meta', { property: 'og:description', content: description }],
+            ['meta', { property: 'og:url', content: url }],
+            ['meta', { property: 'og:image', content: 'https://nomadsculpt.com/images/logo.png' }],
+            ['meta', { name: 'twitter:card', content: 'summary' }],
+        ]
+    },
 
     // https://vitepress.dev/reference/default-theme-config
     themeConfig: {
